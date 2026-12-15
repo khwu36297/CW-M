@@ -1,0 +1,11 @@
+part_role,manufacturer,mpn,package,datasheet_title,datasheet_url,revision,accessed,read_status,notes
+PLL synthesizer,Analog Devices,ADF4351BCPZ (candidate),32-LFCSP CP-32-7,ADF4351 Wideband Synthesizer with Integrated VCO,https://www.analog.com/media/en/technical-documentation/data-sheets/adf4351.pdf,Rev. B (date not confirmed),2026-12-15,excerpts only - PDF not reachable,Re-read the full PDF and record page/table numbers before G3
+PLL synthesizer (older rev),Analog Devices,ADF4351,32-LFCSP,ADF4351 data sheet,https://www.mouser.com/datasheet/2/609/ADF4351-1502750.pdf,Rev. A (1/2017),2026-12-15,excerpts only,ADI document hosted by a distributor; for cross-checking only (not procurement)
+Eval guide,Analog Devices,EVAL-ADF4351,-,UG-435,https://www.analog.com/media/en/technical-documentation/user-guides/ug-435.pdf,not recorded,2026-12-15,excerpts only,Reference loop filter (~35 kHz BW) values not confirmed
+TCXO 32 MHz,EPSON,X1G005421030514 (TG2520SMN),SMD 2.5x2.0,TG2520SMN datasheet,TBD,-,-,NOT READ,Selected ECR-003; ES 005701398
+MCU board,TBD (Arduino Nano V3 or compatible),ATmega328P,-,-,-,-,-,not selected,Exact board unknown
+Level translator,TBD,TBD,-,-,-,-,-,not selected,
+3.3 V LDO,TBD,TBD,-,-,-,-,-,not selected,
+5 V boost/buck-boost,TBD,TBD,-,-,-,-,-,not selected,
+RF switch / PIN diode,TBD,TBD,-,-,-,-,-,not selected,
+PA transistor,TBD,TBD,-,-,-,-,-,not selected,

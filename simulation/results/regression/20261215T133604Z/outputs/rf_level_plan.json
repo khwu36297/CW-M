@@ -1,0 +1,65 @@
+{
+  "status": "CALCULATED with ASSUMED losses/tolerances - PA decision OPEN",
+  "parameter_revision": "P0.2 (2026-12-15) - reference changed to 32 MHz TCXO (ECR-003); nothing approved for fabrication",
+  "limit_dBm": 10.0,
+  "target_dBm": 6.0,
+  "cases": {
+    "ADF4351 setting -4 dBm": {
+      "source_nominal_dBm": -4,
+      "chain_loss_nominal_dB": 5.5,
+      "antenna_port_no_PA_nominal_dBm": -9.5,
+      "antenna_port_no_PA_min_dBm": -13.5,
+      "antenna_port_no_PA_max_dBm": -5.5,
+      "target_dBm": 6.0,
+      "net_gain_needed_for_target_dB": 15.5,
+      "pa_needed_to_reach_target": true,
+      "pa_gain_tolerance_ASSUMED_dB": 2.0,
+      "antenna_port_with_PA_worst_max_dBm": 12.0,
+      "worst_case_within_limit": false,
+      "headroom_to_limit_dB": -2.0
+    },
+    "ADF4351 setting -1 dBm": {
+      "source_nominal_dBm": -1,
+      "chain_loss_nominal_dB": 5.5,
+      "antenna_port_no_PA_nominal_dBm": -6.5,
+      "antenna_port_no_PA_min_dBm": -10.5,
+      "antenna_port_no_PA_max_dBm": -2.5,
+      "target_dBm": 6.0,
+      "net_gain_needed_for_target_dB": 12.5,
+      "pa_needed_to_reach_target": true,
+      "pa_gain_tolerance_ASSUMED_dB": 2.0,
+      "antenna_port_with_PA_worst_max_dBm": 12.0,
+      "worst_case_within_limit": false,
+      "headroom_to_limit_dB": -2.0
+    },
+    "ADF4351 setting +2 dBm": {
+      "source_nominal_dBm": 2,
+      "chain_loss_nominal_dB": 5.5,
+      "antenna_port_no_PA_nominal_dBm": -3.5,
+      "antenna_port_no_PA_min_dBm": -7.5,
+      "antenna_port_no_PA_max_dBm": 0.5,
+      "target_dBm": 6.0,
+      "net_gain_needed_for_target_dB": 9.5,
+      "pa_needed_to_reach_target": true,
+      "pa_gain_tolerance_ASSUMED_dB": 2.0,
+      "antenna_port_with_PA_worst_max_dBm": 12.0,
+      "worst_case_within_limit": false,
+      "headroom_to_limit_dB": -2.0
+    },
+    "ADF4351 setting +5 dBm": {
+      "source_nominal_dBm": 5,
+      "chain_loss_nominal_dB": 5.5,
+      "antenna_port_no_PA_nominal_dBm": -0.5,
+      "antenna_port_no_PA_min_dBm": -4.5,
+      "antenna_port_no_PA_max_dBm": 3.5,
+      "target_dBm": 6.0,
+      "net_gain_needed_for_target_dB": 6.5,
+      "pa_needed_to_reach_target": true,
+      "pa_gain_tolerance_ASSUMED_dB": 2.0,
+      "antenna_port_with_PA_worst_max_dBm": 12.0,
+      "worst_case_within_limit": false,
+      "headroom_to_limit_dB": -2.0
+    }
+  },
+  "interpretation": "Without a PA the antenna-port power is roughly source minus ~5.5 dB of assumed chain loss. Whether that is acceptable depends on the 500 m link budget (Appendix C TBS) and on the TA's view of the PA rubric item."
+}

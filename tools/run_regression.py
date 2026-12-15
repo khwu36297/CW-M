@@ -1,0 +1,96 @@
+"""Regression runner: re-runs every calculation script and the pytest suite, and
+archives inputs, logs, outputs and a pass/fail summary in a NEW timestamped folder
+(never overwrites earlier runs): simulation/results/regression/<UTC timestamp>/
+
+Run from repo root:  py tools/run_regression.py
+Exit code 0 only if every step passed.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+import platform
+import shutil
+import subprocess
+import sys
+from importlib import metadata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CALC = ROOT / "calculations"
+SCRIPTS = ["frequency_plan", "adf4351_registers", "morse_timing", "link_budget",
+           "harmonic_rejection", "rf_level_plan", "keying_spectrum", "pll_loop_filter",
+           "filter_synthesis", "power_budget", "rf_switch", "pa_study", "dipole"]
+PACKAGES = ["numpy", "scipy", "pandas", "matplotlib", "pytest", "scikit-rf"]
+
+
+def sha256(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def git_rev() -> str:
+    try:
+        r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+        dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True)
+        rev = r.stdout.strip() if r.returncode == 0 else "no-commit"
+        return rev + ("+dirty" if dirty.stdout.strip() else "")
+    except OSError:
+        return "git-unavailable"
+
+
+def main() -> int:
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    out = ROOT / "simulation" / "results" / "regression" / stamp
+    out.mkdir(parents=True, exist_ok=False)
+    shutil.copy2(CALC / "design_parameters.json", out / "design_parameters.json")
+    steps = []
+    for s in SCRIPTS:
+        r = subprocess.run([sys.executable, f"{s}.py"], cwd=CALC, capture_output=True, text=True)
+        (out / f"{s}.log").write_text(r.stdout + r.stderr, encoding="utf-8")
+        steps.append({"step": s, "returncode": r.returncode, "passed": r.returncode == 0})
+    r = subprocess.run([sys.executable, "firmware/tools/gen_headers.py", "--check"], cwd=ROOT,
+                       capture_output=True, text=True)
+    (out / "firmware_headers_check.log").write_text(r.stdout + r.stderr, encoding="utf-8")
+    steps.append({"step": "firmware_headers_check", "returncode": r.returncode, "passed": r.returncode == 0})
+    # Circuit simulations (qucsator_rf / ngspice). They read calculation outputs, so run after SCRIPTS.
+    for name, script in (("sim_filters", "simulation/filters/run_filter_sims.py"),
+                         ("sim_rf_switch", "simulation/rf_switch/run_rf_switch.py"),
+                         ("sim_pa", "simulation/amplifier/run_pa.py")):
+        r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True)
+        (out / f"{name}.log").write_text(r.stdout + r.stderr, encoding="utf-8")
+        steps.append({"step": name, "returncode": r.returncode, "passed": r.returncode == 0})
+    # Tool smoke test is informational: ADIsimPLL is a known missing tool (owner action).
+    r = subprocess.run([sys.executable, "tools/tool_smoke_test.py"], cwd=ROOT, capture_output=True, text=True)
+    (out / "tool_smoke_test.json").write_text(r.stdout + r.stderr, encoding="utf-8")
+    r = subprocess.run([sys.executable, "-m", "pytest", "calculations/tests", "firmware/tests",
+                        "simulation/filters", "simulation/rf_switch", "simulation/amplifier", "-q", "-p", "no:anyio",
+                        f"--junitxml={out / 'pytest_junit.xml'}"], cwd=ROOT, capture_output=True, text=True)
+    (out / "pytest.log").write_text(r.stdout + r.stderr, encoding="utf-8")
+    steps.append({"step": "pytest", "returncode": r.returncode, "passed": r.returncode == 0})
+    outputs = {}
+    if (CALC / "output").exists():
+        shutil.copytree(CALC / "output", out / "outputs")
+        outputs = {p.name: sha256(p) for p in sorted((out / "outputs").iterdir())}
+    versions = {}
+    for pkg in PACKAGES:
+        try:
+            versions[pkg] = metadata.version(pkg)
+        except metadata.PackageNotFoundError:
+            versions[pkg] = "NOT INSTALLED"
+    summary = {
+        "timestamp_utc": stamp, "git": git_rev(), "python": sys.version.split()[0],
+        "platform": platform.platform(), "packages": versions,
+        "parameters_sha256": sha256(CALC / "design_parameters.json"),
+        "steps": steps, "all_passed": all(s["passed"] for s in steps), "output_sha256": outputs,
+        "note": "Calculations, firmware header check, qucsator/ngspice circuit simulations and pytest. ADIsimPLL not available (see tool_smoke_test.json).",
+    }
+    (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    for s in steps:
+        print(f"{'PASS' if s['passed'] else 'FAIL'}  {s['step']}")
+    print(f"Results archived in {out.relative_to(ROOT)}")
+    return 0 if summary["all_passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

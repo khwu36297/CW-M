@@ -1,0 +1,7 @@
+# Versions audited on 2026-12-15 (Windows 11, Python 3.14.3). Pinned for reproducibility.
+numpy==2.4.4
+scipy==1.17.1
+pandas==3.0.2
+matplotlib==3.10.8
+pytest==9.2.0
+scikit-rf==2.3.0

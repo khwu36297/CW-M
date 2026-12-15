@@ -1,0 +1,60 @@
+# Risk and preliminary FMEA register
+
+Revision P0.1, 2026-12-15. Scores: S = severity, L = likelihood (1–5). RPN = S×L (preliminary).
+
+## Risks (Master Brief §15, extended)
+
+| ID | Risk | S | L | RPN | Mitigation / required action | Status |
+|---|---|---|---|---|---|---|
+| RK-01 | Appendix C GS data unavailable | 4 | 4 | 16 | Request from TA/INSTED; parameterised budget ready | OPEN |
+| RK-02 | TCXO datasheet not yet read (output level vs REFin) | 3 | 2 | 6 | 32 MHz ES TCXO selected (ECR-003); read Epson datasheet, design AC-coupled REFin interface | OPEN |
+| RK-03 | PLL loop filter not simulated (ADIsimPLL absent) | 5 | 4 | 20 | Install ADIsimPLL (owner/IT action); until then BLOCKED for fabrication | BLOCKED |
+| RK-04 | Integer-boundary spur ±150 kHz and fractional spurs at 50 kHz spacing (P0.2 plan) | 4 | 2 | 8 | Offsets far outside 20 kHz loop BW; quantify in ADIsimPLL; close-in measurement | OPEN |
+| RK-05 | 5 V Nano logic into ADF4351 | 5 | 3 | 15 | Unidirectional translator; LD back-path buffer | OPEN |
+| RK-06 | Keying transients → OBW / spurs | 4 | 3 | 12 | Shaped envelope via switch/attenuator, not PLL on/off (see keying trade study) | OPEN |
+| RK-07 | Over-power at antenna port (> +10 dBm) | 5 | 3 | 15 | Setpoint ≤ +4 dBm or post-calibration fixed pad; no adjustable power in firmware | OPEN |
+| RK-08 | Coarse DIY PCB process degrades filters | 3 | 4 | 12 | Coupons, Manhattan option, measure before release | OPEN |
+| RK-09 | Analyser overload gives false harmonics | 3 | 3 | 9 | 30 dB pad + 10 dB attenuation step check (App. B.5-7) | OPEN |
+| RK-10 | Antenna mismatch | 3 | 3 | 9 | Adjustable dipole, VNA tuning | OPEN |
+| RK-11 | Boost-converter noise on PLL supply | 4 | 3 | 12 | Separate LDO for RF, filtering, layout separation, measure ripple | OPEN |
+| RK-12 | ADF4351 not stocked by ES at all (checked 2026-12-15) | 5 | 2 | 10 | Owner exception ECR-002: buy bare IC elsewhere. Residual risk: counterfeit/remarked parts and lead time → authorised channel only, inspect marking, record supplier | MITIGATED (residual OPEN) |
+| RK-13 | Unintended RF during reset/bootloader | 4 | 2 | 8 | CE pull-down, MTLD, switch default off | OPEN |
+| RK-14 | Li-ion cell abuse / fire | 5 | 2 | 10 | Protected cell, no on-board charging, fuse, reverse-polarity protection | OPEN |
+| RK-15 | PA omitted without TA approval → rubric loss | 3 | 3 | 9 | PA study regardless; ask TA | OPEN |
+
+## Preliminary FMEA (functional)
+
+| Function | Failure mode | Effect | Cause | Detection | Mitigation |
+|---|---|---|---|---|---|
+| Frequency generation | PLL unlocked | Wrong/unstable frequency radiated | Loop filter, supply, reference missing | MUXOUT/LD, MTLD | Firmware waits for lock with timeout → FAULT; MTLD keeps RF muted |
+| Frequency generation | Frequency offset > 1 kHz | R-02 fail, decoder misses tone | TCXO tolerance, wrong registers | Frequency counter | Error budget; register unit tests |
+| Keying | Hard keying | Splatter, R-07/R-08 fail | Envelope shaper failure | OBW measurement | Shaped control, verify scope envelope |
+| Keying | Key stuck on | Continuous carrier | Firmware hang | Scope / current | Watchdog, default-off hardware |
+| Filtering | Filter detuned | Harmonic > −40 dBc | Component tolerance, parasitics | Analyser sweep | Monte Carlo, tuning, VNA check |
+| Amplification | Oscillation | Parasitic spurs | Instability | Spur moves when touching cables | K/μ analysis, decoupling |
+| Power | Battery under-voltage | Brown-out, unlock | Discharged cell | UVLO | Protected cell + UVLO |
+| Power | Reverse polarity | Board damage | Wrong insertion | — | Series protection (P-FET/diode) |
+| Interface | 5 V on 3.3 V pins | ADF4351 damage | Missing translator | Design review | Translator, review checklist |
+
+## Risks added at M2 (2026-12-15)
+
+| ID | Risk | S | L | RPN | Mitigation | Status |
+|---|---|---|---|---|---|---|
+| RK-16 | LPF IL > 1 dB if real inductor Q < ~25 | 2 | 3 | 6 | Read Murata Q/SRF data for 56 nH; measure on VNA | OPEN |
+| RK-17 | BPF parasitic pass-band near 1.45 GHz (capacitor ESL + via inductance) | 3 | 3 | 9 | LPF covers it; short grounds, multiple vias; VNA sweep to 3 GHz | OPEN |
+| RK-18 | VCO leakage at 2349.6 MHz not assessed | 3 | 3 | 9 | Measure; shielding; sweep to 3 GHz | OPEN |
+| RK-19 | 1 MHz boost harmonics near the carrier (147th harmonic ≈ 150 kHz offset; tolerance can land on 146.85 MHz) | 4 | 3 | 12 | LC filter + LDO on 3V3_RF; layout separation; ripple ≤ 10 mV at VCO; measure | OPEN |
+| RK-20 | No Li-ion protection IC on ES; ES cell likely unprotected | 5 | 3 | 15 | UVLO (LP3470), PTC, fuse, reverse FET; owner decision on an exception | OPEN — owner |
+| RK-21 | 1N4148W is not a true PIN diode (distortion at low bias) | 3 | 3 | 9 | ≥ 20 mA on-bias, pad before switch, shunt end diodes, pre-distorted table, LPF | OPEN |
+| RK-22 | PA unstable without feedback (bare K < 1) | 4 | 2 | 8 | Shunt-series feedback + base resistor (K ≥ 1.27 conceptual); VNA open/short test | OPEN |
+| RK-23 | Envelope timing error from switch nonlinearity (−2.47 ms at 60 WPM with the linear table) | 3 | 3 | 9 | Regenerate the table from a measured curve | OPEN |
+| RK-24 | Dipole too close to ground or mast | 3 | 3 | 9 | Tune at ≥ 1.5 m; keep ≥ 1 m from the mast | OPEN |
+
+## Risks added from simulation (2026-12-16)
+
+| ID | Risk | S | L | RPN | Mitigation | Status |
+|---|---|---|---|---|---|---|
+| RK-25 | OFF shunt diodes act as varactors → ON-state H2 ≈ −35 dBc before the LPF | 3 | 3 | 9 | Reverse-bias the OFF shunts by 1–2 V; LPF gives ≤ −59 dBc | OPEN |
+| RK-26 | BPF stop-band above H5 is layout-sensitive (H7 notch lost, H8 down to 14 dB) | 3 | 4 | 12 | Credit only the LPF for H6–H10; VNA check of the built BPF | OPEN |
+| RK-27 | The PA is not an output limiter (saturation ≈ +12.4 dBm) | 4 | 2 | 8 | Keep the ADF4351 at its fixed maximum and the pad fixed; no adjustable gain; measure the J_ANT worst case | OPEN |
+| RK-28 | Switch driver near saturation (V_CE 0.86 V) and a 6 mA supply step on keying | 2 | 3 | 6 | Adjust the bias network in hardware; 5 V rail decoupling | OPEN |

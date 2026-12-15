@@ -1,0 +1,72 @@
+* double-pi 1N4148W switch, large signal: TI_1N4148_TLC555LIB_code150
+* Pavail -1.5 dBm at switch input, series sink 13.67 mA, shunt sinks 2.638 mA each
+VA va 0 DC 5
+Vs src 0 DC 0 AC 1 SIN(0 0.532145012 146850000)
+Rs src p1 50
+XCin p1 a CBLK
+XRFA va a RFC
+XD2 a k2 DIO
+XCb2 k2 0 CBLK
+Rbal2 k2 s2 22
+VamS2 s2 s2x DC 0
+Ish2 s2x 0 DC 0.00263762518
+Rpu2 va k2 4.7k
+XD3 m k3 DIO
+XCb3 k3 0 CBLK
+Rbal3 k3 s3 22
+VamS3 s3 s3x DC 0
+Ish3 s3x 0 DC 0.00263762518
+Rpu3 va k3 4.7k
+XD5 b k5 DIO
+XCb5 k5 0 CBLK
+Rbal5 k5 s5 22
+VamS5 s5 s5x DC 0
+Ish5 s5x 0 DC 0.00263762518
+Rpu5 va k5 4.7k
+VamD1 a a1 DC 0
+XD1 a1 mp DIO
+RpuI va mp 4.7k
+XCm1 mp m CBLK
+XRFST mp mpp RFC
+XRFM va m RFC
+XCm2 m mpp CBLK
+VamD4 mpp mpp1 DC 0
+XD4 mpp1 bp DIO
+RpuB va bp 4.7k
+XCb bp b CBLK
+XRFQ bp q1 RFC
+Iser q1 0 DC 0.0136674013
+Rrefq q1 0 10Meg
+XRFB va b RFC
+XCout b p2 CBLK
+RL p2 0 50
+.subckt CBLK 1 2
+L1 1 x 6e-10
+RLd 1 x 1k
+C1 x 2 1e-09
+.ends CBLK
+.subckt RFC 1 2
+L1 1 x 4.7e-07
+R1 x 2 2
+Rp 1 2 13009.9
+C1 1 2 1.49706e-13
+.ends RFC
+.model DMOD D(IS=1N N=1.7 BV=75 IBV=5U RS=2M CJO=4P VJ=750M M=330M FC=500M TT=25.9N EG=1.11 XTI=3 KF=0 AF=1)
+.subckt DIO a k
+L1 a x 1e-09
+RLd a x 1k
+Rpk x y 1
+D1 y k DMOD
+.ends DIO
+.options reltol=1e-5 vntol=1e-9 itl4=200
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=12
+op
+print i(vamd1) i(vamd4) i(vams2)
+ac lin 1 146850000 146850000
+wrdata ac_TI_1N4148_TLC555LIB_code150.txt v(p2) v(p1)
+quit
+.endc
+.end

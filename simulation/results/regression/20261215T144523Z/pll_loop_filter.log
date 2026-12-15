@@ -1,0 +1,5 @@
+Ideal  : {'C1': '5.23 nF', 'C2': '157.94 nF', 'C3': '1.16 nF', 'R2': '189 ohm', 'R3': '828 ohm'} fc 20000 Hz PM 60.0 deg
+Snapped: {'C1': '5.60 nF', 'C2': '150.00 nF', 'C3': '1.20 nF', 'R2': '180 ohm', 'R3': '820 ohm'} fc 19152 Hz PM 58.2 deg
+Open-loop |G| at offsets (dB): {'fractional_channel_800kHz_at_VCO': -60.7, 'integer_boundary_2.4MHz_at_VCO': -88.9, 'reference_16MHz': -138.3}
+Monte Carlo: PM min 55.1 deg, fc 13796-25334 Hz, yield(PM>=50) 100.0 %
+Wrote C:\CW\calculations\output\pll_loop_filter.json

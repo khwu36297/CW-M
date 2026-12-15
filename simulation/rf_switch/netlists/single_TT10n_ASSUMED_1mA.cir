@@ -1,0 +1,28 @@
+* single series diode harness: TT10n_ASSUMED_1mA, Idc 1.0 mA, Pavail -1.5 dBm
+Vs src 0 DC 0 AC 1 SIN(0 0.532145012 146850000)
+Rs src p1 50
+C1 p1 a 1n
+Ibias 0 a DC 0.001
+XD a k DIO
+Isink k 0 DC 0.001
+Rref k 0 10Meg
+C2 k p2 1n
+RL p2 0 50
+.model DMOD D(IS=2.7e-09 N=1.8 RS=1 CJO=2e-12 VJ=0.75 M=0.33 FC=0.5 TT=1e-08 BV=75 IBV=5u)
+.subckt DIO a k
+L1 a x 1e-15
+RLd a x 1k
+Vpk x y DC 0
+D1 y k DMOD
+.ends DIO
+.options reltol=1e-5 vntol=1e-9 itl4=200
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=12
+save v(p2)
+tran 1e-13 1e-06 0 3.40483e-11
+wrdata TT10n_ASSUMED_1mA.txt v(p2)
+quit
+.endc
+.end

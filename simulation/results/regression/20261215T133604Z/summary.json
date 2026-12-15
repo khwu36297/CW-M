@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "20261215T133604Z",
+  "git": "no-commit+dirty",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "matplotlib": "3.10.8",
+    "pytest": "9.2.0",
+    "scikit-rf": "2.3.0"
+  },
+  "parameters_sha256": "a20b693388979ef06d6ca05082f34979eea47dd06dfcdaef2605850a31b4c67a",
+  "steps": [
+    {
+      "step": "frequency_plan",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "adf4351_registers",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "morse_timing",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "link_budget",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "harmonic_rejection",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "rf_level_plan",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "keying_spectrum",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "pytest",
+      "returncode": 0,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "output_sha256": {
+    "adf4351_registers.json": "fd44d5ff2c9e6de7b674bd2f9370b608d9d215c73234a87b9849eb128c5c002a",
+    "frequency_plan.json": "9e4345be6a688b44707a7245684ed742ecf04a9cf946cc4a11b57afdef22ecf1",
+    "harmonic_rejection.json": "b44cb1e5c2f107669aba5eaf8b46d61413ed152ff4ad0ff8b18a269b90006f57",
+    "keying_spectrum.json": "193402f98e04339314231e0e3c0de7a737dacb290fdcd6d9bca802f848f3f914",
+    "keying_spectrum.png": "d1a644fe65d5671597529d20e8d4da1fb1ecbfde8f51f0d2a74afb002b7d38ac",
+    "link_budget.json": "496d0e45f6ff8f223ebcf62dbc35e03346c421f354b156ec8ea894503a68706e",
+    "link_budget_sensitivity_HYPOTHETICAL.csv": "5bcb3bedbbda948447bfdb2024e1132d458e2903620db8ed26d2277c70953a2d",
+    "morse_golden_20wpm.json": "f9ed39b526add4b95a1c0379f645883d0db4b39290239580003bebc0a8983da2",
+    "rf_level_plan.json": "107d67b6b387b7b8e5087f3aad30756cc3f9c7492b37fc4c2df329fef6d3ef44"
+  },
+  "note": "Calculation/unit-test regression only. No circuit simulation exists yet (see reports/simulation_plan.md)."
+}

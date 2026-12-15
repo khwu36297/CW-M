@@ -1,0 +1,28 @@
+* single series diode harness: TI_1N4148_TLC555LIB_20mA, Idc 20.0 mA, Pavail -1.5 dBm
+Vs src 0 DC 0 AC 1 SIN(0 0.532145012 146850000)
+Rs src p1 50
+C1 p1 a 1n
+Ibias 0 a DC 0.02
+XD a k DIO
+Isink k 0 DC 0.02
+Rref k 0 10Meg
+C2 k p2 1n
+RL p2 0 50
+.model DMOD D(IS=1N N=1.7 BV=75 IBV=5U RS=2M CJO=4P VJ=750M M=330M FC=500M TT=25.9N EG=1.11 XTI=3 KF=0 AF=1)
+.subckt DIO a k
+L1 a x 1e-15
+RLd a x 1k
+Rpk x y 1
+D1 y k DMOD
+.ends DIO
+.options reltol=1e-5 vntol=1e-9 itl4=200
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=12
+save v(p2)
+tran 1e-13 1e-06 0 3.40483e-11
+wrdata TI_1N4148_TLC555LIB_20mA.txt v(p2)
+quit
+.endc
+.end

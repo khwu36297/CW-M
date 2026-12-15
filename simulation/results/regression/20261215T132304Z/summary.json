@@ -1,0 +1,70 @@
+{
+  "timestamp_utc": "20261215T132304Z",
+  "git": "HEAD+dirty",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "matplotlib": "3.10.8",
+    "pytest": "9.2.0",
+    "scikit-rf": "2.3.0"
+  },
+  "parameters_sha256": "033a60e9885b33703ad805385cdcd3a22602c9ba2e9f4a73b61782326bf5728b",
+  "steps": [
+    {
+      "step": "frequency_plan",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "adf4351_registers",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "morse_timing",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "link_budget",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "harmonic_rejection",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "rf_level_plan",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "keying_spectrum",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "pytest",
+      "returncode": 0,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "output_sha256": {
+    "adf4351_registers.json": "d073ec6a2af0cc98f8becdcc789b6cbddbf9d66b635789fcfbfb9ed9105145b7",
+    "frequency_plan.json": "54c9d221bcca0e7c02a267f42ea19e7a0052c3ae417fe8d83e21176bdc69a485",
+    "harmonic_rejection.json": "e057da10b5ad60f3eff70a84f7fab0377c93d25ac6490e925bd17e4c72ee8ec8",
+    "keying_spectrum.json": "739f7162a9b4680730d5131814ec01cb9825a2af082717541bbd11ca8237c5a7",
+    "keying_spectrum.png": "d1a644fe65d5671597529d20e8d4da1fb1ecbfde8f51f0d2a74afb002b7d38ac",
+    "link_budget.json": "f156aca709dc43d6fac3e17a1c253c3e46f29c6f4a2b1a48de6dac9854441d93",
+    "link_budget_sensitivity_HYPOTHETICAL.csv": "5bcb3bedbbda948447bfdb2024e1132d458e2903620db8ed26d2277c70953a2d",
+    "morse_golden_20wpm.json": "9261f1a1f5089a165d7505a900585120e9a0d199aedb7fc94ca15c554ae3acc0",
+    "rf_level_plan.json": "34ae8fc1d6943398d0cbb0adcdb645e0bc059bf0b609202c2eada547677585dd"
+  },
+  "note": "Calculation/unit-test regression only. No circuit simulation exists yet (see reports/simulation_plan.md)."
+}

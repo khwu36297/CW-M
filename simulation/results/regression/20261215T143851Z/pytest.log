@@ -1,0 +1,26 @@
+........................................................................ [ 35%]
+........................................................................ [ 70%]
+......................F...................................s              [100%]
+================================== FAILURES ===================================
+____________________ test_generated_headers_are_up_to_date ____________________
+
+    def test_generated_headers_are_up_to_date():
+        for path, text in gen_headers.outputs().items():
+            assert path.exists(), f"{path.name} missing - run py firmware/tools/gen_headers.py"
+>           assert path.read_text(encoding="utf-8") == text, f"{path.name} out of date - regenerate"
+E           AssertionError: adf4351_regs.h out of date - regenerate
+E           assert '// AUTO-GENE...4351_REGS_H\n' == '// AUTO-GENE...4351_REGS_H\n'
+E             
+E             Skipping 191 identical leading characters in diff, use -v to show
+E             - ision: P0.3 (2026-12-15) - ECR-004 antenna-port setpoint +3 dBm; nothing approved for fabrication
+E             + ision: P0.2 (2026-12-15) - reference changed to 32 MHz TCXO (ECR-003); nothing approved for fabrication
+E               
+E               // ADF4351 register image (CALCULATED, PROVISIONAL - see calculations/output/adf4351_registers.json).
+E               // f_REF = 32.000000 MHz, R = 2, doubler = 0, RDIV2 = 0 -> f_PFD = 16.000000 MHz...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+firmware\tests\test_firmware_headers.py:22: AssertionError
+=========================== short test summary info ===========================
+FAILED firmware/tests/test_firmware_headers.py::test_generated_headers_are_up_to_date
+1 failed, 201 passed, 1 skipped in 16.60s

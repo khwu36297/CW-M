@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+calculations/output/
+firmware/**/build/
+*.tmp
+# Raw simulator dumps (hundreds of MB; regenerated deterministically by the run_*.py runners)
+simulation/filters/raw/
+simulation/rf_switch/results/raw/
+simulation/amplifier/results/raw/

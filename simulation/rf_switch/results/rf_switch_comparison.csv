@@ -1,0 +1,41 @@
+block,quantity,condition,calculated,simulated,abs_diff,pct_diff,tool
+switch,S21_dB,on best,-0.8847,-0.8847,-0.0000,0.00,qucsator_rf
+switch,S11_dB,on best,-12.8226,-12.8226,-0.0000,0.00,qucsator_rf
+switch,S21_dB,off best,-106.1907,-106.1907,-0.0000,0.00,qucsator_rf
+switch,S11_dB,off best,-1.9638,-1.9638,0.0000,0.00,qucsator_rf
+switch,S21_dB,on nominal,-0.8811,-0.8811,-0.0000,0.00,qucsator_rf
+switch,S11_dB,on nominal,-15.2620,-15.2620,-0.0000,0.00,qucsator_rf
+switch,S21_dB,off nominal,-84.1582,-84.1582,0.0000,0.00,qucsator_rf
+switch,S11_dB,off nominal,-2.9952,-2.9952,-0.0000,0.00,qucsator_rf
+switch,S21_dB,on worst,-1.1756,-1.1756,-0.0000,0.00,qucsator_rf
+switch,S11_dB,on worst,-22.4708,-22.4708,-0.0000,0.00,qucsator_rf
+switch,S21_dB,off worst,-62.4215,-62.4215,-0.0000,0.00,qucsator_rf
+switch,S11_dB,off worst,-4.6124,-4.6124,0.0000,0.00,qucsator_rf
+switch,IL_fund_dB,QS harness 20 mA,0.2876,0.2903,0.0027,0.95,ngspice
+switch,H2_dBc,QS harness 20 mA,-56.4922,-56.4901,0.0022,0.00,ngspice
+switch,H3_dBc,QS harness 20 mA,-77.9836,-77.9719,0.0117,0.01,ngspice
+switch,IL_fund_dB,QS harness 10 mA,0.5045,0.5073,0.0027,0.54,ngspice
+switch,H2_dBc,QS harness 10 mA,-44.0138,-44.0159,-0.0021,0.00,ngspice
+switch,H3_dBc,QS harness 10 mA,-59.6175,-59.6327,-0.0153,0.03,ngspice
+switch,IL_fund_dB,QS harness 3 mA,2.9140,2.9156,0.0016,0.06,ngspice
+switch,H2_dBc,QS harness 3 mA,-16.0931,-16.0990,-0.0058,0.04,ngspice
+switch,H3_dBc,QS harness 3 mA,-25.0782,-25.0875,-0.0094,0.04,ngspice
+switch,IL_fund_dB,QS harness 1 mA,10.2804,10.2701,-0.0103,0.10,ngspice
+switch,H2_dBc,QS harness 1 mA,-5.9550,-5.9645,-0.0095,0.16,ngspice
+switch,H3_dBc,QS harness 1 mA,-20.5678,-20.6123,-0.0445,0.22,ngspice
+switch,S21_fund_dB,PI2 TI_1N4148_TLC555LIB 0.3 mA,-62.7844,-58.8010,3.9834,6.34,ngspice
+switch,S21_fund_dB,PI2 TI_1N4148_TLC555LIB 1 mA,-45.4894,-48.7937,-3.3043,7.26,ngspice
+switch,S21_fund_dB,PI2 TI_1N4148_TLC555LIB 3 mA,-32.3775,-46.4375,-14.0599,43.43,ngspice
+switch,S21_fund_dB,PI2 TI_1N4148_TLC555LIB 10 mA,-20.7532,-45.7881,-25.0349,120.63,ngspice
+switch,S21_fund_dB,PI2 TI_1N4148_TLC555LIB 20 mA,-9.6625,-34.3409,-24.6784,255.40,ngspice
+switch,S21_fund_dB,PI2 TI_1N4148_TLC555LIB 25.3 mA,-0.8811,-0.4097,0.4714,53.50,ngspice
+switch,S21_off_dB,PI2 TI_1N4148_TLC555LIB OFF,-84.1582,-125.1504,-40.9922,48.71,ngspice
+switch,S21_fund_dB,PI2 TT4n_ASSUMED 0.3 mA,-62.7844,-69.4064,-6.6220,10.55,ngspice
+switch,S21_fund_dB,PI2 TT4n_ASSUMED 1 mA,-45.4894,-53.8935,-8.4042,18.48,ngspice
+switch,S21_fund_dB,PI2 TT4n_ASSUMED 3 mA,-32.3775,-41.9361,-9.5586,29.52,ngspice
+switch,S21_fund_dB,PI2 TT4n_ASSUMED 10 mA,-20.7532,-30.4988,-9.7456,46.96,ngspice
+switch,S21_fund_dB,PI2 TT4n_ASSUMED 20 mA,-9.6625,-12.9389,-3.2764,33.91,ngspice
+switch,S21_fund_dB,PI2 TT4n_ASSUMED 25.3 mA,-0.8811,-0.3501,0.5310,60.27,ngspice
+switch,S21_off_dB,PI2 TT4n_ASSUMED OFF,-84.1582,-116.5510,-32.3929,38.49,ngspice
+switch,rise_10_90_ms,60 WPM dot,2.9154,3.2250,0.3096,10.62,ngspice+python
+switch,rise_50_delay_ms,60 WPM dot,0.3231,0.5889,0.2657,82.23,ngspice+python

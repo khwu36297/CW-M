@@ -1,0 +1,61 @@
+{
+  "status": "CALCULATED CROSS-CHECK ONLY - NOT A FABRICATION BASIS (ADIsimPLL required; Kvco/Icp code unconfirmed)",
+  "parameter_revision": "P0.3 (2026-12-15) - ECR-004 antenna-port setpoint +3 dBm; nothing approved for fabrication",
+  "inputs": {
+    "f_pfd_Hz": 16000000.0,
+    "N": 146.85,
+    "Icp_A": 0.0025,
+    "Kvco_Hz_per_V": 40000000.0,
+    "target_fc_Hz": 20000.0,
+    "target_pm_deg": 60.0,
+    "T31": 0.4,
+    "gamma": 1.0
+  },
+  "ideal_values": {
+    "C1": "5.23 nF",
+    "C2": "157.94 nF",
+    "C3": "1.16 nF",
+    "R2": "189 ohm",
+    "R3": "828 ohm"
+  },
+  "ideal_metrics": {
+    "crossover_Hz": 20000.000005721646,
+    "phase_margin_deg": 59.99999800556719,
+    "closed_loop_3dB_Hz": 32118.13635375136,
+    "peaking_dB": 1.700735235121246
+  },
+  "snapped_E12_E24_values": {
+    "C1": "5.60 nF",
+    "C2": "150.00 nF",
+    "C3": "1.20 nF",
+    "R2": "180 ohm",
+    "R3": "820 ohm"
+  },
+  "snapped_metrics": {
+    "crossover_Hz": 19151.782727323705,
+    "phase_margin_deg": 58.21071322677186,
+    "closed_loop_3dB_Hz": 30920.71390617017,
+    "peaking_dB": 1.9374753815904564
+  },
+  "open_loop_gain_at_offsets_dB": {
+    "fractional_channel_800kHz_at_VCO": -60.733262560452,
+    "integer_boundary_2.4MHz_at_VCO": -88.9218583855559,
+    "reference_16MHz": -138.30042700825618
+  },
+  "monte_carlo": {
+    "runs": 2000,
+    "seed": 20261215,
+    "tolerances": {
+      "C": 0.05,
+      "R": 0.01,
+      "Icp_ASSUMED": 0.1,
+      "Kvco_ASSUMED": 0.25
+    },
+    "pm_min_deg": 55.05695755880225,
+    "pm_p1_deg": 56.17101599904034,
+    "pm_mean_deg": 57.930993515005014,
+    "fc_min_Hz": 13795.931643924674,
+    "fc_max_Hz": 25333.761883617575,
+    "yield_pm_ge_50deg": 1.0
+  }
+}

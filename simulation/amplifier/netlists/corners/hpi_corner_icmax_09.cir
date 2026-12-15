@@ -1,0 +1,37 @@
+* CONCEPTUAL hybrid-pi 2SC3355 stage (feedback), Ic=35.36 mA, corner_icmax_09
+* dv={'beta': 50.0, 'fT_Hz': 7000000000.0, 'Cmu_F': 4e-13, 'rb_ohm': 20.0, 'Le_H': 5e-10, 'Lb_H': 8e-10, 'VA_V': 30.0}
+V1 in 0 dc 0 ac 1 portnum 1 z0 50
+V2 out 0 dc 0 ac 0 portnum 2 z0 50
+Cin in in_m 1e-09
+Lin in_m bx 6e-10
+Rstab bx b 10
+Rth b 0 404.761905
+Rbb b bl 20
+Lbb bl bi 8e-10
+Rpi bi ei 36.5557991
+Cpi bi ei 3.06982402e-11
+Cmu bi c 4e-13
+Ro c ei 848.424859
+Gm c ei bi ei 1.36777204
+Ree ei el 0.2
+Lee el e 5e-10
+RE1 e x 12
+RE2 x 0 22
+Cce x ce_m 1e-08
+Lce ce_m 0 6e-10
+Rf c fx 160
+Cf fx f_m 1e-09
+Lf f_m bx 6e-10
+Lrfc c r1 4.7e-07
+Rq r1 r2 14.4554103
+Cp c r2 1.49706241e-13
+Rdamp r2 0 10
+Cout c out_m 1e-09
+Lout out_m out 6e-10
+.sp dec 30 1e5 3e9 0
+.control
+run
+wrdata sp_corner_icmax_09.txt S_1_1 S_2_1 S_1_2 S_2_2
+quit
+.endc
+.end

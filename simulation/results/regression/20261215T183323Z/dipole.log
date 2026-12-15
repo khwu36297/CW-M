@@ -1,0 +1,35 @@
+lambda/2 = 1.0207 m; ARRL 468/f = 0.9714 m
+d= 1.0 mm  L_res= 98.50 cm (0.4825 lam, -3.50 %)  Z=65.9 ohm SWR=1.318  BW2=9.26015970070684  -1.482 MHz/cm
+d= 1.6 mm  L_res= 98.21 cm (0.4811 lam, -3.78 %)  Z=65.4 ohm SWR=1.307  BW2=10.02145146305281  -1.485 MHz/cm
+d= 2.0 mm  L_res= 98.06 cm (0.4803 lam, -3.93 %)  Z=65.1 ohm SWR=1.301  BW2=10.427803205680759  -1.487 MHz/cm
+d= 3.0 mm  L_res= 97.75 cm (0.4788 lam, -4.23 %)  Z=64.5 ohm SWR=1.290  BW2=11.255753305608033  -1.490 MHz/cm
+d= 6.0 mm  L_res= 97.09 cm (0.4756 lam, -4.88 %)  Z=63.3 ohm SWR=1.265  BW2=13.016866645663411  -1.496 MHz/cm
+start cut 101.1 cm total, arms 50.0 cm, f_res ~ 142.52 MHz
+SWR<=2 length window [0.9447896207017752, 1.0149432277556427] min-SWR L 0.978403360034593
+{
+ "topology": "shunt C at antenna terminals, series L to 50 ohm port",
+ "shunt_C_pF": 9.143704201700524,
+ "shunt_L_nH_if_negative_B": null,
+ "series_L_nH": 29.748165499556006,
+ "series_C_pF_if_negative_X": null,
+ "loaded_Q": 0.5489641752549824,
+ "status": "PROPOSED (not required for SWR<=2)",
+ "z_load_ohm": [
+  65.06808328566915,
+  -2.0745005655013515e-07
+ ]
+}
+{'height_m': 0.5, 'height_over_lambda': 0.24491943689924317, 'Z_in_ohm': [75.950283844004, 31.1275653212132], 'swr': 1.9085091163784167, 'resonance_shift_MHz': -4.663929917535156, 'status': 'CALCULATED (PEC bound, horizontal)'}
+{'height_m': 1.0, 'height_over_lambda': 0.48983887379848634, 'Z_in_ohm': [63.27035952756911, -18.44393039009227], 'swr': 1.4937360707327285, 'resonance_shift_MHz': 2.5316816349247993, 'status': 'CALCULATED (PEC bound, horizontal)'}
+{'height_m': 1.5, 'height_over_lambda': 0.7347583106977295, 'Z_in_ohm': [64.59165205399594, 12.681217272863895], 'swr': 1.4029234305027458, 'resonance_shift_MHz': -1.801229015177518, 'status': 'CALCULATED (PEC bound, horizontal)'}
+{'height_m': 2.0, 'height_over_lambda': 0.9796777475969727, 'Z_in_ohm': [66.39743591017348, -9.520251213290694], 'swr': 1.3876455073509, 'resonance_shift_MHz': 1.349741323236078, 'status': 'CALCULATED (PEC bound, horizontal)'}
+{'height_m': 3.0, 'height_over_lambda': 1.469516621395459, 'Z_in_ohm': [67.0049275022653, -6.157838397379422], 'swr': 1.3650644439035702, 'resonance_shift_MHz': 0.8927123692822755, 'status': 'CALCULATED (PEC bound, horizontal)'}
+{'height_m': 5.0, 'height_over_lambda': 2.4491943689924316, 'Z_in_ohm': [67.23523272006881, -3.227853045296193], 'swr': 1.351595116496498, 'resonance_shift_MHz': 0.4847944953148663, 'status': 'CALCULATED (PEC bound, horizontal)'}
+{'turns': 3, 'L_uH': 0.25443960462389015, 'C_self_pF': 1.316670865598093, 'SRF_MHz': 274.9724369751031, 'Z_cm_ohm_at_f': 328.444496845339, 'inductive_at_f': True}
+{'turns': 4, 'L_uH': 0.3961461339071747, 'C_self_pF': 1.2038499999999999, 'SRF_MHz': 230.46566458613233, 'Z_cm_ohm_at_f': 615.3599450632794, 'inductive_at_f': True}
+{'turns': 5, 'L_uH': 0.5505829381824509, 'C_self_pF': 1.1357967777986735, 'SRF_MHz': 201.26045072809086, 'Z_cm_ohm_at_f': 1086.4107770666476, 'inductive_at_f': True}
+{'turns': 6, 'L_uH': 0.7139499353625574, 'C_self_pF': 1.0929325093703903, 'SRF_MHz': 180.17294619125005, 'Z_cm_ohm_at_f': 1962.3619734869721, 'inductive_at_f': True}
+{'turns': 7, 'L_uH': 0.8838226386860012, 'C_self_pF': 1.0658902520593165, 'SRF_MHz': 163.97639172956505, 'Z_cm_ohm_at_f': 4119.057284447007, 'inductive_at_f': True}
+{'turns': 8, 'L_uH': 1.0585813702747737, 'C_self_pF': 1.0495510543562414, 'SRF_MHz': 150.99279477111327, 'Z_cm_ohm_at_f': 18047.206823904457, 'inductive_at_f': True}
+{'true_swr': 2.0, 'cable_loss_dB': 1.0, 'swr_seen_at_uncalibrated_cable_input': 1.7202596934226855}
+realized gain 2.0267720378496086

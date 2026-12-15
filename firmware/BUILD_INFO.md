@@ -1,0 +1,59 @@
+# cw_tx build record
+
+| Field | Value |
+|---|---|
+| Firmware | cw_tx **FW 0.1.0** (`FW_VERSION` in `cw_tx/config.h`) |
+| Date | 2026-12-15 |
+| Build host | Windows 11 Home 10.0.26300 |
+| arduino-cli | 1.6.0 (commit 50a0e80da) |
+| Core | arduino:avr 1.8.8 |
+| Compiler | avr-gcc / avr-g++ 7.3.0 (package `7.3.0-atmel3.6.1-arduino7`) |
+| FQBN | `arduino:avr:nano` (ATmega328P, new bootloader). `arduino:avr:nano:cpu=atmega328old` also compiles with the same size; the Nano variant is **OPEN** |
+| Configuration | defaults: CW_WPM = 20, CW_REPEAT = 1, CW_GAP_UNITS = 7, CW_FORCE_SAFE_TEST = 0 (RF_ARM jumper decides), CW_SAFE_REQUIRE_LOCK = 0, CW_SERIAL_STATUS = 0, CW_USE_MUXOUT_LD = 0, CW_USE_WATCHDOG = 1, CW_POWER_CHECK_VCC = 1 |
+| Generated headers | from `firmware/tools/gen_headers.py`, parameter revision P0.2; `--check` = OK |
+| Morse sequence SHA-256 | `f692c66ba01f182499a03e6b6606ca7483984d0379c2a02f02a54f1b838b9668` |
+
+## Command
+
+```powershell
+& "$env:LOCALAPPDATA\Programs\Arduino IDE\resources\app\lib\backend\resources\arduino-cli.exe" compile --clean --fqbn arduino:avr:nano --warnings all --output-dir firmware/build firmware/cw_tx
+```
+
+## Flags (from the `--verbose` log)
+
+- C++ (sketch):
+  `avr-g++ -c -g -Os -Wall -Wextra -std=gnu++11 -fpermissive -fno-exceptions -ffunction-sections -fdata-sections -fno-threadsafe-statics -Wno-error=narrowing -MMD -flto -mmcu=atmega328p -DF_CPU=16000000L -DARDUINO=10607 -DARDUINO_AVR_NANO -DARDUINO_ARCH_AVR`
+- C (core):
+  `avr-gcc -c -g -Os -Wall -Wextra -std=gnu11 -ffunction-sections -fdata-sections -MMD -flto -fno-fat-lto-objects -mmcu=atmega328p ...`
+- Link:
+  `avr-gcc -Wall -Wextra -Os -g -flto -fuse-linker-plugin -Wl,--gc-sections -mmcu=atmega328p`
+
+## Result
+
+| Item | Value |
+|---|---|
+| Compile | **PASS**, exit code 0 |
+| Warnings | **0 in sketch sources**. The 4 warnings are all `-Wunused-parameter` inside the Arduino core's `new.cpp`, which is not project code |
+| Flash | **3290 B** of 30720 B (10 %): .text 3264 + .data 26 |
+| RAM (static) | **84 B** of 2048 B (4 %): .data 26 + .bss 58 |
+| `cw_tx.ino.hex` SHA-256 | `8774823e6e9e4d3abace8e2a4359eec0303e7dc462a0556fc082ec08bc0121b9` (9271 B) |
+| `cw_tx.ino.elf` SHA-256 | `2695fd35f60d41bc89e3fa5fb7f4eccf59616d4650cb724f5967a723ee0b38d0` |
+| Early safe init | `cw_early_safe_init` is linked in `.init3` (checked with avr-objdump: DDRD = 0xB8, PORTB = 0x01) |
+| Timer1 ISR (`__vector_11`) | 326 B of code |
+
+## Variant builds (verification only, not released)
+
+| Flags | Result |
+|---|---|
+| `-DCW_SERIAL_STATUS=1` | PASS, 5040 B flash / 351 B RAM |
+| `-DCW_FORCE_SAFE_TEST=1` | PASS, 3248 B / 84 B (the RF-on word is not referenced) |
+| `-DCW_WPM=60` | PASS, 3290 B / 84 B |
+| `-DCW_WPM=5 -DCW_REPEAT=0 -DCW_USE_MUXOUT_LD=1` | PASS, 3300 B / 84 B |
+| `-DCW_WPM=61` | **REFUSED as intended**: `static assertion failed: CW_WPM above 60 WPM is refused (R-03)` |
+| FQBN `arduino:avr:nano:cpu=atmega328old` | PASS, 3290 B / 84 B |
+
+## Tests at this build
+
+- `py -m pytest firmware/tests -q -p no:anyio`: **36 passed, 1 skipped**. The skipped test is the slow compile check, gated by `CW_FW_COMPILE_TESTS=1`. When run with that variable set it **passed**.
+- `py -m pytest calculations/tests -q -p no:anyio`: 120 passed. These tests are unchanged.
+- No hardware upload or measurement has been done. All hardware tests are **NOT RUN**.

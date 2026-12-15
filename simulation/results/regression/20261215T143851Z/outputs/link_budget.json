@@ -1,0 +1,65 @@
+{
+  "status": "OPEN - Appendix C [TBS] inputs missing",
+  "parameter_revision": "P0.3 (2026-12-15) - ECR-004 antenna-port setpoint +3 dBm; nothing approved for fabrication",
+  "inputs": {
+    "p_tx_dBm (PROPOSED setpoint)": 3.0,
+    "f_Hz": 146850000.0,
+    "d_m": 500.0,
+    "tx": {
+      "tx_feeder_loss_dB": {
+        "value": 0.5,
+        "status": "ASSUMED"
+      },
+      "tx_antenna_gain_dBi": {
+        "value": 2.15,
+        "status": "CALCULATED",
+        "source": "Ideal half-wave dipole theory; real value depends on environment"
+      },
+      "polarization_loss_dB": {
+        "value": 3.0,
+        "status": "ASSUMED",
+        "source": "Allowance for unknown relative orientation of linear antennas"
+      }
+    },
+    "gs_appendix_C": {
+      "gs_antenna_gain_dBi": {
+        "value": null,
+        "status": "OPEN-TBS",
+        "source": "Appendix C, p14"
+      },
+      "gs_feedline_loss_dB": {
+        "value": null,
+        "status": "OPEN-TBS",
+        "source": "Appendix C, p14"
+      },
+      "gs_rx_sensitivity_dBm": {
+        "value": null,
+        "status": "OPEN-TBS",
+        "source": "Appendix C, p14"
+      }
+    }
+  },
+  "fspl_formula_dB": 69.75687910389675,
+  "fspl_physics_dB": 69.76466232578014,
+  "fspl_check_diff_dB": -0.007783221883386204,
+  "far_field_distance_m_for_1m_dipole": 2.0414876268300985,
+  "budget": {
+    "eirp_dBm": 4.65,
+    "fspl_dB": 69.75687910389675,
+    "pol_loss_dB": 3.0,
+    "prx_at_gs_antenna_terminal_excl_gs_gain_dBm": -68.10687910389674,
+    "status": "OPEN - Appendix C [TBS] inputs missing"
+  },
+  "budget_low_power_case_(target-6dB)": {
+    "eirp_dBm": 5.65,
+    "fspl_dB": 69.75687910389675,
+    "pol_loss_dB": 3.0,
+    "prx_at_gs_antenna_terminal_excl_gs_gain_dBm": -67.10687910389674,
+    "status": "OPEN - Appendix C [TBS] inputs missing"
+  },
+  "sensitivity_rows_HYPOTHETICAL": 36,
+  "stage1b_note": {
+    "rtl_sdr_input_at_target_with_60dB_dBm": -57.0,
+    "comment": "RTL-SDR overload/maximum-input level not verified; confirm with INSTED before Stage 1b."
+  }
+}

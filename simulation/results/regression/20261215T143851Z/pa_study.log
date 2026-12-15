@@ -1,0 +1,9 @@
+Bias: Ic nominal 32.2 mA (range 27.2-35.4), Pdiss max 62 mW, Tj worst 101 C
+S21 @ f0 6.87 dB (corners 6.09..7.13); S11 -18.3 dB, S22 -21.4 dB
+bare     : K_min -0.206  mu_min -0.128 (>=10 MHz -0.128)  worst {'f_Hz': 21053137.184364177, 'Ic_A': 0.03535964286094804, 'beta': 250.0, 'fT_Hz': 3000000000.0, 'Cmu_F': 1e-12, 'Le_H': 5e-10, 'rb_ohm': 5.0}
+feedback, no Rstab, no RFC damping R: K_min 1.184  mu_min 1.001 (>=10 MHz 1.340)  worst {'f_Hz': 100000.0, 'Ic_A': 0.03535964286094804, 'beta': 250.0, 'fT_Hz': 3000000000.0, 'Cmu_F': 1e-12, 'Le_H': 1.5e-09, 'rb_ohm': 5.0}
+feedback, no Rstab: K_min 1.187  mu_min 1.001 (>=10 MHz 1.350)  worst {'f_Hz': 100000.0, 'Ic_A': 0.03535964286094804, 'beta': 250.0, 'fT_Hz': 3000000000.0, 'Cmu_F': 1e-12, 'Le_H': 1.5e-09, 'rb_ohm': 5.0}
+feedback : K_min 1.270  mu_min 1.001 (>=10 MHz 1.458)  worst {'f_Hz': 100000.0, 'Ic_A': 0.03535964286094804, 'beta': 250.0, 'fT_Hz': 3000000000.0, 'Cmu_F': 1e-12, 'Le_H': 1.5e-09, 'rb_ohm': 5.0}
+Level scheme: pad 3.55 dB, worst max 8.30 dBm (+U 9.30), max setpoint uncal 3.70, after trim 5.00
+Back-off nominal 6.9 dB, worst 0.1 dB
+Harmonics: {'nominal': {'H2_dBc': -42.5, 'H3_dBc': -59.4, 'H4_dBc': -75.5, 'H5_dBc': -91.3}, 'worst (Ic_min, PA out +max tol)': {'H2_dBc': -30.0, 'H3_dBc': -38.6, 'H4_dBc': -46.8, 'H5_dBc': -54.9}}

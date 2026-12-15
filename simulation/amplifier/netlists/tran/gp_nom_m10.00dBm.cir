@@ -1,0 +1,42 @@
+* 2SC3355 feedback PA, CONCEPTUAL Gummel-Poon card (ASSUMED parameters), nom_m10.00dBm
+* Pavail -10.0 dBm (tran)
+VCC vcc 0 DC 3.3
+Rrfcs vcc xs 10.0
+Cdec1 xs 0 100n
+Cdec2 xs 0 100p
+Lrfc xs r1 4.7e-07
+Rdcr r1 c 1.0
+Rp xs c 13009.9
+Cp xs c 1.49706e-13
+R1 vcc b 680.0
+R2 b 0 1000.0
+Vs src 0 dc 0 SIN(0 0.2 146850000)
+Rs src in 50
+RL out 0 50
+Cin in in_m 1e-09
+Lin in_m bx 6e-10
+Rstab bx b 10.0
+Lb b bint 8e-10
+Q1 c bint eint QCONC
+Le eint e 1e-09
+RE1 e x 12.0
+RE2 x 0 22.0
+Cce x ce_m 1e-08
+Lce ce_m 0 6e-10
+Rf c fx 160.0
+Cf fx f_m 1e-09
+Lf f_m bx 6e-10
+Cout c out_m 1e-09
+Lout out_m out 6e-10
+.model QCONC NPN(IS=7.81791e-15 BF=120 NF=1 VAF=30 BR=1 RB=10 RE=0.2 RC=1 CJE=1.5e-12 VJE=0.8 MJE=0.4 CJC=8.11415e-13 VJC=0.75 MJC=0.33 FC=0.5 TF=2.92078e-11 TR=1e-09)
+.options temp=26.8500 tnom=26.8500 reltol=1e-5 vntol=1e-9
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=10
+save v(out) v(c) v(eint) v(bint) i(vcc) @q1[ic] @q1[ib]
+tran 5.32005e-11 5e-06 0 5.32005e-11
+wrdata tr_nom_m10.00dBm.txt v(out) v(c) v(eint) v(bint) i(vcc) @q1[ic] @q1[ib]
+quit
+.endc
+.end

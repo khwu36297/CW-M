@@ -1,0 +1,6 @@
+hard keying @ 20 WPM                                    OBW99   215.0 Hz  outside +-2.5 kHz   -34.1 dB
+hard keying @ 60 WPM                                    OBW99   644.1 Hz  outside +-2.5 kHz   -29.3 dB
+raised-cosine, total edge 5 ms @ 20 WPM                 OBW99   107.4 Hz  outside +-2.5 kHz   -61.6 dB
+raised-cosine, total edge 5 ms @ 60 WPM                 OBW99   152.9 Hz  outside +-2.5 kHz   -56.7 dB
+raised-cosine, 10-90 % = 5 ms (T=8.47 ms) @ 20 WPM      OBW99    83.3 Hz  outside +-2.5 kHz   -61.4 dB
+raised-cosine, 10-90 % = 5 ms (T=8.47 ms) @ 60 WPM      OBW99   150.0 Hz  outside +-2.5 kHz   -56.5 dB

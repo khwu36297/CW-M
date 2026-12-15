@@ -1,0 +1,26 @@
+* LPF-C7 ideal (7th-order Chebyshev 0.1 dB, 200 MHz, E-series values) - ngspice cross-check
+* S21 = 2*V(out)/V(src) with 50 ohm source and load
+V1 src 0 AC 1
+RS src in 50
+C1 in 0 18p
+L2 in n2 56n
+C3 n2 0 33p
+L4 n2 n4 56n
+C5 n4 0 33p
+L6 n4 out 56n
+C7 out 0 18p
+RL out 0 50
+.ac lin 1 146.85meg 146.85meg
+.control
+run
+let s21 = 2*v(out)
+print db(s21)
+foreach f 293.7e6 440.55e6 587.4e6 734.25e6 881.1e6 1027.95e6 1174.8e6 1321.65e6 1468.5e6
+  alter V1 ac = 1
+end
+ac lin 9 293.7meg 1468.5meg
+let s21h = 2*v(out)
+print db(s21h)
+quit
+.endc
+.end
