@@ -24,6 +24,8 @@ Last commit before this checkpoint: `014f356`. This checkpoint adds evidence onl
 | SS-23-832C | Stays BLOCKED (break-before-make not stated) | Evaluate, do NOT apply: a Schottky diode-OR or an ES ideal-diode controller (Vf at max load, effect on UVLO and on the MCP1642B minimum VIN, loss, G6-B1/B2). Then STOP for the owner. Can be deferred if Configuration A is chosen. |
 | BOM TBD closure | Not started. Scope per owner: vendor RF models only for the RF, PLL, loop-filter and REFin paths; DC/bias/logic parts use generic tolerance | Order: RF path → PLL/REFin → power → rest |
 
+Source of all instructions: `reports/work_order.md` (verbatim work order plus reviewer messages 1–9).
+
 ## Open owner decisions
 1. Configuration A (bench only, battery DNP) vs. the battery path (RK-20, G6-B1/B2).
 2. Back-feed protection independent of the switch (diode-OR / ideal diode): pending evaluation, then decision.

@@ -1,0 +1,372 @@
+# Work order and reviewer messages (verbatim record)
+
+Verbatim copies of the owner's work order and every reviewer/owner instruction message, taken from the Claude Code session transcript (`aaf9f760-…jsonl`). Text is unchanged apart from removing the paste wrapper tags. Timestamps are UTC from the transcript. Short chat replies ("ทำต่อได้", "commit", approvals) are not reproduced here; the decisions they carry are logged in `requirements/engineering_change_log.md`.
+
+Binding priority: the WORK ORDER (Message 2) applies, as amended by the later reviewer messages in date order.
+
+---
+
+# Message 1 — Owner review: G6 gate, battery protection, 328PB, ERC (pre-work-order)
+
+Received: 2026-12-16T04:45:33.494Z
+
+
+รับทราบครับ สถานะโครงการตอนนี้ชัดเจนแล้ว โดยมีจุดสำคัญคือ งานออกแบบยังอยู่ในขั้น G6 (Schematic) และยังไม่มีการ commit หรืออนุมัติผลิต PCB
+ผมเห็นด้วยกับลำดับงานที่วางไว้ โดยมีข้อควรระวังเพิ่มเติม 4 เรื่อง:
+
+1. วงจร TCXO → REFin: ให้ถือวงจร 10 nF + 10 kΩ + 10 nF เป็น design decision ที่รอการยืนยันจาก datasheet ก่อน อย่าเพิ่งถือว่าผ่าน electrical verification จนกว่าจะตรวจ input characteristics และระดับสัญญาณของ ADF4351 ครบ
+2. Battery protection: UVLO + PTC + Fuse ไม่สามารถทดแทนวงจรป้องกันแบตเตอรี่ Li-ion แบบครบถ้วนได้ โดยเฉพาะ overcharge protection ควรใช้ protected 18650 หรือวงจรป้องกันที่ตรวจสอบคุณสมบัติครบทั้ง overcharge, overdischarge, overcurrent และ short circuit ก่อนใช้งานจริง
+3. Arduino 328PB: อย่าสรุปว่าใช้แทน ATmega328P หรือ Arduino Nano ได้ทันที ต้องตรวจสอบ bootloader, clock, pin mapping, timer และ firmware compatibility
+4. Schematic verification: การผ่าน ERC เพียงอย่างเดียวไม่เพียงพอ ต้องตรวจ pin-to-pin กับ datasheet และเทียบ netlist กับ requirement ด้วย โดยเฉพาะ ADF4351, PLL loop filter, RF output และ power domains
+
+เกณฑ์ก่อนเสนอ commit
+
+* Datasheet verification ครบทุก IC
+* ADF4351 register configuration ตรงกับ datasheet
+* KiCad ERC ผ่าน หรือมีรายการ warning ที่ตรวจสอบและอธิบายแล้ว
+* Netlist ผ่านการตรวจเทียบกับ specification
+* Simulation ใช้ค่าจริงแทน model assumptions ที่สำคัญแล้ว
+* BOM และ ES sourcing status อัปเดต
+* Regression tests ผ่านทั้งหมด
+* รายงานข้อจำกัดและ unresolved issues ครบถ้วน
+
+ข้อเสนอแนะ: เมื่อสองงานคู่ขนานเสร็จ ให้ Claude Code สร้าง `G6 Design Review Report` ก่อนเสนอ commit โดยแยกผลเป็น `PASS`, `PASS WITH CONDITIONS` และ `BLOCKED` พร้อมอ้างอิง datasheet, หน้า, ตารางหรือหมายเลขรูปที่ใช้ยืนยันแต่ละประเด็น
+ตอนนี้ยังไม่ควรเริ่ม PCB layout หรือสั่งซื้อชิ้นส่วนจนกว่า schematic จะผ่านการตรวจสอบและคุณอนุมัติครับ
+
+---
+
+# Message 2 — WORK ORDER (authoritative)
+
+Received: 2026-12-16T05:16:14.271Z
+
+
+# WORK ORDER — CW Transmitter: Complete Design & Full Software Verification (pre-hardware)
+
+## 0. Role, scope and hard rules
+
+You are the design-and-verification engineer for this project. The phase goal is:
+**design every block completely and verify everything that software can verify, so the design can be built and tested on hardware afterwards.**
+
+Hard rules (do not break):
+1. Do NOT fabricate PCBs, export/release Gerbers or drill files, or purchase anything. PCB layout DESIGN is allowed in this phase (user decision, record it as a decision record); manufacturing outputs are not.
+2. Do NOT commit to the main branch or touch baseline `e7b855e`. Work on branch `wip/design-freeze` (create it if missing). Commit to that WIP branch at the end of each phase with a clear message. Proposing a merge to main requires user approval.
+3. Procurement: Electronic Source Thailand (ES) only. Only exception: bare ADF4351 (ECR-002). Any other non-ES part → record a procurement conflict, do not silently substitute.
+4. Never claim something was checked, simulated or passed without a file/command output that proves it. Every datasheet claim must cite: document, revision, page, table/figure.
+5. Status vocabulary only: PASS / PASS WITH CONDITIONS / BLOCKED / NOT STARTED / NOT APPLICABLE. No evidence → BLOCKED.
+6. Use REAL models, not ideal ones: vendor S-parameter files (Murata etc.), inductor SRF/Q, capacitor ESR/ESL, vendor SPICE models. A result that only passes with ideal parts is not PASS.
+7. Use worst-case corners (min battery voltage, max temperature, component tolerances), not only typical values.
+8. Every simulation/calculation must be reproducible by one command and wired into the regression suite (`make verify` or equivalent). Changing a BOM value must make the relevant test re-run and fail if out of spec.
+9. Keep these visible and never downgrade without evidence: RK-20, RK-23, RK-29, RK-30, RK-31, RK-32, RK-34, R-09.
+10. Report to the user in Thai. Keep files/reports in English or Thai consistently with the existing repo.
+
+## 1. Phase A — Inventory (do first, report before continuing)
+
+- `git status`, branch, `git log -10`; list all uncommitted files.
+- Commit current uncommitted work to `wip/design-freeze` (no content changes) so nothing is lost.
+- List what exists: KiCad project + 4 sheets, reports/, BOM, simulation files, firmware, tests, datasheets folder.
+- Output: `reports/phaseA_inventory.md` with a table: item | path | exists? | status claimed | evidence present?
+
+## 2. Phase B — Finish G6 schematic (continue the current job)
+
+Close every BLOCKED row of the pin table: LP3470, MCP1702, SN74LVC245A, SN74LVC1T45, AO3401, MMBT2222A, Nano header, power-source switch, SMA. Plus all previously reviewed ICs (ADF4351 32 pins + EP, MCP1642B, LDL1117, 2SC3355, 1N4148W, Epson TCXO, Murata LQW18AN).
+
+Specific checks — treat each as "must verify against datasheet", not as known fact:
+
+**ADF4351**
+- B1. Feedback Select bit (R4): confirm fundamental (VCO) feedback, because N = 2349.6/32 = 73.425 (INT 73, FRAC 17, MOD 40) is only valid for VCO feedback.
+- B2. Prescaler: with INT = 73, confirm 4/5 is required (check minimum INT for 8/9) and set accordingly.
+- B3. PFD = 32 MHz: confirm it is within the fractional-N limit; record margin.
+- B4. Band-select clock: 8-bit divider max 255 → 32 MHz/255 ≈ 125.5 kHz. Check against the datasheet limit for each Band Select Clock Mode setting. If it exceeds the limit, fix (e.g., set mode high and choose a legal divider) and document.
+- B5. Charge pump 2.5 mA code: confirm the code is valid for the actual RSET value in the schematic (expected 5.1 kΩ).
+- B6. Unused complementary output (RFOUTA− and/or RFOUTB±): terminate/bias as datasheet requires; no floating outputs. Disable unused AUX output in registers.
+- B7. RF output pull-up at 146.85 MHz: verify reactance of the chosen pull-up (resistor 50 Ω vs inductor). A small nH inductor is nearly a short at this frequency. Recompute expected output power for the chosen network.
+- B8. DC-block = 1 nF C0G/NP0 (Xc ≈ 1.1 Ω at 146.85 MHz); confirm SRF above operating frequency.
+- B9. EP connection, VCOM/VREF/VTUNE/TEMP/SW/RSET pins, all supply pins and decoupling per datasheet layout recommendations.
+
+**Power / safety**
+- B10. LP3470 reset output type (open-drain?). If open-drain: pull-up must go to a rail that exists BEFORE the boost starts (battery side), otherwise the boost can never enable. Verify threshold option (part suffix) matches intended Li-ion cutoff and has hysteresis. Verify it can drive MCP1642B EN (VIH/VIL, EN leakage).
+- B11. MCP1642B "B" variant: document behaviour when EN is low (input-to-output bypass or disconnect) and its effect on UVLO intent.
+- B12. Power-source selection: prove the bench supply can NEVER back-feed the Li-ion cell in any switch position or transition (break-before-make, ideal-diode OR, etc.). Add this to RK-20 if not proven.
+- B13. AO3401 reverse-polarity FET: verify orientation (P-FET: drain to source input, source to load, gate to GND via resistor) and Vgs limit at max input.
+- B14. RK-30 damping: 0.15 Ω must be in SERIES with 47 µF as a damping branch in parallel with the rail, not in the main current path. Verify part ratings and ES stock evidence.
+
+**Control / keying**
+- B15. KEY_GATE must cut RF in hardware. During MCU reset/bootloader pins are hi-Z: add pull resistors so RF switch = OFF and 74LVC245 OE = safe state by default. Document the reset-state of every control net.
+- B16. Key-off leakage target −50 dBc: use at least two mechanisms (e.g., diode switch + PDBRF or RF output disable). Justify by simulation in Phase C.
+- B17. Level shifting: 3.3 V → 5 V MCU inputs via SN74LVC1T45 (ATmega VIH = 0.6·VCC = 3.0 V at 5 V); check VCCA/VCCB sides and DIR. 5 V → 3.3 V via LVC245 powered from 3.3 V; check Ioff/partial power-down when 3.3 V is off.
+
+Deliverables for Phase B (as listed in the handover §10): ERC report with every warning justified, netlist, schematic PDF, pin-to-pin matrix (refdes, MPN, package, pin, datasheet name, net, required connection, doc+rev, page, table/figure, status, note), register audit, power-domain review incl. reset states.
+
+Note: the netlist-to-spec check is circular if the spec was written by the same agent. Additionally produce a list of the 20 most critical nets and justify each one directly from datasheets.
+
+## 3. Phase C — Full software verification, per block
+
+Create `sim/` subfolders per block, each with: model files, run script, result file, and a short `README.md` stating assumptions and model sources.
+
+| ID | Block | Do | Tool | Pass criterion |
+|---|---|---|---|---|
+| C1 | Power | Startup, UVLO trip/recovery, load step at key-down (PA current step), ripple on every rail, input-filter stability (RK-30) | ngspice (averaged boost model if no vendor model) | All rails within every connected device's min/max; no overshoot above abs-max; stable (no sustained ringing) |
+| C2 | Ripple→RF | Rail ripple × ADF4351 VCO pushing (and LDO PSRR) → spur level/FM on carrier | Python | Resulting spurs ≤ −40 dBc with margin stated in dB |
+| C3 | PLL | Loop filter: phase margin, bandwidth, lock time, phase noise, fractional spurs (offset f_PFD/MOD) and integer-boundary distance | ADIsimPLL (export results) | PM 45–60°, lock time compatible with keying scheme; spurs documented |
+| C4 | Registers | Python generator: frequency plan → R0–R5. Compare byte-for-byte with ADI ADF435x software output AND with firmware constants | Python + ADI software | 100% match; all register constraints asserted in code (prescaler/INT, PFD, band-select clock, MOD range) |
+| C5 | TCXO→REFin | Corners: min TCXO amplitude, component tolerances, probe loading | ngspice | REFin amplitude above datasheet minimum with margin in dB; keep PASS WITH CONDITIONS until measured |
+| C6 | RF chain | BPF/LPF/switch with vendor S2P; PA 2SC3355 vendor SPICE model; harmonics at output | Qucs-S + ngspice | H2, H3 ≤ −40 dBc with ≥ 6 dB margin. Current RK-31 margin (3.5 dB) is insufficient → redesign (extra LPF pole or 2f trap at 293.7 MHz) and re-simulate |
+| C7 | 560 nH choke | Use Murata S-parameters, not ideal L; impedance at f0 and 2f0 (RK-32) | Qucs-S | Documented impedance; no harmonic degradation vs C6 |
+| C8 | Key-off isolation | Switch OFF + PLL output disabled path | Qucs-S | ≤ −50 dBc |
+| C9 | Envelope / OBW | Take the actual firmware envelope table (5 ms rise/fall), build the RF envelope, FFT → OBW99 and key-click spectrum. Include switch nonlinearity from C6 | Python | OBW99 ≤ 5 kHz; document margin |
+| C10 | Monte Carlo | Tolerances on LPF, BPF, PA bias, loop filter | ngspice / Qucs-S | ≥ 95% of runs meet spec; report failing cases |
+| C11 | Thermal | Dissipation of 2SC3355, LDOs, boost; Tj | Calculation | Tj below datasheet max with derating |
+| C12 | Antenna | Impedance/VSWR, gain, pattern; sweep element length ±3% for build tolerance | 4nec2/PyNEC or openEMS | VSWR < 2 at 146.85 MHz |
+| C13 | Link budget | Parameterised script; sensitivity analysis of required station gain / receiver sensitivity to close 500 m | Python | R-09 stays BLOCKED until INSTED Appendix C; script must accept the real values when they arrive |
+| C14 | Firmware | Build with warnings as errors; host unit tests; simavr for Morse timing, SPI write sequence, and power-on state = key-off; registers must equal C4 output | avr-gcc + simavr | Timing within tolerance; register bytes match; safe reset state proven |
+| C15 | MCU (RK-34) | If ATmega328PB path: build with MiniCore, check SPI pins, Timer1/Timer2/OC2B mapping. Hardware run test remains pending | avr-gcc | PASS WITH CONDITIONS at most until hardware test |
+
+## 4. Phase D — PCB layout DESIGN (no manufacturing outputs)
+
+- Define stackup and fabrication assumptions; compute 50 Ω trace geometry; record calculator inputs.
+- Layout all boards; DRC 0 errors; review RF placement (short REFin, short VTUNE, EP vias to ground, decoupling placement per ADF4351 datasheet).
+- Design the test coupon (trace width, 50 Ω line, LFCSP-32 0.5 mm footprint test).
+- If feasible: simulate LPF layout parasitics (openEMS) and re-run C6.
+- Do NOT export Gerbers/drill/position files. Note in the report that the PLL board (LFCSP-32 with EP) likely needs professional fabrication → this requires a future ECR; just document it.
+
+## 5. Phase E — Traceability, test plan, design freeze report
+
+1. `reports/traceability_matrix.md`: one row per requirement R-01…R-12 → calculated value | simulated value (file + command) | margin | hardware test procedure | pass criterion | status.
+2. `reports/hardware_test_plan.md`: Stage 0 → PLL → VNA per block → envelope calibration → antenna → Stage 1a/1b/2. Each test: equipment, setup, safety notes (incl. RTL-SDR max input, attenuators), expected value from simulation, pass criterion. Include everything software cannot prove: real reference spur (RK-29), PCB parasitics, inter-board coupling, real switch isolation, antenna in real environment.
+3. `reports/design_freeze_review.md`: overall status per block, all BLOCKED / PASS WITH CONDITIONS items, updated risk register, procurement conflicts, regression results (exact commands + output).
+4. Run the full regression suite; attach output.
+5. Commit to `wip/design-freeze`. Then STOP.
+
+## 6. Stop points — report to the user (in Thai) and wait
+
+- After Phase A (inventory).
+- Whenever a fix changes architecture, BOM part, or a requirement interpretation.
+- Whenever a needed part is not available from ES.
+- After Phase E: present summary, critical open items, evidence, proposed merge. Do not merge to main, release manufacturing files, or buy anything without explicit approval.
+
+## 7. Report format for each stop
+
+1. What was done (with file paths)
+2. Results table with status + evidence link
+3. Issues found and fixes made (with reason and datasheet citation)
+4. Still BLOCKED and what is needed to unblock
+5. Questions for the user (if any)
+
+---
+
+# Message 3 — Reviewer: Notes for Phase A report
+
+Received: 2026-12-16T05:20:07.704Z
+
+
+## Notes for Phase A report (no need to stop now — continue as planned)
+
+1. `make` is not required. Implement the regression entry point as a single Python script (e.g. `tools/verify_all.py`) that runs every check and returns non-zero on any failure. Do not install make.
+2. avr-gcc: do not modify the system PATH. Reference the Arduino toolchain path through a config variable (e.g. in a local config file or environment variable read by the build script), and document it.
+3. Datasheets are gitignored, so add a committed `datasheets/MANIFEST.md`: filename | manufacturer | MPN | document number + revision/date | official source URL | SHA-256 of the PDF. All pin-matrix and report citations must refer to entries in this manifest.
+4. Compare the 17 datasheets against every part that Phase B must verify (ADF4351, MCP1642B, LDL1117, 2SC3355, 1N4148W, Epson TCXO, LQW18AN, LP3470, MCP1702, SN74LVC245A, SN74LVC1T45, AO3401, MMBT2222A, Arduino Nano / ATmega328P(B), power-source switch, SMA connector, damping parts, and any passive with an RF-critical model such as the 1 nF C0G and filter L/C). List missing ones with the official source to download from. Do not download yet.
+5. When the regression finishes, save its full log with timestamp and the source state (commit hash + "uncommitted changes present") into the inventory report, and state clearly which output files are generated by the regression vs. hand-written.
+
+---
+
+# Message 4 — Reviewer: Phase A review - ACCEPTED, decisions DR-003/DR-004, corrections, priorities
+
+Received: 2026-12-16T05:22:13.478Z
+
+
+## Phase A review — ACCEPTED. Proceed to Phase B with the following
+
+### Decisions (owner)
+- DR-003: Change band-select clock divider 128 → 130 (≈123.1 kHz) for margin below 125 kHz. Expected R4 = 0x00C8243C — verify by your register generator, not by trusting this value. Also verify the Band Select Clock Mode bit in R3 and cite the datasheet limit for that mode. Update firmware constants, generator, tests and design_parameters.json together; record as ECR.
+- DR-004 tools: APPROVED — ADI ADF435x software (analog.com only), MiniCore (official MCUdude GitHub / Boards Manager URL only). NEC: try PyNEC in a Python venv first (no admin); if that fails, 4nec2 from its official site. simavr/WSL2: NOT approved for now — for C14 use host unit tests + static timing analysis (cycle counts from the compiled .elf/.lst), status at most PASS WITH CONDITIONS, add a logic-analyzer timing test to the hardware test plan. Report each installer URL before running anything that triggers UAC.
+
+### Corrections
+1. Rename work-order items to WO-B1…WO-B17 and WO-C1…WO-C15 to avoid collision with G6 blockers B1–B4.
+2. Do NOT perform checks on the obsolete 32 MHz-PFD variant. Verify only the current plan.
+3. Pin matrix: 82 rows are COND and 0 BLOCKED, although LP3470 pinout was previously "assumed". Produce a breakdown of the 82 conditions grouped by condition type (e.g. layout-dependent, measurement-dependent, BOM TBD, datasheet ambiguity, pinout not yet confirmed). Any row whose pinout/function is not confirmed from the exact manufacturer datasheet of the exact MPN/package must be BLOCKED, not COND. "Re-checked by the main agent" is not independent; call it a self-check.
+4. Register decode cross-check: decode R0–R5 field by field into a table (field, bits, value, meaning, datasheet page/table). Pre-check from reviewer for R2 = 0x19004E42 and R4 = 0x00C8043C: R=1, RDIV2=1, doubler off, CP=0111 (2.5 mA), LDF=FRAC-N, LDP=10 ns, PD polarity positive, MUXOUT=digital LD, low-noise mode; feedback fundamental, divider 16, band-select 128, RFout on +5 dBm, AUX off, MTLD on. Confirm or refute each against the datasheet.
+
+### Priority inside Phase B / C
+1. Close BOM TBD (46 refs) first: real-model simulation (rule 6) needs exact ES-stocked MPNs. For each passive in RF/PLL paths, obtain the vendor model of the exact stocked MPN (Murata/KEMET/TDK/Vishay S2P or SPICE). Download LQW2BASR56J00L S2P (C7) only after confirming it is the ES-stocked part.
+2. 2SC3355: search for manufacturer S-parameters (Renesas/CEL/NEC). If none: fit a Gummel-Poon model to datasheet fT, Cob, hFE, Vce(sat), state the fit, and run sensitivity sweeps (fT ±30%, Cob ±30%, hFE min/max). Status at most PASS WITH CONDITIONS.
+3. Diode switch: use 1N4148W (Diotec) datasheet Cj/rd/trr; sweep Cj min–max for OFF isolation (WO-B16/WO-C8).
+4. Power WO-C1: include UVLO trip/recovery with hysteresis (ties to G6 blocker B2) and min-battery corner.
+5. After Phase B, confirm the regression reproduces on a clean checkout of the WIP branch (fresh clone or `git stash`-free worktree), not only in the working directory.
+
+Stop points unchanged.
+
+---
+
+# Message 5 — Reviewer: integration order, WO-C1 motorboating, Configuration A, RK-31, power corners, antenna, TA email
+
+Received: 2026-12-16T05:29:37.205Z
+
+
+งานเดินหน้าดีครับ จุดที่ควรชื่นชม: agent คำนวณ R4 ด้วย generator ของตัวเองแทนที่จะเชื่อเลขจากผม และมีการตรวจขีดจำกัดของแต่ละโหมดอยู่ในโค้ด ส่วน "R4 แบบปลอดภัย" = 0x00C8241C ต่างจากค่าปกติแค่บิตเปิด RF output (บิต 5) จึงสมเหตุสมผล
+มีห้าเรื่องที่ควรสั่งเพิ่มตอนนี้
+1. G6-B2: hysteresis ของ UVLO 35 mV อันตรายกว่าที่เห็น
+ปัญหาไม่ได้อยู่ที่ "ไม่ถึงเป้า" อย่างเดียว ตอนกด key กระแสที่ PA ดึงจะทำให้แรงดันแบตตกผ่านความต้านทานภายในของเซลล์ ซึ่งมากกว่า 35 mV แน่นอน เมื่อแบตใกล้ threshold ระบบจะปิด แล้วแรงดันกลับขึ้น แล้วเปิดใหม่วนไปเรื่อย ๆ (motorboating) ให้ WO-C1 simulate กรณีนี้โดยใส่ความต้านทานภายในของเซลล์ด้วย
+2. ทางลัดสำคัญ: แยกโหมด bench supply ออกจากเรื่องแบต
+G6-B1 กับ G6-B2 เป็นเรื่องแบตทั้งคู่ ถ้าให้วงจรส่วนแบตเป็น DNP (ไม่ประกอบ) ใน configuration แรก G6 อาจผ่านแบบ PASS WITH CONDITIONS สำหรับโหมด bench supply ได้เลยโดยไม่ต้องรอ ES เรื่อง RK-20 ยังคงเห็นอยู่ เพราะถูกบันทึกเป็นเงื่อนไขชัดเจน ไม่ได้ซ่อน วิธีนี้ไม่ขัดกับ handover เรื่องนี้คุณเป็นคนตัดสิน และควรถามใน TA email ด้วยว่าการสาธิตบังคับให้ใช้แบตหรือไม่
+3. RK-31: ต้องหาก่อนว่า H2 เกิดที่ไหน
+LPF เป็น Chebyshev อันดับ 7 ที่ fc 200 MHz ปกติที่ 293.7 MHz ควรลด H2 ได้มาก margin ไม่น่าเหลือแค่ 3.5 dB จึงต้องถามว่า:
+
+* ตัวเลข 3.5 dB วัดที่ตำแหน่งไหนในสาย และรวม LPF แล้วหรือยัง
+* มีตัวไม่เชิงเส้น (switch, PA) อยู่หลัง LPF หรือไม่
+* ตัวเลขนี้คำนวณก่อนจะมี LPF ตัวนี้หรือเปล่า
+
+นอกจากนี้ เมื่อเปลี่ยน L ใน LPF จากค่าอุดมคติเป็น S2P จริง ค่าลดทอนที่ 2f อาจแย่ลงเพราะ SRF ของ inductor จึงต้องรัน WO-C6 กับ WO-C7 ด้วยกัน
+4. สายอากาศ
+
+* balun: dipole ที่ป้อนด้วย coax ต้องมี choke balun (ferrite ในรายการวัสดุที่ยังหาไม่ได้น่าจะเป็นตัวนี้) ถ้าไม่มี กระแส common-mode บนสายจะทำให้ VSWR และ pattern เพี้ยน
+* ground: ต้อง model เหนือพื้นที่ความสูง ≥ 1.5 m ด้วย ไม่ใช่ใน free space อย่างเดียว
+* smoke test: ค่า 81.6 + j46.5 Ω ยังเชื่อไม่ได้จนกว่าจะทำ convergence test คือเพิ่มจำนวน segment เป็นสองเท่าแล้วผลต้องเปลี่ยนไม่ถึง 1% และต้องทดสอบที่รัศมีจริง 1 mm (Ø 2 mm) ด้วย
+
+5. งานสองชิ้นที่รันพร้อมกันแก้ไฟล์ชุดเดียวกัน
+งานจัดตาราง pin กับงานปิด BOM ต่างก็แก้ schematic/BOM ถ้ารวมผลไม่ดีจะได้สถานะที่ขัดกันเอง ควรรวมผลทีละงาน แล้วรัน netlist check กับ test ใหม่หลังรวมแต่ละครั้ง
+สิ่งที่รอคุณมาหลายรอบแล้ว: อีเมลถึง TA ยังไม่ได้ส่ง และตอนนี้มันกั้น R-09, เลขกลุ่ม, วันส่ง และอาจปลดเรื่องแบตได้ด้วย ควรเพิ่มคำถาม "การสาธิตบังคับใช้แบตหรือไม่" แล้วส่งวันนี้ครับ
+ข้อความตอบกลับ agent:
+
+```markdown
+## Review of Phase B progress — continue, with these additions
+
+1. Parallel jobs: the pin-table job and the BOM job both modify schematic/BOM. Integrate them sequentially (pin-table first, then BOM), re-run netlist check + schematic tests + verify_all.py after EACH integration. Report any conflict instead of resolving silently.
+
+2. G6-B2 / WO-C1: simulate UVLO behaviour with realistic cell internal resistance (from cell datasheet, at low SoC and low temperature) and the key-down load step of the PA. With ~35 mV hysteresis, determine whether the system oscillates on/off near threshold (motorboating). Report trip/release voltages and whether oscillation occurs. Propose fixes available from ES (e.g. external hysteresis, a different supervisor/comparator), each with datasheet evidence. Do not change the design without stopping.
+
+3. Prepare (do not apply yet) an option for owner decision: "Configuration A — bench-supply only": battery path components marked DNP, with a clear G6 condition that battery operation is BLOCKED by RK-20/G6-B1/G6-B2. Assess what G6 status would be achievable for Configuration A and list exactly which conditions remain. Keep RK-20 visible.
+
+4. RK-31: before redesigning, report: (a) where in the chain the 3.5 dB H2 margin was computed, (b) whether that figure includes the current 7th-order Chebyshev LPF (fc 200 MHz), (c) whether any nonlinear element (diode switch, PA) sits after the LPF, (d) the date/version of the analysis vs the LPF version. Then run WO-C6 with real S2P/SPICE models for LPF inductors and capacitors together with WO-C7 (560 nH choke), because inductor SRF can reduce LPF attenuation at 293.7 MHz.
+
+5. Output power: report the minimum-power corner too (not only typical +3 dBm and worst-case max +7.5 dBm), and confirm max stays ≤ +10 dBm across Monte Carlo.
+
+6. Antenna (WO-C12):
+   - Convergence test: double the segment count; impedance change must be < 1%.
+   - Use the actual wire radius (1 mm, Ø 2 mm).
+   - Model over real ground at the test height (≥ 1.5 m, confirm from course source), not only free space.
+   - Include a choke balun in the design (ferrite type/turns, with datasheet evidence for impedance at 146.85 MHz) and in the BOM/procurement list.
+   - Report resonant length, impedance at 146.85 MHz, VSWR vs 50 Ω, and bandwidth for VSWR < 2.
+
+Stop points unchanged. In the Phase B report, include the breakdown of the 82 COND rows as requested earlier.
+```
+
+---
+
+# Message 6 — Reviewer: Usage-limit guidance
+
+Received: 2026-12-16T09:40:53.291Z
+
+
+## Usage-limit guidance (apply from now on)
+
+1. Minimise subagents. Do the pin-table job and the BOM job SEQUENTIALLY in the main session. Use a subagent only for a large read-only search, and give it a narrow, self-contained brief.
+2. Checkpoint often: after each completed sub-task (e.g. one IC's pin rows, one BOM group, one simulation), run the relevant tests and commit to `wip/design-freeze` with a clear message. If the session stops, nothing should be lost.
+3. Keep a short `reports/phaseB_progress.md`: done / in progress / next, updated at each checkpoint, so work can resume immediately after a limit reset.
+4. Avoid re-reading whole datasheets or large files repeatedly; use the notes and MANIFEST already in the repo, and read only the pages needed.
+5. Before starting, state which task you are resuming and from which checkpoint.
+
+---
+
+# Message 7 — Reviewer: Phase B progress review (pin matrix, RK-31 physics, BOM scope, ADI software)
+
+Received: 2026-12-16T09:46:04.989Z
+
+
+สรุป: งานเดินถูกทางและรายงานซื่อตรง ตาราง pin ตอนนี้แสดงสถานะจริงแล้ว (58 BLOCKED) ส่วนข้อมูล RK-31 ที่ได้มาทำให้ปัญหาดูเบาลง แต่ก็ชี้ให้เห็นต้นเหตุที่ชัดขึ้น ยังไม่ต้องออกแบบใหม่ตอนนี้ ให้รัน simulation ด้วย model จริงก่อน
+(คำสั่ง `/model` ใช้ในแชตนี้ไม่ได้ ต้องเปลี่ยนจากตัวเลือก model ในหน้าจอ ถ้าตั้งใจจะเปลี่ยน model ของ agent ให้พิมพ์ `/model` ใน Claude Code ที่ตัว agent รันอยู่)
+1. ตาราง pin: 82 PASS / 22 COND / 58 BLOCKED
+การที่ตัวเลขเปลี่ยนจาก "0 BLOCKED" เป็น 58 แปลว่าการจัดหมวดรอบก่อนกลบปัญหาไว้จริง ข่าวดีคือสาเหตุส่วนใหญ่น่าจะเป็นแค่ "ยังไม่มี datasheet ของ MPN/package ตรงตัว" ซึ่งแก้ได้เร็วด้วยการดาวน์โหลด datasheet ที่ขาด ไม่ต้องแก้แบบวงจร แต่ generator จัดหมวดด้วยกฎอัตโนมัติ จึงต้องสรุปแยกราย IC มาให้ดูว่ากฎไม่ได้จัดผิดหมวด
+2. RK-31: ไม่วิกฤตเท่าที่คิด
+
+* ตัวเลข 3.5 dB เป็น margin เทียบกับ เป้าภายใน −46 dBc ถ้าเทียบกับ ข้อกำหนดจริง −40 dBc จะเหลือ margin 9.5 dB ซึ่งเกิน 6 dB ที่ผมตั้งไว้แล้ว
+* แต่ตัวเลขนี้ยังมาจาก LPF แบบ lumped model (Q 35) ถ้าใช้ S2P จริงแล้ว rejection ที่ 2f₀ ลดลง margin จะหายเร็ว
+* เกณฑ์ผ่านที่ควรใช้: H2 ≤ −46 dBc ใน simulation ที่ใช้ model จริงและผ่าน Monte Carlo
+
+3. ต้นเหตุทางฟิสิกส์ของ H2 (ประเด็นสำคัญที่สุด)
+1N4148 เป็น switching diode ไม่ใช่ PIN diode PIN diode ทำตัวเป็นตัวต้านทานเชิงเส้นที่ควบคุมด้วยกระแสได้ ก็ต่อเมื่อ carrier lifetime ยาวกว่าคาบของสัญญาณมาก แต่ 1N4148 มี trr ราว 4 ns ใกล้กับคาบของ 146.85 MHz (6.8 ns) ระหว่าง ramp ที่ไบอัสต่ำ มันจึงทำตัวเหมือนตัว rectify และสร้าง H2 ออกมามาก
+ผลที่ตามมามีสามข้อ:
+
+* ค่า TT (transit time) ใน SPICE model ส่งผลต่อ H2 โดยตรง การใช้ card ทั่วไปของ TI ทำให้ผลยังเชื่อไม่ได้ ต้อง sweep TT
+* สุ่ม 8 จุดของ ramp น้อยเกินไป จุดที่แย่ที่สุดอาจตกอยู่ระหว่างจุดที่สุ่ม ควรใช้ ≥ 32 จุด หรือ sweep ไบอัสต่อเนื่อง
+* H2 จาก switch ผ่าน PA ก่อนถึง LPF ต้องตรวจว่ารวม gain ของ PA ที่ 293.7 MHz แล้วหรือยัง ค่านี้อาจไม่ใช่ 6.9 dB เหมือนที่ f₀ ส่วน H2 ของ PA เอง (−43 dBc ก่อน LPF) ลดลงเหลือราว −80 dBc หลัง LPF จึงไม่ใช่ตัวหลัก
+
+ถ้าผลจาก model จริงไม่ผ่าน ทางแก้เรียงจากถูกไปแพง:
+
+1. เพิ่ม trap ที่ 2f₀ ใน LPF
+2. ลดระดับ RF ที่ผ่าน switch (H2 แบบสัมพัทธ์จะลดตามแอมพลิจูด)
+3. เปลี่ยนเป็น PIN diode จริง (ต้องดูว่า ES มีหรือไม่)
+
+4. BOM
+ไม่ต้องหา vendor model ให้ทุกตัว ให้หาเฉพาะชิ้นส่วนใน เส้นทาง RF/PLL/REFin ตัวต้านทานใน DC, bias หรือ logic ใช้ค่า tolerance ทั่วไปก็พอ ประหยัดเวลาและโควตาได้มาก
+5. ซอฟต์แวร์ ADI (รอคุณตัดสิน)
+URL ที่ agent เสนอมาจาก analog.com จริง ผมแนะนำให้อนุมัติ แต่เรื่องนี้ไม่เร่งด่วน เพราะ register audit 43 field ผ่านแล้ว ตัวนี้เป็นแค่การตรวจซ้ำชั้นที่สอง
+ข้อความส่ง agent:
+
+```markdown
+## Review of Phase B progress — continue with the next steps, plus these points
+
+### Pin matrix (58 BLOCKED)
+- In `schematic_review_G6.md`, summarise BLOCKED/COND per IC (IC | MPN | package | rows BLOCKED | reason | exact document needed + official URL).
+- Spot-check that the generator rules did not misclassify: for 3 ICs, show the rule that fired for each row.
+- If the cause is a missing exact-MPN datasheet, list the downloads needed (official manufacturer URLs). Download and add to MANIFEST, then re-run.
+
+### RK-31 — clarify and re-analyse (no redesign yet)
+1. Pass criterion: H2 ≤ −46 dBc at J_ANT (≥ 6 dB margin to the −40 dBc limit), with real models and Monte Carlo.
+2. 1N4148W is a switching diode, not a PIN diode. Its carrier lifetime (trr ~ ns) is comparable to the 6.8 ns period at 146.85 MHz, so it rectifies at low bias during the ramp. Therefore:
+   - Use a Diotec-based model, or document the model parameters. Sweep TT (transit time) and CJO over a justified range, citing the trr and Cj in the datasheet.
+   - Increase ramp sampling to ≥ 32 points (or a continuous bias sweep), and report the worst point.
+3. Confirm whether the switch H2 path includes PA gain at 2f0 (293.7 MHz), which is not the same as 6.9 dB at f0. Combine switch H2 and PA H2 with worst-case (coherent) phase.
+4. Re-run with real LPF/choke models (WO-C6 + WO-C7) before deciding.
+5. If it still fails, compare these fixes, cheapest first. For each, give expected margin, BOM/ES impact and affected requirements: (a) 2f0 trap in the LPF, (b) lower RF level through the switch, (c) a real PIN diode if ES stocks one. STOP for owner decision before applying.
+
+### BOM / vendor models — scope
+Get vendor RF models (S2P/SPICE) only for parts in the RF, PLL, loop-filter and REFin paths. DC/bias/logic passives: use generic tolerance only. Do the BOM groups in this order: RF path → PLL/REFin → power → the rest.
+
+### ADI ADF435x software
+The owner will confirm separately. Do not install until told. It is not on the critical path, since the register audit already passed.
+```
+
+---
+
+# Message 8 — Reviewer: pin-matrix BLOCKED closure (symbol/footprint chain, Nano, SS-23-832C back-feed)
+
+Received: 2026-12-16T09:49:49.394Z
+
+
+สรุป: รอบนี้ดีขึ้นมาก BLOCKED ทั้ง 58 แถวมาจากชิ้นส่วนแค่ 4 ตัว และเป็นปัญหาการอ่านรูป drawing ไม่ใช่วงจรผิด ปิดได้เร็ว แต่มีจุดที่ agent ยังมองไม่เห็นอยู่สองจุด
+1. จุดเสี่ยงจริงอยู่ที่ symbol กับ footprint ไม่ใช่ datasheet
+AO3401 (SOT-23) กับ 1N4148W (SOD-123) เป็น package มาตรฐานที่ผิดกันบ่อยที่สุดในขั้น ผูก symbol ↔ footprint ใน KiCad ไม่ได้ผิดเพราะอ่าน datasheet พลาด:
+
+* AO3401: KiCad มี symbol PMOS หลายแบบ (GSD, GDS, SGD …) ถ้าเลือก symbol ผิดตัว ERC และ netlist จะยังผ่านทั้งคู่ แต่บอร์ดจริงต่อขาสลับกัน
+* 1N4148W: ต้องยืนยันว่าขา 1 ของ footprint อยู่ด้านแถบ cathode และ symbol ก็ใช้ขา 1 = K เหมือนกัน
+
+ดังนั้นการตรวจที่ถูกต้องคือไล่เป็นสายเดียว: drawing ใน datasheet → ขา symbol → ขา footprint → net
+2. สวิตช์ SS-23-832C: ออกแบบให้ไม่ต้องพึ่งคุณสมบัติ break-before-make
+ถ้า datasheet ไม่รับประกันเรื่อง break-before-make ความปลอดภัย (ไม่ให้ bench supply จ่ายไฟย้อนเข้าแบต) ไม่ควรขึ้นกับตัวสวิตช์เลย ทางที่ทนทานกว่าคือใส่ Schottky diode-OR (หรือ ideal diode) ให้แต่ละแหล่งไฟจ่ายเข้าโหลดได้ทางเดียว ผลคือเรื่องนี้จะปลอดภัยไม่ว่าสวิตช์ตัวไหน ราคาที่ต้องจ่ายคือแรงดันตกบนเส้นทางแบตราว 0.3 V ซึ่งต้องตรวจกับ UVLO และกับแรงดันขาเข้าต่ำสุดของ MCP1642B การแก้นี้เปลี่ยนแบบวงจร จึงต้องให้ agent ประเมินแล้วหยุดรอคุณตัดสินใจ ถ้าคุณเลือก Configuration A (bench supply อย่างเดียว) เรื่องนี้จะเลื่อนออกไปได้
+3. Nano 28 แถว
+ให้ใช้ schematic ทางการของ Arduino Nano Rev3 ร่วมกับ datasheet ATmega328P เป็นแหล่งข้อมูลจริง ไม่ใช้รูป pinout แบบ infographic และตรวจละเอียดเฉพาะขาที่ใช้จริง (SPI, D10/LE, D3/OC2B, ขาไฟ, ขาอนาล็อกที่ใช้) ขาที่ไม่ได้ใช้ให้ระบุเป็น NC พร้อมเหตุผล เรื่องบอร์ด MCU ยังไม่ได้ตัดสิน (RK-34) ดังนั้นแถว Nano ทั้งหมดยังต้องผูกเงื่อนไขกับ RK-34 อยู่
+4. ให้คุณตรวจด้วยตาเองสัก 5 นาที
+agent กำลังจะ render drawing แล้ว "ดูเอง" ซึ่งยังเป็นการตรวจตัวเอง ถ้ามันเก็บภาพที่ crop แล้ววางเทียบกับ footprint ไว้ในโฟลเดอร์ review คุณจะตรวจทั้ง 4 ตัวได้ภายในไม่กี่นาที และนับเป็นการตรวจอิสระจริง
+ข้อความส่ง agent:
+
+```markdown
+## Review — pin-matrix BLOCKED closure
+
+1. Verify the full chain for each discrete part, not only the datasheet drawing:
+   datasheet pin drawing → KiCad symbol pin number/name → KiCad footprint pad number/position → schematic net.
+   - AO3401: confirm the symbol variant (GSD/GDS/SGD…) matches the AOS SOT-23 pin assignment and the footprint pads. ERC/netlist cannot catch this.
+   - 1N4148W (SOD-123): confirm footprint pad 1 is on the cathode-band side and the symbol's pin 1 = K. Check all 8 instances.
+2. Save evidence for owner visual check: for each of the 4 parts, save a cropped render of the datasheet drawing next to a render/screenshot of the KiCad symbol pins and footprint pads, in `hardware/cw_tx/review/pin_evidence/`. Mark these rows "self-checked, pending owner visual confirmation" until I confirm.
+3. Nano: source of truth = official Arduino Nano Rev3 schematic + ATmega328P datasheet (cite both). Verify in detail only the pins actually used (SPI MOSI/MISO/SCK, LE/D10, CE, OC2B/D3, KEY_GATE, MUXOUT/LD input, power, any analog inputs). Mark unused pins as intentional NC with a reason. All Nano rows stay conditional on RK-34 (MCU board not decided).
+4. SS-23-832C: keep BLOCKED for break-before-make. In addition, evaluate (do NOT apply) a design change that makes back-feed protection independent of the switch: Schottky diode-OR or an ideal-diode controller from ES. Report: ES MPN + datasheet, forward drop at max load, effect on UVLO thresholds and on the MCP1642B minimum input voltage, power loss, and what it does to G6-B1/B2. Then STOP for owner decision. Note: if the owner chooses Configuration A (bench-only, battery DNP), this can be deferred.
+```
+
+---
+
+# Message 9 — Owner: pre-compaction checkpoint instruction
+
+Received: 2026-12-16T09:53:28.566Z
+
+
+Before I compact the context: finish or pause the current sub-task at a safe point, update reports/phaseB_progress.md (done / in progress / exact next step, current commit hash, open owner decisions), run the relevant tests, and commit a checkpoint to wip/design-freeze. Reply "READY TO COMPACT" with the commit hash.
+
