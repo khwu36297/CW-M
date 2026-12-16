@@ -17,7 +17,10 @@ Updated 2026-12-16 at each checkpoint. Branch `wip/design-freeze`.
 Checkpoints this session: `47c2547` (DR-005/DR-006 recorded), `2a81ede` (AO3401 + 1N4148W chain), `1e48341` (Nano + SS-23-832C chain), then this checkpoint (G6 review S0.3).
 Later checkpoints: `a82b2b9` DR-005 DNP; `bb05ff2` diode-OR evaluation; `30ee2a1` ECR-010 NANO-F1 (pull-ups, SS evidence, pin-init host test); `c2b7d6c` S1-F1 fixed (project footprint + switch-position test); `aa29406` .gitattributes LF for generated KiCad files (fresh worktree passes); `15586e2` TP-IN incoming inspection + NANO-N1; `af74921` NANO-N2; `e093192` DR-007 diode-OR deferred.
 
-**Next (exact):** (1) ADI ADF435x v4.5.0 zip: download retry running; then report the Authenticode signer and SHA-256 of the installer and wait for the owner before UAC (Message 11 item 6). (2) DONE: owner confirmed AO3401 / 1N4148W / Nano images (Message 12) → 80 PASS / 74 COND / 8 BLOCKED (S1 only, needs TP-IN IN-3). (3) Critical-nets report, WO-B6/B9–B17, BOM TBD closure, Configuration A G6 status, clean-checkout regression, Phase B report (Thai) → STOP.
+Further checkpoints: `f24f658` NANO-N2 budget + ECR-011 safe-start; this checkpoint: critical-nets review (20/20 PASS, `hardware/cw_tx/critical_nets.py`, in regression) and `reports/wo_phaseB_schematic_checks.md` (WO-B6, B9–B17).
+ADI ADF435x zip: two download attempts failed (curl reset, PowerShell timeout) → owner downloads manually; batched question.
+
+**Next (exact, superseded order per Message 13):** BOM TBD closure (RF → PLL/REFin → power → rest) → Configuration A G6 assessment → clean-worktree regression → Phase B report → continue to Phase C (DR-008). Old list: (1) ADI ADF435x v4.5.0 zip: download retry running; then report the Authenticode signer and SHA-256 of the installer and wait for the owner before UAC (Message 11 item 6). (2) DONE: owner confirmed AO3401 / 1N4148W / Nano images (Message 12) → 80 PASS / 74 COND / 8 BLOCKED (S1 only, needs TP-IN IN-3). (3) Critical-nets report, WO-B6/B9–B17, BOM TBD closure, Configuration A G6 status, clean-checkout regression, Phase B report (Thai) → STOP.
 
 | Item | State | Exact next step |
 |---|---|---|

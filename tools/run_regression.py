@@ -11,6 +11,7 @@ import datetime as dt
 import hashlib
 import json
 import platform
+import os
 import shutil
 import subprocess
 import sys
@@ -53,6 +54,14 @@ def main() -> int:
                        capture_output=True, text=True)
     (out / "firmware_headers_check.log").write_text(r.stdout + r.stderr, encoding="utf-8")
     steps.append({"step": "firmware_headers_check", "returncode": r.returncode, "passed": r.returncode == 0})
+    # Schematic review checks on the KiCad-exported netlist (hardware/cw_tx/review/cw_tx.net).
+    for name, script in (("netlist_check", "hardware/cw_tx/check_netlist.py"),
+                         ("pin_matrix", "hardware/cw_tx/pin_matrix.py"),
+                         ("critical_nets", "hardware/cw_tx/critical_nets.py")):
+        r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True,
+                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        (out / f"{name}.log").write_text(r.stdout + r.stderr, encoding="utf-8")
+        steps.append({"step": name, "returncode": r.returncode, "passed": r.returncode == 0})
     # Circuit simulations (qucsator_rf / ngspice). They read calculation outputs, so run after SCRIPTS.
     for name, script in (("sim_filters", "simulation/filters/run_filter_sims.py"),
                          ("sim_rf_switch", "simulation/rf_switch/run_rf_switch.py"),

@@ -275,3 +275,26 @@ def test_placeholder_footprint_would_fail():
     got = switch_positions({k: (y, x) for k, (x, y) in pads.items()}, _s1_pin_net())
     assert got != EXPECTED_POSITIONS
     assert "VIN_BENCH_P" in got["OFF"] or any({"VIN_BENCH_P", "VBAT_PROT"} <= v for v in got.values())
+
+
+# --- Critical-net review (WO-B note): datasheet requirements checked on the KiCad-exported netlist -----------
+def test_critical_nets_all_pass():
+    import critical_nets
+    rows, fails = critical_nets.run()
+    assert len(rows) == 20
+    assert fails == 0, [r for r in rows if r[3] != "PASS"]
+
+
+def test_critical_nets_detect_a_wrong_value(monkeypatch):
+    """Negative test: the checks must fail when a datasheet-critical value or connection is wrong."""
+    import critical_nets as cn
+    comps = {k: dict(v) for k, v in cn.COMPS.items()}
+    rset = [r for r in cn.parts_on("RSET", "R")][0]
+    comps[rset]["value"] = "4.7k"                                # wrong ICP
+    pin2net = dict(cn.PIN2NET)
+    pin2net["U_PLL1.33"] = "PLL_TEMP"                           # exposed pad not on GND
+    monkeypatch.setattr(cn, "COMPS", comps)
+    monkeypatch.setattr(cn, "PIN2NET", pin2net)
+    rows, fails = cn.run()
+    failed = {r[0] for r in rows if r[3] != "PASS"}
+    assert "RSET" in failed and "GND (ADF4351)" in failed
