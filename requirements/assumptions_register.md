@@ -28,9 +28,9 @@ Status key: **OPEN** = work outstanding · **BLOCKED** = an external input is ne
 | B-02 | ADF4351 orderable part | Bare IC ADF4351BCPZ (LFCSP-32). **ES 2026-12-15: NOT stocked in any form.** Owner approved buying the bare IC outside ES (ECR-002); module still prohibited | Fabrication blocked without part; module would violate R-10 | ES search + datasheet | Team | OPEN |
 | B-03 | Reference TCXO | **Owner selected Epson TG2520SMN 32 MHz ±0.5 ppm (ES 005701398), ECR-003.** Output type/level, supply current, which tolerance the ±0.5 ppm denotes, ageing: not yet read from the datasheet | Reference interface, footprint, error budget | Read Epson datasheet | Team | OPEN (part chosen) |
 | B-04 | TCXO error-budget terms | ASSUMED: initial ±2 ppm, temp ±0.5, supply/load ±0.2, ageing ±1, reflow ±1 ppm, instrument ±50 Hz → 740 Hz worst case (CALCULATED) | R-02 margin only 260 Hz on these assumptions | Replace with datasheet values | Team | ASSUMED |
-| B-05 | Kvco | 40 MHz/V per datasheet excerpt; operating point not stated; PDF not read directly | Loop bandwidth / phase margin | Datasheet curve / ADIsimPLL | Team | OPEN |
+| B-05 | Kvco | **30.46 MHz/V at 2349.6 MHz (ADIsimPLL V5.90 model, SIMULATED)**. The earlier 40 MHz/V excerpt value is superseded | Loop bandwidth / phase margin | Datasheet curve / ADIsimPLL | Team | OPEN |
 | B-06 | RSET / Icp | 5.1 kΩ → code 7 = 2.50 mA using I_CP,max = 25.5/RSET (to be confirmed against datasheet) | Loop dynamics | Datasheet | Team | OPEN |
-| B-07 | PLL loop filter | 3rd-order passive, 20 kHz BW, 60° PM targets; **no R/C values approved** | PLL stability, spurs, phase noise | ADIsimPLL (not installed) | Team | BLOCKED |
+| B-07 | PLL loop filter | **ADIsimPLL run 2:** C1 4.7 nF, C2 150 nF, C3 680 pF, R2 240 Ω, R3 1.6 kΩ (E-series). Independent check passes. Reference phase noise not entered (ideal) | PLL stability, spurs, phase noise | ES MPNs + Epson PN | Team | SIMULATED — MPNs OPEN |
 | B-08 | Fundamental feedback (R4 DB23 = 1) | N counts the VCO; plan INT 146 / FRAC 17 / MOD 20 at PFD 16 MHz (R = 2) | Register image | Datasheet | Team | CALCULATED |
 | B-09 | Level translation | Datasheet excerpt: digital I/O abs-max = VDD + 0.3 V, VINH 1.5 V → **5 V drive not allowed; translator REQUIRED** | IC damage risk | Re-confirm in PDF; select ES-listed translator | Team | OPEN (requirement established) |
 | B-10 | Power tree | 1-cell 18650 (≈3.0–4.2 V) cannot feed Nano 5 V directly; boost or buck-boost to 5 V + low-noise LDO(s) for 3.3 V proposed | R-12, PLL spurs | Current budget + datasheets | Team | OPEN |
@@ -58,7 +58,7 @@ Status key: **OPEN** = work outstanding · **BLOCKED** = an external input is ne
 | ID | Item | Gap | Status |
 |---|---|---|---|
 | D-01 | Claude Code version / skills format | `claude` CLI not on PATH; running in the Claude desktop app. Project skills placed in `.claude/skills/<name>/SKILL.md` (supported format) | OPEN (version string not captured) |
-| D-02 | Simulators | KiCad 10.0.9, ngspice 47, Qucs-S 26.2.0 installed and smoke-tested (2026-12-15). **ADIsimPLL still missing** (owner action); no EM solver | PARTIAL — PLL BLOCKED |
+| D-02 | Simulators | KiCad 10.0.9, ngspice 47, Qucs-S 26.2.0 installed and smoke-tested (2026-12-15). ADIsimPLL 5.90 installed by the owner 2026-12-16; no EM solver | PARTIAL — PLL design run pending (manual GUI run) |
 | D-03 | PCB substrate | FR-4 thickness, εr at 150 MHz, copper weight unknown | OPEN |
 | D-04 | CNC / etching capability | Minimum trace/space, isolation width, tool diameter unknown | OPEN — measure coupons |
 | D-05 | Instruments | INSTED analyser/VNA models, calibration, uncertainty unknown | OPEN |

@@ -58,3 +58,11 @@ Revision P0.1, 2026-12-15. Scores: S = severity, L = likelihood (1–5). RPN = S
 | RK-26 | BPF stop-band above H5 is layout-sensitive (H7 notch lost, H8 down to 14 dB) | 3 | 4 | 12 | Credit only the LPF for H6–H10; VNA check of the built BPF | OPEN |
 | RK-27 | The PA is not an output limiter (saturation ≈ +12.4 dBm) | 4 | 2 | 8 | Keep the ADF4351 at its fixed maximum and the pad fixed; no adjustable gain; measure the J_ANT worst case | OPEN |
 | RK-28 | Switch driver near saturation (V_CE 0.86 V) and a 6 mA supply step on keying | 2 | 3 | 6 | Adjust the bias network in hardware; 5 V rail decoupling | OPEN |
+
+## PLL update (2026-12-16)
+
+| ID | Update |
+|---|---|
+| RK-03 | ADIsimPLL design done (run 2) and independently verified. Remaining: ES MPNs for the loop-filter parts and the TCXO phase noise. RPN lowered to 8 |
+| RK-04 | ADIsimPLL worst-case fractional spurs −114 dBc (400 kHz) and −131 dBc (800 kHz), far below the limit. The integer-boundary spur at 150 kHz is not reported separately; measure close-in |
+| RK-29 | Reference spurs are not modelled (charge-pump leakage set to 0 A). Must be measured (TP-1A close-in sweep) |

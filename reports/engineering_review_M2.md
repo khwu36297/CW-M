@@ -45,7 +45,7 @@ Two defects were found and fixed (AN-01, AN-02 in the V&V report).
 
 ## 4. Decisions needed (owner / TA / INSTED)
 
-1. **Install ADIsimPLL** (KiCad, ngspice and Qucs-S are done). The PLL loop filter cannot be fabricated without it.
+1. **ADIsimPLL done (2026-12-16):** loop filter designed and independently verified (ECR-006). Open items: ES MPNs, the TCXO phase noise, and the ECR-005 decision (RDIV2).
 2. **Cell protection:** ES has no Li-ion protection IC. Choose either an exception for a protection IC or protected cell, or the ES-only UVLO + PTC + fuse scheme.
 3. **Nano:** the only Nano on ES is 328PB-compatible and out of stock. Choose between waiting, accepting it, or another ES board.
 4. **PCB material:** copper-clad board and etchant are not on ES.

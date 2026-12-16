@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for design parameters. Every value carries a status label per Master Brief V2.0.1. Scripts must read from here; do not hard-code these numbers elsewhere.",
-  "_revision": "P0.3 (2026-12-15) - ECR-004 antenna-port setpoint +3 dBm; nothing approved for fabrication",
+  "_revision": "P0.4 (2026-12-16) - Kvco and loop filter from ADIsimPLL V5.90 (run 2, Icp 2.5 mA); nothing approved for fabrication",
   "carrier": {
     "f_carrier_Hz": {
       "value": 146850000.0,
@@ -110,8 +110,8 @@
     },
     "charge_pump_current_mA": {
       "value": 2.5,
-      "status": "PROPOSED",
-      "source": "Owner target; code mapping depends on RSET - verify"
+      "status": "SPECIFIED",
+      "source": "Owner target, reconfirmed 2026-12-16 (ADIsimPLL redesign at 2.5 mA)"
     },
     "rset_ohm": {
       "value": 5100.0,
@@ -134,9 +134,9 @@
       "source": "Owner target; NOT simulated"
     },
     "kvco_MHz_per_V": {
-      "value": 40.0,
-      "status": "ASSUMED-UNVERIFIED",
-      "source": "Datasheet Rev. B excerpt states 40 MHz/V (operating point unstated); PDF not yet read directly - confirm at 2349.6 MHz"
+      "value": 30.46,
+      "status": "SIMULATED",
+      "source": "ADIsimPLL V5.90 ADF4351 model at VCO 2349.6 MHz (report 2026-12-16). Replaces the unverified 40 MHz/V excerpt value"
     },
     "band_select_clock_max_Hz": {
       "value": 125000.0,
@@ -242,6 +242,44 @@
       "value": null,
       "status": "OPEN-TBS",
       "source": "Appendix C, p14"
+    }
+  },
+  "loop_filter": {
+    "_comment": "ADIsimPLL V5.90 run 2 (CPP_3C passive 3rd order). Project names: ADIsimPLL R1 -> R2, ADIsimPLL R2 -> R3. Exact MPNs and ES availability still OPEN.",
+    "C1_F": {
+      "value": 4.7e-09,
+      "status": "SIMULATED",
+      "source": "ADIsimPLL 4.78 nF -> E12 4.7 nF"
+    },
+    "C2_F": {
+      "value": 1.5e-07,
+      "status": "SIMULATED",
+      "source": "ADIsimPLL 146 nF -> E12 150 nF; low-voltage-coefficient dielectric required"
+    },
+    "C3_F": {
+      "value": 6.8e-10,
+      "status": "SIMULATED",
+      "source": "ADIsimPLL 736 pF -> E12 680 pF"
+    },
+    "R2_ohm": {
+      "value": 240.0,
+      "status": "SIMULATED",
+      "source": "ADIsimPLL 253 ohm -> E24 240 ohm"
+    },
+    "R3_ohm": {
+      "value": 1600.0,
+      "status": "SIMULATED",
+      "source": "ADIsimPLL 1.59 kohm -> E24 1.6 kohm"
+    },
+    "bw_Hz_eseries": {
+      "value": 19197,
+      "status": "CALCULATED",
+      "source": "independent loop_metrics on E-series values"
+    },
+    "pm_deg_eseries": {
+      "value": 61.1,
+      "status": "CALCULATED",
+      "source": "independent loop_metrics on E-series values"
     }
   }
 }

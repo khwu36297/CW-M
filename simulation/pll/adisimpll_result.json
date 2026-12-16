@@ -1,0 +1,63 @@
+{
+  "tool": "ADIsimPLL V5.90",
+  "date": "2026-12-16",
+  "project_file": "simulation/pll/adf4351_146p85_32MHz.pll",
+  "settings_used": {
+    "f_ref_MHz": 32.0,
+    "R": 1,
+    "reference_setup": "doubler off, divide-by-2 ON, R=1 (ADIsimPLL choice; project registers use R=2 - see proposed ECR-005)",
+    "f_pfd_MHz": 16.0,
+    "N": 146.85,
+    "MOD": 20,
+    "Icp_mA": 2.5,
+    "Rset_ohm": 5100,
+    "Kvco_MHz_per_V": 30.46,
+    "reference_phase_noise_source": "not entered - ideal reference (ASSUMED); Epson datasheet unread",
+    "chip_model": {
+      "PN_floor_dBcHz": -220,
+      "flicker_1f_at_10kHz_dBcHz": -116,
+      "AB_pulse_ns": 6.0,
+      "leakage_A": 0,
+      "noise_mode": "Dither OFF",
+      "CSR": "OFF",
+      "fracN_spur_base_dBc": -45,
+      "Vp_V": 3.3
+    },
+    "filter": "CPP_3C passive 3rd order, zero 4.30 kHz, pole 92.9 kHz, last pole 200 kHz"
+  },
+  "components_rounded": {
+    "C1_nF": 4.78207,
+    "C2_nF": 146.332,
+    "C3_nF": 0.735805,
+    "R2_ohm": 252.705,
+    "R3_ohm": 1590.38
+  },
+  "_note_components": "Exact values read from the saved .pll file (match the displayed 4.78 nF / 253 / 146 nF / 1.59k / 736 pF). Project names: ADIsimPLL R1 -> R2, ADIsimPLL R2 -> R3. E-series choice is in design_parameters.json loop_filter.",
+  "reported_after_rounding": {
+    "loop_bandwidth_kHz": 20.0,
+    "phase_margin_deg": 60.0,
+    "lock_time_to_1kHz_us": 261,
+    "rms_jitter_ps": 0.53,
+    "phase_noise_dBcHz_at_10kHz": -113.9,
+    "phase_noise_dBcHz_at_100kHz": -135.1,
+    "reference_spur_dBc": "-300 (not modelled: leakage 0 A)",
+    "fractional_spur_dBc": {
+      "400kHz": -114,
+      "800kHz": -131,
+      "1.2MHz": -142
+    },
+    "acp_25kHz_15kHzBW_dBc": -76.4,
+    "vtune_final_V": 1.4474
+  },
+  "notes": "Run 2 (Icp 2.5 mA, owner decision 2026-12-16). Run 1 (5 mA) is in adisimpll_run1_5mA_record.json.",
+  "project_file_sha256": "8ca41c70aac585ed26b93cd08d9feb8c195203ebc589766dfd307be1e2f0201e",
+  "project_file_version_string": "5.90.03",
+  "components_exact_from_pll_file": {
+    "C1_nF": 4.78207,
+    "C2_nF": 146.332,
+    "C3_nF": 0.735805,
+    "R2_ohm": 252.705,
+    "R3_ohm": 1590.38
+  },
+  "report_file": "simulation/pll/adisimpll_report.txt (run 2, analysed 2026-12-16 07:05:11)"
+}

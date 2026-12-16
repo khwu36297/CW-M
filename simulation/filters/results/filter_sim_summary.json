@@ -9,7 +9,7 @@
     "analysis": "linear S-parameter (.SP, list sweep)",
     "port_impedance_ohm": 50.0
   },
-  "parameter_revision": "P0.3 (2026-12-15) - ECR-004 antenna-port setpoint +3 dBm; nothing approved for fabrication",
+  "parameter_revision": "P0.4 (2026-12-16) - Kvco and loop filter from ADIsimPLL V5.90 (run 2, Icp 2.5 mA); nothing approved for fabrication",
   "python_model": "calculations/filter_synthesis.py realistic_model(); ASSUMPTIONS copied below",
   "assumptions": {
     "inductor_Q_at_f0": {

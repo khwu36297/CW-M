@@ -1,0 +1,66 @@
+{
+  "_purpose": "Record of ADIsimPLL run 1 (superseded). The design used Icp = 5.0 mA, ADIsimPLL's default; the project target is 2.5 mA. It is kept as independent-verification evidence of the ADIsimPLL algorithm, not as the design.",
+  "tool": "ADIsimPLL V5.90",
+  "date": "2026-12-16 06:52:05",
+  "report_file": "adisimpll_report_run1_5mA.txt",
+  "settings": {
+    "chip": "ADF4351",
+    "f_ref_MHz": 32.0,
+    "reference_setup": "doubler off, divide-by-2 on, R=1",
+    "f_pfd_MHz": 16.0,
+    "MOD": 20,
+    "vco_divider": "16 outside loop",
+    "Kvco_MHz_per_V": 30.46,
+    "Rset_ohm": 5100,
+    "Icp_mA_inferred": 5.0,
+    "targets": {
+      "bw_kHz": 20,
+      "pm_deg": 60
+    },
+    "reference_phase_noise": "not entered (ideal reference) - ASSUMED"
+  },
+  "components_unrounded_adisimpll_names": {
+    "C1_nF": 9.56,
+    "R1_ohm": 126,
+    "C2_nF": 293,
+    "R2_ohm": 795,
+    "C3_nF": 1.47
+  },
+  "mapping_to_project_names": "ADIsimPLL R1 = project R2 (series with C2); ADIsimPLL R2 = project R3 (series to VTUNE)",
+  "independent_check_main_agent": {
+    "method": "calculations/pll_loop_filter.loop_metrics with Kvco 30.46 MHz/V, N 146.85",
+    "Icp_2.5mA": {
+      "bw_kHz": 10.72,
+      "pm_deg": 58.5
+    },
+    "Icp_3.75mA": {
+      "bw_kHz": 15.36,
+      "pm_deg": 60.6
+    },
+    "Icp_5.0mA": {
+      "bw_kHz": 19.95,
+      "pm_deg": 60.0
+    },
+    "conclusion": "ADIsimPLL's values reproduce 20 kHz / 60 deg exactly at Icp = 5.0 mA. So ADIsimPLL used 5.0 mA, and the independent equations agree with ADIsimPLL."
+  },
+  "simulated_results_from_report": {
+    "phase_noise_dBcHz": {
+      "100Hz": -111.5,
+      "1kHz": -112.5,
+      "10kHz": -114.0,
+      "100kHz": -135.4,
+      "1MHz": -156.1
+    },
+    "frac_spurs_dBc": {
+      "400kHz": -114,
+      "800kHz": -131,
+      "1.2MHz": -142
+    },
+    "reference_spurs": "-300 dBc (leakage not modelled - not evidence)",
+    "jitter_fs_rms_1k_20M": 524,
+    "acp_25kHz_15kHzBW_dBc": -76.6,
+    "lock_time_us_to_1kHz": 261,
+    "vtune_final_V": 1.4474
+  },
+  "decision": "Owner chose 2026-12-16 to redesign at Icp = 2.5 mA (project target); this record is superseded by run 2."
+}

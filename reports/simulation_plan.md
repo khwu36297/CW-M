@@ -40,7 +40,7 @@ Per Master Brief V2.1.3, nothing was downloaded or installed in this session wit
 | Ideal LPF independent check | ngspice 47 | Agrees with Python within 0.1 dB | `simulation/crosscheck/README.md` |
 | RF switch | qucsator S-params; ngspice large-signal and driver transient | IL 0.75–1.18 dB; isolation ≥ 62 dB (lumped); H2 after LPF ≤ −59 dBc; LUT needs calibration | `reports/rf_switch_simulation.md` |
 | PA | ngspice `.sp` (64 corners) and Gummel-Poon transient | Gain 6.89 dB, K ≥ 1.27; P1dB +12.1 dBm; harmonics after LPF ≤ −73.5 dBc | `reports/pa_simulation.md` |
-| PLL | — | BLOCKED (ADIsimPLL) | — |
+| PLL | ADIsimPLL 5.90 | Run 2 done: 20 kHz / 60° at 2.5 mA, lock 261 µs, frac spurs ≤ −114 dBc; independent check ALL GATES PASS | `simulation/pll/` |
 | Power rails | — | Not yet simulated (no vendor regulator models found yet) | — |
 | Antenna | — | No EM solver; analytical model only | — |
 

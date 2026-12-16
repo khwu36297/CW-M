@@ -34,7 +34,9 @@ DEFAULTS = {
 }
 ENV = {"ngspice": "CW_NGSPICE", "qucsator": "CW_QUCSATOR", "kicad-cli": "CW_KICADCLI"}
 ADISIMPLL_GLOBS = ["C:/Program Files*/Analog Devices/ADIsimPLL*/**/*.exe",
-                   "C:/Program Files*/ADIsimPLL*/**/*.exe"]
+                   "C:/Program Files*/ADIsimPLL*/**/*.exe",
+                   # V5.90 installs under the original developer's folder name:
+                   "C:/Program Files*/Applied Radio Labs/ADIsimPLL*/**/*.exe"]
 
 
 def tool(name: str) -> Path:

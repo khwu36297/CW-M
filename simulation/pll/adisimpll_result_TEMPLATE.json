@@ -1,0 +1,35 @@
+{
+  "_instructions": "Copy to adisimpll_result.json and fill in from ADIsimPLL V5.90 (rounded component values). Use SI-prefixed numbers exactly as shown: capacitors in nF, resistors in ohm. Leave null if not shown.",
+  "tool": "ADIsimPLL V5.90",
+  "date": null,
+  "project_file": "adf4351_146p85_32MHz.pll",
+  "settings_used": {
+    "f_ref_MHz": 32.0,
+    "R": 2,
+    "f_pfd_MHz": 16.0,
+    "N": 146.85,
+    "MOD": 20,
+    "Icp_mA": null,
+    "Kvco_MHz_per_V": null,
+    "reference_phase_noise_source": "ASSUMED - ADIsimPLL default/generic TCXO (Epson datasheet not read)"
+  },
+  "components_rounded": {
+    "C1_nF": null,
+    "C2_nF": null,
+    "C3_nF": null,
+    "R2_ohm": null,
+    "R3_ohm": null
+  },
+  "reported_after_rounding": {
+    "loop_bandwidth_kHz": null,
+    "phase_margin_deg": null,
+    "lock_time_to_1kHz_us": null,
+    "integrated_phase_noise_deg_rms": null,
+    "rms_jitter_ps": null,
+    "phase_noise_dBcHz_at_10kHz": null,
+    "phase_noise_dBcHz_at_100kHz": null,
+    "reference_spur_dBc": null,
+    "fractional_spur_dBc": null
+  },
+  "notes": ""
+}

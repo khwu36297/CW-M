@@ -56,3 +56,16 @@ Open-loop |G| at the spur offsets (E-series values). These figures are only for 
 3. Compare the result with this cross-check and explain any difference over 10 %.
 4. Run a Monte Carlo over the real Kvco band range.
 5. Pick exact MPNs from ES.
+
+## Update 2026-12-16: ADIsimPLL V5.90 design (the official tool)
+
+| | C1 | C2 | C3 | R2 | R3 | BW | PM |
+|---|---|---|---|---|---|---|---|
+| ADIsimPLL run 2 (unrounded, Icp 2.5 mA, Kvco 30.46 MHz/V, last pole 200 kHz) | 4.78 nF | 146 nF | 736 pF | 253 Ω | 1.59 kΩ | 20.0 kHz | 60.0° |
+| Independent recompute of the same values | | | | | | 20.02 kHz | 60.0° |
+| E12/E24 values (PROPOSED) | 4.7 nF | 150 nF | 680 pF | 240 Ω | 1.6 kΩ | 19.2 kHz | 61.1° |
+
+- **Monte Carlo on the E-series values** (C ±5 %, R ±1 %, Icp ±10 %, Kvco ±25 %): PM minimum 58.6°; f_c 13.6–25.5 kHz.
+- **Run 1** used ADIsimPLL's default Icp of 5.0 mA. The independent check reproduced its 20 kHz / 60° only at 5.0 mA, which confirms both tools. That run is superseded (`simulation/pll/adisimpll_run1_5mA_record.json`).
+- **Kvco:** ADIsimPLL uses 30.46 MHz/V. The 40 MHz/V values in the tables above are therefore superseded.
+- **Status:** SIMULATED (ADIsimPLL) and independently verified. Still needed: ES MPNs, the TCXO phase noise, and measurement.

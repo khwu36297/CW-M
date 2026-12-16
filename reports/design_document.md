@@ -90,7 +90,14 @@ Detail: [`calculations/frequency_plan.py`](../calculations/frequency_plan.py), [
 - The reference spur sits at ±1 MHz at the output (16 MHz ÷ 16).
 - All of these are in the spurious domain (beyond ±12.5 kHz). Their levels are OPEN until ADIsimPLL is run and the hardware is measured.
 
-**Loop filter:**
+**Loop filter (updated 2026-12-16, ADIsimPLL V5.90):**
+- ADIsimPLL design at I_CP 2.5 mA, Kvco 30.46 MHz/V (tool model), 20 kHz / 60°.
+- E-series values: C1 4.7 nF, C2 150 nF, C3 680 pF, R2 240 Ω, R3 1.6 kΩ → 19.2 kHz / 61.1°. Monte Carlo PM minimum 58.6°.
+- Lock time to 1 kHz is 261 µs. Phase noise is −113.9 dBc/Hz at 10 kHz and −135.1 dBc/Hz at 100 kHz; jitter 530 fs rms (1 kHz–20 MHz); ACP at 25 kHz −76.4 dBc. The reference is modelled as ideal.
+- Worst-case fractional spurs −114 dBc.
+- The earlier cross-check below used Kvco 40 MHz/V and is superseded.
+
+**Earlier cross-check (superseded):**
 - Targets: 3rd-order passive, 20 kHz, 60°, I_CP 2.5 mA, Kvco 40 MHz/V (datasheet excerpt).
 - Independent cross-check: C1 5.6 nF, C2 150 nF, C3 1.2 nF, R2 180 Ω, R3 820 Ω → 19.2 kHz, 58.2°.
 - Monte Carlo: phase margin ≥ 55° in all runs.

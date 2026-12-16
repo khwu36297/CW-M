@@ -21,7 +21,7 @@ An educational engineering prototype for the KMUTNB Space Communication group pr
 | KiCad (per-user install) | 10.0.9 (`%LOCALAPPDATA%\Programs\KiCad\10.0\bin\kicad-cli.exe`) | OK. Smoke test PASS |
 | ngspice (portable) | 47 (`C:\Users\ACER\tools\ngspice-47\Spice64\bin\ngspice_con.exe`) | Installed 2026-12-15 from the official SourceForge project; SHA-1/MD5 matched. RC smoke test PASS |
 | Qucs-S (portable) | 26.2.0 (`C:\Users\ACER\tools\qucs-s-26.2.0\bin\`) | Installed 2026-12-15 from GitHub ra3xdh/qucs_s; SHA-256 matched the release digest. S-parameter smoke test PASS |
-| ADIsimPLL | — | **NOT INSTALLED**: analog.com refuses scripted downloads and the installer needs admin rights → owner action. PLL loop filter stays BLOCKED |
+| ADIsimPLL | 5.90 (`C:\Program Files (x86)\Applied Radio Labs\ADIsimPLL Ver 5.90\bin\SimPLL_AD.exe`) | Installed by the owner 2026-12-16; detected by the smoke test. GUI tool: follow `simulation/pll/ADIsimPLL_entry_sheet.md`, then `py simulation/pll/compare_adisimpll.py` |
 | LTspice, openEMS | — | Not installed (ngspice and Qucs-S cover SPICE/RF; the antenna uses the analytical Carter model) |
 
 Tool smoke tests (override paths with `CW_NGSPICE`, `CW_QUCSATOR`, `CW_KICADCLI`):
