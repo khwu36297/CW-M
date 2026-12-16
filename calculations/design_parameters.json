@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for design parameters. Every value carries a status label per Master Brief V2.0.1. Scripts must read from here; do not hard-code these numbers elsewhere.",
-  "_revision": "P0.5 (2026-12-16) - ECR-005 reference path RDIV2=1, R=1 (PFD 16 MHz, 50 % duty); nothing approved for fabrication",
+  "_revision": "P0.7 (2026-12-16) - ECR-007 loop filter from ES-stocked parts (ES-B); nothing approved for fabrication",
   "carrier": {
     "f_carrier_Hz": {
       "value": 146850000.0,
@@ -146,27 +146,31 @@
     }
   },
   "tcxo_budget_assumptions": {
-    "_comment": "ASSUMED placeholders until an exact ES-listed TCXO datasheet is obtained. Used only for a parametric budget.",
+    "_comment": "Epson TG2520SMN 32 MHz (X1G005421030527 family; ES 005701398). Datasheet values replace the earlier placeholders (2026-12-16). Initial tolerance after reflow already includes the reflow shift.",
     "initial_tolerance_ppm": {
-      "value": 2.0,
-      "status": "ASSUMED-UNVERIFIED"
+      "value": 1.5,
+      "status": "SPECIFIED",
+      "source": "Epson TG2016SMN/TG2520SMN datasheet ver.2.0 (2025), table 4-1 p.3; research/tcxo_tg2520smn_datasheet_notes.md - after reflow (24 h)"
     },
     "temperature_stability_ppm": {
       "value": 0.5,
-      "status": "ASSUMED-UNVERIFIED",
-      "source": "ES listing shows +/-0.5 ppm for TG2520SMN; which tolerance it denotes (initial vs temperature) must be read from the Epson datasheet"
+      "status": "SPECIFIED",
+      "source": "Epson TG2016SMN/TG2520SMN datasheet ver.2.0 (2025), table 4-1 p.3; research/tcxo_tg2520smn_datasheet_notes.md - -40..+85 C ref 25 C"
     },
     "supply_load_ppm": {
       "value": 0.2,
-      "status": "ASSUMED-UNVERIFIED"
+      "status": "SPECIFIED",
+      "source": "Epson TG2016SMN/TG2520SMN datasheet ver.2.0 (2025), table 4-1 p.3; research/tcxo_tg2520smn_datasheet_notes.md - load +/-10 % (0.1) + Vcc +/-5 % (0.1)"
     },
     "ageing_first_year_ppm": {
-      "value": 1.0,
-      "status": "ASSUMED-UNVERIFIED"
+      "value": 0.5,
+      "status": "SPECIFIED",
+      "source": "Epson TG2016SMN/TG2520SMN datasheet ver.2.0 (2025), table 4-1 p.3; research/tcxo_tg2520smn_datasheet_notes.md - 24-40 MHz band, estimated (not guaranteed)"
     },
     "reflow_shift_ppm": {
-      "value": 1.0,
-      "status": "ASSUMED-UNVERIFIED"
+      "value": 0.0,
+      "status": "SPECIFIED",
+      "source": "included in after-reflow initial tolerance"
     },
     "instrument_uncertainty_Hz": {
       "value": 50.0,
@@ -246,41 +250,41 @@
     }
   },
   "loop_filter": {
-    "_comment": "ADIsimPLL V5.90 run 2 (CPP_3C passive 3rd order). Project names: ADIsimPLL R1 -> R2, ADIsimPLL R2 -> R3. Exact MPNs and ES availability still OPEN.",
+    "_comment": "ES-B: ADIsimPLL V5.90 run-2 design realised with ES-stocked parts (ECR-007). Project names: ADIsimPLL R1 -> R2, ADIsimPLL R2 -> R3. Independent check: 18.71 kHz / 61.1 deg; Monte Carlo PM minimum 59.0 deg.",
     "C1_F": {
-      "value": 4.7e-09,
-      "status": "SIMULATED",
-      "source": "ADIsimPLL 4.78 nF -> E12 4.7 nF"
+      "value": 4.4e-09,
+      "status": "PROPOSED",
+      "source": "2 x Walsin 0805N222J500CT 2.2 nF NP0 0805 50 V in parallel (ES 0328-0180-4). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
     },
     "C2_F": {
-      "value": 1.5e-07,
-      "status": "SIMULATED",
-      "source": "ADIsimPLL 146 nF -> E12 150 nF; low-voltage-coefficient dielectric required"
+      "value": 1.47e-07,
+      "status": "PROPOSED",
+      "source": "KEMET LDEDB3100JA0N00 100 nF PEN film 1210 63 V (ES 0306-0198-7) || Murata GRM31M5C1H473JA01L 47 nF C0G 1206 50 V (ES 0160-1359-1). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
     },
     "C3_F": {
       "value": 6.8e-10,
-      "status": "SIMULATED",
-      "source": "ADIsimPLL 736 pF -> E12 680 pF"
+      "status": "PROPOSED",
+      "source": "Murata GRM31B5C2J681JW01L 680 pF C0G 1206 630 V (ES 0160-0373-9). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
     },
     "R2_ohm": {
-      "value": 240.0,
-      "status": "SIMULATED",
-      "source": "ADIsimPLL 253 ohm -> E24 240 ohm"
+      "value": 232.0,
+      "status": "PROPOSED",
+      "source": "ROHM MCR03EZPFX2320 232 ohm 1 % 0603 (ES 0176-1835-9). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
     },
     "R3_ohm": {
-      "value": 1600.0,
-      "status": "SIMULATED",
-      "source": "ADIsimPLL 1.59 kohm -> E24 1.6 kohm"
+      "value": 1620.0,
+      "status": "PROPOSED",
+      "source": "ROHM MCR03EZPFX1621 1.62 kohm 1 % 0603 (ES 0176-1829-4). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
     },
-    "bw_Hz_eseries": {
-      "value": 19197,
+    "bw_Hz_expected": {
+      "value": 18710,
       "status": "CALCULATED",
-      "source": "independent loop_metrics on E-series values"
+      "source": "independent loop_metrics, Kvco 30.46 MHz/V, Icp 2.5 mA"
     },
-    "pm_deg_eseries": {
+    "pm_deg_expected": {
       "value": 61.1,
       "status": "CALCULATED",
-      "source": "independent loop_metrics on E-series values"
+      "source": "independent loop_metrics"
     }
   }
 }

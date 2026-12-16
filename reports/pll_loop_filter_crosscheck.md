@@ -69,3 +69,13 @@ Open-loop |G| at the spur offsets (E-series values). These figures are only for 
 - **Run 1** used ADIsimPLL's default Icp of 5.0 mA. The independent check reproduced its 20 kHz / 60° only at 5.0 mA, which confirms both tools. That run is superseded (`simulation/pll/adisimpll_run1_5mA_record.json`).
 - **Kvco:** ADIsimPLL uses 30.46 MHz/V. The 40 MHz/V values in the tables above are therefore superseded.
 - **Status:** SIMULATED (ADIsimPLL) and independently verified. Still needed: ES MPNs, the TCXO phase noise, and measurement.
+
+## Update 2026-12-16: ES-stocked realisation (ES-B, ECR-007)
+
+| C1 | C2 | C3 | R2 | R3 | BW | PM | Monte Carlo PM minimum |
+|---|---|---|---|---|---|---|---|
+| 4.4 nF (2 × 2.2 nF NP0 0805) | 147 nF (100 nF PEN film 1210 ‖ 47 nF C0G 1206) | 680 pF C0G 1206 | 232 Ω 0603 1 % | 1.62 kΩ 0603 1 % | 18.71 kHz | 61.1° | 59.0° |
+
+- Every part is verified on ES (2026-12-16); see `bom/bom.csv` and `bom/es_stock_check_2026-12-16.md`.
+- The low-voltage-coefficient requirement for C2 is met by the PEN film plus C0G combination.
+- These values supersede the E-series row above.

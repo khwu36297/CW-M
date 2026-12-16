@@ -92,8 +92,8 @@ Detail: [`calculations/frequency_plan.py`](../calculations/frequency_plan.py), [
 
 **Loop filter (updated 2026-12-16, ADIsimPLL V5.90):**
 - ADIsimPLL design at I_CP 2.5 mA, Kvco 30.46 MHz/V (tool model), 20 kHz / 60°.
-- E-series values: C1 4.7 nF, C2 150 nF, C3 680 pF, R2 240 Ω, R3 1.6 kΩ → 19.2 kHz / 61.1°. Monte Carlo PM minimum 58.6°.
-- Lock time to 1 kHz is 261 µs. Phase noise is −113.9 dBc/Hz at 10 kHz and −135.1 dBc/Hz at 100 kHz; jitter 530 fs rms (1 kHz–20 MHz); ACP at 25 kHz −76.4 dBc. The reference is modelled as ideal.
+- Built from ES-stocked parts (ECR-007): C1 4.4 nF (2 × 2.2 nF NP0), C2 147 nF (100 nF PEN film ‖ 47 nF C0G), C3 680 pF C0G, R2 232 Ω, R3 1.62 kΩ → 18.7 kHz / 61.1°. Monte Carlo PM minimum 59.0°.
+- Lock time to 1 kHz is 261 µs. Phase noise including the Epson TCXO reference (run 3): −103.1 dBc/Hz at 100 Hz (reference-dominated), −112.2 at 1 kHz, −113.9 at 10 kHz, −135.1 at 100 kHz; jitter 532 fs rms (1 kHz–20 MHz); ACP at 25 kHz −76.4 dBc.
 - Worst-case fractional spurs −114 dBc.
 - The earlier cross-check below used Kvco 40 MHz/V and is superseded.
 

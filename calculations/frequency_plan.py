@@ -232,7 +232,7 @@ def main() -> dict:
             "expected_tone_Hz": fp.f_out_Hz - P("carrier", "usb_dial_Hz"),
             "specified_tone_Hz": P("carrier", "audio_tone_Hz"),
         },
-        "error_budget_ASSUMED_TCXO": budget,
+        "error_budget_TCXO_datasheet": budget,
         "harmonics_MHz": [round(n * f0 / 1e6, 3) for n in range(2, 11)],
         "reference_alternatives": reference_alternatives(f0, P("synthesizer", "output_divider")),
     }
@@ -244,7 +244,7 @@ def main() -> dict:
     ib = result["integer_boundary_spur"]
     print(f"Integer-boundary: {ib['offset_at_vco_kHz']:.1f} kHz at VCO -> "
           f"{ib['offset_at_rf_output_kHz']:.2f} kHz at RF output")
-    print(f"Error budget (ASSUMED TCXO): worst {budget['worst_case_Hz']:.1f} Hz, RSS {budget['rss_Hz']:.1f} Hz, "
+    print(f"Error budget (Epson TG2520SMN datasheet terms): worst {budget['worst_case_Hz']:.1f} Hz, RSS {budget['rss_Hz']:.1f} Hz, "
           f"+instr {budget['worst_case_plus_instrument_Hz']:.1f} Hz vs +/-{budget['limit_Hz']:.0f} Hz "
           f"-> {'PASS' if budget['pass_worst_case'] else 'FAIL'} (analysis only)")
     print(f"Wrote {out}")

@@ -17,7 +17,12 @@ PCB,-,Copper-clad FR-4 laminate,-,-,-,-,-,-,-,NOT FOUND on ES,-,OPEN,Owner decis
 BPF,1 set,BPF-T3W 3-pole top-C Chebyshev (3x 27 nH; 3x 24 pF; 2x 22 pF; 2x 10 pF),Murata / Samsung,LQW18AN27N.. / CL10C...,see reports/filter_design.md,0603,C0G 50 V,TBD,TBD,ES per-value NOT CHECKED,-,Proposed (CALCULATED),IL 1.78 dB nominal
 LPF,1 set,LPF-C7 7th-order Chebyshev 0.1 dB 200 MHz (3x 56 nH; 2x 18 pF; 2x 33 pF),Murata / Samsung,LQW18AN56N.. / CL10C...,see reports/filter_design.md,0603,C0G 50 V,TBD,TBD,ES per-value NOT CHECKED,-,Proposed (CALCULATED),IL 0.76 dB; needs Q >= 25
 D_SW1-5,5,RF switch double-pi (designed block),DIOTEC,1N4148W,-,SOD-123F,-,TBD,https://www.es.co.th/detail.asp?Prod=199800416,VERIFIED-LISTED (3690 pcs),0.70 (10-49),Proposed (CALCULATED),Not a true PIN diode - see RK-21
-LF,1 set,PLL loop filter (ADIsimPLL run 2) C1 4.7 nF / C2 150 nF / C3 680 pF / R2 240 R / R3 1.6 k,TBD,TBD,E12/E24,TBD,C2 low voltage coefficient,-,-,NOT CHECKED,-,SIMULATED (ADIsimPLL + independent check),MPNs and ES availability OPEN
+C_LF1a C_LF1b,2,PLL loop filter C1 = 2 x 2.2 nF in parallel (4.4 nF),Walsin,0805N222J500CT,2.2 nF NP0 +/-5 %,0805,50 V,TBD,ES 0328-0180-4,VERIFIED-LISTED (11668 pcs 2026-12-16),0.44 (10),Proposed ECR-007,ES-B loop filter
+C_LF2a,1,PLL loop filter C2a 100 nF PEN film (low voltage coefficient),KEMET,LDEDB3100JA0N00,100 nF +/-5 %,1210,63 V,TBD,ES 0306-0198-7,VERIFIED-LISTED (2038 pcs 2026-12-16),24.52 (1),Proposed ECR-007,C2 = C2a || C2b = 147 nF
+C_LF2b,1,PLL loop filter C2b 47 nF C0G,Murata,GRM31M5C1H473JA01L,47 nF C0G +/-5 %,1206,50 V,TBD,ES 0160-1359-1,VERIFIED-LISTED (5290 pcs 2026-12-16),2.41 (10),Proposed ECR-007,
+C_LF3,1,PLL loop filter C3 680 pF C0G,Murata,GRM31B5C2J681JW01L,680 pF C0G +/-5 %,1206,630 V,TBD,ES 0160-0373-9,VERIFIED-LISTED (2810 pcs 2026-12-16),2.02 (5),Proposed ECR-007,0402 alternative GCM1555C1H681JA16D
+R_LF2,1,PLL loop filter R2 (ADIsimPLL R1),ROHM,MCR03EZPFX2320,232 ohm 1 %,0603,1/10 W,TBD,ES 0176-1835-9,VERIFIED-LISTED (400 pcs 2026-12-16),0.09 (100),Proposed ECR-007,
+R_LF3,1,PLL loop filter R3 (ADIsimPLL R2),ROHM,MCR03EZPFX1621,1.62 kohm 1 %,0603,1/10 W,TBD,ES 0176-1829-4,VERIFIED-LISTED (9000 pcs 2026-12-16),0.09 (100),Proposed ECR-007,
 Q_PROT,2,Reverse-polarity P-MOSFET,AOS,AO3401,-,SOT-23,-,TBD,ES 155400061,VERIFIED-LISTED (9642 pcs),-,Proposed,
 F_PTC,1,PTC 0.75 A hold,TBD,RXEF075,0.75 A,radial,-,TBD,ES listing,VERIFIED-LISTED (269 pcs),-,Proposed,
 U_UVLO,1,UVLO supervisor 3.08 V,TI,LP3470M5-3.08,-,SOT-23-5,-,TBD,ES listing,VERIFIED-LISTED (1134 pcs),-,Proposed,Drives boost enable

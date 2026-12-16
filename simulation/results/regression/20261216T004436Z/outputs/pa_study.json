@@ -1,0 +1,323 @@
+{
+  "status": "CALCULATED - conceptual hybrid-pi model with ASSUMED 2SC3355 parameters; NOT SIMULATED, NOT MEASURED; no vendor S2P/nonlinear model available",
+  "parameter_revision": "P0.7 (2026-12-16) - ECR-007 loop filter from ES-stocked parts (ES-B); nothing approved for fabrication",
+  "device": "2SC3355G-AL3-R (UTC), ES 028201204 - datasheet downloaded but NOT read (no PDF tool)",
+  "device_assumptions": {
+    "beta": {
+      "nominal": 120.0,
+      "range": [
+        50.0,
+        250.0
+      ],
+      "status": "ASSUMED - read hFE class from UTC datasheet"
+    },
+    "fT_Hz": {
+      "nominal": 5000000000.0,
+      "range": [
+        3000000000.0,
+        7000000000.0
+      ],
+      "status": "ASSUMED - ES listing quotes ~7 GHz; bias conditions unknown"
+    },
+    "Cmu_F": {
+      "nominal": 6e-13,
+      "range": [
+        4e-13,
+        1e-12
+      ],
+      "status": "ASSUMED (Cre) - read datasheet"
+    },
+    "rb_ohm": {
+      "nominal": 10.0,
+      "range": [
+        5.0,
+        20.0
+      ],
+      "status": "ASSUMED"
+    },
+    "Le_H": {
+      "nominal": 1e-09,
+      "range": [
+        5e-10,
+        1.5e-09
+      ],
+      "status": "ASSUMED package + ground via"
+    },
+    "Lb_H": {
+      "nominal": 8e-10,
+      "range": [
+        8e-10,
+        8e-10
+      ],
+      "status": "ASSUMED package lead"
+    },
+    "VA_V": {
+      "nominal": 30.0,
+      "range": [
+        30.0,
+        30.0
+      ],
+      "status": "ASSUMED Early voltage"
+    },
+    "VBE_V": {
+      "nominal": 0.75,
+      "range": [
+        0.7,
+        0.8
+      ],
+      "status": "ASSUMED at ~30 mA, 25 C"
+    },
+    "Vce_sat_rf_V": {
+      "nominal": 0.4,
+      "range": [
+        0.2,
+        0.6
+      ],
+      "status": "ASSUMED RF knee voltage"
+    },
+    "theta_JA_C_per_W": {
+      "nominal": 625.0,
+      "range": [
+        400.0,
+        833.0
+      ],
+      "status": "ASSUMED small SMD package (AL3 code believed SOT-323 - CONFIRM)"
+    },
+    "Tj_max_C": {
+      "nominal": 150.0,
+      "range": [
+        150.0,
+        150.0
+      ],
+      "status": "ASSUMED - read datasheet"
+    },
+    "PC_max_W": {
+      "nominal": 0.15,
+      "range": [
+        0.1,
+        0.2
+      ],
+      "status": "ASSUMED - read datasheet (package dependent)"
+    }
+  },
+  "design_PROPOSED": {
+    "Vcc_V": 3.3,
+    "R1_ohm": 680.0,
+    "R2_ohm": 1000.0,
+    "RE1_ohm": 12.0,
+    "RE2_ohm": 22.0,
+    "CE_F": 1e-08,
+    "Rf_ohm": 160.0,
+    "Cf_F": 1e-09,
+    "Rstab_ohm": 10.0,
+    "Cin_F": 1e-09,
+    "Cout_F": 1e-09,
+    "C_esl_H": 6e-10,
+    "L_rfc_H": 4.7e-07,
+    "rfc_Q": 30.0,
+    "rfc_srf_Hz": 600000000.0,
+    "R_rfc_series_ohm": 10.0
+  },
+  "necessity": {
+    "target +3 dBm, ADF4351 +5 dBm": {
+      "net_gain_needed_dB": 3.5,
+      "no_PA_nominal_dBm": -0.5,
+      "no_PA_worst_max_dBm": 3.5,
+      "worst_case_within_limit": true
+    }
+  },
+  "bias": {
+    "nominal": {
+      "Ic_A": 0.032246506628448586,
+      "Ib_A": 0.0002687208885704049,
+      "VE_V": 1.1055177355786456,
+      "VB_V": 1.8555177355786456,
+      "Vce_V": 1.8720171981368685,
+      "P_transistor_W": 0.06036601498829028,
+      "I_divider_A": 0.001964285714285714,
+      "saturated": false
+    },
+    "Ic_min_A": 0.02721868459723026,
+    "Ic_max_A": 0.03535964286094804,
+    "P_transistor_max_W": 0.06150338894727908,
+    "Ta_max_C_ASSUMED": 50.0,
+    "Tj_worst_C": 101.23232299308347,
+    "Tj_nominal_25C": 62.72875936768143,
+    "PC_margin_vs_lowest_assumed_rating": 0.038496611052720925
+  },
+  "small_signal_at_f0_nominal": {
+    "S21_dB": 6.8730810654760095,
+    "S11_dB": -18.322492300169383,
+    "S22_dB": -21.377115128798355,
+    "S12_dB": -13.590754434232794,
+    "K": 1.2957362389148581,
+    "mu": 1.8374725919288641
+  },
+  "stability_1MHz_3GHz": {
+    "bare": {
+      "K_min": -0.2060965932059041,
+      "mu_min": -0.12818799511391998,
+      "mu_min_10MHz_3GHz": -0.12818799511391998,
+      "worst_corner": {
+        "f_Hz": 21053137.184364177,
+        "Ic_A": 0.03535964286094804,
+        "beta": 250.0,
+        "fT_Hz": 3000000000.0,
+        "Cmu_F": 1e-12,
+        "Le_H": 5e-10,
+        "rb_ohm": 5.0
+      },
+      "unconditionally_stable_all_corners": false,
+      "S21_at_f0_dB_range": [
+        20.41644448563138,
+        29.04188736350828
+      ]
+    },
+    "feedback, no Rstab, no RFC damping R": {
+      "K_min": 1.1839578303795224,
+      "mu_min": 1.0005410138879276,
+      "mu_min_10MHz_3GHz": 1.3396451879725912,
+      "worst_corner": {
+        "f_Hz": 100000.0,
+        "Ic_A": 0.03535964286094804,
+        "beta": 250.0,
+        "fT_Hz": 3000000000.0,
+        "Cmu_F": 1e-12,
+        "Le_H": 1.5e-09,
+        "rb_ohm": 5.0
+      },
+      "unconditionally_stable_all_corners": true,
+      "S21_at_f0_dB_range": [
+        6.408023941139785,
+        7.310809657594822
+      ]
+    },
+    "feedback, no Rstab": {
+      "K_min": 1.1867539519769905,
+      "mu_min": 1.0008777868764411,
+      "mu_min_10MHz_3GHz": 1.3500941781164013,
+      "worst_corner": {
+        "f_Hz": 100000.0,
+        "Ic_A": 0.03535964286094804,
+        "beta": 250.0,
+        "fT_Hz": 3000000000.0,
+        "Cmu_F": 1e-12,
+        "Le_H": 1.5e-09,
+        "rb_ohm": 5.0
+      },
+      "unconditionally_stable_all_corners": true,
+      "S21_at_f0_dB_range": [
+        6.397921095190061,
+        7.30114420494262
+      ]
+    },
+    "feedback": {
+      "K_min": 1.2704754332132404,
+      "mu_min": 1.000877792441488,
+      "mu_min_10MHz_3GHz": 1.4583153056200209,
+      "worst_corner": {
+        "f_Hz": 100000.0,
+        "Ic_A": 0.03535964286094804,
+        "beta": 250.0,
+        "fT_Hz": 3000000000.0,
+        "Cmu_F": 1e-12,
+        "Le_H": 1.5e-09,
+        "rb_ohm": 5.0
+      },
+      "unconditionally_stable_all_corners": true,
+      "S21_at_f0_dB_range": [
+        6.093836498912011,
+        7.132541836186973
+      ]
+    }
+  },
+  "K_crosscheck_skrf_max_abs_diff": 3.552713678800501e-15,
+  "gain_tolerance_computed_dB": 0.7792445665639987,
+  "switch_il_used_dB": 0.8203156899111084,
+  "switch_il_source": "rf_switch.py CALCULATED (nominal 1N4148W model)",
+  "level_scheme": {
+    "chain": "ADF4351 -> BPF -> interconnect -> select-on-test pi pad -> RF switch -> PA -> LPF -> J_ANT",
+    "adf4351_setting_dBm": 5.0,
+    "why_max_setting": "+5 dBm is the highest programmable ADF4351 level, so no firmware/register fault can raise the source above the value the stack-up already assumes.",
+    "setpoint_dBm": 3.0,
+    "fixed_losses_dB": 5.320315689911109,
+    "pa_gain_nominal_dB": 6.8730810654760095,
+    "pad_nominal_dB": 3.552765375564901,
+    "pad_pi_values_ohm": {
+      "R_shunt": 247.8815943701867,
+      "R_series": 21.02641416489662
+    },
+    "level_at_switch_input_dBm": -2.052765375564901,
+    "level_at_pa_output_dBm": 4.0,
+    "upper_tolerances_dB": {
+      "adf4351": 3.0,
+      "passive_losses": 1.0,
+      "pa_gain": 1.0,
+      "pad": 0.3
+    },
+    "worst_case_max_dBm_arithmetic": 8.3,
+    "worst_case_max_plus_U_dBm": 9.3,
+    "worst_case_min_dBm": -2.3,
+    "within_limit": true,
+    "max_allowed_setpoint_uncalibrated_dBm": 3.7,
+    "max_allowed_setpoint_after_select_on_test_dBm": 5.0,
+    "no_PA_alternative": {
+      "nominal_dBm": -0.3203156899111086,
+      "worst_max_dBm": 3.6796843100888914
+    }
+  },
+  "compression": {
+    "class_A_limits": {
+      "nominal": {
+        "RL_eff_ohm": 34.3845071955956,
+        "Vpk_current_limit_V": 1.1087802391987116,
+        "Vpk_voltage_limit_V": 1.2720171981368686,
+        "P_clip_onset_dBm": 10.896909545869928,
+        "limited_by": "current"
+      },
+      "Ic_min": {
+        "RL_eff_ohm": 34.3845071955956,
+        "Vpk_current_limit_V": 0.9359010563881112,
+        "Vpk_voltage_limit_V": 1.4838691721957518,
+        "P_clip_onset_dBm": 9.424598749633564,
+        "limited_by": "current"
+      }
+    },
+    "pa_output_nominal_dBm": 4.0,
+    "pa_output_worst_dBm": 9.3,
+    "backoff_nominal_dB": 6.896909545869928,
+    "backoff_worst_dB": 0.12459874963356299
+  },
+  "harmonics_quasi_static_CONCEPTUAL": {
+    "nominal": {
+      "H2_dBc": -42.51876608494152,
+      "H3_dBc": -59.42383476657732,
+      "H4_dBc": -75.53158351957846,
+      "H5_dBc": -91.26604643590915,
+      "drive_Vpk": 0.19448110470543956,
+      "Ic_avg_A": 0.03235320155342558
+    },
+    "worst (Ic_min, PA out +max tol)": {
+      "H2_dBc": -29.990903309835502,
+      "H3_dBc": -38.63983098322344,
+      "H4_dBc": -46.797333638284414,
+      "H5_dBc": -54.888574679685405,
+      "drive_Vpk": 0.37085077346176487,
+      "Ic_avg_A": 0.027961839039426655
+    }
+  },
+  "lpf_rejection_needed_for_-46dBc_dB": {
+    "nominal": {
+      "H2_dBc": 3.481233915058482,
+      "H3_dBc": 0.0,
+      "H4_dBc": 0.0,
+      "H5_dBc": 0.0
+    },
+    "worst (Ic_min, PA out +max tol)": {
+      "H2_dBc": 16.009096690164498,
+      "H3_dBc": 7.36016901677656,
+      "H4_dBc": 0.0,
+      "H5_dBc": 0.0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+(a) qucsator done 0.5 s
+(b) ngspice large-signal done 28.8 s
+(c) envelope driver done 34.0 s
+{
+  "IL_on_dB_qucsator_nominal": 0.8810964375095797,
+  "IL_on_dB_qucsator_worst": 1.175634850499824,
+  "isolation_dB_qucsator_nominal": 84.15818053357464,
+  "isolation_dB_qucsator_worst": 62.421471938601144,
+  "IL_on_dB_ngspice_TI": 0.4096675784915768,
+  "IL_on_dB_ngspice_TT4n": 0.3500742040180548,
+  "isolation_dB_ngspice_TI": 125.15035726468362,
+  "isolation_dB_ngspice_TT4n": 116.55104097162662,
+  "H2_on_dBc_TI": -34.97647716434213,
+  "H3_on_dBc_TI": -49.866952533358514,
+  "rise_10_90_ms_sim": 3.2249576010226577,
+  "targets": {
+    "IL_on_max_dB": 1.1,
+    "isolation_min_dB": 50.0,
+    "isolation_design_dB": 56.0,
+    "rise_10_90_ms_python_ideal_rc": 2.95
+  },
+  "pass": {
+    "IL_le_1p1dB_qucsator_worst": false,
+    "IL_le_1p1dB_ngspice_TI": true,
+    "isolation_ge_50dB_qucsator_worst": true,
+    "isolation_ge_50dB_ngspice_TI": true,
+    "isolation_ge_50dB_ngspice_TT4n": true,
+    "rise_within_0p3ms_of_python": false
+  }
+}
+total 36.1 s

@@ -1,0 +1,59 @@
+(a) small-signal done 3.4 s
+(b) large-signal done 33.0 s
+{
+  "small_signal_hybrid_pi_S21_f0_dB": 6.873081049369163,
+  "K_min_corners_ngspice": 1.270477145288273,
+  "mu_min_10MHz_3GHz_corners_ngspice": 1.4583181781133685,
+  "GP_S21_f0_dB": 6.889377141155197,
+  "GP_K_min": 1.2846330681036893,
+  "GP_mu_min": 1.0046017385495467,
+  "GP_Ic_mA": 32.113525476999996,
+  "GP_Vce_V": 1.8461048317,
+  "GP_P_transistor_mW": 59.28493454601074,
+  "P1dB_out_dBm_nominal": 12.055008665471046,
+  "P1dB_out_dBm_Ic_min": 11.053433267342989,
+  "H2_dBc_nominal_drive": -43.33339785450341,
+  "H3_dBc_nominal_drive": -58.2866170668698,
+  "H2_after_LPF_dBc_nominal": -80.43339785450341,
+  "H3_after_LPF_dBc_nominal": -118.28661706686981,
+  "H2_after_LPF_dBc_worst": -73.52172554757374,
+  "H3_after_LPF_dBc_worst": -104.96184830935366,
+  "PA_out_at_worst_drive_dBm": 8.249586671965506,
+  "J_ANT_at_worst_drive_dBm (LPF 0.759 dB)": 7.490586671965506,
+  "J_ANT_at_worst_drive_dBm (LPF 1.0 dB level scheme)": 7.249586671965506,
+  "Psat_PA_out_dBm (+12 dBm in)": 12.15778225909433,
+  "J_ANT_absolute_cap_dBm": 11.398782259094329,
+  "level_scheme": {
+    "pa_out_nominal_dBm": 4.0,
+    "pa_in_nominal_dBm": -2.87,
+    "pa_in_worst_dBm": 1.43,
+    "J_ANT_worst_max_level_scheme_dBm": 8.3,
+    "lpf_IL_level_scheme_dB": 1.0,
+    "note": "PA input = setpoint + LPF IL (1.0 dB ASSUMED in level scheme) - 6.87 dB; worst = + ADF 3 + passive 1 + pad 0.3 dB"
+  },
+  "matched_output_comparison_vs_python_quasistatic": {
+    "nominal @ PA out 4.0 dBm": {
+      "H2_sim": -43.32985393911457,
+      "H3_sim": -58.27962812933829,
+      "H2_python": -42.5,
+      "H3_python": -59.4
+    },
+    "Ic_min @ PA out 9.3 dBm": {
+      "H2_sim": -31.309896926959198,
+      "H3_sim": -37.3003299764225,
+      "H2_python": -30.0,
+      "H3_python": -38.6
+    },
+    "python_source": "calculations/output/pa_study.json harmonics_quasi_static_CONCEPTUAL"
+  },
+  "pass": {
+    "K_gt_1_all_corners": true,
+    "mu_gt_1_10MHz_3GHz_all_corners": true,
+    "GP_K_mu_gt_1": true,
+    "gain_within_1dB_of_6p9": true,
+    "harmonics_after_LPF_le_-46dBc_worst": true,
+    "J_ANT_worst_le_8p3dBm_level_scheme": true,
+    "J_ANT_worst_plus_U_le_10dBm": true
+  }
+}
+total 33.8 s

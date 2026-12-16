@@ -12,7 +12,7 @@
     "Icp_mA": 2.5,
     "Rset_ohm": 5100,
     "Kvco_MHz_per_V": 30.46,
-    "reference_phase_noise_source": "not entered - ideal reference (ASSUMED); Epson datasheet unread",
+    "reference_phase_noise_source": "Epson TG2520SMN 32 MHz (datasheet chart p.10, typical) entered as ADIsimPLL Point/Floor model: -117 dBc/Hz at 100 Hz, -20 dB/dec, floor -161 dBc/Hz, flicker corner 0 Hz (run 3, 2026-12-16 07:50:38)",
     "chip_model": {
       "PN_floor_dBcHz": -220,
       "flicker_1f_at_10kHz_dBcHz": -116,
@@ -59,5 +59,25 @@
     "R2_ohm": 252.705,
     "R3_ohm": 1590.38
   },
-  "report_file": "simulation/pll/adisimpll_report.txt (run 2, analysed 2026-12-16 07:05:11)"
+  "report_file": "simulation/pll/adisimpll_report.txt (run 2, analysed 2026-12-16 07:05:11)",
+  "run3_refnoise": {
+    "report_file": "simulation/pll/adisimpll_report_run3_refnoise.txt",
+    "phase_noise_total_dBcHz": {
+      "100Hz": -103.1,
+      "1kHz": -112.2,
+      "10kHz": -113.9,
+      "100kHz": -135.1,
+      "1MHz": -156.1
+    },
+    "reference_contribution_dBcHz": {
+      "100Hz": -103.8,
+      "1kHz": -123.7,
+      "10kHz": -140.9,
+      "100kHz": -163.8
+    },
+    "jitter_fs_rms_1k_20M": 532,
+    "acp_25kHz_15kHzBW_dBc": -76.4,
+    "prediction_check": "Main agent predicted about -104 dBc/Hz reference-dominated at 100 Hz (TCXO -117 + 20log(146.85/32) = +13.2 dB); ADIsimPLL gives Ref -103.8 dBc/Hz",
+    "note": "Loop components in this run are the ADIsimPLL run-2 values; the ES-B realisation (ECR-007) differs by about 6 % in BW, with negligible effect on these noise figures"
+  }
 }

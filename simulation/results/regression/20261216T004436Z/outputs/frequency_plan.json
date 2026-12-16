@@ -1,0 +1,183 @@
+{
+  "status": "CALCULATED (arithmetic). Datasheet limits to be re-confirmed; PLL not simulated.",
+  "parameter_revision": "P0.7 (2026-12-16) - ECR-007 loop filter from ES-stocked parts (ES-B); nothing approved for fabrication",
+  "plan": {
+    "f_ref_Hz": 32000000.0,
+    "doubler": 0,
+    "div2": 1,
+    "r_counter": 1,
+    "f_pfd_Hz": 16000000.0,
+    "output_divider": 16,
+    "f_vco_Hz": 2349600000.0,
+    "INT": 146,
+    "FRAC": 17,
+    "MOD": 20,
+    "N": 146.85,
+    "prescaler": "4/5",
+    "f_out_Hz": 146850000.0,
+    "f_error_Hz": 0.0,
+    "mode": "fractional-N"
+  },
+  "band_select_divider": 128,
+  "integer_boundary_spur": {
+    "nearest_integer_channel_MHz": 2352.0,
+    "offset_at_vco_kHz": -2400.0,
+    "offset_at_rf_output_kHz": -150.0,
+    "fractional_channel_spacing_at_vco_kHz": 800.0,
+    "divider_level_reduction_dB": 24.082399653118497,
+    "note": "Spur offsets divide by D at the output and phase-modulation sidebands fall by ~20log10(D). Absolute spur level requires ADIsimPLL / measurement - OPEN."
+  },
+  "usb_check": {
+    "dial_Hz": 146849300.0,
+    "expected_tone_Hz": 700.0,
+    "specified_tone_Hz": 700.0
+  },
+  "error_budget_TCXO_datasheet": {
+    "terms_Hz": {
+      "initial_tolerance_ppm": 220.275,
+      "temperature_stability_ppm": 73.425,
+      "supply_load_ppm": 29.369999999999997,
+      "ageing_first_year_ppm": 73.425,
+      "reflow_shift_ppm": 0.0
+    },
+    "synthesizer_arithmetic_error_Hz": 0.0,
+    "worst_case_Hz": 396.495,
+    "rss_Hz": 245.28785900447662,
+    "worst_case_plus_instrument_Hz": 446.495,
+    "limit_Hz": 1000.0,
+    "allowed_total_ppm": 6.809669731018046,
+    "margin_worst_case_Hz": 553.505,
+    "pass_worst_case": true
+  },
+  "harmonics_MHz": [
+    293.7,
+    440.55,
+    587.4,
+    734.25,
+    881.1,
+    1027.95,
+    1174.8,
+    1321.65,
+    1468.5
+  ],
+  "reference_alternatives": [
+    {
+      "case": "A: 32 MHz, RDIV2=1, R=1, frac-N (baseline, ECR-005; ES-listed TCXO)",
+      "valid": true,
+      "mode": "fractional-N",
+      "f_pfd_kHz": 16000.0,
+      "INT": 146,
+      "FRAC": 17,
+      "MOD": 20,
+      "f_error_Hz": 0.0,
+      "relative_inband_pn_dB": -0.0,
+      "pfd_over_loop_bw": 800.0,
+      "loop_bw_rule_ok(<=PFD/10)": true,
+      "reference_spur_offset_at_output_kHz": 1000.0,
+      "integer_boundary": {
+        "nearest_integer_channel_MHz": 2352.0,
+        "offset_at_vco_kHz": -2400.0,
+        "offset_at_rf_output_kHz": -150.0,
+        "fractional_channel_spacing_at_vco_kHz": 800.0,
+        "divider_level_reduction_dB": 24.082399653118497,
+        "note": "Spur offsets divide by D at the output and phase-modulation sidebands fall by ~20log10(D). Absolute spur level requires ADIsimPLL / measurement - OPEN."
+      }
+    },
+    {
+      "case": "B: 25 MHz, R=1, frac-N (former baseline; no 25 MHz TCXO on ES)",
+      "valid": true,
+      "mode": "fractional-N",
+      "f_pfd_kHz": 25000.0,
+      "INT": 93,
+      "FRAC": 123,
+      "MOD": 125,
+      "f_error_Hz": 0.0,
+      "relative_inband_pn_dB": -1.9382002601611283,
+      "pfd_over_loop_bw": 1250.0,
+      "loop_bw_rule_ok(<=PFD/10)": true,
+      "reference_spur_offset_at_output_kHz": 1562.5,
+      "integer_boundary": {
+        "nearest_integer_channel_MHz": 2350.0,
+        "offset_at_vco_kHz": -400.0,
+        "offset_at_rf_output_kHz": -25.0,
+        "fractional_channel_spacing_at_vco_kHz": 200.0,
+        "divider_level_reduction_dB": 24.082399653118497,
+        "note": "Spur offsets divide by D at the output and phase-modulation sidebands fall by ~20log10(D). Absolute spur level requires ADIsimPLL / measurement - OPEN."
+      }
+    },
+    {
+      "case": "C: 25 MHz, R=125, int-N",
+      "valid": true,
+      "mode": "integer-N",
+      "f_pfd_kHz": 200.0,
+      "INT": 11748,
+      "FRAC": 0,
+      "MOD": 2,
+      "f_error_Hz": 0.0,
+      "relative_inband_pn_dB": 19.030899869919434,
+      "pfd_over_loop_bw": 10.0,
+      "loop_bw_rule_ok(<=PFD/10)": true,
+      "reference_spur_offset_at_output_kHz": 12.5,
+      "integer_boundary": null
+    },
+    {
+      "case": "D: 24 MHz, R=10, int-N",
+      "valid": true,
+      "mode": "integer-N",
+      "f_pfd_kHz": 2400.0,
+      "INT": 979,
+      "FRAC": 0,
+      "MOD": 2,
+      "f_error_Hz": 0.0,
+      "relative_inband_pn_dB": 8.239087409443188,
+      "pfd_over_loop_bw": 120.0,
+      "loop_bw_rule_ok(<=PFD/10)": true,
+      "reference_spur_offset_at_output_kHz": 150.0,
+      "integer_boundary": null
+    },
+    {
+      "case": "E: 32 MHz, R=1, frac-N (PFD at 32 MHz limit)",
+      "valid": true,
+      "mode": "fractional-N",
+      "f_pfd_kHz": 32000.0,
+      "INT": 73,
+      "FRAC": 17,
+      "MOD": 40,
+      "f_error_Hz": 0.0,
+      "relative_inband_pn_dB": -3.010299956639812,
+      "pfd_over_loop_bw": 1600.0,
+      "loop_bw_rule_ok(<=PFD/10)": true,
+      "reference_spur_offset_at_output_kHz": 2000.0,
+      "integer_boundary": {
+        "nearest_integer_channel_MHz": 2336.0,
+        "offset_at_vco_kHz": 13600.0,
+        "offset_at_rf_output_kHz": 850.0,
+        "fractional_channel_spacing_at_vco_kHz": 800.0,
+        "divider_level_reduction_dB": 24.082399653118497,
+        "note": "Spur offsets divide by D at the output and phase-modulation sidebands fall by ~20log10(D). Absolute spur level requires ADIsimPLL / measurement - OPEN."
+      }
+    },
+    {
+      "case": "F: 32 MHz, R=2, frac-N (ECR-003 plan; same PFD as A, non-50 % duty)",
+      "valid": true,
+      "mode": "fractional-N",
+      "f_pfd_kHz": 16000.0,
+      "INT": 146,
+      "FRAC": 17,
+      "MOD": 20,
+      "f_error_Hz": 0.0,
+      "relative_inband_pn_dB": -0.0,
+      "pfd_over_loop_bw": 800.0,
+      "loop_bw_rule_ok(<=PFD/10)": true,
+      "reference_spur_offset_at_output_kHz": 1000.0,
+      "integer_boundary": {
+        "nearest_integer_channel_MHz": 2352.0,
+        "offset_at_vco_kHz": -2400.0,
+        "offset_at_rf_output_kHz": -150.0,
+        "fractional_channel_spacing_at_vco_kHz": 800.0,
+        "divider_level_reduction_dB": 24.082399653118497,
+        "note": "Spur offsets divide by D at the output and phase-modulation sidebands fall by ~20log10(D). Absolute spur level requires ADIsimPLL / measurement - OPEN."
+      }
+    }
+  ]
+}

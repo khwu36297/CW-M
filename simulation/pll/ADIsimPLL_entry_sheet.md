@@ -60,4 +60,25 @@ The loop filter is unblocked for schematic and fabrication only when all of thes
 3. The Monte Carlo PM minimum is ≥ 45°.
 4. The exact parts (MPNs) are confirmed on ES.
 
-Until the Epson TCXO datasheet is read, the phase-noise and spur predictions stay **SIMULATED with ASSUMED reference noise**.
+**Update 2026-12-16:** the reference noise has been entered (run 3, Point/Floor model fitted to the Epson chart). Phase-noise predictions are now SIMULATED with typical datasheet reference noise. Reference spurs are still not modelled.
+
+## 6. Re-run with the real reference phase noise (added 2026-12-16)
+
+The first runs left reference noise out: the report's "Ref" column showed "--". Enter the Epson TG2520SMN noise profile at **32 MHz** as a custom reference. Open the **Reference** node in the left tree; it is set to `custom`. Enter these points:
+
+| Offset | dBc/Hz (32 MHz, typical, read from the chart on datasheet p.10) |
+|---|---|
+| 1 Hz | −63 |
+| 10 Hz | −92 |
+| 100 Hz | −117 |
+| 1 kHz | −139 |
+| 10 kHz | −156 |
+| 100 kHz | −161 |
+| 1 MHz | −162 |
+
+Expected effect (CALCULATED: reference noise scaled to the 146.85 MHz output is the TCXO value + 20·log10(146.85/32) = +13.2 dB):
+- At 100 Hz offset the output noise becomes reference-dominated, about −104 dBc/Hz instead of −111.5.
+- At 1 kHz the TCXO contributes about −126 dBc/Hz against a total of −112.5, so the total changes very little.
+- Above the loop bandwidth nothing changes.
+
+The loop-filter component values must not change. Paste the new report so it can be saved as `adisimpll_report_run3_refnoise.txt`.

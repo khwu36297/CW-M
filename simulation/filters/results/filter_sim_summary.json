@@ -9,7 +9,7 @@
     "analysis": "linear S-parameter (.SP, list sweep)",
     "port_impedance_ohm": 50.0
   },
-  "parameter_revision": "P0.5 (2026-12-16) - ECR-005 reference path RDIV2=1, R=1 (PFD 16 MHz, 50 % duty); nothing approved for fabrication",
+  "parameter_revision": "P0.7 (2026-12-16) - ECR-007 loop filter from ES-stocked parts (ES-B); nothing approved for fabrication",
   "python_model": "calculations/filter_synthesis.py realistic_model(); ASSUMPTIONS copied below",
   "assumptions": {
     "inductor_Q_at_f0": {
