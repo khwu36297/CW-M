@@ -1936,7 +1936,7 @@
       220,
       221
     ],
-    "run_time_s": 3.5865318775177,
+    "run_time_s": 9.245218992233276,
     "edge_metrics_rf_amplitude_sim": {
       "rise_10_90_ms": 3.4616825931349586,
       "fall_90_10_ms": 3.3601022013146076,
@@ -2179,5 +2179,5 @@
     },
     "note": "RF amplitude = |S21| of the Python small-signal attenuator (nominal ASSUMED diodes) evaluated with the SIMULATED diode currents (hybrid). AVR PWM high time (code+1)/256 (Python: code/255)."
   },
-  "runtime_s": 93.50770998001099
+  "runtime_s": 229.9911708831787
 }

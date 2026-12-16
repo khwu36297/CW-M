@@ -1,0 +1,19 @@
+Qucsator 1.0.8 at C:\Users\ACER\tools\qucs-s-26.2.0\bin\qucsator_rf.exe; BPF BPF-ES + LPF-C7
+BPF      IL f0 calc 1.986 | same 1.986 | constR 1.986 | layout 2.011 dB;  max|dS21| passband same-model 1.93e-12 dB
+LPF      IL f0 calc 0.759 | same 0.759 | constR 0.759 | layout 0.791 dB;  max|dS21| passband same-model 9.38e-13 dB
+CASCADE  IL f0 calc 2.747 | same 2.747 | constR 2.747 | layout 2.813 dB;  max|dS21| passband same-model 2.03e-12 dB
+H2  need 26.00  calc    66.7  same    66.7  constR    66.7  layout    68.7
+H3  need 36.46  calc   107.7  same   107.7  constR   107.7  layout   107.5
+H4  need 26.00  calc   139.9  same   139.9  constR   139.9  layout   135.2
+H5  need 32.02  calc   177.7  same   177.7  constR   177.7  layout   191.9
+H6  need 26.00  calc   217.4  same   217.4  constR   217.4  layout   224.0
+H7  need 29.10  calc   244.0  same   244.0  constR   244.0  layout   251.5
+H8  need 26.00  calc   234.9  same   234.9  constR   234.9  layout   171.7
+H9  need 26.92  calc   179.1  same   179.1  constR   179.1  layout   179.0
+H10 need 26.00  calc   169.3  same   169.3  constR   169.3  layout   184.2
+MC bpf same: IL yield (<= 3.0 dB) 100.0 %, IL mean/p99/max 2.101/2.497/2.698 dB
+MC bpf layout: IL yield (<= 3.0 dB) 100.0 %, IL mean/p99/max 2.127/2.528/2.812 dB
+MC same: IL yield 100.0 %, overall yield 100.0 %, IL max 3.616 dB, min margin 23.5 dB
+MC layout: IL yield 100.0 %, overall yield 100.0 %, IL max 3.729 dB, min margin 23.5 dB
+same-model agreement OK: True
+Wrote C:\CW\simulation\filters\results

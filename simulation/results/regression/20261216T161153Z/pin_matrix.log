@@ -1,0 +1,8 @@
+Totals: 80 PASS, 74 PASS WITH CONDITIONS, 8 BLOCKED (162 rows)
+| BLOCKED | pinout not confirmed from exact MPN/package document | 8 |
+| PASS WITH CONDITIONS | datasheet ambiguity / value not stated | 10 |
+| PASS WITH CONDITIONS | design choice beyond datasheet | 3 |
+| PASS WITH CONDITIONS | layout-dependent | 6 |
+| PASS WITH CONDITIONS | measurement-dependent | 3 |
+| PASS WITH CONDITIONS | owner-confirmed; MCU board not decided (RK-34) | 30 |
+| PASS WITH CONDITIONS | owner-confirmed; incoming inspection (TP-IN) | 22 |

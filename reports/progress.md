@@ -4,12 +4,10 @@
 
 ## Current state (update at every checkpoint)
 - **Phase B: CLOSED** at checkpoint `dcfba0d` (report `reports/phaseB_report.md`; clean-worktree `verify_all.py` PASS, 297 passed / 2 skipped; batched questions Q-B1…Q-B5). ADI zip: three automated download attempts failed → Q-B1.
-- **Resume here:** Phase C item 1 in progress (RK-31). Done so far (uncommitted until the C7E chain run finishes):
-  - `simulation/rf_chain/` built (chain switch → PA → LPF → J_ANT, 33 ramp points, TT × CJO grid from DS-05, choke S2P, LPF S2P fit, MC); Murata S2P LQW2BASR56J00 + LQW18AN47NG00 downloaded.
-  - Baseline LPF-C7: **FAIL** H2 −43.0 dBc (worst card TT 5.77 ns CJO 1 pF; pass corner 33.1 dB). H3–H5 PASS. `results/rf_chain_sim_C7_baseline.json`.
-  - Fix ECR-012 LPF-C7E (L4 → LQW18AN33NJ10D ∥ 9.0 pF; C1/C7 → 27 pF) designed with `lpf_elliptic_design.py`; netlist_spec, schematic, BOM, design_parameters updated; chain run with C7E running (`CW_LPF=C7E`).
-  - Message 15 items 1 (BOM scope + non-ES list) and 5 (RF_ARM steps in TP-1A/1B/2, DEMO_checklist, 4 host tests) done.
-  - Next: finish C7E result → report `reports/rk31_real_model_rerun.md` §3 → ECR-012 in the change log → regenerate schematic (gen_schematic text) → full regression → commit.
+- **Phase C item 1 (RK-31, WO-C6+C7): DONE** at `6dccc30`: LPF-C7 FAIL (H2 −43.0 dBc) → ECR-012 LPF-C7E PASS WITH CONDITIONS (H2 −73.8 dBc, H3–H5 ≤ −85.7 dBc, MC yield 100 %; SIMULATED). Report `reports/rk31_real_model_rerun.md`. Full regression 20261216T161153Z: 25/25 steps PASS, pytest 312 passed / 1 skipped; rf_chain result reproduced without the cache.
+- **Resume here:** Phase C item 2: C8 key-off ≤ −50 dBc, C9 envelope/OBW99 ≤ 5 kHz with the firmware LUT, C10 Monte Carlo — all with LPF-C7E (C10: re-run the qucsator filter Monte Carlo for C7E; the lumped LPF-C7 figures in filter_synthesis / simulation/filters / rf_switch LPF_REJ_2F0_dB / run_pa are history).
+- **Inputs carried to C1:** LPF-C7E IL 0.89 dB nominal / 1.28 dB MC max (allowance 1.0 dB, +0.28 dB at the ESR 0.6 Ω corner).
+- **Owner:** Q-B1…Q-B5 answers pending (owner said they come in a separate message); ADI zip drop folder `C:\Users\ACER\tools\adi_download\`.
 - **Phase C: STARTING.** Plan below, in this order (each item: `sim/<block>/` with model files, run script, result file and README stating assumptions and model sources; wire into `tools/run_regression.py`; commit per item).
 
 | Order | Item | First concrete step | Inputs / notes |

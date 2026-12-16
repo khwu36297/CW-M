@@ -1,0 +1,1027 @@
+{
+ "status": "CALCULATED (not SIMULATED, not MEASURED). Load currents other than ADF4351 are ASSUMED.",
+ "parameter_revision_design_parameters": "P0.9 (2026-12-16) - ECR-009 band-select divider 130 (DR-003); nothing approved for fabrication",
+ "script": "calculations/power_budget.py",
+ "parameters": {
+  "adf4351_didd_aidd_mA": {
+   "value": [
+    21.0,
+    27.0
+   ],
+   "status": "DATASHEET-EXCERPT",
+   "source": "S-10/S-11 DIDD+AIDD typ/max"
+  },
+  "adf4351_ivco_mA": {
+   "value": [
+    70.0,
+    80.0
+   ],
+   "status": "DATASHEET-EXCERPT",
+   "source": "S-10/S-11 IVCO typ/max"
+  },
+  "adf4351_irfout_mA": {
+   "value": [
+    21.0,
+    26.0
+   ],
+   "status": "DATASHEET-EXCERPT",
+   "source": "S-10/S-11 IRFOUT typ/max (RF output enabled)"
+  },
+  "adf4351_sleep_mA": {
+   "value": [
+    0.007,
+    0.01
+   ],
+   "status": "DATASHEET-EXCERPT",
+   "source": "S-10/S-11 power-down 7/10 uA"
+  },
+  "adf4351_supply_range_V": {
+   "value": [
+    3.0,
+    3.6
+   ],
+   "status": "DATASHEET-EXCERPT",
+   "source": "S-10 AVDD/DVDD/VVCO range"
+  },
+  "adf4351_rfout_disabled_current_mA": {
+   "value": [
+    0.0,
+    0.0
+   ],
+   "status": "ASSUMED",
+   "source": "Assumes IRFOUT falls to ~0 with R4 DB5=0; only used for the 'RF output disabled in standby' variant"
+  },
+  "tcxo_mA": {
+   "value": [
+    1.5,
+    2.0
+   ],
+   "status": "ASSUMED",
+   "source": "Epson TG2520SMN 32 MHz: datasheet not read; placeholder <= 2 mA"
+  },
+  "translator_mA": {
+   "value": [
+    0.05,
+    1.0
+   ],
+   "status": "ASSUMED",
+   "source": "SN74LVC245A + SN74LVC1T45 static + 1 MHz SPI dynamic; datasheet not read"
+  },
+  "nano_mA": {
+   "value": [
+    25.0,
+    30.0
+   ],
+   "status": "ASSUMED",
+   "source": "Arduino Nano (ATmega328P @16 MHz + USB-serial IC + power LED + D13 LED on SCK); exact board variant OPEN (E-6)"
+  },
+  "pin_bias_mA": {
+   "value": [
+    10.0,
+    15.0
+   ],
+   "status": "ASSUMED",
+   "source": "PIN/attenuator switch bias during key-down (reports/keying_trade_study.md option A); ~0 if an IC switch (SKY13373) is used"
+  },
+  "pa_mA": {
+   "value": [
+    30.0,
+    40.0
+   ],
+   "status": "ASSUMED",
+   "source": "Optional PA, key-down only (bias gated with KEY)"
+  },
+  "pa_rail_V": {
+   "value": 5.0,
+   "status": "ASSUMED",
+   "source": "PA on the 5 V rail; 3.3 V variant would load the RF LDO"
+  },
+  "pa_fitted": {
+   "value": true,
+   "status": "ASSUMED",
+   "source": "Worst case: PA fitted (PA necessity study still OPEN)"
+  },
+  "misc_5v_mA": {
+   "value": [
+    1.0,
+    2.0
+   ],
+   "status": "ASSUMED",
+   "source": "pull-downs, UVLO divider, shaping op-amp/RC driver"
+  },
+  "cell_capacity_Ah": {
+   "value": 3.3,
+   "status": "ES-LISTING",
+   "source": "NCR18650GA rated 3300 mAh, ES 010203997"
+  },
+  "cell_nominal_V": {
+   "value": 3.6,
+   "status": "ES-LISTING",
+   "source": "NCR18650GA nominal 3.6 V, ES 010203997"
+  },
+  "cell_max_V": {
+   "value": 4.2,
+   "status": "ASSUMED",
+   "source": "Li-ion full-charge voltage; NCR18650GA datasheet not read"
+  },
+  "cell_discharge_cutoff_V": {
+   "value": 2.5,
+   "status": "ASSUMED",
+   "source": "Typical Panasonic NCR18650GA cutoff; datasheet not read"
+  },
+  "uvlo_falling_V": {
+   "value": 3.0,
+   "status": "PROPOSED",
+   "source": "System UVLO; > cell cutoff for margin and cycle life"
+  },
+  "uvlo_rising_V": {
+   "value": 3.3,
+   "status": "PROPOSED",
+   "source": "Re-enable threshold (hysteresis vs cell IR rebound)"
+  },
+  "usable_capacity_fraction": {
+   "value": 0.8,
+   "status": "ASSUMED",
+   "source": "Derating for ageing, temperature, UVLO at 3.0 V"
+  },
+  "r_series_ohm": {
+   "value": [
+    0.3,
+    0.6
+   ],
+   "status": "ASSUMED",
+   "source": "typ/worst: reverse-polarity P-FET (AO3401, ES 85 mOhm max listing, higher at low Vgs) + PTC + holder/wiring"
+  },
+  "bench_V": {
+   "value": 3.7,
+   "status": "PROPOSED",
+   "source": "Bench supply injected at the battery port so both modes share one path"
+  },
+  "boost_mcp1642b_eta": {
+   "value": [
+    0.88,
+    0.85
+   ],
+   "status": "ASSUMED",
+   "source": "typ/worst at ~0.2 A out, Vin 3.0-4.2 V; ES listing shows 96 % peak only"
+  },
+  "boost_mcp1642b_fsw_Hz": {
+   "value": 1000000.0,
+   "status": "ES-LISTING",
+   "source": "ES page '1MHz Fixed Frequency'; datasheet not read"
+  },
+  "boost_mcp1642b_rating_A": {
+   "value": 1.0,
+   "status": "ES-LISTING",
+   "source": "ES page output current 1 A (Vin dependence not stated)"
+  },
+  "boost_mcp1642b_switch_limit_A": {
+   "value": 1.8,
+   "status": "ASSUMED",
+   "source": "Recalled family value - UNVERIFIED, read MCP1642B/D datasheet"
+  },
+  "boost_mcp1642b_vin_max_V": {
+   "value": 5.5,
+   "status": "ES-LISTING",
+   "source": "ES page Input Voltage (Max) 5.5 V"
+  },
+  "buckboost_bd8306_eta": {
+   "value": [
+    0.85,
+    0.8
+   ],
+   "status": "ASSUMED",
+   "source": "ES listing gives no efficiency"
+  },
+  "buckboost_bd8306_fsw_Hz": {
+   "value": 1000000.0,
+   "status": "ES-LISTING",
+   "source": "ES page 1.0 MHz; datasheet not read"
+  },
+  "buckboost_bd8306_rating_A": {
+   "value": 1.0,
+   "status": "ES-LISTING",
+   "source": "ES page 1 A; Vin 1.8-5.5 V, Vout 1.8-5.2 V"
+  },
+  "boost_mcp16251_switch_limit_A": {
+   "value": 0.65,
+   "status": "ASSUMED",
+   "source": "Recalled family value - UNVERIFIED"
+  },
+  "fsw_tolerance_frac": {
+   "value": 0.2,
+   "status": "ASSUMED",
+   "source": "Switching-frequency tolerance placeholder"
+  },
+  "ldo_dropout_V": {
+   "value": [
+    0.35,
+    0.6
+   ],
+   "status": "ASSUMED",
+   "source": "LDL1117: 0.35 V typ from ES listing; 0.60 V worst is a placeholder"
+  },
+  "ldo_iq_mA": {
+   "value": 0.5,
+   "status": "ASSUMED",
+   "source": "LDL1117 quiescent; datasheet not read"
+  },
+  "theta_ja_sot223_CW": {
+   "value": 110.0,
+   "status": "ASSUMED",
+   "source": "SOT-223 on modest copper; datasheet/PCB dependent"
+  },
+  "t_ambient_C": {
+   "value": 40.0,
+   "status": "ASSUMED",
+   "source": "Lab bench, enclosed board"
+  },
+  "tj_max_C": {
+   "value": 125.0,
+   "status": "ASSUMED",
+   "source": "Typical LDO operating junction limit"
+  },
+  "intermediate_rail_B2_V": {
+   "value": 3.7,
+   "status": "PROPOSED",
+   "source": "Option B2 buck-boost setpoint ahead of the RF LDO"
+  },
+  "c_5v_total_uF": {
+   "value": 47.0,
+   "status": "ASSUMED",
+   "source": "boost output cap + Nano on-board caps"
+  },
+  "c_3v3_total_uF": {
+   "value": 30.0,
+   "status": "ASSUMED",
+   "source": "LDO output + ADF4351/TCXO decoupling"
+  },
+  "soft_start_ms": {
+   "value": 1.0,
+   "status": "ASSUMED",
+   "source": "MCP1642B soft-start time OPEN (datasheet)"
+  },
+  "vco_pushing_Hz_per_V": {
+   "value": 10000000.0,
+   "status": "ASSUMED",
+   "source": "ADF4351 VCO supply pushing NOT known - placeholder"
+  },
+  "boost_ripple_mVpp": {
+   "value": 50.0,
+   "status": "ASSUMED",
+   "source": "boost output ripple placeholder"
+  },
+  "ldo_psrr_1MHz_dB": {
+   "value": 20.0,
+   "status": "ASSUMED",
+   "source": "LDO PSRR at 1 MHz placeholder (typically poor at MHz)"
+  },
+  "supply_spur_target_dBc": {
+   "value": -50.0,
+   "status": "PROPOSED",
+   "source": "internal target, 10 dB inside R-08 -40 dBc"
+  },
+  "ptc_hold_derate": {
+   "value": 0.8,
+   "status": "ASSUMED",
+   "source": "PTC hold-current derating at 40-50 C"
+  }
+ },
+ "morse_key_down_duty": 0.4418604651162791,
+ "states_definition": {
+  "safe_off": "Nano running, ADF4351 CE low (power-down), switch off, PA off",
+  "idle_locked_muted": "PLL locked, RFOUT enabled, muted by RF switch (bias 0), PA bias off",
+  "key_down": "idle + PIN-switch bias + PA (if fitted)",
+  "message_avg": "idle + duty*(key_down - idle), duty from morse_timing golden reference",
+  "worst_case_tx": "key_down with all max currents, worst eta, R_series worst, at UVLO 3.0 V"
+ },
+ "load_currents_mA": {
+  "safe_off": {
+   "typ": {
+    "adf4351": 0.007,
+    "tcxo": 1.5,
+    "translator": 0.05,
+    "nano": 25.0,
+    "pin_bias": 0.0,
+    "pa": 0.0,
+    "misc_5v": 1.0
+   },
+   "max": {
+    "adf4351": 0.01,
+    "tcxo": 2.0,
+    "translator": 1.0,
+    "nano": 30.0,
+    "pin_bias": 0.0,
+    "pa": 0.0,
+    "misc_5v": 2.0
+   }
+  },
+  "idle_locked_muted": {
+   "typ": {
+    "adf4351": 112.0,
+    "tcxo": 1.5,
+    "translator": 0.05,
+    "nano": 25.0,
+    "pin_bias": 0.0,
+    "pa": 0.0,
+    "misc_5v": 1.0
+   },
+   "max": {
+    "adf4351": 133.0,
+    "tcxo": 2.0,
+    "translator": 1.0,
+    "nano": 30.0,
+    "pin_bias": 0.0,
+    "pa": 0.0,
+    "misc_5v": 2.0
+   }
+  },
+  "key_down": {
+   "typ": {
+    "adf4351": 112.0,
+    "tcxo": 1.5,
+    "translator": 0.05,
+    "nano": 25.0,
+    "pin_bias": 10.0,
+    "pa": 30.0,
+    "misc_5v": 1.0
+   },
+   "max": {
+    "adf4351": 133.0,
+    "tcxo": 2.0,
+    "translator": 1.0,
+    "nano": 30.0,
+    "pin_bias": 15.0,
+    "pa": 40.0,
+    "misc_5v": 2.0
+   }
+  }
+ },
+ "adf4351_total_mA": {
+  "typ": 112.0,
+  "max": 133.0
+ },
+ "adf4351_idle_rfout_disabled_variant_mA": {
+  "typ": 91.0,
+  "max": 107.0
+ },
+ "rail_budget_option_C_mA": {
+  "BOOST_5V0": {
+   "loads": [
+    "nano",
+    "pin_bias",
+    "misc_5v",
+    "pa"
+   ],
+   "v_out": 5.0,
+   "safe_off_typ_mA": 26.0,
+   "safe_off_max_mA": 32.0,
+   "idle_locked_muted_typ_mA": 26.0,
+   "idle_locked_muted_max_mA": 32.0,
+   "key_down_typ_mA": 66.0,
+   "key_down_max_mA": 87.0,
+   "message_avg_typ_mA": 43.674,
+   "message_avg_max_mA": 56.302
+  },
+  "LDO_3V3_RF": {
+   "loads": [
+    "adf4351",
+    "tcxo"
+   ],
+   "v_out": 3.3,
+   "safe_off_typ_mA": 1.507,
+   "safe_off_max_mA": 2.01,
+   "idle_locked_muted_typ_mA": 113.5,
+   "idle_locked_muted_max_mA": 135.0,
+   "key_down_typ_mA": 113.5,
+   "key_down_max_mA": 135.0,
+   "message_avg_typ_mA": 113.5,
+   "message_avg_max_mA": 135.0
+  },
+  "LDO_3V3_LOGIC": {
+   "loads": [
+    "translator"
+   ],
+   "v_out": 3.3,
+   "safe_off_typ_mA": 0.05,
+   "safe_off_max_mA": 1.0,
+   "idle_locked_muted_typ_mA": 0.05,
+   "idle_locked_muted_max_mA": 1.0,
+   "key_down_typ_mA": 0.05,
+   "key_down_max_mA": 1.0,
+   "message_avg_typ_mA": 0.05,
+   "message_avg_max_mA": 1.0
+  }
+ },
+ "rail_budget_option_A_mA": {
+  "BOOST_5V0": {
+   "loads": [
+    "nano",
+    "pin_bias",
+    "misc_5v",
+    "pa"
+   ],
+   "v_out": 5.0,
+   "safe_off_typ_mA": 26.0,
+   "safe_off_max_mA": 32.0,
+   "idle_locked_muted_typ_mA": 26.0,
+   "idle_locked_muted_max_mA": 32.0,
+   "key_down_typ_mA": 66.0,
+   "key_down_max_mA": 87.0,
+   "message_avg_typ_mA": 43.674,
+   "message_avg_max_mA": 56.302
+  },
+  "LDO_3V3": {
+   "loads": [
+    "adf4351",
+    "tcxo",
+    "translator"
+   ],
+   "v_out": 3.3,
+   "safe_off_typ_mA": 1.557,
+   "safe_off_max_mA": 3.01,
+   "idle_locked_muted_typ_mA": 113.55,
+   "idle_locked_muted_max_mA": 136.0,
+   "key_down_typ_mA": 113.55,
+   "key_down_max_mA": 136.0,
+   "message_avg_typ_mA": 113.55,
+   "message_avg_max_mA": 136.0
+  }
+ },
+ "options": {
+  "A": {
+   "title": "Boost 5 V (MCP1642B-50) -> Nano 5 V pin; one LDO 5->3.3 V for RF + logic",
+   "battery_current_typ_at_nominal_mA": {
+    "safe_off": 44.45,
+    "idle_locked_muted": 225.27,
+    "key_down": 291.24,
+    "message_avg": 254.42
+   },
+   "battery_power_typ_W": {
+    "idle": 0.811,
+    "key_down": 1.0485,
+    "message_avg": 0.9159
+   },
+   "runtime_h_typ": {
+    "idle": 11.72,
+    "message_continuous": 10.38,
+    "key_down_continuous": 9.06
+   },
+   "battery_current_worst_keydown_mA": {
+    "3.00V": 485.3,
+    "3.60V": 390.6,
+    "4.20V": 328.4
+   },
+   "battery_current_worst_keydown_at_cutoff_mA": 617.4,
+   "runtime_h_worst_keydown_continuous": 6.53,
+   "regulators_worst": {
+    "LDO_3V3": {
+     "type": "ldo",
+     "part": "LDL1117S33R",
+     "v_in": 5.0,
+     "v_out": 3.3,
+     "i_out_A": 0.136,
+     "i_in_A": 0.1365,
+     "headroom_V": 1.7,
+     "p_diss_W": 0.2337,
+     "tj_C": 65.707,
+     "rating_A": 1.2
+    },
+    "BOOST_5V0": {
+     "type": "switcher",
+     "part": "MCP1642B-50I/MS",
+     "v_in": 2.7088,
+     "v_out": 5.0,
+     "eta": 0.85,
+     "i_out_A": 0.2235,
+     "i_in_A": 0.4853,
+     "p_loss_W": 0.1972,
+     "rating_A": 1.0
+    }
+   },
+   "overall_efficiency_typ_keydown": 0.672,
+   "rating_flags": [],
+   "ldo_dissipation_typ_keydown_W": {
+    "LDO_3V3": 0.1955
+   },
+   "ldo_headroom_at_uvlo": [
+    {
+     "ldo": "LDO_3V3",
+     "v_in_min_V": 5.0,
+     "headroom_V": 1.7,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": true,
+     "ok_worst": true,
+     "verdict": "OK"
+    }
+   ],
+   "ldo_headroom_at_cell_cutoff": [
+    {
+     "ldo": "LDO_3V3",
+     "v_in_min_V": 5.0,
+     "headroom_V": 1.7,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": true,
+     "ok_worst": true,
+     "verdict": "OK"
+    }
+   ],
+   "switcher_count": 1,
+   "ldo_headroom_ok_worst_at_uvlo": true,
+   "notes": [
+    "Translator shares the RF LDO: SPI edges couple into the PLL supply (minor).",
+    "LDO post-regulates the 1 MHz boost ripple; add ferrite/LC pi-filter before the LDO (PSRR at MHz weak)."
+   ]
+  },
+  "B1": {
+   "title": "Buck-boost 3.3 V (BD8306) feeds everything directly, Nano at 3.3 V",
+   "battery_current_typ_at_nominal_mA": {
+    "safe_off": 29.79,
+    "idle_locked_muted": 152.43,
+    "key_down": 196.86,
+    "message_avg": 172.06
+   },
+   "battery_power_typ_W": {
+    "idle": 0.5488,
+    "key_down": 0.7087,
+    "message_avg": 0.6194
+   },
+   "runtime_h_typ": {
+    "idle": 17.32,
+    "message_continuous": 15.34,
+    "key_down_continuous": 13.41
+   },
+   "battery_current_worst_keydown_mA": {
+    "3.00V": 328.2,
+    "3.60V": 267.4,
+    "4.20V": 226.3
+   },
+   "battery_current_worst_keydown_at_cutoff_mA": 407.9,
+   "runtime_h_worst_keydown_continuous": 9.65,
+   "regulators_worst": {
+    "BB_3V3": {
+     "type": "switcher",
+     "part": "BD8306MUV-E2",
+     "v_in": 2.8031,
+     "v_out": 3.3,
+     "eta": 0.8,
+     "i_out_A": 0.223,
+     "i_in_A": 0.3282,
+     "p_loss_W": 0.184,
+     "rating_A": 1.0
+    }
+   },
+   "overall_efficiency_typ_keydown": 0.836,
+   "rating_flags": [],
+   "ldo_dissipation_typ_keydown_W": {},
+   "ldo_headroom_at_uvlo": [],
+   "ldo_headroom_at_cell_cutoff": [],
+   "switcher_count": 1,
+   "ldo_headroom_ok_worst_at_uvlo": true,
+   "notes": [
+    "ATmega328P at 16 MHz is outside its speed grade at 3.3 V (recalled ~3.8 V needed - UNVERIFIED): Nano 5 V-pin use at 3.3 V not acceptable without clock change -> REJECT for the Nano.",
+    "PLL fed directly from a switcher with no post-regulation: highest spur risk -> REJECT."
+   ]
+  },
+  "B2": {
+   "title": "Buck-boost 3.7 V (BD8306) -> LDO 3.3 V RF; separate boost 5 V for Nano",
+   "battery_current_typ_at_nominal_mA": {
+    "safe_off": 43.68,
+    "idle_locked_muted": 181.69,
+    "key_down": 247.16,
+    "message_avg": 210.62
+   },
+   "battery_power_typ_W": {
+    "idle": 0.6541,
+    "key_down": 0.8898,
+    "message_avg": 0.7582
+   },
+   "runtime_h_typ": {
+    "idle": 14.53,
+    "message_continuous": 12.53,
+    "key_down_continuous": 10.68
+   },
+   "battery_current_worst_keydown_mA": {
+    "3.00V": 415.6,
+    "3.60V": 336.4,
+    "4.20V": 283.7
+   },
+   "battery_current_worst_keydown_at_cutoff_mA": 522.8,
+   "runtime_h_worst_keydown_continuous": 7.62,
+   "regulators_worst": {
+    "LDO_3V3_RF": {
+     "type": "ldo",
+     "part": "LDL1117S33R",
+     "v_in": 3.7,
+     "v_out": 3.3,
+     "i_out_A": 0.136,
+     "i_in_A": 0.1365,
+     "headroom_V": 0.4,
+     "p_diss_W": 0.0563,
+     "tj_C": 46.1875,
+     "rating_A": 1.2
+    },
+    "BB_3V7": {
+     "type": "switcher",
+     "part": "BD8306MUV-E2",
+     "v_in": 2.7507,
+     "v_out": 3.7,
+     "eta": 0.8,
+     "i_out_A": 0.1365,
+     "i_in_A": 0.2295,
+     "p_loss_W": 0.1263,
+     "rating_A": 1.0
+    },
+    "BOOST_5V0": {
+     "type": "switcher",
+     "part": "MCP1642B-50I/MS",
+     "v_in": 2.7507,
+     "v_out": 5.0,
+     "eta": 0.85,
+     "i_out_A": 0.087,
+     "i_in_A": 0.1861,
+     "p_loss_W": 0.0768,
+     "rating_A": 1.0
+    }
+   },
+   "overall_efficiency_typ_keydown": 0.792,
+   "rating_flags": [],
+   "ldo_dissipation_typ_keydown_W": {
+    "LDO_3V3_RF": 0.0473
+   },
+   "ldo_headroom_at_uvlo": [
+    {
+     "ldo": "LDO_3V3_RF",
+     "v_in_min_V": 3.7,
+     "headroom_V": 0.4,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": true,
+     "ok_worst": false,
+     "verdict": "MARGINAL"
+    }
+   ],
+   "ldo_headroom_at_cell_cutoff": [
+    {
+     "ldo": "LDO_3V3_RF",
+     "v_in_min_V": 3.7,
+     "headroom_V": 0.4,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": true,
+     "ok_worst": false,
+     "verdict": "MARGINAL"
+    }
+   ],
+   "switcher_count": 2,
+   "ldo_headroom_ok_worst_at_uvlo": false,
+   "notes": [
+    "Two switchers (BD8306 + MCP1642B) -> two 1 MHz spur sources, more parts.",
+    "LDO headroom 0.4 V vs 0.35 V typ / 0.60 V ASSUMED worst dropout -> MARGINAL.",
+    "Best battery efficiency of the acceptable-noise options."
+   ]
+  },
+  "C": {
+   "title": "Boost 5 V (MCP1642B-50) -> Nano; LDO_RF 5->3.3 V (ADF4351+TCXO); LDO_LOGIC 5->3.3 V",
+   "battery_current_typ_at_nominal_mA": {
+    "safe_off": 44.45,
+    "idle_locked_muted": 225.27,
+    "key_down": 291.24,
+    "message_avg": 254.42
+   },
+   "battery_power_typ_W": {
+    "idle": 0.811,
+    "key_down": 1.0485,
+    "message_avg": 0.9159
+   },
+   "runtime_h_typ": {
+    "idle": 11.72,
+    "message_continuous": 10.38,
+    "key_down_continuous": 9.06
+   },
+   "battery_current_worst_keydown_mA": {
+    "3.00V": 485.4,
+    "3.60V": 390.6,
+    "4.20V": 328.4
+   },
+   "battery_current_worst_keydown_at_cutoff_mA": 617.4,
+   "runtime_h_worst_keydown_continuous": 6.53,
+   "regulators_worst": {
+    "LDO_3V3_RF": {
+     "type": "ldo",
+     "part": "LDL1117S33R",
+     "v_in": 5.0,
+     "v_out": 3.3,
+     "i_out_A": 0.135,
+     "i_in_A": 0.1355,
+     "headroom_V": 1.7,
+     "p_diss_W": 0.232,
+     "tj_C": 65.52,
+     "rating_A": 1.2
+    },
+    "LDO_3V3_LOGIC": {
+     "type": "ldo",
+     "part": "MCP1702T-3302E/MB (or MIC5219-3.3)",
+     "v_in": 5.0,
+     "v_out": 3.3,
+     "i_out_A": 0.001,
+     "i_in_A": 0.001,
+     "headroom_V": 1.7,
+     "p_diss_W": 0.0017,
+     "tj_C": 40.1881,
+     "rating_A": 0.25
+    },
+    "BOOST_5V0": {
+     "type": "switcher",
+     "part": "MCP1642B-50I/MS",
+     "v_in": 2.7088,
+     "v_out": 5.0,
+     "eta": 0.85,
+     "i_out_A": 0.2235,
+     "i_in_A": 0.4854,
+     "p_loss_W": 0.1972,
+     "rating_A": 1.0
+    }
+   },
+   "overall_efficiency_typ_keydown": 0.672,
+   "rating_flags": [],
+   "ldo_dissipation_typ_keydown_W": {
+    "LDO_3V3_RF": 0.1955,
+    "LDO_3V3_LOGIC": 0.0001
+   },
+   "ldo_headroom_at_uvlo": [
+    {
+     "ldo": "LDO_3V3_RF",
+     "v_in_min_V": 5.0,
+     "headroom_V": 1.7,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": true,
+     "ok_worst": true,
+     "verdict": "OK"
+    },
+    {
+     "ldo": "LDO_3V3_LOGIC",
+     "v_in_min_V": 5.0,
+     "headroom_V": 1.7,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": true,
+     "ok_worst": true,
+     "verdict": "OK"
+    }
+   ],
+   "ldo_headroom_at_cell_cutoff": [
+    {
+     "ldo": "LDO_3V3_RF",
+     "v_in_min_V": 5.0,
+     "headroom_V": 1.7,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": true,
+     "ok_worst": true,
+     "verdict": "OK"
+    },
+    {
+     "ldo": "LDO_3V3_LOGIC",
+     "v_in_min_V": 5.0,
+     "headroom_V": 1.7,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": true,
+     "ok_worst": true,
+     "verdict": "OK"
+    }
+   ],
+   "switcher_count": 1,
+   "ldo_headroom_ok_worst_at_uvlo": true,
+   "notes": [
+    "Same battery current as A (the logic LDO adds ~uA).",
+    "RF LDO feeds only ADF4351 + TCXO: logic edges kept off the PLL rail; separate star point.",
+    "5 V -> 3.3 V gives 1.7 V headroom independent of battery state; costs ~0.2 W in the LDO."
+   ]
+  },
+  "D_reject": {
+   "title": "Baseline (reject check): LDO 3.3 V directly from the cell; Nano needs 5 V boost anyway",
+   "battery_current_typ_at_nominal_mA": {
+    "safe_off": 43.24,
+    "idle_locked_muted": 155.62,
+    "key_down": 220.16,
+    "message_avg": 184.14
+   },
+   "battery_power_typ_W": {
+    "idle": 0.5602,
+    "key_down": 0.7926,
+    "message_avg": 0.6629
+   },
+   "runtime_h_typ": {
+    "idle": 16.96,
+    "message_continuous": 14.34,
+    "key_down_continuous": 11.99
+   },
+   "battery_current_worst_keydown_mA": {
+    "3.00V": 318.7,
+    "3.60V": 285.8,
+    "4.20V": 263.1
+   },
+   "battery_current_worst_keydown_at_cutoff_mA": 360.6,
+   "runtime_h_worst_keydown_continuous": 9.94,
+   "regulators_worst": {
+    "LDO_3V3_FROM_CELL": {
+     "type": "ldo",
+     "part": "LDL1117S33R",
+     "v_in": 2.8088,
+     "v_out": 3.3,
+     "i_out_A": 0.136,
+     "i_in_A": 0.1365,
+     "headroom_V": -0.4912,
+     "p_diss_W": null,
+     "tj_C": null,
+     "rating_A": 1.2
+    },
+    "BOOST_5V0": {
+     "type": "switcher",
+     "part": "MCP1642B-50I/MS",
+     "v_in": 2.8088,
+     "v_out": 5.0,
+     "eta": 0.85,
+     "i_out_A": 0.087,
+     "i_in_A": 0.1822,
+     "p_loss_W": 0.0768,
+     "rating_A": 1.0
+    }
+   },
+   "overall_efficiency_typ_keydown": 0.889,
+   "rating_flags": [],
+   "ldo_dissipation_typ_keydown_W": {
+    "LDO_3V3_FROM_CELL": 0.0283
+   },
+   "ldo_headroom_at_uvlo": [
+    {
+     "ldo": "LDO_3V3_FROM_CELL",
+     "v_in_min_V": 2.8087788915357534,
+     "headroom_V": -0.4912,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": false,
+     "ok_worst": false,
+     "verdict": "FAIL - cannot regulate"
+    }
+   ],
+   "ldo_headroom_at_cell_cutoff": [
+    {
+     "ldo": "LDO_3V3_FROM_CELL",
+     "v_in_min_V": 2.5,
+     "headroom_V": -0.8,
+     "dropout_typ_V": 0.35,
+     "dropout_worst_V": 0.6,
+     "ok_typ": false,
+     "ok_worst": false,
+     "verdict": "FAIL - cannot regulate"
+    }
+   ],
+   "switcher_count": 1,
+   "ldo_headroom_ok_worst_at_uvlo": false,
+   "notes": [
+    "LDO straight from the cell cannot regulate 3.3 V below ~3.65-3.9 V cell voltage (dropout + series drop) -> REJECT (SKILL worked check)."
+   ]
+  }
+ },
+ "option_C_battery_current_without_PA_typ_mA": {
+  "safe_off": 44.45,
+  "idle_locked_muted": 225.27,
+  "key_down": 241.69
+ },
+ "bench_mode_option_C": {
+  "bench_V": 3.7,
+  "i_typ_mA": {
+   "safe_off": 43.24,
+   "idle_locked_muted": 218.95,
+   "key_down": 282.99
+  },
+  "i_worst_keydown_mA": 378.6,
+  "suggested_current_limit_mA": 490.0
+ },
+ "ldo_candidates_vs_rf_rail": {
+  "LDL1117S33R": {
+   "rating_A": 1.2,
+   "status": "ES-LISTING",
+   "package": "SOT-223",
+   "worst_rf_budget_A": 0.1355,
+   "verdict": "OK"
+  },
+  "LM1117MPX-3.3": {
+   "rating_A": 0.8,
+   "status": "UNVERIFIED (family nominal)",
+   "package": "SOT-223",
+   "worst_rf_budget_A": 0.1355,
+   "verdict": "OK"
+  },
+  "MIC5219-3.3YM5": {
+   "rating_A": 0.5,
+   "status": "ES-LISTING '500mA peak'",
+   "package": "SOT-23-5",
+   "worst_rf_budget_A": 0.1355,
+   "verdict": "OK"
+  },
+  "BU33SD5WG": {
+   "rating_A": 0.5,
+   "status": "UNVERIFIED (family nominal)",
+   "package": "SSOP5",
+   "worst_rf_budget_A": 0.1355,
+   "verdict": "OK"
+  },
+  "AP2114HA-3.3": {
+   "rating_A": 1.0,
+   "status": "UNVERIFIED (family nominal)",
+   "package": "SOT-89",
+   "worst_rf_budget_A": 0.1355,
+   "verdict": "OK"
+  },
+  "MCP1702T-3302E/MB": {
+   "rating_A": 0.25,
+   "status": "UNVERIFIED (family nominal)",
+   "package": "SOT-89",
+   "worst_rf_budget_A": 0.1355,
+   "verdict": "OK"
+  },
+  "TPS76933DBVR": {
+   "rating_A": 0.1,
+   "status": "UNVERIFIED (family nominal)",
+   "package": "SOT-23-5",
+   "worst_rf_budget_A": 0.1355,
+   "verdict": "FLAG - rating below budget"
+  }
+ },
+ "boost_candidates_vs_5v_rail": {
+  "MCP1642B-50I/MS": {
+   "switch_limit_A": 1.8,
+   "switch_limit_status": "ASSUMED",
+   "capability_A": {
+    "2.5V": 0.689,
+    "3.0V": 0.826,
+    "3.6V": 0.991
+   },
+   "worst_5v_budget_A": 0.2235,
+   "verdict": "OK"
+  },
+  "MCP16251T-I/CH": {
+   "switch_limit_A": 0.65,
+   "switch_limit_status": "ASSUMED",
+   "capability_A": {
+    "2.5V": 0.249,
+    "3.0V": 0.298,
+    "3.6V": 0.358
+   },
+   "worst_5v_budget_A": 0.2235,
+   "verdict": "MARGINAL (<1.5x)"
+  }
+ },
+ "ldo_5v_to_3v3_headroom_V": 1.7,
+ "startup": {
+  "status": "CALCULATED with ASSUMED caps/soft-start; hot-plug inrush into input caps OPEN (measure)",
+  "option": "C",
+  "i_charge_5v_caps_A": 0.235,
+  "i_charge_3v3_caps_A": 0.09899999999999998,
+  "i_5v_rail_peak_A": 0.502,
+  "i_bat_peak_at_uvlo_rising_A": 0.894830659536542,
+  "v_bat_V": 3.3
+ },
+ "protection": {
+  "status": "CALCULATED; PTC/FET data from ES listing (datasheets not read)",
+  "i_bat_worst_steady_A": 0.4854,
+  "ptc_hold_required_A": 0.6068,
+  "ptc_options": {
+   "MF-MSMF050-2 (1812, 0.5 A hold, 15 V, ES 0141-0346-8)": "TOO SMALL",
+   "RXEF075 (radial, 0.75 A hold, 72 V, ES 0214-0097-1)": "OK",
+   "RUEF135 (radial, 1.35 A hold, 30 V, ES 0214-0087-7)": "OK"
+  },
+  "reverse_fet_AO3401_loss_W_at_85mOhm": 0.02003,
+  "reverse_fet_drop_V": 0.0413,
+  "uvlo_falling_V": 3.0,
+  "uvlo_rising_V": 3.3,
+  "uvlo_candidates_ES": [
+   "LP3470M5-3.08/NOPB (3.08 V, ES 0086-0806-6, 1134 pcs)",
+   "MCP1321T-29LE/OT (2.9 V, ES 0035-1028-7, 1866 pcs)"
+  ]
+ },
+ "switcher_spur_check": {
+  "fsw_Hz": 1000000.0,
+  "nearest_harmonic_n": 147,
+  "nearest_harmonic_Hz": 147000000.0,
+  "offset_from_carrier_Hz": 150000.0,
+  "harmonic_can_hit_carrier_within_tolerance": true,
+  "fsw_over_loop_bw": 50.0,
+  "note": "fsw >> loop BW: the PLL does not suppress supply-induced VCO modulation at fsw; spur at +/-fsw from carrier set by ripple x pushing / N_out. PFM/burst mode at light load (if any) could put energy inside the loop BW - OPEN until datasheet read."
+ },
+ "supply_spur_parametric": {
+  "status": "CALCULATED from ASSUMED pushing/ripple/PSRR - indicative only, OPEN",
+  "ripple_at_vco_mVpk": 2.5000000000000004,
+  "deviation_at_rf_Hz": 1562.5000000000002,
+  "beta": 0.0015625000000000003,
+  "spur_dBc": -62.14419939295737,
+  "max_ripple_at_vco_for_target_mVpk": 10.119288512538814
+ }
+}

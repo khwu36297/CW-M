@@ -1,0 +1,3284 @@
+{
+  "status": "CALCULATED (lumped ABCD models; realistic parasitics ASSUMED). NOT MEASURED (circuit simulation: simulation/filters/run_filter_sims.py). Requirement inputs ILLUSTRATIVE (harmonic_rejection.py).",
+  "parameter_revision": "P0.9 (2026-12-16) - ECR-009 band-select divider 130 (DR-003); nothing approved for fabrication",
+  "spurious_design_target_dBc": {
+    "value": -46.0,
+    "status": "PROPOSED",
+    "source": "App. B.6 worked example margin (6 dB); internal target, not a course requirement"
+  },
+  "assumptions": {
+    "inductor_Q_at_f0": {
+      "value": 35.0,
+      "status": "ASSUMED",
+      "note": "Conservative unloaded Q of Murata LQW18AN 0603 wire-wound at 146.85 MHz. NOT a datasheet figure - read Q(f) from the Murata datasheet/S2P of the chosen value."
+    },
+    "inductor_Q_freq_law": {
+      "value": "R_s(f) = w0*L/Q0*sqrt(f/f0)",
+      "status": "ASSUMED",
+      "note": "Skin-effect-like series resistance; Q rises ~sqrt(f) below SRF."
+    },
+    "inductor_parallel_C_pF": {
+      "value": 0.15,
+      "status": "ASSUMED",
+      "note": "Inter-winding capacitance used to model SRF = 1/(2*pi*sqrt(L*Cp)). NOT a datasheet SRF - confirm from Murata data for each value."
+    },
+    "cap_ESR_ohm": {
+      "value": 0.2,
+      "status": "ASSUMED",
+      "note": "C0G 0603 ESR at VHF, frequency-independent."
+    },
+    "cap_ESL_nH": {
+      "value": 0.6,
+      "status": "ASSUMED",
+      "note": "0603 MLCC body ESL."
+    },
+    "shunt_ground_L_nH": {
+      "value": 0.5,
+      "status": "ASSUMED",
+      "note": "Ground return (pad + vias) in series with every shunt component."
+    },
+    "node_pad_C_pF": {
+      "value": 0.15,
+      "status": "ASSUMED",
+      "note": "Pad/trace capacitance to ground at every circuit node (depends on stack-up)."
+    },
+    "credible_rejection_ceiling_dB": {
+      "value": 60.0,
+      "status": "ASSUMED",
+      "note": "Lumped models ignore layout/radiative coupling, ground currents and connector leakage; calculated rejection above this is not credited when computing margins (raw values still reported)."
+    },
+    "terminations": {
+      "value": "50 ohm resistive both ports",
+      "status": "ASSUMED",
+      "note": "ADF4351 output, switch and antenna are not 50 ohm exactly; mismatch not modelled."
+    }
+  },
+  "monte_carlo_model": {
+    "runs": 1000,
+    "seed": 20261215,
+    "L_tol_uniform": 0.05,
+    "C_tol_uniform": "+/-0.25 pF (C<=10 pF) else +/-5 %",
+    "Q_spread_uniform": 0.2,
+    "distribution": "uniform, independent"
+  },
+  "harmonic_requirements_dB": {
+    "2": 26.0,
+    "3": 36.46,
+    "4": 26.0,
+    "5": 32.02,
+    "6": 26.0,
+    "7": 29.1,
+    "8": 26.0,
+    "9": 26.92,
+    "10": 26.0
+  },
+  "il_budget_assumed_dB": {
+    "BPF": 3.0,
+    "LPF": 1.0
+  },
+  "candidates": {
+    "LPF-B5": {
+      "name": "LPF-B5",
+      "description": "5th-order Butterworth, fc(3 dB) = 200 MHz, shunt-C first",
+      "note": "",
+      "superseded": "",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": true,
+      "elements_ideal": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 9.836
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 64.38,
+          "SRF_ASSUMED_MHz": 1620
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 31.831
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 64.38,
+          "SRF_ASSUMED_MHz": 1620
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 9.836
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 10.0
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 30.0
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 10.0
+        }
+      ],
+      "parts": {
+        "inductors": 2,
+        "capacitors": 3
+      },
+      "ideal": {
+        "IL_f0_dB": 0.193,
+        "rejection_dB": {
+          "2": 16.6,
+          "3": 34.1,
+          "4": 46.6,
+          "5": 56.3,
+          "6": 64.2,
+          "7": 70.9,
+          "8": 76.7,
+          "9": 81.8,
+          "10": 86.4
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 0.528,
+        "RL_f0_dB": 16.5,
+        "rejection_dB": {
+          "2": 15.1,
+          "3": 36.2,
+          "4": 53.8,
+          "5": 72.1,
+          "6": 102.9,
+          "7": 94.7,
+          "8": 102.4,
+          "9": 116.5,
+          "10": 147.3
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.094,
+        "worst_dRej_dB": 0.75,
+        "per_element": {
+          "C1.C": {
+            "dIL_dB": 0.011,
+            "dRej_max_dB": 0.46
+          },
+          "L2.L": {
+            "dIL_dB": 0.013,
+            "dRej_max_dB": 0.65
+          },
+          "C3.C": {
+            "dIL_dB": 0.094,
+            "dRej_max_dB": 0.75
+          },
+          "L4.L": {
+            "dIL_dB": 0.013,
+            "dRej_max_dB": 0.65
+          },
+          "C5.C": {
+            "dIL_dB": 0.011,
+            "dRej_max_dB": 0.46
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 0.694,
+        "il_p99_dB": 0.677,
+        "min_rejection_dB": {
+          "2": 13.4,
+          "3": 34.5,
+          "4": 52.0,
+          "5": 69.7,
+          "6": 96.1,
+          "7": 92.3,
+          "8": 99.9,
+          "9": 113.3,
+          "10": 139.9
+        },
+        "yield_IL_within_budget": 1.0,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.0,
+        "min_margin_alone_dB": -12.6
+      }
+    },
+    "LPF-B7": {
+      "name": "LPF-B7",
+      "description": "7th-order Butterworth, fc(3 dB) = 200 MHz, shunt-C first",
+      "note": "",
+      "superseded": "",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": false,
+      "elements_ideal": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 7.083
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 49.616,
+          "SRF_ASSUMED_MHz": 1845
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 28.679
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 79.577,
+          "SRF_ASSUMED_MHz": 1457
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 28.679
+        },
+        {
+          "ref": "L6",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 49.616,
+          "SRF_ASSUMED_MHz": 1845
+        },
+        {
+          "ref": "C7",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 7.083
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 6.8
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 27.0
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 68.0,
+          "SRF_ASSUMED_MHz": 1576
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 27.0
+        },
+        {
+          "ref": "L6",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896
+        },
+        {
+          "ref": "C7",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 6.8
+        }
+      ],
+      "parts": {
+        "inductors": 3,
+        "capacitors": 4
+      },
+      "ideal": {
+        "IL_f0_dB": 0.057,
+        "rejection_dB": {
+          "2": 23.3,
+          "3": 48.0,
+          "4": 65.4,
+          "5": 79.0,
+          "6": 90.1,
+          "7": 99.5,
+          "8": 107.6,
+          "9": 114.8,
+          "10": 121.2
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 0.565,
+        "RL_f0_dB": 40.9,
+        "rejection_dB": {
+          "2": 22.4,
+          "3": 51.3,
+          "4": 75.6,
+          "5": 100.5,
+          "6": 139.2,
+          "7": 137.6,
+          "8": 136.4,
+          "9": 144.4,
+          "10": 160.5
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.022,
+        "worst_dRej_dB": 0.76,
+        "per_element": {
+          "C1.C": {
+            "dIL_dB": 0.001,
+            "dRej_max_dB": 0.21
+          },
+          "L2.L": {
+            "dIL_dB": 0.01,
+            "dRej_max_dB": 0.59
+          },
+          "C3.C": {
+            "dIL_dB": 0.022,
+            "dRej_max_dB": 0.76
+          },
+          "L4.L": {
+            "dIL_dB": 0.018,
+            "dRej_max_dB": 0.7
+          },
+          "C5.C": {
+            "dIL_dB": 0.022,
+            "dRej_max_dB": 0.76
+          },
+          "L6.L": {
+            "dIL_dB": 0.01,
+            "dRej_max_dB": 0.59
+          },
+          "C7.C": {
+            "dIL_dB": 0.001,
+            "dRej_max_dB": 0.21
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 0.695,
+        "il_p99_dB": 0.674,
+        "min_rejection_dB": {
+          "2": 20.1,
+          "3": 49.0,
+          "4": 73.0,
+          "5": 97.3,
+          "6": 131.7,
+          "7": 133.8,
+          "8": 133.4,
+          "9": 141.0,
+          "10": 155.3
+        },
+        "yield_IL_within_budget": 1.0,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.0,
+        "min_margin_alone_dB": -5.9
+      }
+    },
+    "LPF-C5": {
+      "name": "LPF-C5",
+      "description": "5th-order Chebyshev 0.1 dB, ripple edge 180 MHz, shunt-C first",
+      "note": "",
+      "superseded": "",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": false,
+      "elements_ideal": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.281
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 60.621,
+          "SRF_ASSUMED_MHz": 1669
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 34.926
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 60.621,
+          "SRF_ASSUMED_MHz": 1669
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.281
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.0
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 36.0
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.0
+        }
+      ],
+      "parts": {
+        "inductors": 2,
+        "capacitors": 3
+      },
+      "ideal": {
+        "IL_f0_dB": 0.1,
+        "rejection_dB": {
+          "2": 24.1,
+          "3": 44.6,
+          "4": 58.0,
+          "5": 68.0,
+          "6": 76.2,
+          "7": 83.0,
+          "8": 88.9,
+          "9": 94.0,
+          "10": 98.7
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 0.573,
+        "RL_f0_dB": 21.1,
+        "rejection_dB": {
+          "2": 25.9,
+          "3": 50.8,
+          "4": 71.7,
+          "5": 97.0,
+          "6": 112.7,
+          "7": 135.4,
+          "8": 124.7,
+          "9": 114.2,
+          "10": 113.7
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.024,
+        "worst_dRej_dB": 0.75,
+        "per_element": {
+          "C1.C": {
+            "dIL_dB": 0.022,
+            "dRej_max_dB": 0.51
+          },
+          "L2.L": {
+            "dIL_dB": 0.024,
+            "dRej_max_dB": 0.67
+          },
+          "C3.C": {
+            "dIL_dB": 0.02,
+            "dRej_max_dB": 0.75
+          },
+          "L4.L": {
+            "dIL_dB": 0.024,
+            "dRej_max_dB": 0.67
+          },
+          "C5.C": {
+            "dIL_dB": 0.022,
+            "dRej_max_dB": 0.51
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 0.716,
+        "il_p99_dB": 0.693,
+        "min_rejection_dB": {
+          "2": 23.7,
+          "3": 48.8,
+          "4": 69.4,
+          "5": 93.0,
+          "6": 108.9,
+          "7": 127.4,
+          "8": 120.7,
+          "9": 111.7,
+          "10": 110.8
+        },
+        "yield_IL_within_budget": 1.0,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.448,
+        "min_margin_alone_dB": -2.3
+      }
+    },
+    "LPF-C7L": {
+      "name": "LPF-C7L",
+      "description": "7th-order Chebyshev 0.1 dB, ripple edge 180 MHz, shunt-C first",
+      "note": "",
+      "superseded": "",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": false,
+      "elements_ideal": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.888
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 62.902,
+          "SRF_ASSUMED_MHz": 1638
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 37.078
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 69.559,
+          "SRF_ASSUMED_MHz": 1558
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 37.078
+        },
+        {
+          "ref": "L6",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 62.902,
+          "SRF_ASSUMED_MHz": 1638
+        },
+        {
+          "ref": "C7",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.888
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.0
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 36.0
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 68.0,
+          "SRF_ASSUMED_MHz": 1576
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 36.0
+        },
+        {
+          "ref": "L6",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737
+        },
+        {
+          "ref": "C7",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.0
+        }
+      ],
+      "parts": {
+        "inductors": 3,
+        "capacitors": 4
+      },
+      "ideal": {
+        "IL_f0_dB": 0.015,
+        "rejection_dB": {
+          "2": 42.8,
+          "3": 71.5,
+          "4": 90.2,
+          "5": 104.3,
+          "6": 115.7,
+          "7": 125.2,
+          "8": 133.5,
+          "9": 140.7,
+          "10": 147.2
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 0.994,
+        "RL_f0_dB": 17.0,
+        "rejection_dB": {
+          "2": 43.5,
+          "3": 79.1,
+          "4": 109.6,
+          "5": 148.9,
+          "6": 166.4,
+          "7": 183.7,
+          "8": 172.5,
+          "9": 164.1,
+          "10": 169.7
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.094,
+        "worst_dRej_dB": 0.72,
+        "per_element": {
+          "C1.C": {
+            "dIL_dB": 0.01,
+            "dRej_max_dB": 0.43
+          },
+          "L2.L": {
+            "dIL_dB": 0.057,
+            "dRej_max_dB": 0.72
+          },
+          "C3.C": {
+            "dIL_dB": 0.035,
+            "dRej_max_dB": 0.69
+          },
+          "L4.L": {
+            "dIL_dB": 0.094,
+            "dRej_max_dB": 0.53
+          },
+          "C5.C": {
+            "dIL_dB": 0.035,
+            "dRej_max_dB": 0.69
+          },
+          "L6.L": {
+            "dIL_dB": 0.057,
+            "dRej_max_dB": 0.72
+          },
+          "C7.C": {
+            "dIL_dB": 0.01,
+            "dRej_max_dB": 0.43
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 1.249,
+        "il_p99_dB": 1.212,
+        "min_rejection_dB": {
+          "2": 40.6,
+          "3": 76.3,
+          "4": 106.4,
+          "5": 143.5,
+          "6": 161.2,
+          "7": 175.0,
+          "8": 167.8,
+          "9": 160.8,
+          "10": 164.8
+        },
+        "yield_IL_within_budget": 0.412,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.412,
+        "min_margin_alone_dB": 14.6
+      }
+    },
+    "LPF-C7": {
+      "name": "LPF-C7",
+      "description": "7th-order Chebyshev 0.1 dB, ripple edge 200 MHz, shunt-C first",
+      "note": "",
+      "superseded": "",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": true,
+      "elements_ideal": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 18.799
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.611,
+          "SRF_ASSUMED_MHz": 1727
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 33.37
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 62.603,
+          "SRF_ASSUMED_MHz": 1642
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 33.37
+        },
+        {
+          "ref": "L6",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.611,
+          "SRF_ASSUMED_MHz": 1727
+        },
+        {
+          "ref": "C7",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 18.799
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 18.0
+        },
+        {
+          "ref": "L2",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 33.0
+        },
+        {
+          "ref": "L4",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 33.0
+        },
+        {
+          "ref": "L6",
+          "kind": "series",
+          "comp": "L",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737
+        },
+        {
+          "ref": "C7",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 18.0
+        }
+      ],
+      "parts": {
+        "inductors": 3,
+        "capacitors": 4
+      },
+      "ideal": {
+        "IL_f0_dB": 0.024,
+        "rejection_dB": {
+          "2": 34.4,
+          "3": 64.4,
+          "4": 83.4,
+          "5": 97.7,
+          "6": 109.1,
+          "7": 118.7,
+          "8": 127.0,
+          "9": 134.2,
+          "10": 140.7
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 0.759,
+        "RL_f0_dB": 30.3,
+        "rejection_dB": {
+          "2": 37.1,
+          "3": 72.9,
+          "4": 102.1,
+          "5": 136.0,
+          "6": 168.2,
+          "7": 169.6,
+          "8": 184.3,
+          "9": 164.8,
+          "10": 164.6
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.03,
+        "worst_dRej_dB": 0.75,
+        "per_element": {
+          "C1.C": {
+            "dIL_dB": 0.006,
+            "dRej_max_dB": 0.4
+          },
+          "L2.L": {
+            "dIL_dB": 0.03,
+            "dRej_max_dB": 0.68
+          },
+          "C3.C": {
+            "dIL_dB": 0.024,
+            "dRej_max_dB": 0.75
+          },
+          "L4.L": {
+            "dIL_dB": 0.008,
+            "dRej_max_dB": 0.69
+          },
+          "C5.C": {
+            "dIL_dB": 0.024,
+            "dRej_max_dB": 0.75
+          },
+          "L6.L": {
+            "dIL_dB": 0.03,
+            "dRej_max_dB": 0.68
+          },
+          "C7.C": {
+            "dIL_dB": 0.006,
+            "dRej_max_dB": 0.4
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 0.939,
+        "il_p99_dB": 0.912,
+        "min_rejection_dB": {
+          "2": 34.1,
+          "3": 70.2,
+          "4": 99.0,
+          "5": 131.6,
+          "6": 161.8,
+          "7": 164.1,
+          "8": 176.2,
+          "9": 161.2,
+          "10": 160.9
+        },
+        "yield_IL_within_budget": 1.0,
+        "yield_alone_meets_all_R_n_and_IL_budget": 1.0,
+        "min_margin_alone_dB": 8.1
+      }
+    },
+    "LPF-E5": {
+      "name": "LPF-E5",
+      "description": "5th-order elliptic-type (Cauer form C-L||C-C-L||C-C), zeros at 320/470 MHz, optimized for max|S11| over DC..175 MHz",
+      "note": "",
+      "superseded": "",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": false,
+      "elements_ideal": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.773
+        },
+        {
+          "ref": "T2",
+          "kind": "series",
+          "comp": "LCpar",
+          "L_nH": 48.608,
+          "SRF_ASSUMED_MHz": 1864,
+          "C_pF": 5.089
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 35.452
+        },
+        {
+          "ref": "T4",
+          "kind": "series",
+          "comp": "LCpar",
+          "L_nH": 54.098,
+          "SRF_ASSUMED_MHz": 1767,
+          "C_pF": 2.12
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 23.957
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C1",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 20.0
+        },
+        {
+          "ref": "T2",
+          "kind": "series",
+          "comp": "LCpar",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896,
+          "C_pF": 4.7
+        },
+        {
+          "ref": "C3",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 36.0
+        },
+        {
+          "ref": "T4",
+          "kind": "series",
+          "comp": "LCpar",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896,
+          "C_pF": 2.2
+        },
+        {
+          "ref": "C5",
+          "kind": "shunt",
+          "comp": "C",
+          "C_pF": 22.0
+        }
+      ],
+      "parts": {
+        "inductors": 2,
+        "capacitors": 5
+      },
+      "ideal": {
+        "IL_f0_dB": 0.236,
+        "rejection_dB": {
+          "2": 47.3,
+          "3": 66.6,
+          "4": 58.2,
+          "5": 55.0,
+          "6": 54.5,
+          "7": 54.8,
+          "8": 55.3,
+          "9": 55.9,
+          "10": 56.5
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 0.734,
+        "RL_f0_dB": 15.6,
+        "rejection_dB": {
+          "2": 43.8,
+          "3": 69.3,
+          "4": 68.7,
+          "5": 78.3,
+          "6": 83.3,
+          "7": 102.1,
+          "8": 66.8,
+          "9": 44.9,
+          "10": 25.8
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.096,
+        "worst_dRej_dB": 2.39,
+        "per_element": {
+          "C1.C": {
+            "dIL_dB": 0.03,
+            "dRej_max_dB": 1.18
+          },
+          "T2.L": {
+            "dIL_dB": 0.096,
+            "dRej_max_dB": 2.22
+          },
+          "T2.C": {
+            "dIL_dB": 0.019,
+            "dRej_max_dB": 2.39
+          },
+          "C3.C": {
+            "dIL_dB": 0.031,
+            "dRej_max_dB": 0.64
+          },
+          "T4.L": {
+            "dIL_dB": 0.037,
+            "dRej_max_dB": 0.95
+          },
+          "T4.C": {
+            "dIL_dB": 0.001,
+            "dRej_max_dB": 0.92
+          },
+          "C5.C": {
+            "dIL_dB": 0.035,
+            "dRej_max_dB": 0.8
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 1.017,
+        "il_p99_dB": 0.941,
+        "min_rejection_dB": {
+          "2": 38.9,
+          "3": 62.6,
+          "4": 64.5,
+          "5": 73.5,
+          "6": 78.1,
+          "7": 92.1,
+          "8": 62.2,
+          "9": 40.9,
+          "10": 19.7
+        },
+        "yield_IL_within_budget": 0.998,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.442,
+        "min_margin_alone_dB": -6.3
+      }
+    },
+    "BPF-T2": {
+      "name": "BPF-T2",
+      "description": "2-pole Butterworth top-C coupled, FBW 15 % (22 MHz), L_res 27 nH",
+      "note": "",
+      "superseded": "",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": false,
+      "elements_ideal": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 11.272
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 30.017
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 4.614
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 30.017
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 11.272
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 11.0
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 30.0
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 4.7
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 30.0
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 11.0
+        }
+      ],
+      "parts": {
+        "inductors": 2,
+        "capacitors": 5
+      },
+      "ideal": {
+        "IL_f0_dB": -0.0,
+        "rejection_dB": {
+          "2": 24.4,
+          "3": 27.3,
+          "4": 29.1,
+          "5": 30.5,
+          "6": 31.8,
+          "7": 32.9,
+          "8": 34.0,
+          "9": 34.9,
+          "10": 35.7
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 2.707,
+        "RL_f0_dB": 20.3,
+        "rejection_dB": {
+          "2": 24.1,
+          "3": 29.2,
+          "4": 35.5,
+          "5": 46.7,
+          "6": 84.0,
+          "7": 42.3,
+          "8": 28.2,
+          "9": 17.7,
+          "10": 7.1
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.299,
+        "worst_dRej_dB": 1.71,
+        "per_element": {
+          "C01.C": {
+            "dIL_dB": 0.013,
+            "dRej_max_dB": 0.21
+          },
+          "R1.L": {
+            "dIL_dB": 0.299,
+            "dRej_max_dB": 0.32
+          },
+          "R1.C": {
+            "dIL_dB": 0.263,
+            "dRej_max_dB": 1.4
+          },
+          "C12.C": {
+            "dIL_dB": 0.097,
+            "dRej_max_dB": 1.71
+          },
+          "R2.L": {
+            "dIL_dB": 0.299,
+            "dRej_max_dB": 0.32
+          },
+          "R2.C": {
+            "dIL_dB": 0.263,
+            "dRej_max_dB": 1.4
+          },
+          "C23.C": {
+            "dIL_dB": 0.013,
+            "dRej_max_dB": 0.21
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 4.053,
+        "il_p99_dB": 3.804,
+        "min_rejection_dB": {
+          "2": 22.5,
+          "3": 27.5,
+          "4": 33.6,
+          "5": 43.8,
+          "6": 72.4,
+          "7": 39.0,
+          "8": 25.5,
+          "9": 14.9,
+          "10": 3.6
+        },
+        "yield_IL_within_budget": 0.55,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.0,
+        "min_margin_alone_dB": -22.4
+      }
+    },
+    "BPF-T3": {
+      "name": "BPF-T3",
+      "description": "3-pole Chebyshev 0.1 dB top-C coupled, FBW 15 % (22 MHz), L_res 27 nH",
+      "note": "",
+      "superseded": "",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": false,
+      "elements_ideal": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 13.915
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 27.652
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 5.998
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 31.508
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 5.998
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 27.652
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 13.915
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 15.0
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 27.0
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 6.2
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 30.0
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 6.2
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 27.0
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 15.0
+        }
+      ],
+      "parts": {
+        "inductors": 3,
+        "capacitors": 7
+      },
+      "ideal": {
+        "IL_f0_dB": 0.0,
+        "rejection_dB": {
+          "2": 34.3,
+          "3": 39.4,
+          "4": 41.9,
+          "5": 43.8,
+          "6": 45.3,
+          "7": 46.6,
+          "8": 47.8,
+          "9": 48.8,
+          "10": 49.6
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 2.841,
+        "RL_f0_dB": 18.0,
+        "rejection_dB": {
+          "2": 32.9,
+          "3": 41.1,
+          "4": 49.4,
+          "5": 63.0,
+          "6": 103.9,
+          "7": 64.0,
+          "8": 35.1,
+          "9": 6.3,
+          "10": 10.3
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.387,
+        "worst_dRej_dB": 1.05,
+        "per_element": {
+          "C01.C": {
+            "dIL_dB": 0.016,
+            "dRej_max_dB": 0.15
+          },
+          "R1.L": {
+            "dIL_dB": 0.163,
+            "dRej_max_dB": 0.17
+          },
+          "R1.C": {
+            "dIL_dB": 0.132,
+            "dRej_max_dB": 1.05
+          },
+          "C12.C": {
+            "dIL_dB": 0.07,
+            "dRej_max_dB": 0.94
+          },
+          "R2.L": {
+            "dIL_dB": 0.387,
+            "dRej_max_dB": 0.53
+          },
+          "R2.C": {
+            "dIL_dB": 0.195,
+            "dRej_max_dB": 1.02
+          },
+          "C23.C": {
+            "dIL_dB": 0.07,
+            "dRej_max_dB": 0.94
+          },
+          "R3.L": {
+            "dIL_dB": 0.163,
+            "dRej_max_dB": 0.17
+          },
+          "R3.C": {
+            "dIL_dB": 0.132,
+            "dRej_max_dB": 1.05
+          },
+          "C34.C": {
+            "dIL_dB": 0.016,
+            "dRej_max_dB": 0.15
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 4.326,
+        "il_p99_dB": 3.881,
+        "min_rejection_dB": {
+          "2": 30.7,
+          "3": 38.8,
+          "4": 46.8,
+          "5": 59.3,
+          "6": 92.3,
+          "7": 59.4,
+          "8": 31.8,
+          "9": 4.5,
+          "10": 8.4
+        },
+        "yield_IL_within_budget": 0.478,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.0,
+        "min_margin_alone_dB": -22.4
+      }
+    },
+    "BPF-T3W": {
+      "name": "BPF-T3W",
+      "description": "3-pole Chebyshev 0.1 dB top-C coupled, FBW 25 % (37 MHz), L_res 27 nH",
+      "note": "",
+      "superseded": "SUPERSEDED by BPF-ES (2026-12-16): 27 nH and 24 pF are not stocked at ES (bom/es_stock_check_2026-12-16.md); kept for comparison only.",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": false,
+      "elements_ideal": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 21.094
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 22.673
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 9.997
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 23.51
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 9.997
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 22.673
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 21.094
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 22.0
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 24.0
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 10.0
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 24.0
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 10.0
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 27.0,
+          "SRF_ASSUMED_MHz": 2501,
+          "C_pF": 24.0
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 22.0
+        }
+      ],
+      "parts": {
+        "inductors": 3,
+        "capacitors": 7
+      },
+      "ideal": {
+        "IL_f0_dB": -0.0,
+        "rejection_dB": {
+          "2": 21.2,
+          "3": 27.5,
+          "4": 30.7,
+          "5": 32.9,
+          "6": 34.6,
+          "7": 36.0,
+          "8": 37.2,
+          "9": 38.3,
+          "10": 39.2
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 1.777,
+        "RL_f0_dB": 18.0,
+        "rejection_dB": {
+          "2": 22.7,
+          "3": 30.9,
+          "4": 37.9,
+          "5": 47.3,
+          "6": 66.5,
+          "7": 76.9,
+          "8": 25.2,
+          "9": 13.9,
+          "10": 3.0
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.205,
+        "worst_dRej_dB": 3.1,
+        "per_element": {
+          "C01.C": {
+            "dIL_dB": 0.019,
+            "dRej_max_dB": 0.09
+          },
+          "R1.L": {
+            "dIL_dB": 0.088,
+            "dRej_max_dB": 0.13
+          },
+          "R1.C": {
+            "dIL_dB": 0.065,
+            "dRej_max_dB": 1.84
+          },
+          "C12.C": {
+            "dIL_dB": 0.043,
+            "dRej_max_dB": 1.79
+          },
+          "R2.L": {
+            "dIL_dB": 0.205,
+            "dRej_max_dB": 0.36
+          },
+          "R2.C": {
+            "dIL_dB": 0.077,
+            "dRej_max_dB": 3.1
+          },
+          "C23.C": {
+            "dIL_dB": 0.043,
+            "dRej_max_dB": 1.79
+          },
+          "R3.L": {
+            "dIL_dB": 0.088,
+            "dRej_max_dB": 0.13
+          },
+          "R3.C": {
+            "dIL_dB": 0.065,
+            "dRej_max_dB": 1.84
+          },
+          "C34.C": {
+            "dIL_dB": 0.019,
+            "dRej_max_dB": 0.09
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 2.416,
+        "il_p99_dB": 2.319,
+        "min_rejection_dB": {
+          "2": 21.3,
+          "3": 29.4,
+          "4": 36.2,
+          "5": 45.0,
+          "6": 61.7,
+          "7": 67.2,
+          "8": 19.0,
+          "9": 12.2,
+          "10": 2.2
+        },
+        "yield_IL_within_budget": 1.0,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.0,
+        "min_margin_alone_dB": -23.8
+      }
+    },
+    "BPF-ES": {
+      "name": "BPF-ES",
+      "description": "3-pole Chebyshev 0.1 dB top-C coupled, seed FBW 22 %, L_res 33 nH (LQW18AN33NJ10D), capacitors snapped to ES-stocked C0G 0603 values",
+      "note": "",
+      "superseded": "",
+      "snapper": "es",
+      "es_snap_info": {
+        "choices_pF": {
+          "Ce": [
+            10.0,
+            12.0,
+            16.0,
+            18.0
+          ],
+          "C1": [
+            16.0,
+            18.0,
+            20.0,
+            22.0
+          ],
+          "Cm": [
+            5.0,
+            6.8,
+            9.0,
+            10.0
+          ],
+          "C2": [
+            18.0,
+            20.0,
+            22.0,
+            27.0
+          ]
+        },
+        "combinations": 256,
+        "constraints_met": true,
+        "selected_pF": {
+          "Ce": 18.0,
+          "C1": 18.0,
+          "Cm": 6.8,
+          "C2": 22.0
+        },
+        "worst_loss_band_dB": 2.118,
+        "S11_f0_dB": -39.2,
+        "rejection_dB": {
+          "2": 23.8,
+          "3": 30.7
+        },
+        "rule": {
+          "min_rej_dB": {
+            "2": 22.2,
+            "3": 30.4
+          },
+          "s11_max_dB": -20.0,
+          "band_frac": 0.03
+        }
+      },
+      "all_parts_ES_stocked": true,
+      "elements_ideal": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 15.913
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 33.0,
+          "SRF_ASSUMED_MHz": 2262,
+          "C_pF": 18.056
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 7.198
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 33.0,
+          "SRF_ASSUMED_MHz": 2262,
+          "C_pF": 21.199
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 7.198
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 33.0,
+          "SRF_ASSUMED_MHz": 2262,
+          "C_pF": 18.056
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 15.913
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 18.0
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 33.0,
+          "SRF_ASSUMED_MHz": 2262,
+          "C_pF": 18.0
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 6.8
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 33.0,
+          "SRF_ASSUMED_MHz": 2262,
+          "C_pF": 22.0
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 6.8
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 33.0,
+          "SRF_ASSUMED_MHz": 2262,
+          "C_pF": 18.0
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 18.0
+        }
+      ],
+      "parts": {
+        "inductors": 3,
+        "capacitors": 7
+      },
+      "ideal": {
+        "IL_f0_dB": -0.0,
+        "rejection_dB": {
+          "2": 23.5,
+          "3": 28.7,
+          "4": 31.3,
+          "5": 33.2,
+          "6": 34.8,
+          "7": 36.1,
+          "8": 37.2,
+          "9": 38.2,
+          "10": 39.1
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 1.986,
+        "RL_f0_dB": 39.2,
+        "rejection_dB": {
+          "2": 23.8,
+          "3": 30.7,
+          "4": 36.4,
+          "5": 43.3,
+          "6": 54.5,
+          "7": 84.9,
+          "8": 72.8,
+          "9": 29.5,
+          "10": 15.8
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.122,
+        "worst_dRej_dB": 2.16,
+        "per_element": {
+          "C01.C": {
+            "dIL_dB": 0.007,
+            "dRej_max_dB": 0.12
+          },
+          "R1.L": {
+            "dIL_dB": 0.08,
+            "dRej_max_dB": 0.24
+          },
+          "R1.C": {
+            "dIL_dB": 0.014,
+            "dRej_max_dB": 1.9
+          },
+          "C12.C": {
+            "dIL_dB": 0.05,
+            "dRej_max_dB": 1.57
+          },
+          "R2.L": {
+            "dIL_dB": 0.122,
+            "dRej_max_dB": 0.27
+          },
+          "R2.C": {
+            "dIL_dB": 0.097,
+            "dRej_max_dB": 2.16
+          },
+          "C23.C": {
+            "dIL_dB": 0.05,
+            "dRej_max_dB": 1.57
+          },
+          "R3.L": {
+            "dIL_dB": 0.08,
+            "dRej_max_dB": 0.24
+          },
+          "R3.C": {
+            "dIL_dB": 0.014,
+            "dRej_max_dB": 1.9
+          },
+          "C34.C": {
+            "dIL_dB": 0.007,
+            "dRej_max_dB": 0.12
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 2.794,
+        "il_p99_dB": 2.483,
+        "min_rejection_dB": {
+          "2": 22.3,
+          "3": 29.2,
+          "4": 34.8,
+          "5": 41.4,
+          "6": 51.5,
+          "7": 75.1,
+          "8": 63.3,
+          "9": 23.6,
+          "10": 14.0
+        },
+        "yield_IL_within_budget": 1.0,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.0,
+        "min_margin_alone_dB": -12.0
+      }
+    },
+    "BPF-ES47": {
+      "name": "BPF-ES47",
+      "description": "3-pole Chebyshev 0.1 dB top-C coupled, seed FBW 22 %, L_res 47 nH (LQW18AN47NG00D), ES-snapped",
+      "note": "",
+      "superseded": "",
+      "snapper": "es",
+      "es_snap_info": {
+        "choices_pF": {
+          "Ce": [
+            10.0,
+            12.0,
+            16.0,
+            18.0
+          ],
+          "C1": [
+            9.0,
+            10.0,
+            12.0,
+            16.0
+          ],
+          "Cm": [
+            4.7,
+            5.0,
+            6.8,
+            9.0
+          ],
+          "C2": [
+            10.0,
+            12.0,
+            16.0,
+            18.0
+          ]
+        },
+        "combinations": 256,
+        "constraints_met": false,
+        "selected_pF": {
+          "Ce": 18.0,
+          "C1": 9.0,
+          "Cm": 9.0,
+          "C2": 12.0
+        },
+        "worst_loss_band_dB": 1.215,
+        "S11_f0_dB": -20.7,
+        "rejection_dB": {
+          "2": 12.5,
+          "3": 16.9
+        },
+        "rule": {
+          "min_rej_dB": {
+            "2": 22.2,
+            "3": 30.4
+          },
+          "s11_max_dB": -20.0,
+          "band_frac": 0.03
+        }
+      },
+      "all_parts_ES_stocked": true,
+      "elements_ideal": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 12.377
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896,
+          "C_pF": 10.604
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 5.054
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896,
+          "C_pF": 14.884
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 5.054
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896,
+          "C_pF": 10.604
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 12.377
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 18.0
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896,
+          "C_pF": 9.0
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 9.0
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896,
+          "C_pF": 12.0
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 9.0
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 47.0,
+          "SRF_ASSUMED_MHz": 1896,
+          "C_pF": 9.0
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 18.0
+        }
+      ],
+      "parts": {
+        "inductors": 3,
+        "capacitors": 7
+      },
+      "ideal": {
+        "IL_f0_dB": -0.0,
+        "rejection_dB": {
+          "2": 22.2,
+          "3": 26.1,
+          "4": 27.8,
+          "5": 29.2,
+          "6": 30.4,
+          "7": 31.5,
+          "8": 32.4,
+          "9": 33.3,
+          "10": 34.1
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 1.167,
+        "RL_f0_dB": 20.7,
+        "rejection_dB": {
+          "2": 12.5,
+          "3": 16.9,
+          "4": 19.9,
+          "5": 22.8,
+          "6": 26.1,
+          "7": 30.2,
+          "8": 36.0,
+          "9": 47.9,
+          "10": 49.1
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.083,
+        "worst_dRej_dB": 5.76,
+        "per_element": {
+          "C01.C": {
+            "dIL_dB": 0.02,
+            "dRej_max_dB": 0.09
+          },
+          "R1.L": {
+            "dIL_dB": 0.034,
+            "dRej_max_dB": 0.15
+          },
+          "R1.C": {
+            "dIL_dB": 0.016,
+            "dRej_max_dB": 2.34
+          },
+          "C12.C": {
+            "dIL_dB": 0.018,
+            "dRej_max_dB": 0.72
+          },
+          "R2.L": {
+            "dIL_dB": 0.083,
+            "dRej_max_dB": 0.24
+          },
+          "R2.C": {
+            "dIL_dB": 0.02,
+            "dRej_max_dB": 5.76
+          },
+          "C23.C": {
+            "dIL_dB": 0.018,
+            "dRej_max_dB": 0.72
+          },
+          "R3.L": {
+            "dIL_dB": 0.034,
+            "dRej_max_dB": 0.15
+          },
+          "R3.C": {
+            "dIL_dB": 0.016,
+            "dRej_max_dB": 2.34
+          },
+          "C34.C": {
+            "dIL_dB": 0.02,
+            "dRej_max_dB": 0.09
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 1.452,
+        "il_p99_dB": 1.416,
+        "min_rejection_dB": {
+          "2": 11.5,
+          "3": 16.1,
+          "4": 19.1,
+          "5": 22.0,
+          "6": 25.1,
+          "7": 29.0,
+          "8": 34.3,
+          "9": 43.9,
+          "10": 43.5
+        },
+        "yield_IL_within_budget": 1.0,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.0,
+        "min_margin_alone_dB": -20.4
+      }
+    },
+    "BPF-ES56": {
+      "name": "BPF-ES56",
+      "description": "3-pole Chebyshev 0.1 dB top-C coupled, seed FBW 22 %, L_res 56 nH (LQW18AN56NG00D), ES-snapped",
+      "note": "",
+      "superseded": "",
+      "snapper": "es",
+      "es_snap_info": {
+        "choices_pF": {
+          "Ce": [
+            9.0,
+            10.0,
+            12.0,
+            16.0
+          ],
+          "C1": [
+            5.0,
+            6.8,
+            9.0,
+            10.0
+          ],
+          "Cm": [
+            3.3,
+            3.9,
+            4.7,
+            5.0
+          ],
+          "C2": [
+            10.0,
+            12.0,
+            16.0,
+            18.0
+          ]
+        },
+        "combinations": 256,
+        "constraints_met": true,
+        "selected_pF": {
+          "Ce": 10.0,
+          "C1": 10.0,
+          "Cm": 3.9,
+          "C2": 16.0
+        },
+        "worst_loss_band_dB": 2.624,
+        "S11_f0_dB": -27.7,
+        "rejection_dB": {
+          "2": 26.9,
+          "3": 30.4
+        },
+        "rule": {
+          "min_rej_dB": {
+            "2": 22.2,
+            "3": 30.4
+          },
+          "s11_max_dB": -20.0,
+          "band_frac": 0.03
+        }
+      },
+      "all_parts_ES_stocked": true,
+      "elements_ideal": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 11.053
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737,
+          "C_pF": 7.961
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 4.241
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737,
+          "C_pF": 12.492
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 4.241
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737,
+          "C_pF": 7.961
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 11.053
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "C01",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 10.0
+        },
+        {
+          "ref": "R1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737,
+          "C_pF": 10.0
+        },
+        {
+          "ref": "C12",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 3.9
+        },
+        {
+          "ref": "R2",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737,
+          "C_pF": 16.0
+        },
+        {
+          "ref": "C23",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 3.9
+        },
+        {
+          "ref": "R3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 56.0,
+          "SRF_ASSUMED_MHz": 1737,
+          "C_pF": 10.0
+        },
+        {
+          "ref": "C34",
+          "kind": "series",
+          "comp": "C",
+          "C_pF": 10.0
+        }
+      ],
+      "parts": {
+        "inductors": 3,
+        "capacitors": 7
+      },
+      "ideal": {
+        "IL_f0_dB": -0.0,
+        "rejection_dB": {
+          "2": 21.8,
+          "3": 25.0,
+          "4": 26.3,
+          "5": 27.3,
+          "6": 28.3,
+          "7": 29.2,
+          "8": 30.0,
+          "9": 30.8,
+          "10": 31.6
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 2.351,
+        "RL_f0_dB": 27.7,
+        "rejection_dB": {
+          "2": 26.9,
+          "3": 30.4,
+          "4": 33.1,
+          "5": 36.5,
+          "6": 41.2,
+          "7": 48.6,
+          "8": 67.4,
+          "9": 60.8,
+          "10": 72.6
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.279,
+        "worst_dRej_dB": 1.4,
+        "per_element": {
+          "C01.C": {
+            "dIL_dB": 0.018,
+            "dRej_max_dB": 0.18
+          },
+          "R1.L": {
+            "dIL_dB": 0.158,
+            "dRej_max_dB": 0.31
+          },
+          "R1.C": {
+            "dIL_dB": 0.033,
+            "dRej_max_dB": 0.68
+          },
+          "C12.C": {
+            "dIL_dB": 0.049,
+            "dRej_max_dB": 0.34
+          },
+          "R2.L": {
+            "dIL_dB": 0.279,
+            "dRej_max_dB": 0.28
+          },
+          "R2.C": {
+            "dIL_dB": 0.258,
+            "dRej_max_dB": 1.4
+          },
+          "C23.C": {
+            "dIL_dB": 0.049,
+            "dRej_max_dB": 0.34
+          },
+          "R3.L": {
+            "dIL_dB": 0.158,
+            "dRej_max_dB": 0.31
+          },
+          "R3.C": {
+            "dIL_dB": 0.033,
+            "dRej_max_dB": 0.68
+          },
+          "C34.C": {
+            "dIL_dB": 0.018,
+            "dRej_max_dB": 0.18
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 3.449,
+        "il_p99_dB": 3.189,
+        "min_rejection_dB": {
+          "2": 25.6,
+          "3": 29.1,
+          "4": 31.8,
+          "5": 35.0,
+          "6": 39.6,
+          "7": 46.5,
+          "8": 60.9,
+          "9": 56.7,
+          "10": 65.6
+        },
+        "yield_IL_within_budget": 0.954,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.0,
+        "min_margin_alone_dB": -7.3
+      }
+    },
+    "BPF-LB3": {
+      "name": "BPF-LB3",
+      "description": "3-pole Butterworth LP->BP ladder (shunt-LC / series-LC / shunt-LC), FBW 25 %",
+      "note": "Not snapped: series-arm L is far above sensible LQW18AN values (SRF inside harmonic band); shown only to justify rejecting this topology.",
+      "superseded": "",
+      "snapper": "e24",
+      "es_snap_info": {},
+      "all_parts_ES_stocked": false,
+      "elements_ideal": [
+        {
+          "ref": "P1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 13.547,
+          "SRF_ASSUMED_MHz": 3531,
+          "C_pF": 86.703
+        },
+        {
+          "ref": "S2",
+          "kind": "series",
+          "comp": "LCser",
+          "L_nH": 433.517,
+          "SRF_ASSUMED_MHz": 624,
+          "C_pF": 2.709
+        },
+        {
+          "ref": "P3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 13.547,
+          "SRF_ASSUMED_MHz": 3531,
+          "C_pF": 86.703
+        }
+      ],
+      "elements_snapped": [
+        {
+          "ref": "P1",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 13.547,
+          "SRF_ASSUMED_MHz": 3531,
+          "C_pF": 86.703
+        },
+        {
+          "ref": "S2",
+          "kind": "series",
+          "comp": "LCser",
+          "L_nH": 433.517,
+          "SRF_ASSUMED_MHz": 624,
+          "C_pF": 2.709
+        },
+        {
+          "ref": "P3",
+          "kind": "shunt",
+          "comp": "LCpar",
+          "L_nH": 13.547,
+          "SRF_ASSUMED_MHz": 3531,
+          "C_pF": 86.703
+        }
+      ],
+      "parts": {
+        "inductors": 3,
+        "capacitors": 3
+      },
+      "ideal": {
+        "IL_f0_dB": -0.0,
+        "rejection_dB": {
+          "2": 46.7,
+          "3": 61.7,
+          "4": 70.6,
+          "5": 77.0,
+          "6": 82.1,
+          "7": 86.3,
+          "8": 89.9,
+          "9": 93.1,
+          "10": 95.9
+        }
+      },
+      "realistic_snapped": {
+        "IL_f0_dB": 2.937,
+        "RL_f0_dB": 15.3,
+        "rejection_dB": {
+          "2": 55.4,
+          "3": 89.4,
+          "4": 109.0,
+          "5": 83.7,
+          "6": 69.6,
+          "7": 61.5,
+          "8": 55.6,
+          "9": 51.0,
+          "10": 47.2
+        }
+      },
+      "sensitivity_pm5pct": {
+        "worst_dIL_dB": 0.423,
+        "worst_dRej_dB": 1.12,
+        "per_element": {
+          "P1.L": {
+            "dIL_dB": 0.115,
+            "dRej_max_dB": 0.14
+          },
+          "P1.C": {
+            "dIL_dB": 0.22,
+            "dRej_max_dB": 0.65
+          },
+          "S2.L": {
+            "dIL_dB": 0.397,
+            "dRej_max_dB": 1.12
+          },
+          "S2.C": {
+            "dIL_dB": 0.423,
+            "dRej_max_dB": 0.53
+          },
+          "P3.L": {
+            "dIL_dB": 0.115,
+            "dRej_max_dB": 0.14
+          },
+          "P3.C": {
+            "dIL_dB": 0.22,
+            "dRej_max_dB": 0.65
+          }
+        }
+      },
+      "mc_standalone": {
+        "seed": 20261215,
+        "runs": 500,
+        "il_max_dB": 5.587,
+        "il_p99_dB": 4.717,
+        "min_rejection_dB": {
+          "2": 52.6,
+          "3": 85.9,
+          "4": 101.9,
+          "5": 80.6,
+          "6": 67.2,
+          "7": 58.9,
+          "8": 53.0,
+          "9": 48.4,
+          "10": 44.6
+        },
+        "yield_IL_within_budget": 0.224,
+        "yield_alone_meets_all_R_n_and_IL_budget": 0.224,
+        "min_margin_alone_dB": 18.6
+      }
+    }
+  },
+  "pair_screening": {
+    "BPF-T2+LPF-B5": {
+      "IL_f0_dB": 3.329,
+      "min_margin_nominal_dB": 17.4,
+      "mc_yield": 0.816,
+      "mc_il_max_dB": 4.997,
+      "mc_min_margin_dB": 14.4
+    },
+    "BPF-T2+LPF-B7": {
+      "IL_f0_dB": 3.274,
+      "min_margin_nominal_dB": 20.8,
+      "mc_yield": 0.886,
+      "mc_il_max_dB": 4.929,
+      "mc_min_margin_dB": 16.7
+    },
+    "BPF-T2+LPF-C5": {
+      "IL_f0_dB": 3.262,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.902,
+      "mc_il_max_dB": 5.353,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T2+LPF-C7L": {
+      "IL_f0_dB": 3.812,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.424,
+      "mc_il_max_dB": 5.656,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T2+LPF-C7": {
+      "IL_f0_dB": 3.442,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.795,
+      "mc_il_max_dB": 5.331,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T2+LPF-E5": {
+      "IL_f0_dB": 3.332,
+      "min_margin_nominal_dB": 4.2,
+      "mc_yield": 0.86,
+      "mc_il_max_dB": 5.851,
+      "mc_min_margin_dB": -1.3
+    },
+    "BPF-T3+LPF-B5": {
+      "IL_f0_dB": 3.441,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.837,
+      "mc_il_max_dB": 5.503,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T3+LPF-B7": {
+      "IL_f0_dB": 3.406,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.883,
+      "mc_il_max_dB": 5.219,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T3+LPF-C5": {
+      "IL_f0_dB": 3.431,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.876,
+      "mc_il_max_dB": 5.222,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T3+LPF-C7L": {
+      "IL_f0_dB": 3.989,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.322,
+      "mc_il_max_dB": 6.261,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T3+LPF-C7": {
+      "IL_f0_dB": 3.578,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.781,
+      "mc_il_max_dB": 5.376,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T3+LPF-E5": {
+      "IL_f0_dB": 3.492,
+      "min_margin_nominal_dB": 5.0,
+      "mc_yield": 0.832,
+      "mc_il_max_dB": 4.926,
+      "mc_min_margin_dB": 0.1
+    },
+    "BPF-T3W+LPF-B5": {
+      "IL_f0_dB": 2.322,
+      "min_margin_nominal_dB": 16.9,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.358,
+      "mc_min_margin_dB": 14.3
+    },
+    "BPF-T3W+LPF-B7": {
+      "IL_f0_dB": 2.338,
+      "min_margin_nominal_dB": 21.5,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.324,
+      "mc_min_margin_dB": 17.8
+    },
+    "BPF-T3W+LPF-C5": {
+      "IL_f0_dB": 2.398,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.403,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T3W+LPF-C7L": {
+      "IL_f0_dB": 2.911,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.997,
+      "mc_il_max_dB": 4.161,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T3W+LPF-C7": {
+      "IL_f0_dB": 2.523,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.478,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-T3W+LPF-E5": {
+      "IL_f0_dB": 2.49,
+      "min_margin_nominal_dB": -2.1,
+      "mc_yield": 0.135,
+      "mc_il_max_dB": 3.351,
+      "mc_min_margin_dB": -7.6
+    },
+    "BPF-ES+LPF-B5": {
+      "IL_f0_dB": 2.5,
+      "min_margin_nominal_dB": 17.4,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.497,
+      "mc_min_margin_dB": 14.4
+    },
+    "BPF-ES+LPF-B7": {
+      "IL_f0_dB": 2.55,
+      "min_margin_nominal_dB": 20.9,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.441,
+      "mc_min_margin_dB": 16.7
+    },
+    "BPF-ES+LPF-C5": {
+      "IL_f0_dB": 2.565,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.426,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-ES+LPF-C7L": {
+      "IL_f0_dB": 2.973,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.999,
+      "mc_il_max_dB": 4.174,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-ES+LPF-C7": {
+      "IL_f0_dB": 2.747,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.696,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-ES+LPF-E5": {
+      "IL_f0_dB": 2.736,
+      "min_margin_nominal_dB": 9.2,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.863,
+      "mc_min_margin_dB": 4.4
+    },
+    "BPF-ES47+LPF-B5": {
+      "IL_f0_dB": 1.701,
+      "min_margin_nominal_dB": 5.0,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 2.193,
+      "mc_min_margin_dB": 2.2
+    },
+    "BPF-ES47+LPF-B7": {
+      "IL_f0_dB": 1.728,
+      "min_margin_nominal_dB": 6.9,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 2.173,
+      "mc_min_margin_dB": 2.8
+    },
+    "BPF-ES47+LPF-C5": {
+      "IL_f0_dB": 1.778,
+      "min_margin_nominal_dB": 18.1,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 2.263,
+      "mc_min_margin_dB": 15.5
+    },
+    "BPF-ES47+LPF-C7L": {
+      "IL_f0_dB": 2.261,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 2.962,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-ES47+LPF-C7": {
+      "IL_f0_dB": 1.917,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 2.357,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-ES47+LPF-E5": {
+      "IL_f0_dB": 1.891,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 2.354,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-ES56+LPF-B5": {
+      "IL_f0_dB": 2.857,
+      "min_margin_nominal_dB": 18.8,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.866,
+      "mc_min_margin_dB": 15.5
+    },
+    "BPF-ES56+LPF-B7": {
+      "IL_f0_dB": 2.916,
+      "min_margin_nominal_dB": 19.4,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.994,
+      "mc_min_margin_dB": 14.3
+    },
+    "BPF-ES56+LPF-C5": {
+      "IL_f0_dB": 2.917,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 1.0,
+      "mc_il_max_dB": 3.95,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-ES56+LPF-C7L": {
+      "IL_f0_dB": 3.294,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.988,
+      "mc_il_max_dB": 4.168,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-ES56+LPF-C7": {
+      "IL_f0_dB": 3.116,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.991,
+      "mc_il_max_dB": 4.159,
+      "mc_min_margin_dB": 23.5
+    },
+    "BPF-ES56+LPF-E5": {
+      "IL_f0_dB": 3.111,
+      "min_margin_nominal_dB": 23.5,
+      "mc_yield": 0.971,
+      "mc_il_max_dB": 4.428,
+      "mc_min_margin_dB": 23.5
+    }
+  },
+  "proposed": {
+    "status": "PROPOSED (CALCULATED evidence only)",
+    "BPF": "BPF-ES",
+    "LPF": "LPF-C7",
+    "BPF_elements": [
+      {
+        "ref": "C01",
+        "kind": "series",
+        "comp": "C",
+        "C_pF": 18.0
+      },
+      {
+        "ref": "R1",
+        "kind": "shunt",
+        "comp": "LCpar",
+        "L_nH": 33.0,
+        "SRF_ASSUMED_MHz": 2262,
+        "C_pF": 18.0
+      },
+      {
+        "ref": "C12",
+        "kind": "series",
+        "comp": "C",
+        "C_pF": 6.8
+      },
+      {
+        "ref": "R2",
+        "kind": "shunt",
+        "comp": "LCpar",
+        "L_nH": 33.0,
+        "SRF_ASSUMED_MHz": 2262,
+        "C_pF": 22.0
+      },
+      {
+        "ref": "C23",
+        "kind": "series",
+        "comp": "C",
+        "C_pF": 6.8
+      },
+      {
+        "ref": "R3",
+        "kind": "shunt",
+        "comp": "LCpar",
+        "L_nH": 33.0,
+        "SRF_ASSUMED_MHz": 2262,
+        "C_pF": 18.0
+      },
+      {
+        "ref": "C34",
+        "kind": "series",
+        "comp": "C",
+        "C_pF": 18.0
+      }
+    ],
+    "LPF_elements": [
+      {
+        "ref": "C1",
+        "kind": "shunt",
+        "comp": "C",
+        "C_pF": 18.0
+      },
+      {
+        "ref": "L2",
+        "kind": "series",
+        "comp": "L",
+        "L_nH": 56.0,
+        "SRF_ASSUMED_MHz": 1737
+      },
+      {
+        "ref": "C3",
+        "kind": "shunt",
+        "comp": "C",
+        "C_pF": 33.0
+      },
+      {
+        "ref": "L4",
+        "kind": "series",
+        "comp": "L",
+        "L_nH": 56.0,
+        "SRF_ASSUMED_MHz": 1737
+      },
+      {
+        "ref": "C5",
+        "kind": "shunt",
+        "comp": "C",
+        "C_pF": 33.0
+      },
+      {
+        "ref": "L6",
+        "kind": "series",
+        "comp": "L",
+        "L_nH": 56.0,
+        "SRF_ASSUMED_MHz": 1737
+      },
+      {
+        "ref": "C7",
+        "kind": "shunt",
+        "comp": "C",
+        "C_pF": 18.0
+      }
+    ],
+    "bom_lines": [
+      "C01-C: 18 pF, KEMET C0603C180J5GACTU (+/-5 %; 0603) - ES P/N 0306-0077-8, stock 7812 on 2026-12-16 (detail page)",
+      "R1-L: 33 nH, Murata LQW18AN33NJ10D (+/-5 %; 0603) - ES P/N 0160-1065-3, stock 13071 on 2026-12-16 (detail page)",
+      "R1-C: 18 pF, KEMET C0603C180J5GACTU (+/-5 %; 0603) - ES P/N 0306-0077-8, stock 7812 on 2026-12-16 (detail page)",
+      "C12-C: 6.8 pF, Yageo CC0603CRNPO0BN6R8 (+/-0.25 pF; 0603) - ES P/N 0151-0840-3, stock 25916 on 2026-12-16 (detail page)",
+      "R2-L: 33 nH, Murata LQW18AN33NJ10D (+/-5 %; 0603) - ES P/N 0160-1065-3, stock 13071 on 2026-12-16 (detail page)",
+      "R2-C: 22 pF, Samsung CL10C220JB8NNNC (+/-5 %; 0603) - ES P/N 0082-0200-6, stock 27909 on 2026-12-16 (detail page)",
+      "C23-C: 6.8 pF, Yageo CC0603CRNPO0BN6R8 (+/-0.25 pF; 0603) - ES P/N 0151-0840-3, stock 25916 on 2026-12-16 (detail page)",
+      "R3-L: 33 nH, Murata LQW18AN33NJ10D (+/-5 %; 0603) - ES P/N 0160-1065-3, stock 13071 on 2026-12-16 (detail page)",
+      "R3-C: 18 pF, KEMET C0603C180J5GACTU (+/-5 %; 0603) - ES P/N 0306-0077-8, stock 7812 on 2026-12-16 (detail page)",
+      "C34-C: 18 pF, KEMET C0603C180J5GACTU (+/-5 %; 0603) - ES P/N 0306-0077-8, stock 7812 on 2026-12-16 (detail page)",
+      "C1-C: 18 pF, KEMET C0603C180J5GACTU (+/-5 %; 0603) - ES P/N 0306-0077-8, stock 7812 on 2026-12-16 (detail page)",
+      "L2-L: 56 nH, Murata LQW18AN56NG00D (+/-2 %; 0603) - ES P/N 0160-1354-1, stock 2670 on 2026-12-16 (detail page)",
+      "C3-C: 33 pF, Walsin 0603N330J500CT (+/-5 %; 0603) - ES P/N 0328-0211-9, stock 22827 on 2026-12-16 (detail page)",
+      "L4-L: 56 nH, Murata LQW18AN56NG00D (+/-2 %; 0603) - ES P/N 0160-1354-1, stock 2670 on 2026-12-16 (detail page)",
+      "C5-C: 33 pF, Walsin 0603N330J500CT (+/-5 %; 0603) - ES P/N 0328-0211-9, stock 22827 on 2026-12-16 (detail page)",
+      "L6-L: 56 nH, Murata LQW18AN56NG00D (+/-2 %; 0603) - ES P/N 0160-1354-1, stock 2670 on 2026-12-16 (detail page)",
+      "C7-C: 18 pF, KEMET C0603C180J5GACTU (+/-5 %; 0603) - ES P/N 0306-0077-8, stock 7812 on 2026-12-16 (detail page)"
+    ],
+    "IL_f0_dB": {
+      "BPF_realistic": 1.986,
+      "LPF_realistic": 0.759,
+      "cascade_realistic": 2.747,
+      "cascade_ideal_snapped": 0.002
+    },
+    "RL_f0_cascade_dB": 33.0,
+    "BPF_3dB_band_MHz": [
+      129.04,
+      170.89
+    ],
+    "BPF_3dB_geometric_centre_MHz": 148.5,
+    "LPF_3dB_edge_MHz": 206.7,
+    "IL_vs_assumed_Q_dB": {
+      "20": {
+        "BPF": 3.31,
+        "LPF": 1.23
+      },
+      "25": {
+        "BPF": 2.7,
+        "LPF": 1.01
+      },
+      "30": {
+        "BPF": 2.28,
+        "LPF": 0.86
+      },
+      "35": {
+        "BPF": 1.99,
+        "LPF": 0.76
+      },
+      "40": {
+        "BPF": 1.76,
+        "LPF": 0.68
+      },
+      "50": {
+        "BPF": 1.45,
+        "LPF": 0.57
+      },
+      "60": {
+        "BPF": 1.24,
+        "LPF": 0.49
+      }
+    },
+    "cascade_passband_IL_140_155MHz_max_dB": 2.951,
+    "harmonic_table": [
+      {
+        "n": 2,
+        "f_MHz": 293.7,
+        "required_dB": 26.0,
+        "BPF_dB": 23.8,
+        "LPF_dB": 37.1,
+        "combined_ideal_snapped_dB": 61.2,
+        "combined_realistic_dB": 66.7,
+        "combined_credited_dB": 60.0,
+        "margin_nominal_dB": 34.0,
+        "combined_MC_worst_dB": 63.4,
+        "margin_MC_worst_dB": 34.0,
+        "credited_policy_dB": 60.0,
+        "margin_policy_nominal_dB": 34.0,
+        "margin_policy_MC_worst_dB": 34.0
+      },
+      {
+        "n": 3,
+        "f_MHz": 440.55,
+        "required_dB": 36.46,
+        "BPF_dB": 30.7,
+        "LPF_dB": 72.9,
+        "combined_ideal_snapped_dB": 96.1,
+        "combined_realistic_dB": 107.7,
+        "combined_credited_dB": 60.0,
+        "margin_nominal_dB": 23.5,
+        "combined_MC_worst_dB": 104.7,
+        "margin_MC_worst_dB": 23.5,
+        "credited_policy_dB": 60.0,
+        "margin_policy_nominal_dB": 23.5,
+        "margin_policy_MC_worst_dB": 23.5
+      },
+      {
+        "n": 4,
+        "f_MHz": 587.4,
+        "required_dB": 26.0,
+        "BPF_dB": 36.4,
+        "LPF_dB": 102.1,
+        "combined_ideal_snapped_dB": 116.4,
+        "combined_realistic_dB": 139.9,
+        "combined_credited_dB": 60.0,
+        "margin_nominal_dB": 34.0,
+        "combined_MC_worst_dB": 136.5,
+        "margin_MC_worst_dB": 34.0,
+        "credited_policy_dB": 60.0,
+        "margin_policy_nominal_dB": 34.0,
+        "margin_policy_MC_worst_dB": 34.0
+      },
+      {
+        "n": 5,
+        "f_MHz": 734.25,
+        "required_dB": 32.02,
+        "BPF_dB": 43.3,
+        "LPF_dB": 136.0,
+        "combined_ideal_snapped_dB": 131.1,
+        "combined_realistic_dB": 177.7,
+        "combined_credited_dB": 60.0,
+        "margin_nominal_dB": 28.0,
+        "combined_MC_worst_dB": 172.3,
+        "margin_MC_worst_dB": 28.0,
+        "credited_policy_dB": 60.0,
+        "margin_policy_nominal_dB": 28.0,
+        "margin_policy_MC_worst_dB": 28.0
+      },
+      {
+        "n": 6,
+        "f_MHz": 881.1,
+        "required_dB": 26.0,
+        "BPF_dB": 54.5,
+        "LPF_dB": 168.2,
+        "combined_ideal_snapped_dB": 142.8,
+        "combined_realistic_dB": 217.4,
+        "combined_credited_dB": 60.0,
+        "margin_nominal_dB": 34.0,
+        "combined_MC_worst_dB": 208.6,
+        "margin_MC_worst_dB": 34.0,
+        "credited_policy_dB": 60.0,
+        "margin_policy_nominal_dB": 34.0,
+        "margin_policy_MC_worst_dB": 34.0
+      },
+      {
+        "n": 7,
+        "f_MHz": 1027.95,
+        "required_dB": 29.1,
+        "BPF_dB": 84.9,
+        "LPF_dB": 169.6,
+        "combined_ideal_snapped_dB": 152.6,
+        "combined_realistic_dB": 244.0,
+        "combined_credited_dB": 60.0,
+        "margin_nominal_dB": 30.9,
+        "combined_MC_worst_dB": 231.2,
+        "margin_MC_worst_dB": 30.9,
+        "credited_policy_dB": 60.0,
+        "margin_policy_nominal_dB": 30.9,
+        "margin_policy_MC_worst_dB": 30.9
+      },
+      {
+        "n": 8,
+        "f_MHz": 1174.8,
+        "required_dB": 26.0,
+        "BPF_dB": 72.8,
+        "LPF_dB": 184.3,
+        "combined_ideal_snapped_dB": 160.9,
+        "combined_realistic_dB": 234.9,
+        "combined_credited_dB": 60.0,
+        "margin_nominal_dB": 34.0,
+        "combined_MC_worst_dB": 214.8,
+        "margin_MC_worst_dB": 34.0,
+        "credited_policy_dB": 60.0,
+        "margin_policy_nominal_dB": 34.0,
+        "margin_policy_MC_worst_dB": 34.0
+      },
+      {
+        "n": 9,
+        "f_MHz": 1321.65,
+        "required_dB": 26.92,
+        "BPF_dB": 29.5,
+        "LPF_dB": 164.8,
+        "combined_ideal_snapped_dB": 168.2,
+        "combined_realistic_dB": 179.1,
+        "combined_credited_dB": 60.0,
+        "margin_nominal_dB": 33.1,
+        "combined_MC_worst_dB": 173.2,
+        "margin_MC_worst_dB": 33.1,
+        "credited_policy_dB": 60.0,
+        "margin_policy_nominal_dB": 33.1,
+        "margin_policy_MC_worst_dB": 33.1
+      },
+      {
+        "n": 10,
+        "f_MHz": 1468.5,
+        "required_dB": 26.0,
+        "BPF_dB": 15.8,
+        "LPF_dB": 164.6,
+        "combined_ideal_snapped_dB": 174.7,
+        "combined_realistic_dB": 169.3,
+        "combined_credited_dB": 60.0,
+        "margin_nominal_dB": 34.0,
+        "combined_MC_worst_dB": 163.8,
+        "margin_MC_worst_dB": 34.0,
+        "credited_policy_dB": 60.0,
+        "margin_policy_nominal_dB": 34.0,
+        "margin_policy_MC_worst_dB": 34.0
+      }
+    ],
+    "all_harmonics_met_nominal": true,
+    "all_harmonics_met_MC_worst": true,
+    "credit_policy": "BPF rejection credited at H2..H5 only; H6..H10 use the LPF alone (MC: LPF-alone worst case)",
+    "all_harmonics_met_policy_nominal": true,
+    "all_harmonics_met_policy_MC_worst": true,
+    "BPF_superseded": "BPF-T3W",
+    "BPF_MC_alone": {
+      "il_max_dB": 2.71,
+      "il_p99_dB": 2.575,
+      "il_mean_dB": 2.109,
+      "yield_IL_within_budget": 1.0
+    },
+    "BPF_es_snap_info": {
+      "choices_pF": {
+        "Ce": [
+          10.0,
+          12.0,
+          16.0,
+          18.0
+        ],
+        "C1": [
+          16.0,
+          18.0,
+          20.0,
+          22.0
+        ],
+        "Cm": [
+          5.0,
+          6.8,
+          9.0,
+          10.0
+        ],
+        "C2": [
+          18.0,
+          20.0,
+          22.0,
+          27.0
+        ]
+      },
+      "combinations": 256,
+      "constraints_met": true,
+      "selected_pF": {
+        "Ce": 18.0,
+        "C1": 18.0,
+        "Cm": 6.8,
+        "C2": 22.0
+      },
+      "worst_loss_band_dB": 2.118,
+      "S11_f0_dB": -39.2,
+      "rejection_dB": {
+        "2": 23.8,
+        "3": 30.7
+      },
+      "rule": {
+        "min_rej_dB": {
+          "2": 22.2,
+          "3": 30.4
+        },
+        "s11_max_dB": -20.0,
+        "band_frac": 0.03
+      }
+    },
+    "stopband_limits": {
+      "BPF_realistic_min_atten_above_2f0_dB": 12.4,
+      "BPF_ideal_min_atten_above_2f0_dB": 23.7,
+      "LPF_realistic_min_atten_above_2f0_dB": 38.0,
+      "LPF_realistic_atten_at_1600MHz_dB": 176.2,
+      "LPF_ideal_atten_at_1600MHz_dB": 143.9,
+      "cascade_realistic_min_atten_above_2f0_dB": 69.6
+    },
+    "close_in_relative_attenuation_dB": {
+      "f0 - 32 MHz (ref offset)": 19.0,
+      "128 MHz (4 x 32 MHz ref)": 3.5,
+      "144 MHz (9 x 16 MHz PFD / MCU clock)": 0.1,
+      "160 MHz (5 x 32 MHz ref)": 0.5,
+      "f0 + 16 MHz (PFD offset)": 0.8,
+      "f0 - 16 MHz (PFD offset)": 1.8,
+      "f0 + 150 kHz (integer-boundary spur)": -0.0,
+      "73.425 MHz (f0/2 sub-harmonic)": 63.1
+    },
+    "skrf_cascade_crosscheck_max_dev_dB": 1.1368683772161603e-13
+  },
+  "touchstone_files": [
+    "filter_bpf_ideal.s2p",
+    "filter_bpf_realistic.s2p",
+    "filter_lpf_ideal.s2p",
+    "filter_lpf_realistic.s2p",
+    "filter_cascade_realistic.s2p",
+    "filter_cascade_ideal.s2p"
+  ]
+}
