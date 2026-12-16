@@ -10,3 +10,4 @@ simulation/rf_switch/results/raw/
 simulation/amplifier/results/raw/
 # Vendor datasheets: kept locally, not versioned (copyright). URL + SHA-256 recorded in research/*_notes.md and datasheet_register.csv
 research/datasheets/*.pdf
+tools/toolchain.local.json
