@@ -3,7 +3,8 @@
 **Standing authorization DR-008 (Message 14):** run to Design Freeze; pre-authorized changes recorded as DR/ECR; questions batched per phase; hard rules unchanged. Full instructions: `reports/work_order.md` (messages 1–14).
 
 ## Current state (update at every checkpoint)
-- **Phase B: CLOSED** (report `reports/phaseB_report.md`, batched questions Q-B1…Q-B5 there). Last Phase B commits: see git log `6d6228a..HEAD`.
+- **Phase B: CLOSED** at checkpoint `dcfba0d` (report `reports/phaseB_report.md`; clean-worktree `verify_all.py` PASS, 297 passed / 2 skipped; batched questions Q-B1…Q-B5). ADI zip: three automated download attempts failed → Q-B1.
+- **Resume here:** Phase C item 1 (C6 + C7 RK-31 real-model re-run).
 - **Phase C: STARTING.** Plan below, in this order (each item: `sim/<block>/` with model files, run script, result file and README stating assumptions and model sources; wire into `tools/run_regression.py`; commit per item).
 
 | Order | Item | First concrete step | Inputs / notes |
