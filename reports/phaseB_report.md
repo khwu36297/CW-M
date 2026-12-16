@@ -34,7 +34,7 @@
 | งบ USB (JP_5V1 ถอดออก / ลืมถอด) | PASS WITH CONDITIONS | ประมาณ 60 mA / ประมาณ 297 mA เทียบ PTC 0.41 A ที่ 40 °C (DS-24 p.2) |
 | Firmware | PASS WITH CONDITIONS (ยังไม่ได้ตรวจบนบอร์ดจริง) | hex `482d1b75…`, 3448 B |
 | G6 ภายใต้ Config A | B1 NOT APPLICABLE, B2 COND, B3 PASS, B4 รอเจ้าของ, S1 BLOCKED | `G6_config_A_assessment.md` |
-| Regression บน worktree สะอาด | ดู §6 | `simulation/results/regression/<stamp>` |
+| Regression บน worktree สะอาด | **PASS** (297 passed, 2 skipped) | §6 |
 
 ## 3. ปัญหาที่พบและการแก้ (อ้าง datasheet)
 
@@ -71,7 +71,12 @@
 
 ## 6. Regression บน worktree สะอาด
 
-(ผลจะเติมเมื่อรันเสร็จ ดูหัวข้อถัดไป)
+รันบน worktree สะอาด (`git worktree add --detach` ที่ commit `368e60a`) ด้วยคำสั่ง `py tools/verify_all.py`:
+- tool_smoke_test **PASS**, regression **PASS**, firmware_build **PASS**, overall **PASS** (log `simulation/results/verify/20261216T112253Z.log`)
+- regression `simulation/results/regression/20261216T112257Z`: ทุก step ผ่าน รวมขั้นตอนใหม่ netlist_check, pin_matrix, critical_nets และ bom_check
+- pytest **297 passed, 2 skipped**
+- firmware hex SHA-256 `482d1b756ef557408b903ef351db64240347771a4f83c41092fc20a73de34944` ตรงกับ `firmware/BUILD_INFO.md`
+- ผลอยู่ใน worktree ชั่วคราว ไม่ได้ commit เข้า branch (ตามแนวเดิม)
 
 ## 7. คำถามที่รวบไว้ (ไม่ขวางงาน Phase C)
 
