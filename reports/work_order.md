@@ -412,3 +412,26 @@ Checkpoint and commit after each sub-task, as before.
 ```
 
 ระหว่างที่ agent ทำงาน คุณยังมีงานที่ทำเองได้สามอย่าง: **ส่งอีเมลถึง TA**, ถามแล็บเรื่อง Nano และตรวจภาพ pin_evidence ของ AO3401 ตามที่บอกไว้ก่อนหน้า
+
+---
+
+# Message 11 — Reviewer: Phase B checkpoint bb05ff2 (S1-F1 fix now, incoming inspection, NANO-F1/N1, diode-OR deferred, ADI signature)
+
+Received: 2026-12-16 (pasted by the owner mid-turn). The final "Owner visual check" line was the unfilled template, so it is **not** an owner confirmation.
+
+**สรุป:** รอบนี้ agent เจอข้อผิดพลาดจริงที่สำคัญหนึ่งจุด คือ footprint ของสวิตช์ S1 เรียงเลข pad สลับกัน ถ้าทำ layout ไปโดยไม่รู้ บอร์ดจริงจะต่อแบตกับ bench supply ผิดตำแหน่ง นี่คือเหตุผลที่ต้องไล่ตรวจตั้งแต่ datasheet ถึง footprint ให้ agent แก้ footprint นี้ทันทีแม้ส่วนแบตจะเป็น DNP อยู่ก็ตาม ส่วนเรื่อง diode-OR ผมเห็นด้วยว่าให้เลื่อนไว้
+
+(ความเห็นทีละข้อ: S1-F1 แก้ทันที + regression test ตำแหน่งสวิตช์; AO3401/1N4148W ใช้ JEDEC ได้ → PASS WITH CONDITIONS เมื่อเจ้าของยืนยันภาพ, เงื่อนไขตรวจชิ้นส่วนจริงด้วย DMM diode test; NANO-F1 แก้ใน firmware และตรวจว่า SS (D10) เป็น output; NANO-N1 ใส่ใน test plan; diode-OR เลื่อนภายใต้ DR-005 และต้องแก้ UVLO ก่อน; ตัวติดตั้ง ADI ต้องเป็น Verified publisher Analog Devices)
+
+```markdown
+## Review — Phase B checkpoint bb05ff2
+
+1. S1-F1: Fix now, do not wait for layout. Create a project-local footprint for SS-23-832C from the manufacturer drawing (pitch 6.5 mm, row spacing 8.2 mm; cite page/figure), with correct pad numbering. Add a regression test that checks, for each switch position (OFF / BENCH / BATT), exactly which nets are connected, using the contact table in the datasheet. Re-render SS-23-832C_chain.png for owner review. Commit.
+2. AO3401 / 1N4148W: JEDEC-based pin numbering accepted, conditional on incoming inspection. Mark as PASS WITH CONDITIONS once I confirm the images. Condition: DMM diode test of each part before placement (P-FET body diode: anode = D, cathode = S; 1N4148W band = cathode). Add this step to the hardware test plan (incoming inspection section). Land pattern for SOD-123F: use IPC-7351 calculation, condition for G7.
+3. NANO-F1: Fix in firmware now: unused pins (D6, D12/MISO, A1–A5) → INPUT_PULLUP (or OUTPUT LOW where safer; justify). Also verify and cite that D10 (SS) is configured as OUTPUT before enabling SPI master mode, so SPI cannot drop into slave mode. Add a host test for the pin-init table. Commit.
+4. NANO-N1: Add to the hardware test plan as an operating procedure (USB connected only during programming, with external supply off, unless proven safe from the Nano schematic).
+5. Diode-OR: DEFERRED under DR-005 (owner decision). Record: "If the battery path is reinstated, UVLO hysteresis (G6-B2) must be fixed BEFORE adding diode-OR, because the diode drop collapse at boost shutdown worsens motorboating."
+6. ADI installer: before I approve UAC, report the publisher name shown in the file's digital signature (`Get-AuthenticodeSignature` on the installer) and the file's SHA-256. Proceed only if the signer is Analog Devices.
+
+Owner visual check: [AO3401: OK / NOT OK] [1N4148W: OK / NOT OK] [Nano: OK / NOT OK]. SS-23-832C will be checked again after the footprint fix.
+```

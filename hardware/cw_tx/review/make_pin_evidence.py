@@ -328,11 +328,11 @@ def nano(lines):
                  "on the real board where D12/D13 are next to USB).")
     lines.append(f"- Self-check, symbol name vs official header name: **{'consistent' if not bad else 'CHECK ' + str(bad)}** "
                  "for all 30 pins; every used pin's port agrees with firmware/cw_tx/config.h comments.")
-    lines.append("- Finding NANO-F1 (firmware, no circuit change): unused digital inputs D6 (PD6), D12/MISO (PB4) and "
-                 "A1-A5 (PC1-PC5) are left floating: `cw_early_safe_init()` writes PORTD = 0 and PORTC = 0 and sets no "
-                 "pull-up on PB4. DS-21 p.88 'Unconnected Pins' recommends a defined level. MISO stays an input in SPI "
-                 "master mode (DS-21 Table 19-1), so its pull-up (PORTB4 = 1) is valid. A6/A7 are ADC-only (no digital "
-                 "buffer). Proposed fix: enable pull-ups on PD6, PB4, PC1-PC5 in firmware. Not applied yet.")
+    lines.append("- Finding NANO-F1 (firmware): unused digital inputs D6 (PD6), D12/MISO (PB4) and A1-A5 (PC1-PC5) were "
+                 "floating (DS-21 p.88 'Unconnected Pins'). **Fixed by ECR-010**: internal pull-ups in "
+                 "`cw_early_safe_init()`; MISO stays an input in SPI master mode (DS-21 Table 19-1), so its pull-up is "
+                 "valid; PB2 (SS = D10 = LE) is an output before MSTR is set (DS-21 19.3.2 p.174). Host test: "
+                 "firmware/tests/test_firmware_pin_init.py (source and compiled ELF).")
     lines.append("- Note NANO-N1: the board feeds the Nano +5V pin (KiCad 27) with VIN (30) open. On DS-20, USB feeds +5V "
                  "through the SS1P3L Schottky D1, so the board 5V0 cannot back-feed USB; LM1117 IC2 sees VOUT > VIN with "
                  "its input open (no load on VIN). Recorded as a condition: avoid USB and board power together except "

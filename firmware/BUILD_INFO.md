@@ -34,23 +34,23 @@
 |---|---|
 | Compile | **PASS**, exit code 0 |
 | Warnings | **0 in sketch sources**. The 4 warnings are all `-Wunused-parameter` inside the Arduino core's `new.cpp`, which is not project code |
-| Flash | **3290 B** of 30720 B (10 %): .text 3264 + .data 26 |
+| Flash | **3294 B** of 30720 B (10 %): .text 3268 + .data 26 (ECR-010) |
 | RAM (static) | **84 B** of 2048 B (4 %): .data 26 + .bss 58 |
-| `cw_tx.ino.hex` SHA-256 | `ced1ffd126c87b10dd52f5d88edd5868fe5ec0e61c8a5d961526fad2261d27c0`, parameters P0.9 / ECR-009 (band-select 130), 2026-12-16. Previous: `e9cb4337…` (P0.5–P0.8). Previous: `8774823e…0121b9` (P0.2–P0.4) |
-| `cw_tx.ino.elf` SHA-256 | `85910ad9b2335fbbabeb685cb77282b6a41e96b836fc97b18a3e2db59d03f54a` (P0.9) |
+| `cw_tx.ino.hex` SHA-256 | `ef6685f292bc9863ab3203e19a4213fdce3f940f32140826c999db4bea0e77cb`, ECR-010 (NANO-F1: pull-ups on unused inputs PD6, PB4, PC1–PC5), parameters P0.9, 2026-12-16. Previous: `ced1ffd1…` (P0.9 / ECR-009, band-select 130). Previous: `e9cb4337…` (P0.5–P0.8). Previous: `8774823e…0121b9` (P0.2–P0.4) |
+| `cw_tx.ino.elf` SHA-256 | `0e97677804e8891cc86d51037273e79cb8d43096dea77f2ebb8ca3bafe6f6c7b` (P0.9, ECR-010) |
 | Early safe init | `cw_early_safe_init` is linked in `.init3` (checked with avr-objdump: DDRD = 0xB8, PORTB = 0x01) |
 | Timer1 ISR (`__vector_11`) | 326 B of code |
 
-## Variant builds (verification only, not released)
+## Variant builds (verification only, not released; all re-run 2026-12-16 for ECR-010)
 
 | Flags | Result |
 |---|---|
-| `-DCW_SERIAL_STATUS=1` | PASS, 5040 B flash / 351 B RAM |
-| `-DCW_FORCE_SAFE_TEST=1` | PASS, 3248 B / 84 B (the RF-on word is not referenced) |
-| `-DCW_WPM=60` | PASS, 3290 B / 84 B |
-| `-DCW_WPM=5 -DCW_REPEAT=0 -DCW_USE_MUXOUT_LD=1` | PASS, 3300 B / 84 B |
+| `-DCW_SERIAL_STATUS=1` | PASS, 5044 B flash / 351 B RAM |
+| `-DCW_FORCE_SAFE_TEST=1` | PASS, 3252 B / 84 B (the RF-on word is not referenced) |
+| `-DCW_WPM=60` | PASS, 3294 B / 84 B |
+| `-DCW_WPM=5 -DCW_REPEAT=0 -DCW_USE_MUXOUT_LD=1` | PASS, 3304 B / 84 B |
 | `-DCW_WPM=61` | **REFUSED as intended**: `static assertion failed: CW_WPM above 60 WPM is refused (R-03)` |
-| FQBN `arduino:avr:nano:cpu=atmega328old` | PASS, 3290 B / 84 B |
+| FQBN `arduino:avr:nano:cpu=atmega328old` | PASS, 3294 B / 84 B |
 
 ## Tests at this build
 

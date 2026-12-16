@@ -182,11 +182,11 @@ NANO_USED = {"4": "GND", "5": "PD2 in, LD from U_LD1 (5 V side)", "6": "PD3/OC2B
              "27": "+5V supply input (board 5V0 -> NANO_5V; NANO-N1)", "29": "GND"}
 NANO_NC = {"1": "D1/TX: USART unused; FT232RL drives it via 1k (DS-20); needed for upload only",
            "2": "D0/RX: as D1", "3": "RESET: on-board pull-up and button (DS-20); not used by the design",
-           "28": "RESET: as pin 3", "9": "D6/PD6 spare; floating input -> NANO-F1",
-           "15": "D12/PB4/MISO: ADF4351 has no readback; SPI master input floating -> NANO-F1",
+           "28": "RESET: as pin 3", "9": "D6/PD6 spare; internal pull-up (NANO-F1, ECR-010)",
+           "15": "D12/PB4/MISO: ADF4351 has no readback; SPI master input with internal pull-up (ECR-010)",
            "17": "3V3 (FT232RL 3V3OUT): not used as a supply", "18": "AREF: ADC unused; C1 100 nF on board",
-           "20": "A1/PC1 spare -> NANO-F1", "21": "A2/PC2 spare -> NANO-F1", "22": "A3/PC3 spare -> NANO-F1",
-           "23": "A4/PC4 spare -> NANO-F1", "24": "A5/PC5 spare -> NANO-F1",
+           "20": "A1/PC1 spare; internal pull-up (ECR-010)", "21": "A2/PC2 spare; internal pull-up (ECR-010)", "22": "A3/PC3 spare; internal pull-up (ECR-010)",
+           "23": "A4/PC4 spare; internal pull-up (ECR-010)", "24": "A5/PC5 spare; internal pull-up (ECR-010)",
            "25": "A6: ADC-only, no digital buffer", "26": "A7: ADC-only, no digital buffer",
            "30": "VIN: board powers the Nano at +5V (pin 27), LM1117 input left open (NANO-N1)"}
 for k, nm in NANO.items():

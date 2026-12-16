@@ -21,11 +21,14 @@ extern "C" void cw_early_safe_init(void) __attribute__((naked, used, section(".i
 extern "C" void cw_early_safe_init(void) {
   MCUSR = 0;
   wdt_disable();  // a WDT reset leaves the WDT running; stop it before anything else
-  PORTD = 0;      // D2..D7 low / no pull-ups (D2 = LD input without pull-up)
+  // NANO-F1 (ECR-010): unused inputs get the internal pull-up so none floats
+  // (ATmega328P DS40002061B p.88 "Unconnected Pins"): PD6, PB4 (MISO, still an input
+  // in SPI master mode, Table 19-1) and PC1..PC5. PD0/PD1 stay with the USB-serial chip.
+  PORTD = _BV(6); // D2..D5, D7 low / no pull-ups (D2 = LD input without pull-up); D6 spare: pull-up
   DDRD = _BV(ENV_BIT) | _BV(GATE_BIT) | _BV(KEYREF_BIT) | _BV(LED_BIT);
-  PORTB = _BV(ARM_BIT);  // RF_ARM input with pull-up (open = SAFE TEST); CE/LE/DATA/CLK low
+  PORTB = _BV(ARM_BIT) | _BV(4);  // RF_ARM pull-up (open = SAFE TEST); MISO pull-up; CE/LE/DATA/CLK low
   DDRB = _BV(CE_BIT) | _BV(LE_BIT) | _BV(3) /*MOSI*/ | _BV(5) /*SCK*/;
-  PORTC = 0;      // MUXOUT input, no pull-up
+  PORTC = _BV(1) | _BV(2) | _BV(3) | _BV(4) | _BV(5);  // MUXOUT (PC0) input, no pull-up; PC1..PC5 spare: pull-ups
 }
 
 // -----------------------------------------------------------------------------------------
