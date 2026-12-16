@@ -29,6 +29,8 @@ URL status:
 | DS-17 | 7087-SJ7501.PDF | Neltron | 7087-SJ7501 SMA end-launch | Drawing **rev D** (ES-hosted) | ES-hosted drawing via es.co.th 061003148 (URL not recorded) | 1362c9b1b9428f33dd2111fb38864decf16507a13bebd18cf560c2144c62337f |
 | DS-18 | AOS_SOT23_PO-00001_vN.pdf | Alpha & Omega Semi. | SOT-23 package outline + recommended land pattern (AO3401) | **PO-00001 version N** (no pin numbers) | https://www.aosmd.com/sites/default/files/res/package/SOT23.pdf (recorded 2026-12-16) | b6fac64d55f133ce74dd85ddddc618c3d5408e9531cb21e660f6a8ef3d8c5408 |
 | DS-19 | AOS_SOT23_tape_reel.pdf | Alpha & Omega Semi. | SOT-23 tape and reel data (pocket orientation, no pin numbers) | undated | https://www.aosmd.com/sites/default/files/res/tape_reel/SOT23_0.pdf (recorded 2026-12-16) | a89d3c7bc3a7a758482914248cc12eb0f16da0aa7c07efba283c71877feb3944 |
+| DS-20 | A000005-schematics.pdf | Arduino | Nano A000005 official schematic | **NanoV3.3**, sheet 1/1, 23/01/19 (graphic only, no text layer) | https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf (recorded 2026-12-16) | e90b0a893ee464169b59638bdfa7d102db5c5360d8589d8f8d62b3a953f9c1aa |
+| DS-21 | ATmega328P_DS40002061B.pdf | Microchip | ATmega48A/PA/88A/PA/168A/PA/328/P | **DS40002061B** (2020), 653 pp | https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf (recorded 2026-12-16) | b9b9d83cda56a95d999ea8d54fe5a540748ae9020e5e7ae19b913d384ba9320e |
 
 Vendor models (`research/models/murata/`, committed):
 - `LQW18AN33NJ10.s2p`, `LQW18AN56NG00.s2p` and `LQW18AN33NJ00.s2p` — Murata PIM API (recorded in `research/murata_lqw18an_q_notes.md`, with SHA-256 there).
@@ -51,7 +53,7 @@ Vendor models (`research/models/murata/`, committed):
 | SN74LVC1T45 | DS-10 | — |
 | AO3401 | DS-11, DS-18, DS-19 | No AOS document numbers the SOT-23 pins (checked DS-11, DS-12, DS-18, DS-19) |
 | MMBT2222A | DS-13 | onsemi SPICE model (onsemi.com product page) for the switch-driver simulation |
-| Arduino Nano / ATmega328P | DS-14, DS-15 | **ATmega328P MCU datasheet** (Microchip DS40002061, microchip.com) — VIH, pin and timer facts are currently cited from memory or KiCad |
+| Arduino Nano / ATmega328P | DS-14, DS-15, DS-20, DS-21 | — (genuine board only; ES clone open under RK-34) |
 | ATmega328PB (RK-34) | — | **ATmega328PB datasheet** (Microchip DS40001906, microchip.com); MiniCore documentation (github.com/MCUdude/MiniCore) |
 | Power-source switch | DS-16 | — |
 | SMA connector | DS-17 | — |

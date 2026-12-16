@@ -13,25 +13,27 @@ Updated 2026-12-16 at each checkpoint. Branch `wip/design-freeze`.
 | ADI ADF435x software URL reported to the owner (not installed) | `https://www.analog.com/media/en/evaluation-boards-kits/evaluation-software/ADF435x_v4_5_0.zip` (EVAL-ADF4351 page, Rev. 4.5.0) | — |
 | TA email: question 10a added (is the battery mandatory for the demo?) | `reports/ta_insted_questions_draft.md` | this checkpoint |
 
-## In progress (paused at a safe point for context compaction)
-Last commit before this checkpoint: `014f356`. This checkpoint adds evidence only; no design change.
+## In progress
+Checkpoints this session: `47c2547` (DR-005/DR-006 recorded), `2a81ede` (AO3401 + 1N4148W chain), `1e48341` (Nano + SS-23-832C chain), then this checkpoint (G6 review S0.3).
 
 | Item | State | Exact next step |
 |---|---|---|
-| Pin-matrix BLOCKED closure (owner reviews 2 and 3, 2026-12-16) | 162 rows = 82 PASS / 22 COND / 58 BLOCKED, **unchanged**. `pin_matrix.py` now also writes `review/pin_matrix_summary.md` (per part: counts, reasons, document). The 58 BLOCKED rows come from 4 parts: AO3401 ×2 (6 rows), SS-23-832C (8), Nano (28), 1N4148W ×8 (16). | See the chain steps below |
-| Chain check: datasheet → symbol → footprint → net | **Self-checked, pending owner visual confirmation. No row is closed yet.** Evidence is in `hardware/cw_tx/review/pin_evidence/`: DS crops `AO3401_DS11_p1_SOT23_views.png` and `1N4148W_DS05_p1_SOD123F_views.png`; KiCad exports `AO3401A_unit1.svg`, `SOT-23.svg`, `1N4148W_unit1.svg`, `D_SOD-123F.svg`. Symbols used: `Transistor_FET:AO3401A`, `Diode:1N4148W`. Footprints: `Package_TO_SOT_SMD:SOT-23` (pads 1 at (−0.94, −0.95), 2 at (−0.94, +0.95), 3 at (+0.94, 0)); `Diode_SMD:D_SOD-123F` (pad 1 at x = −1.4, pad 2 at x = +1.4). Netlist: Q_REV1 1=G→QREV1_G, 2=S→VIN_BENCH_P, 3=D→VIN_BENCH; Q_REV2 1=G, 2=S→VBAT_PROT, 3=D→VBAT_P; diodes pin 1 = K, pin 2 = A. **Observations:** the AO3401 Rev 6.1 p.1 3D views put D alone on one side and G/S on the other, with the pin-1 dot next to G. That is consistent with 1=G, 2=S, 3=D, but the document never gives pin numbers, so the rows stay BLOCKED. The Diotec 1N4148W (Version 2026-06-12) p.1 has only a 3D view with the cathode band and a symbol; pp.2–3 hold no outline drawing. | (1) Look for official numbered pinouts: an AOS package/tape-reel drawing for SOT-23 and a Diotec SOD-123F outline (diotec.com). (2) Make side-by-side composite PNGs (DS crop \| symbol \| footprint) for the owner. (3) Mark rows "self-checked, pending owner visual confirmation". |
-| Nano 28 rows | Not started | Source of truth: the official Arduino Nano Rev3 schematic plus the ATmega328P datasheet. Check in detail only the used pins (SPI, D10/LE, CE, D3/OC2B, KEY_GATE, MUXOUT/LD, power, analog); mark unused pins NC with a reason; every row stays conditional on RK-34. |
-| SS-23-832C | Stays BLOCKED (break-before-make not stated) | Evaluate, do NOT apply: a Schottky diode-OR or an ES ideal-diode controller (Vf at max load, effect on UVLO and on the MCP1642B minimum VIN, loss, G6-B1/B2). Then STOP for the owner. Can be deferred if Configuration A is chosen. |
-| BOM TBD closure | Not started. Scope per owner: vendor RF models only for the RF, PLL, loop-filter and REFin paths; DC/bias/logic parts use generic tolerance | Order: RF path → PLL/REFin → power → rest |
+| Pin-matrix chain check (Messages 7, 8, 10) | **Done as self-check.** 162 rows = 80 PASS / 22 COND / 60 BLOCKED. 52 BLOCKED rows are "self-checked, pending owner visual confirmation" (AO3401 6, 1N4148W 16, Nano 30); 8 S1 rows BLOCKED (S1-F1). Evidence: `hardware/cw_tx/review/pin_evidence/*_chain.png` + `chain_check.md` (`py hardware/cw_tx/review/make_pin_evidence.py`). G6 review S0.3 §7.4–7.6 updated | Owner looks at the 4 PNGs. Then set the confirmed rows (PASS / PASS WITH CONDITIONS as noted per row) |
+| Findings to act on | S1-F1 (SS-23-832C placeholder footprint pad order wrong: custom footprint before layout); NANO-F1 (floating unused inputs, firmware pull-ups proposed, not applied); NANO-N1 (USB + board 5V) | NANO-F1 fix is firmware only: ask owner whether to apply now (rebuilds the hex) |
+| DR-005 Configuration A | Recorded in the change log and G6 review; **DNP flags not yet set** on BH1, F1, F2, Q_REV2, R_QREV2 | Add a DNP attribute in `netlist_spec.py` → gen_schematic → netlist/ERC → BOM column → tests → commit |
+| SS-23-832C back-feed (diode-OR / ideal diode) | Not started; evaluate and document only (deferred under DR-005) | ES MPN + datasheet, Vf at max load, UVLO and MCP1642B min-VIN impact, loss, G6-B1/B2 → `reports/backfeed_diode_or_evaluation.md` |
+| DR-006 ADI ADF435x software | Approved; not installed yet | After the items above: download from the analog.com URL only, report before UAC, cross-check R0–R5 |
+| BOM TBD closure | Not started (scope: vendor RF models only for RF/PLL/loop-filter/REFin) | RF path → PLL/REFin → power → rest |
 
-Source of all instructions: `reports/work_order.md` (verbatim work order plus reviewer messages 1–9).
+Source of all instructions: `reports/work_order.md` (verbatim work order plus messages 1–10).
 
 ## Open owner decisions
-1. Configuration A (bench only, battery DNP) vs. the battery path (RK-20, G6-B1/B2).
-2. Back-feed protection independent of the switch (diode-OR / ideal diode): pending evaluation, then decision.
-3. ADI ADF435x software install: owner to confirm; not on the critical path.
+1. ~~Configuration A~~ **Decided: DR-005, Configuration A provisional** (battery path DNP; reversible if the TA requires the battery).
+2. Back-feed protection independent of the switch (diode-OR / ideal diode): evaluate and document only (deferred under DR-005).
+3. ~~ADI software~~ **Decided: DR-006 approved** (analog.com URL only; second R0–R5 cross-check).
 4. RK-31: no redesign until WO-C6 + WO-C7 are re-run with real models (TT/CJO sweep, ≥ 32 ramp points, PA gain at 293.7 MHz, coherent combination, Monte Carlo; pass if H2 ≤ −46 dBc at J_ANT). Fix options (2f₀ trap, lower switch drive, PIN diode) go back to the owner first.
-5. RK-34: MCU board (genuine Nano vs ES clone) still open.
+5. RK-34: owner is checking lab stock for a genuine Nano (ATmega328P); Nano rows stay conditional.
+6. NEW: owner visual confirmation of the 4 evidence images; whether to apply the NANO-F1 firmware fix now.
 
 ## Tools note
 PyMuPDF install stalled. **pypdfium2** (PyPI wheel, user site) is used for rendering PDF pages.
