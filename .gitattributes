@@ -1,0 +1,8 @@
+# Generated files are compared byte-for-byte by tests (test_committed_files_are_current); keep them LF
+# in every checkout, whatever core.autocrlf says.
+hardware/cw_tx/*.kicad_sch text eol=lf
+hardware/cw_tx/*.kicad_pro text eol=lf
+hardware/cw_tx/*.kicad_sym text eol=lf
+hardware/cw_tx/sym-lib-table text eol=lf
+hardware/cw_tx/fp-lib-table text eol=lf
+hardware/cw_tx/cw_tx.pretty/*.kicad_mod text eol=lf
