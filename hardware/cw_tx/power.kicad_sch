@@ -5145,7 +5145,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+		(property "Footprint" "cw_tx:TerminalBlock_Dinkle_ED350V-02P_1x02_P3.50mm"
 			(at 43.18 71.12 0)
 			(effects
 				(font
@@ -5165,7 +5165,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "bench input, injected at the battery port; keyed connector part OPEN"
+		(property "Description" "bench input screw terminal 3.5 mm (DINKLE ED350V drawing, ES-hosted); pad 1 = +. Keyed JST XH not available at ES (B2B-XH-A 1 pc, S2B-XH-A 0 pc); not keyed, reverse polarity handled by Q_REV1; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 7,035 pcs"
 			(at 43.18 71.12 0)
 			(effects
 				(font
@@ -5175,7 +5175,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (keyed 2-pin)"
+		(property "MPN" "ED350V-02P"
 			(at 43.18 71.12 0)
 			(effects
 				(font
@@ -5185,7 +5185,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "DINKLE"
 			(at 43.18 71.12 0)
 			(effects
 				(font
@@ -5195,7 +5195,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0005-0104-2"
 			(at 43.18 71.12 0)
 			(effects
 				(font
@@ -5205,7 +5205,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 43.18 71.12 0)
 			(effects
 				(font
@@ -5215,7 +5215,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "bench input, injected at the battery port; keyed connector part OPEN"
+		(property "Note" "bench input screw terminal 3.5 mm (DINKLE ED350V drawing, ES-hosted); pad 1 = +. Keyed JST XH not available at ES (B2B-XH-A 1 pc, S2B-XH-A 0 pc); not keyed, reverse polarity handled by Q_REV1; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 7,035 pcs"
 			(at 43.18 71.12 0)
 			(effects
 				(font
@@ -5561,7 +5561,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "ES listing (P/N not recorded)"
+		(property "ES_PN" "0214-0097-1"
 			(at 96.52 83.82 0)
 			(effects
 				(font
@@ -5778,7 +5778,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; AO3401 gate pull-down"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; AO3401 gate pull-down"
 			(at 149.86 81.28 0)
 			(effects
 				(font
@@ -5788,7 +5788,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 149.86 81.28 0)
 			(effects
 				(font
@@ -5798,7 +5798,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 149.86 81.28 0)
 			(effects
 				(font
@@ -5808,7 +5808,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 149.86 81.28 0)
 			(effects
 				(font
@@ -5818,7 +5818,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 149.86 81.28 0)
 			(effects
 				(font
@@ -5828,7 +5828,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; AO3401 gate pull-down"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; AO3401 gate pull-down"
 			(at 149.86 81.28 0)
 			(effects
 				(font
@@ -6025,7 +6025,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; AO3401 gate pull-down"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; AO3401 gate pull-down"
 			(at 205.74 81.28 0)
 			(effects
 				(font
@@ -6035,7 +6035,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 205.74 81.28 0)
 			(effects
 				(font
@@ -6045,7 +6045,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 205.74 81.28 0)
 			(effects
 				(font
@@ -6055,7 +6055,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 205.74 81.28 0)
 			(effects
 				(font
@@ -6065,7 +6065,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 205.74 81.28 0)
 			(effects
 				(font
@@ -6075,7 +6075,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; AO3401 gate pull-down"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; AO3401 gate pull-down"
 			(at 205.74 81.28 0)
 			(effects
 				(font
@@ -6317,7 +6317,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "ES listing (P/N not recorded)"
+		(property "ES_PN" "0086-0806-6"
 			(at 307.34 78.74 0)
 			(effects
 				(font
@@ -6540,7 +6540,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; open-drain pull-up for boost EN; LP3470 requires 0.68-68 kOhm (SNVS003G 6.5 / 7.3.3); was 100k"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; open-drain pull-up for boost EN; LP3470 requires 0.68-68 kOhm (SNVS003G 6.5 / 7.3.3); was 100k"
 			(at 360.68 86.36 0)
 			(effects
 				(font
@@ -6550,7 +6550,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 360.68 86.36 0)
 			(effects
 				(font
@@ -6560,7 +6560,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 360.68 86.36 0)
 			(effects
 				(font
@@ -6570,7 +6570,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 360.68 86.36 0)
 			(effects
 				(font
@@ -6580,7 +6580,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 360.68 86.36 0)
 			(effects
 				(font
@@ -6590,7 +6590,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; open-drain pull-up for boost EN; LP3470 requires 0.68-68 kOhm (SNVS003G 6.5 / 7.3.3); was 100k"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; open-drain pull-up for boost EN; LP3470 requires 0.68-68 kOhm (SNVS003G 6.5 / 7.3.3); was 100k"
 			(at 360.68 86.36 0)
 			(effects
 				(font
@@ -6904,7 +6904,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_LPS4018"
+		(property "Footprint" "cw_tx:L_Murata_LQH44PN_4.0x4.0mm"
 			(at 454.66 86.36 0)
 			(effects
 				(font
@@ -6924,7 +6924,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "boost inductor 4.7 uH (DS20005253A 5.6 recommended; >= 1.8 A sat, low DCR); part and footprint TBD"
+		(property "Description" "boost inductor 4.7 uH +/-20 %: 2050 mA (inductance change) / 1900 mA (temperature rise), DCR 0.065 Ohm (Murata JELF243A_0190B-01 p.1 3.) >= 1.8 A requirement; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 6,131 pcs"
 			(at 454.66 86.36 0)
 			(effects
 				(font
@@ -6934,7 +6934,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "LQH44PN4R7MPRL"
 			(at 454.66 86.36 0)
 			(effects
 				(font
@@ -6944,7 +6944,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Murata"
 			(at 454.66 86.36 0)
 			(effects
 				(font
@@ -6954,7 +6954,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0160-1109-7"
 			(at 454.66 86.36 0)
 			(effects
 				(font
@@ -6964,7 +6964,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 454.66 86.36 0)
 			(effects
 				(font
@@ -6974,7 +6974,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "boost inductor 4.7 uH (DS20005253A 5.6 recommended; >= 1.8 A sat, low DCR); part and footprint TBD"
+		(property "Note" "boost inductor 4.7 uH +/-20 %: 2050 mA (inductance change) / 1900 mA (temperature rise), DCR 0.065 Ohm (Murata JELF243A_0190B-01 p.1 3.) >= 1.8 A requirement; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 6,131 pcs"
 			(at 454.66 86.36 0)
 			(effects
 				(font
@@ -7046,7 +7046,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); boost input"
+		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost input"
 			(at 472.44 81.28 0)
 			(effects
 				(font
@@ -7056,7 +7056,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM21BR61C106KE15L"
 			(at 472.44 81.28 0)
 			(effects
 				(font
@@ -7066,7 +7066,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Murata"
 			(at 472.44 81.28 0)
 			(effects
 				(font
@@ -7076,7 +7076,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0160-0260-1"
 			(at 472.44 81.28 0)
 			(effects
 				(font
@@ -7086,7 +7086,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 472.44 81.28 0)
 			(effects
 				(font
@@ -7096,7 +7096,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); boost input"
+		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost input"
 			(at 472.44 81.28 0)
 			(effects
 				(font
@@ -7290,7 +7290,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
+		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
 			(at 508 81.28 0)
 			(effects
 				(font
@@ -7300,7 +7300,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM21BR61C106KE15L"
 			(at 508 81.28 0)
 			(effects
 				(font
@@ -7310,7 +7310,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Murata"
 			(at 508 81.28 0)
 			(effects
 				(font
@@ -7320,7 +7320,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0160-0260-1"
 			(at 508 81.28 0)
 			(effects
 				(font
@@ -7330,7 +7330,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 508 81.28 0)
 			(effects
 				(font
@@ -7340,7 +7340,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
+		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
 			(at 508 81.28 0)
 			(effects
 				(font
@@ -7412,7 +7412,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
+		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
 			(at 22.86 127 0)
 			(effects
 				(font
@@ -7422,7 +7422,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM21BR61C106KE15L"
 			(at 22.86 127 0)
 			(effects
 				(font
@@ -7432,7 +7432,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Murata"
 			(at 22.86 127 0)
 			(effects
 				(font
@@ -7442,7 +7442,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0160-0260-1"
 			(at 22.86 127 0)
 			(effects
 				(font
@@ -7452,7 +7452,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 22.86 127 0)
 			(effects
 				(font
@@ -7462,7 +7462,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
+		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
 			(at 22.86 127 0)
 			(effects
 				(font
@@ -7656,7 +7656,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "bead used in power_rail_simulation model; ES availability not checked; 5V0 -> LDO_RF input filter"
+		(property "Description" "bead used in power_rail_simulation model; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 24,000 pcs; 5V0 -> LDO_RF input filter"
 			(at 60.96 132.08 0)
 			(effects
 				(font
@@ -7686,7 +7686,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0160-1244-3"
 			(at 60.96 132.08 0)
 			(effects
 				(font
@@ -7696,7 +7696,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 60.96 132.08 0)
 			(effects
 				(font
@@ -7706,7 +7706,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "bead used in power_rail_simulation model; ES availability not checked; 5V0 -> LDO_RF input filter"
+		(property "Note" "bead used in power_rail_simulation model; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 24,000 pcs; 5V0 -> LDO_RF input filter"
 			(at 60.96 132.08 0)
 			(effects
 				(font
@@ -7778,7 +7778,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); LDO_RF input ceramic (low ESR, keep)"
+		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; LDO_RF input ceramic (low ESR, keep)"
 			(at 78.74 127 0)
 			(effects
 				(font
@@ -7788,7 +7788,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM21BR61C106KE15L"
 			(at 78.74 127 0)
 			(effects
 				(font
@@ -7798,7 +7798,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Murata"
 			(at 78.74 127 0)
 			(effects
 				(font
@@ -7808,7 +7808,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0160-0260-1"
 			(at 78.74 127 0)
 			(effects
 				(font
@@ -7818,7 +7818,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 78.74 127 0)
 			(effects
 				(font
@@ -7828,7 +7828,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); LDO_RF input ceramic (low ESR, keep)"
+		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; LDO_RF input ceramic (low ESR, keep)"
 			(at 78.74 127 0)
 			(effects
 				(font
@@ -8391,7 +8391,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); LDO_RF output"
+		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; LDO_RF output"
 			(at 205.74 127 0)
 			(effects
 				(font
@@ -8401,7 +8401,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "GRM21BR61C106KE15L"
 			(at 205.74 127 0)
 			(effects
 				(font
@@ -8411,7 +8411,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Murata"
 			(at 205.74 127 0)
 			(effects
 				(font
@@ -8421,7 +8421,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0160-0260-1"
 			(at 205.74 127 0)
 			(effects
 				(font
@@ -8431,7 +8431,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 205.74 127 0)
 			(effects
 				(font
@@ -8441,7 +8441,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16); LDO_RF output"
+		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; LDO_RF output"
 			(at 205.74 127 0)
 			(effects
 				(font

@@ -4601,7 +4601,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (2.54 mm header + shunt)"
+		(property "MPN" "2211S-12G (cut to 2 pins) + 2228BG shunt"
 			(at 109.22 53.34 0)
 			(effects
 				(font
@@ -4611,7 +4611,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "NELTRON"
 			(at 109.22 53.34 0)
 			(effects
 				(font
@@ -4621,7 +4621,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0610-0164-5 + 0610-0073-2"
 			(at 109.22 53.34 0)
 			(effects
 				(font
@@ -4631,7 +4631,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 109.22 53.34 0)
 			(effects
 				(font
@@ -5011,7 +5011,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; keeps U_LVL input defined while Nano pins are Hi-Z"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; keeps U_LVL input defined while Nano pins are Hi-Z"
 			(at 218.44 66.04 0)
 			(effects
 				(font
@@ -5021,7 +5021,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 218.44 66.04 0)
 			(effects
 				(font
@@ -5031,7 +5031,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 218.44 66.04 0)
 			(effects
 				(font
@@ -5041,7 +5041,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 218.44 66.04 0)
 			(effects
 				(font
@@ -5051,7 +5051,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 218.44 66.04 0)
 			(effects
 				(font
@@ -5061,7 +5061,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; keeps U_LVL input defined while Nano pins are Hi-Z"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; keeps U_LVL input defined while Nano pins are Hi-Z"
 			(at 218.44 66.04 0)
 			(effects
 				(font
@@ -5133,7 +5133,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; keeps U_LVL input defined while Nano pins are Hi-Z"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; keeps U_LVL input defined while Nano pins are Hi-Z"
 			(at 236.22 66.04 0)
 			(effects
 				(font
@@ -5143,7 +5143,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 236.22 66.04 0)
 			(effects
 				(font
@@ -5153,7 +5153,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 236.22 66.04 0)
 			(effects
 				(font
@@ -5163,7 +5163,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 236.22 66.04 0)
 			(effects
 				(font
@@ -5173,7 +5173,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 236.22 66.04 0)
 			(effects
 				(font
@@ -5183,7 +5183,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; keeps U_LVL input defined while Nano pins are Hi-Z"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; keeps U_LVL input defined while Nano pins are Hi-Z"
 			(at 236.22 66.04 0)
 			(effects
 				(font
@@ -5255,7 +5255,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down, MCU side"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down, MCU side"
 			(at 254 66.04 0)
 			(effects
 				(font
@@ -5265,7 +5265,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 254 66.04 0)
 			(effects
 				(font
@@ -5275,7 +5275,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 254 66.04 0)
 			(effects
 				(font
@@ -5285,7 +5285,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 254 66.04 0)
 			(effects
 				(font
@@ -5295,7 +5295,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 254 66.04 0)
 			(effects
 				(font
@@ -5305,7 +5305,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down, MCU side"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down, MCU side"
 			(at 254 66.04 0)
 			(effects
 				(font
@@ -5377,7 +5377,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down, MCU side"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down, MCU side"
 			(at 271.78 66.04 0)
 			(effects
 				(font
@@ -5387,7 +5387,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 271.78 66.04 0)
 			(effects
 				(font
@@ -5397,7 +5397,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 271.78 66.04 0)
 			(effects
 				(font
@@ -5407,7 +5407,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 271.78 66.04 0)
 			(effects
 				(font
@@ -5417,7 +5417,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 271.78 66.04 0)
 			(effects
 				(font
@@ -5427,7 +5427,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down, MCU side"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down, MCU side"
 			(at 271.78 66.04 0)
 			(effects
 				(font
@@ -5499,7 +5499,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down, translator output side"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down, translator output side"
 			(at 292.1 66.04 0)
 			(effects
 				(font
@@ -5509,7 +5509,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 292.1 66.04 0)
 			(effects
 				(font
@@ -5519,7 +5519,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 292.1 66.04 0)
 			(effects
 				(font
@@ -5529,7 +5529,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 292.1 66.04 0)
 			(effects
 				(font
@@ -5539,7 +5539,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 292.1 66.04 0)
 			(effects
 				(font
@@ -5549,7 +5549,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down, translator output side"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down, translator output side"
 			(at 292.1 66.04 0)
 			(effects
 				(font
@@ -5621,7 +5621,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down, translator output side"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down, translator output side"
 			(at 309.88 66.04 0)
 			(effects
 				(font
@@ -5631,7 +5631,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 309.88 66.04 0)
 			(effects
 				(font
@@ -5641,7 +5641,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 309.88 66.04 0)
 			(effects
 				(font
@@ -5651,7 +5651,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 309.88 66.04 0)
 			(effects
 				(font
@@ -5661,7 +5661,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 309.88 66.04 0)
 			(effects
 				(font
@@ -5671,7 +5671,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down, translator output side"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down, translator output side"
 			(at 309.88 66.04 0)
 			(effects
 				(font
@@ -5743,7 +5743,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down"
 			(at 327.66 66.04 0)
 			(effects
 				(font
@@ -5753,7 +5753,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 327.66 66.04 0)
 			(effects
 				(font
@@ -5763,7 +5763,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 327.66 66.04 0)
 			(effects
 				(font
@@ -5773,7 +5773,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 327.66 66.04 0)
 			(effects
 				(font
@@ -5783,7 +5783,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 327.66 66.04 0)
 			(effects
 				(font
@@ -5793,7 +5793,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down"
 			(at 327.66 66.04 0)
 			(effects
 				(font
@@ -5865,7 +5865,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down; with D3 Hi-Z V_ctl = 1.48 V < V_ref 1.81 V -> key OFF"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down; with D3 Hi-Z V_ctl = 1.48 V < V_ref 1.81 V -> key OFF"
 			(at 345.44 66.04 0)
 			(effects
 				(font
@@ -5875,7 +5875,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 345.44 66.04 0)
 			(effects
 				(font
@@ -5885,7 +5885,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 345.44 66.04 0)
 			(effects
 				(font
@@ -5895,7 +5895,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 345.44 66.04 0)
 			(effects
 				(font
@@ -5905,7 +5905,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 345.44 66.04 0)
 			(effects
 				(font
@@ -5915,7 +5915,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; HW-FW-1 pull-down; with D3 Hi-Z V_ctl = 1.48 V < V_ref 1.81 V -> key OFF"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; HW-FW-1 pull-down; with D3 Hi-Z V_ctl = 1.48 V < V_ref 1.81 V -> key OFF"
 			(at 345.44 66.04 0)
 			(effects
 				(font
@@ -6121,7 +6121,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; missing/unpowered ADF4351 reads as unlocked"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; missing/unpowered ADF4351 reads as unlocked"
 			(at 424.18 66.04 0)
 			(effects
 				(font
@@ -6131,7 +6131,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 424.18 66.04 0)
 			(effects
 				(font
@@ -6141,7 +6141,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 424.18 66.04 0)
 			(effects
 				(font
@@ -6151,7 +6151,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 424.18 66.04 0)
 			(effects
 				(font
@@ -6161,7 +6161,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 424.18 66.04 0)
 			(effects
 				(font
@@ -6171,7 +6171,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; missing/unpowered ADF4351 reads as unlocked"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; missing/unpowered ADF4351 reads as unlocked"
 			(at 424.18 66.04 0)
 			(effects
 				(font
@@ -6621,7 +6621,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; missing chip reads as unlocked"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; missing chip reads as unlocked"
 			(at 22.86 142.24 0)
 			(effects
 				(font
@@ -6631,7 +6631,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 22.86 142.24 0)
 			(effects
 				(font
@@ -6641,7 +6641,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 22.86 142.24 0)
 			(effects
 				(font
@@ -6651,7 +6651,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 22.86 142.24 0)
 			(effects
 				(font
@@ -6661,7 +6661,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 22.86 142.24 0)
 			(effects
 				(font
@@ -6671,7 +6671,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; missing chip reads as unlocked"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; missing chip reads as unlocked"
 			(at 22.86 142.24 0)
 			(effects
 				(font
@@ -7109,7 +7109,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "status LED (D7)"
+		(property "Description" "status LED (D7), green 0603; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 55,825 pcs"
 			(at 106.68 129.54 0)
 			(effects
 				(font
@@ -7119,7 +7119,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "LTST-C190KGKT"
 			(at 106.68 129.54 0)
 			(effects
 				(font
@@ -7129,7 +7129,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Lite-On"
 			(at 106.68 129.54 0)
 			(effects
 				(font
@@ -7139,7 +7139,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0013-0111-4"
 			(at 106.68 129.54 0)
 			(effects
 				(font
@@ -7149,7 +7149,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 106.68 129.54 0)
 			(effects
 				(font
@@ -7159,7 +7159,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "status LED (D7)"
+		(property "Note" "status LED (D7), green 0603; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 55,825 pcs"
 			(at 106.68 129.54 0)
 			(effects
 				(font
@@ -7231,7 +7231,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "fitted = RF armed; open = SAFE TEST (Nano internal pull-up)"
+		(property "Description" "safe-start (ECR-011): RF armed only after open -> fitted since boot; Nano internal pull-up"
 			(at 152.4 129.54 0)
 			(effects
 				(font
@@ -7241,7 +7241,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD (2.54 mm header + shunt)"
+		(property "MPN" "2211S-12G (cut to 2 pins) + 2228BG shunt"
 			(at 152.4 129.54 0)
 			(effects
 				(font
@@ -7251,7 +7251,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "NELTRON"
 			(at 152.4 129.54 0)
 			(effects
 				(font
@@ -7261,7 +7261,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0610-0164-5 + 0610-0073-2"
 			(at 152.4 129.54 0)
 			(effects
 				(font
@@ -7271,7 +7271,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 152.4 129.54 0)
 			(effects
 				(font
@@ -7281,7 +7281,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "fitted = RF armed; open = SAFE TEST (Nano internal pull-up)"
+		(property "Note" "safe-start (ECR-011): RF armed only after open -> fitted since boot; Nano internal pull-up"
 			(at 152.4 129.54 0)
 			(effects
 				(font

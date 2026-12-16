@@ -4344,7 +4344,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; VP HF decoupling (at pin)"
+		(property "Description" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; VP HF decoupling (at pin)"
 			(at 129.54 76.2 0)
 			(effects
 				(font
@@ -4354,7 +4354,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 129.54 76.2 0)
 			(effects
 				(font
@@ -4364,7 +4364,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Samsung"
 			(at 129.54 76.2 0)
 			(effects
 				(font
@@ -4374,7 +4374,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0082-0168-1"
 			(at 129.54 76.2 0)
 			(effects
 				(font
@@ -4384,7 +4384,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 129.54 76.2 0)
 			(effects
 				(font
@@ -4394,7 +4394,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; VP HF decoupling (at pin)"
+		(property "Note" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; VP HF decoupling (at pin)"
 			(at 129.54 76.2 0)
 			(effects
 				(font
@@ -4588,7 +4588,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; AVDD HF decoupling (at pin)"
+		(property "Description" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; AVDD HF decoupling (at pin)"
 			(at 165.1 76.2 0)
 			(effects
 				(font
@@ -4598,7 +4598,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 165.1 76.2 0)
 			(effects
 				(font
@@ -4608,7 +4608,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Samsung"
 			(at 165.1 76.2 0)
 			(effects
 				(font
@@ -4618,7 +4618,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0082-0168-1"
 			(at 165.1 76.2 0)
 			(effects
 				(font
@@ -4628,7 +4628,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 165.1 76.2 0)
 			(effects
 				(font
@@ -4638,7 +4638,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; AVDD HF decoupling (at pin)"
+		(property "Note" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; AVDD HF decoupling (at pin)"
 			(at 165.1 76.2 0)
 			(effects
 				(font
@@ -4832,7 +4832,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; VVCO16 HF decoupling (at pin)"
+		(property "Description" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; VVCO16 HF decoupling (at pin)"
 			(at 200.66 76.2 0)
 			(effects
 				(font
@@ -4842,7 +4842,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 200.66 76.2 0)
 			(effects
 				(font
@@ -4852,7 +4852,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Samsung"
 			(at 200.66 76.2 0)
 			(effects
 				(font
@@ -4862,7 +4862,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0082-0168-1"
 			(at 200.66 76.2 0)
 			(effects
 				(font
@@ -4872,7 +4872,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 200.66 76.2 0)
 			(effects
 				(font
@@ -4882,7 +4882,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; VVCO16 HF decoupling (at pin)"
+		(property "Note" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; VVCO16 HF decoupling (at pin)"
 			(at 200.66 76.2 0)
 			(effects
 				(font
@@ -5076,7 +5076,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; VVCO17 HF decoupling (at pin)"
+		(property "Description" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; VVCO17 HF decoupling (at pin)"
 			(at 236.22 76.2 0)
 			(effects
 				(font
@@ -5086,7 +5086,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 236.22 76.2 0)
 			(effects
 				(font
@@ -5096,7 +5096,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Samsung"
 			(at 236.22 76.2 0)
 			(effects
 				(font
@@ -5106,7 +5106,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0082-0168-1"
 			(at 236.22 76.2 0)
 			(effects
 				(font
@@ -5116,7 +5116,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 236.22 76.2 0)
 			(effects
 				(font
@@ -5126,7 +5126,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; VVCO17 HF decoupling (at pin)"
+		(property "Note" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; VVCO17 HF decoupling (at pin)"
 			(at 236.22 76.2 0)
 			(effects
 				(font
@@ -5320,7 +5320,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; DVDD HF decoupling (at pin)"
+		(property "Description" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; DVDD HF decoupling (at pin)"
 			(at 271.78 76.2 0)
 			(effects
 				(font
@@ -5330,7 +5330,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 271.78 76.2 0)
 			(effects
 				(font
@@ -5340,7 +5340,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Samsung"
 			(at 271.78 76.2 0)
 			(effects
 				(font
@@ -5350,7 +5350,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0082-0168-1"
 			(at 271.78 76.2 0)
 			(effects
 				(font
@@ -5360,7 +5360,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 271.78 76.2 0)
 			(effects
 				(font
@@ -5370,7 +5370,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; DVDD HF decoupling (at pin)"
+		(property "Note" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; DVDD HF decoupling (at pin)"
 			(at 271.78 76.2 0)
 			(effects
 				(font
@@ -5564,7 +5564,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; SDVDD HF decoupling (at pin)"
+		(property "Description" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; SDVDD HF decoupling (at pin)"
 			(at 309.88 76.2 0)
 			(effects
 				(font
@@ -5574,7 +5574,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "CL10C100JB8NNNC"
 			(at 309.88 76.2 0)
 			(effects
 				(font
@@ -5584,7 +5584,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Samsung"
 			(at 309.88 76.2 0)
 			(effects
 				(font
@@ -5594,7 +5594,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0082-0168-1"
 			(at 309.88 76.2 0)
 			(effects
 				(font
@@ -5604,7 +5604,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 309.88 76.2 0)
 			(effects
 				(font
@@ -5614,7 +5614,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv; SDVDD HF decoupling (at pin)"
+		(property "Note" "10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs; SDVDD HF decoupling (at pin)"
 			(at 309.88 76.2 0)
 			(effects
 				(font
@@ -6052,7 +6052,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; PDBRF pull-up (RF mute pin not used)"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; PDBRF pull-up (RF mute pin not used)"
 			(at 381 78.74 0)
 			(effects
 				(font
@@ -6062,7 +6062,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 381 78.74 0)
 			(effects
 				(font
@@ -6072,7 +6072,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 381 78.74 0)
 			(effects
 				(font
@@ -6082,7 +6082,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 381 78.74 0)
 			(effects
 				(font
@@ -6092,7 +6092,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 381 78.74 0)
 			(effects
 				(font
@@ -6102,7 +6102,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; PDBRF pull-up (RF mute pin not used)"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; PDBRF pull-up (RF mute pin not used)"
 			(at 381 78.74 0)
 			(effects
 				(font
@@ -6174,7 +6174,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "RSET 5.1 kOhm 1 % (design_parameters rset_ohm); ES P/N not in bom.csv; ICP,max = 25.5/RSET = 5.0 mA; CP code 7 = 2.5 mA"
+		(property "Description" "RSET 5.1 kOhm 1 % (design_parameters rset_ohm); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 41,506 pcs; ICP,max = 25.5/RSET = 5.0 mA; CP code 7 = 2.5 mA"
 			(at 398.78 76.2 0)
 			(effects
 				(font
@@ -6184,7 +6184,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF5101T5E"
 			(at 398.78 76.2 0)
 			(effects
 				(font
@@ -6194,7 +6194,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 398.78 76.2 0)
 			(effects
 				(font
@@ -6204,7 +6204,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-3071-8"
 			(at 398.78 76.2 0)
 			(effects
 				(font
@@ -6214,7 +6214,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 398.78 76.2 0)
 			(effects
 				(font
@@ -6224,7 +6224,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "RSET 5.1 kOhm 1 % (design_parameters rset_ohm); ES P/N not in bom.csv; ICP,max = 25.5/RSET = 5.0 mA; CP code 7 = 2.5 mA"
+		(property "Note" "RSET 5.1 kOhm 1 % (design_parameters rset_ohm); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 41,506 pcs; ICP,max = 25.5/RSET = 5.0 mA; CP code 7 = 2.5 mA"
 			(at 398.78 76.2 0)
 			(effects
 				(font
@@ -7522,7 +7522,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "10 kOhm 1 % 0603 not in bom.csv: ES check item; FITTED: Epson specified load 10 kOhm // 10 pF"
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; FITTED: Epson specified load 10 kOhm // 10 pF"
 			(at 114.3 157.48 0)
 			(effects
 				(font
@@ -7532,7 +7532,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF1002T5E"
 			(at 114.3 157.48 0)
 			(effects
 				(font
@@ -7542,7 +7542,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 114.3 157.48 0)
 			(effects
 				(font
@@ -7552,7 +7552,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2276-7"
 			(at 114.3 157.48 0)
 			(effects
 				(font
@@ -7562,7 +7562,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 114.3 157.48 0)
 			(effects
 				(font
@@ -7572,7 +7572,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "10 kOhm 1 % 0603 not in bom.csv: ES check item; FITTED: Epson specified load 10 kOhm // 10 pF"
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; FITTED: Epson specified load 10 kOhm // 10 pF"
 			(at 114.3 157.48 0)
 			(effects
 				(font
@@ -7737,7 +7737,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "51"
+		(property "Value" "49.9"
 			(at 154.9 163.83 0)
 			(effects
 				(font
@@ -7766,7 +7766,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTA+ (used, to BPF) 51 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
+		(property "Description" "RFOUTA+ (used, to BPF) 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
 			(at 152.4 162.56 0)
 			(effects
 				(font
@@ -7776,7 +7776,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF499JT5E"
 			(at 152.4 162.56 0)
 			(effects
 				(font
@@ -7786,7 +7786,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 152.4 162.56 0)
 			(effects
 				(font
@@ -7796,7 +7796,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-4273-8"
 			(at 152.4 162.56 0)
 			(effects
 				(font
@@ -7806,7 +7806,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 152.4 162.56 0)
 			(effects
 				(font
@@ -7816,7 +7816,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTA+ (used, to BPF) 51 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
+		(property "Note" "RFOUTA+ (used, to BPF) 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
 			(at 152.4 162.56 0)
 			(effects
 				(font
@@ -7981,7 +7981,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "51"
+		(property "Value" "49.9"
 			(at 190.46 163.83 0)
 			(effects
 				(font
@@ -8010,7 +8010,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTA- (complementary) 51 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
+		(property "Description" "RFOUTA- (complementary) 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
 			(at 187.96 162.56 0)
 			(effects
 				(font
@@ -8020,7 +8020,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF499JT5E"
 			(at 187.96 162.56 0)
 			(effects
 				(font
@@ -8030,7 +8030,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 187.96 162.56 0)
 			(effects
 				(font
@@ -8040,7 +8040,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-4273-8"
 			(at 187.96 162.56 0)
 			(effects
 				(font
@@ -8050,7 +8050,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 187.96 162.56 0)
 			(effects
 				(font
@@ -8060,7 +8060,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTA- (complementary) 51 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
+		(property "Note" "RFOUTA- (complementary) 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
 			(at 187.96 162.56 0)
 			(effects
 				(font
@@ -8225,7 +8225,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "51"
+		(property "Value" "49.9"
 			(at 226.02 158.75 0)
 			(effects
 				(font
@@ -8254,7 +8254,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTA- (complementary) 51 Ohm termination (terminated like the used output)"
+		(property "Description" "RFOUTA- (complementary) 49.9 Ohm termination (terminated like the used output)"
 			(at 223.52 157.48 0)
 			(effects
 				(font
@@ -8264,7 +8264,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF499JT5E"
 			(at 223.52 157.48 0)
 			(effects
 				(font
@@ -8274,7 +8274,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 223.52 157.48 0)
 			(effects
 				(font
@@ -8284,7 +8284,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-4273-8"
 			(at 223.52 157.48 0)
 			(effects
 				(font
@@ -8294,7 +8294,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 223.52 157.48 0)
 			(effects
 				(font
@@ -8304,7 +8304,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTA- (complementary) 51 Ohm termination (terminated like the used output)"
+		(property "Note" "RFOUTA- (complementary) 49.9 Ohm termination (terminated like the used output)"
 			(at 223.52 157.48 0)
 			(effects
 				(font
@@ -8347,7 +8347,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "51"
+		(property "Value" "49.9"
 			(at 243.8 163.83 0)
 			(effects
 				(font
@@ -8376,7 +8376,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTB+ (aux, disabled in R4) 51 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
+		(property "Description" "RFOUTB+ (aux, disabled in R4) 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
 			(at 241.3 162.56 0)
 			(effects
 				(font
@@ -8386,7 +8386,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF499JT5E"
 			(at 241.3 162.56 0)
 			(effects
 				(font
@@ -8396,7 +8396,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 241.3 162.56 0)
 			(effects
 				(font
@@ -8406,7 +8406,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-4273-8"
 			(at 241.3 162.56 0)
 			(effects
 				(font
@@ -8416,7 +8416,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 241.3 162.56 0)
 			(effects
 				(font
@@ -8426,7 +8426,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTB+ (aux, disabled in R4) 51 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
+		(property "Note" "RFOUTB+ (aux, disabled in R4) 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
 			(at 241.3 162.56 0)
 			(effects
 				(font
@@ -8591,7 +8591,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "51"
+		(property "Value" "49.9"
 			(at 279.36 158.75 0)
 			(effects
 				(font
@@ -8620,7 +8620,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTB+ (aux, disabled in R4) 51 Ohm termination (terminated like the used output)"
+		(property "Description" "RFOUTB+ (aux, disabled in R4) 49.9 Ohm termination (terminated like the used output)"
 			(at 276.86 157.48 0)
 			(effects
 				(font
@@ -8630,7 +8630,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF499JT5E"
 			(at 276.86 157.48 0)
 			(effects
 				(font
@@ -8640,7 +8640,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 276.86 157.48 0)
 			(effects
 				(font
@@ -8650,7 +8650,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-4273-8"
 			(at 276.86 157.48 0)
 			(effects
 				(font
@@ -8660,7 +8660,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 276.86 157.48 0)
 			(effects
 				(font
@@ -8670,7 +8670,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTB+ (aux, disabled in R4) 51 Ohm termination (terminated like the used output)"
+		(property "Note" "RFOUTB+ (aux, disabled in R4) 49.9 Ohm termination (terminated like the used output)"
 			(at 276.86 157.48 0)
 			(effects
 				(font
@@ -8713,7 +8713,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "51"
+		(property "Value" "49.9"
 			(at 297.14 163.83 0)
 			(effects
 				(font
@@ -8742,7 +8742,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTB- (aux, disabled in R4) 51 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
+		(property "Description" "RFOUTB- (aux, disabled in R4) 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
 			(at 294.64 162.56 0)
 			(effects
 				(font
@@ -8752,7 +8752,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF499JT5E"
 			(at 294.64 162.56 0)
 			(effects
 				(font
@@ -8762,7 +8762,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 294.64 162.56 0)
 			(effects
 				(font
@@ -8772,7 +8772,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-4273-8"
 			(at 294.64 162.56 0)
 			(effects
 				(font
@@ -8782,7 +8782,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 294.64 162.56 0)
 			(effects
 				(font
@@ -8792,7 +8792,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTB- (aux, disabled in R4) 51 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
+		(property "Note" "RFOUTB- (aux, disabled in R4) 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
 			(at 294.64 162.56 0)
 			(effects
 				(font
@@ -8957,7 +8957,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "51"
+		(property "Value" "49.9"
 			(at 332.7 158.75 0)
 			(effects
 				(font
@@ -8986,7 +8986,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTB- (aux, disabled in R4) 51 Ohm termination (terminated like the used output)"
+		(property "Description" "RFOUTB- (aux, disabled in R4) 49.9 Ohm termination (terminated like the used output)"
 			(at 330.2 157.48 0)
 			(effects
 				(font
@@ -8996,7 +8996,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF499JT5E"
 			(at 330.2 157.48 0)
 			(effects
 				(font
@@ -9006,7 +9006,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 330.2 157.48 0)
 			(effects
 				(font
@@ -9016,7 +9016,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-4273-8"
 			(at 330.2 157.48 0)
 			(effects
 				(font
@@ -9026,7 +9026,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 330.2 157.48 0)
 			(effects
 				(font
@@ -9036,7 +9036,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item; RFOUTB- (aux, disabled in R4) 51 Ohm termination (terminated like the used output)"
+		(property "Note" "RFOUTB- (aux, disabled in R4) 49.9 Ohm termination (terminated like the used output)"
 			(at 330.2 157.48 0)
 			(effects
 				(font

@@ -57,7 +57,8 @@ def main() -> int:
     # Schematic review checks on the KiCad-exported netlist (hardware/cw_tx/review/cw_tx.net).
     for name, script in (("netlist_check", "hardware/cw_tx/check_netlist.py"),
                          ("pin_matrix", "hardware/cw_tx/pin_matrix.py"),
-                         ("critical_nets", "hardware/cw_tx/critical_nets.py")):
+                         ("critical_nets", "hardware/cw_tx/critical_nets.py"),
+                         ("bom_check", "tools/gen_bom.py")):
         r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True,
                            env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         (out / f"{name}.log").write_text(r.stdout + r.stderr, encoding="utf-8")

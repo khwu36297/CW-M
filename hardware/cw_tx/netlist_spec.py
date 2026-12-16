@@ -46,8 +46,7 @@ CAT = {
     "R12": dict(value="12", fp=R0603, mfr="Royalohm", mpn="0603WAF120JT5E", es="0150-3869-6"),
     "R22": dict(value="22", fp=R0603, mfr="Royalohm", mpn="0603WAF220JT5E", es="0150-3053-6"),
     "R49R9": dict(value="49.9", fp=R0603, mfr="Royalohm", mpn="0603WAF499JT5E", es="0150-4273-8"),
-    "R51": dict(value="51", fp=R0603, mfr="TBD", mpn="TBD", es=ES_CHECK, status="TBD",
-                note="51 Ohm 1 % 0603 (nearest E24 to 50 Ohm): not in bom.csv, ES check item"),
+
     "R150": dict(value="150", fp=R0603, mfr="Royalohm", mpn="0603WAF1500T5E", es="0150-3209-4"),
     "R330": dict(value="330", fp=R0603, mfr="Royalohm", mpn="0603WAF3300T5E", es="0150-2825-4"),
     "R680": dict(value="680", fp=R0603, mfr="Royalohm", mpn="0603WAF6800T5E", es="0150-3281-2"),
@@ -55,26 +54,28 @@ CAT = {
     "R1k2": dict(value="1.2k", fp=R0603, mfr="Royalohm", mpn="0603WAF1201T5E", es="0150-3845-2"),
     "R2k2": dict(value="2.2k", fp=R0603, mfr="Royalohm", mpn="0603WAF2201T5E", es="0150-2233-2"),
     "R4k7": dict(value="4.7k", fp=R0603, mfr="Royalohm", mpn="0603WAF4701T5E", es="0150-3222-1"),
-    "R10k": dict(value="10k", fp=R0603, mfr="TBD", mpn="TBD", es=ES_CHECK, status="TBD",
-                 note="10 kOhm 1 % 0603 not in bom.csv: ES check item"),
+    "R10k": dict(value="10k", fp=R0603, mfr="Royalohm", mpn="0603WAF1002T5E", es="0150-2276-7",
+                 note="ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs"),
     "R100k": dict(value="100k", fp=R0603, mfr="TBD", mpn="TBD", es=ES_CHECK, status="TBD",
                   note="100 kOhm 1 % 0603 not in bom.csv: ES check item"),
     "R232": dict(value="232", fp=R0603, mfr="ROHM", mpn="MCR03EZPFX2320", es="0176-1835-9"),
     "R1k62": dict(value="1.62k", fp=R0603, mfr="ROHM", mpn="MCR03EZPFX1621", es="0176-1829-4"),
-    "RSET": dict(value="5.1k", fp=R0603, mfr="TBD", mpn="TBD", es=ES_CHECK, status="TBD",
-                 note="RSET 5.1 kOhm 1 % (design_parameters rset_ohm); ES P/N not in bom.csv"),
+    "RSET": dict(value="5.1k", fp=R0603, mfr="Royalohm", mpn="0603WAF5101T5E", es="0150-3071-8",
+                 note="RSET 5.1 kOhm 1 % (design_parameters rset_ohm); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 41,506 pcs"),
     "RDAMP": dict(value="0.15", fp="Resistor_SMD:R_0805_2012Metric", mfr="Susumu", mpn="KRL2012E-C-R150-F-T5",
                   es="0842-0054-7",
                   note="damping resistor of the 47 uF branch (power_rail_simulation.md); ES stock only 40 pcs "
                        "(research/datasheet_notes_batch2.md 6b)"),
-    "RPAD_SH": dict(value="249", fp=R0603, mfr="TBD", mpn="TBD", es=ES_CHECK, status="TBD",
-                    note="pi pad shunt, select-on-test (~3.5 dB: 251 Ohm theoretical)"),
-    "RPAD_SE": dict(value="20.5", fp=R0603, mfr="TBD", mpn="TBD", es=ES_CHECK, status="TBD",
-                    note="pi pad series, select-on-test (~3.5 dB: 20.7 Ohm theoretical)"),
+    "RPAD_SH": dict(value="220", fp=R0603, mfr="Royalohm", mpn="0603WAF2200T5E", es="0150-2399-9",
+                    note="pi pad shunt, select-on-test; 251 Ohm theoretical not at ES; 220/20/220 = 3.69 dB, "
+                         "S11 -32 dB (CALCULATED); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json)"),
+    "RPAD_SE": dict(value="20", fp=R0603, mfr="Royalohm", mpn="0603WAF200JT5E", es="0150-3981-1",
+                    note="pi pad series, select-on-test (20.7 Ohm theoretical; 22 Ohm 0603WAF220JT5E also at ES); "
+                         "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json)"),
     # capacitors -----------------------------------------------------------
     "C6p8": dict(value="6.8p", fp=C0603, mfr="Yageo", mpn="CC0603CRNPO0BN6R8", es="0151-0840-3"),
-    "C10p": dict(value="10p", fp=C0603, mfr="TBD", mpn="TBD", es=ES_CHECK, status="TBD",
-                 note="10 pF C0G 0603 HF decoupling: ES P/N not in bom.csv"),
+    "C10p": dict(value="10p", fp=C0603, mfr="Samsung", mpn="CL10C100JB8NNNC", es="0082-0168-1",
+                 note="10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs"),
     "C18p": dict(value="18p", fp=C0603, mfr="KEMET", mpn="C0603C180J5GACTU", es="0306-0077-8"),
     "C22p": dict(value="22p", fp=C0603, mfr="Samsung", mpn="CL10C220JB8NNNC", es="0082-0200-6"),
     "C33p": dict(value="33p", fp=C0603, mfr="Walsin", mpn="0603N330J500CT", es="0328-0211-9"),
@@ -89,8 +90,9 @@ CAT = {
     "C330n": dict(value="330n", fp=C0805, mfr="Walsin", mpn="0805B334K500CT", es="0328-0205-4"),
     "C470n": dict(value="470n", fp=C0805, mfr="Walsin", mpn="0805B474K500CT", es="0328-0144-2"),
     "C1u": dict(value="1u", fp=C0805, mfr="Samsung", mpn="CL21B105KBFNNNE", es="0082-0165-2"),
-    "C10u": dict(value="10u", fp=C0805, mfr="TBD", mpn="TBD", es=ES_CHECK, status="TBD",
-                 note="10 uF X5R/X7R >= 10 V; CL21A106KAYNNNE was 0 stock at ES (2026-12-16)"),
+    "C10u": dict(value="10u", fp=C0805, mfr="Murata", mpn="GRM21BR61C106KE15L", es="0160-0260-1",
+                 note="10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V "
+                      "to include in the power re-run"),
     "C22u": dict(value="22u", fp="Capacitor_SMD:C_1206_3216Metric", mfr="TBD", mpn="TBD", es=ES_CHECK,
                  status="TBD", note="boost output capacitor (power_rail_simulation model 22 uF)"),
     "C47u": dict(value="47u", fp="Capacitor_SMD:C_1210_3225Metric", mfr="Murata", mpn="GRM32ER61C476ME15L",
@@ -103,12 +105,13 @@ CAT = {
     "L33n": dict(value="33n", fp=L0603, mfr="Murata", mpn="LQW18AN33NJ10D", es="0160-1065-3"),
     "L56n": dict(value="56n", fp=L0603, mfr="Murata", mpn="LQW18AN56NG00D", es="0160-1354-1"),
     "L560n": dict(value="560n", fp=L0805, mfr="Murata", mpn="LQW2BASR56J00L", es="0160-0958-7"),
-    "L_BOOST": dict(value="4.7u", fp="Inductor_SMD:L_Coilcraft_LPS4018", mfr="TBD", mpn="TBD", es=ES_CHECK,
-                    status="TBD", note="boost inductor 4.7 uH (DS20005253A 5.6 recommended; >= 1.8 A sat, low DCR); "
-                                       "part and footprint TBD"),
+    "L_BOOST": dict(value="4.7u", fp="cw_tx:L_Murata_LQH44PN_4.0x4.0mm", mfr="Murata", mpn="LQH44PN4R7MPRL",
+                    es="0160-1109-7",
+                    note="boost inductor 4.7 uH +/-20 %: 2050 mA (inductance change) / 1900 mA (temperature rise), "
+                         "DCR 0.065 Ohm (Murata JELF243A_0190B-01 p.1 3.) >= 1.8 A requirement; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 6,131 pcs"),
     "FB": dict(value="BLM18PG121SN1D", fp="Inductor_SMD:L_0603_1608Metric", mfr="Murata",
-               mpn="BLM18PG121SN1D", es=ES_CHECK, status="TBD",
-               note="bead used in power_rail_simulation model; ES availability not checked"),
+               mpn="BLM18PG121SN1D", es="0160-1244-3",
+               note="bead used in power_rail_simulation model; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 24,000 pcs"),
 }
 
 # ---------------------------------------------------------------------------
@@ -169,8 +172,10 @@ def decouple(prefix, sheet, net, n=1, caps=("C100n", "C10p"), note=""):
 # ===========================================================================
 S = "power"
 part("J_BENCH", S, "Connector_Generic:Conn_01x02", "BENCH 3.7V (<=5.5V)",
-     "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical", mfr="TBD", mpn="TBD (keyed 2-pin)", es=ES_CHECK,
-     status="TBD", note="bench input, injected at the battery port; keyed connector part OPEN",
+     "cw_tx:TerminalBlock_Dinkle_ED350V-02P_1x02_P3.50mm", mfr="DINKLE", mpn="ED350V-02P", es="0005-0104-2",
+     note="bench input screw terminal 3.5 mm (DINKLE ED350V drawing, ES-hosted); pad 1 = +. Keyed JST XH not "
+          "available at ES (B2B-XH-A 1 pc, S2B-XH-A 0 pc); not keyed, reverse polarity handled by Q_REV1; "
+          "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 7,035 pcs",
      pins={"1": "VIN_BENCH", "2": "GND"})
 part("BH1", S, "Device:Battery_Cell", "PROTECTED 18650 required", "Battery:BatteryHolder_Keystone_1042_1x18650",
      mfr="ANDU", mpn="AD18650 (holder)", es="1749-0002-1", status="TBD",
@@ -182,7 +187,7 @@ part("F1", S, "Device:Fuse", "1A fast", "Fuse:Fuseholder_Clip-5x20mm_Littelfuse_
      mfr="TBD", mpn="TBD (1 A fast fuse + holder)", es=ES_CHECK, status="TBD",
      note="cell short-circuit fuse at the cell (power_tree_trade_study 6.4)", pins={"1": "VBAT", "2": "VBAT_F"})
 part("F2", S, "Device:Polyfuse", "RXEF075 0.75A", "Fuse:Fuse_Bourns_MF-RHT750", mfr="Littelfuse",
-     mpn="RXEF075", es="ES listing (P/N not recorded)", status="PROPOSED",
+     mpn="RXEF075", es="0214-0097-1", status="PROPOSED",
      note="0.75 A hold PTC; footprint placeholder (radial 5.1 mm pitch class) to confirm", pins={"1": "VBAT_F", "2": "VBAT_P"})
 # Reverse-polarity P-FETs: drain toward the source, source toward the load, gate to GND via 10k
 part("Q_REV1", S, "Transistor_FET:AO3401A", "AO3401", "Package_TO_SOT_SMD:SOT-23", mfr="AOS", mpn="AO3401",
@@ -203,7 +208,7 @@ part("S1", S, "cw_tx:SS-23-832C", "BENCH/OFF/BATT", "cw_tx:SS-23-832C",
            "5": "VIN_BENCH_P", "6": "VIN_SYS", "7": "VIN_SYS", "8": "VBAT_PROT"})
 # UVLO supervisor -> boost EN
 part("U_UVLO", S, "cw_tx:LP3470M5-3.08", "LP3470M5-3.08", "Package_TO_SOT_SMD:SOT-23-5", mfr="TI",
-     mpn="LP3470M5-3.08/NOPB", es="ES listing (P/N not recorded)", status="PROPOSED",
+     mpn="LP3470M5-3.08/NOPB", es="0086-0806-6", status="PROPOSED",
      note="UVLO 3.08 V +/-1 %, hysteresis 35 mV typ; open-drain active-low Reset -> boost EN; senses VIN_SYS. "
           "Pinout SNVS003G p.3 Pin Functions: 1 SRT, 2 GND, 3 VCC1 (tie to VCC), 4 VCC, 5 Reset",
      pins={"4": "VIN_SYS", "3": "VIN_SYS", "2": "GND", "5": "BOOST_EN", "1": "UVLO_SRT"})
@@ -273,7 +278,7 @@ part("A_MCU", S, "MCU_Module:Arduino_Nano_v3.x", "Arduino Nano V3", "Module:Ardu
            "27": "NANO_5V", "4": "GND", "29": "GND"},
      nc=("1", "2", "3", "28", "9", "15", "17", "18", "20", "21", "22", "23", "24", "25", "26", "30"))
 part("JP_5V", S, "Connector_Generic:Conn_01x02", "5V0->Nano link", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
-     mfr="TBD", mpn="TBD (2.54 mm header + shunt)", es=ES_CHECK, status="TBD",
+     mfr="NELTRON", mpn="2211S-12G (cut to 2 pins) + 2228BG shunt", es="0610-0164-5 + 0610-0073-2",
      note="removable link: Nano current measurement (R-12) and USB back-feed isolation while programming",
      pins={"1": "5V0", "2": "NANO_5V"})
 # 74LVC245: A side = Nano 5 V signals (5 V tolerant inputs at VCC 3.3 V), B side -> ADF4351
@@ -313,11 +318,11 @@ decouple("C_MXA", S, "3V3_LOGIC", 1, ("C100n",), "U_MUX VCCA")
 decouple("C_MXB", S, "5V0", 1, ("C100n",), "U_MUX VCCB")
 # Status LED and RF_ARM jumper
 two("R_LED", S, "R", "R1k", "STATUS_LED", "LED_A", "LED current ~3 mA")
-part("D_LED", S, "Device:LED", "LED green", "LED_SMD:LED_0603_1608Metric", mfr="TBD", mpn="TBD", es=ES_CHECK,
-     status="TBD", note="status LED (D7)", pins={"2": "LED_A", "1": "GND"})
+part("D_LED", S, "Device:LED", "LED green", "LED_SMD:LED_0603_1608Metric", mfr="Lite-On", mpn="LTST-C190KGKT",
+     es="0013-0111-4", note="status LED (D7), green 0603; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 55,825 pcs", pins={"2": "LED_A", "1": "GND"})
 part("JP_ARM", S, "Connector_Generic:Conn_01x02", "RF_ARM", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
-     mfr="TBD", mpn="TBD (2.54 mm header + shunt)", es=ES_CHECK, status="TBD",
-     note="fitted = RF armed; open = SAFE TEST (Nano internal pull-up)", pins={"1": "RF_ARM", "2": "GND"})
+     mfr="NELTRON", mpn="2211S-12G (cut to 2 pins) + 2228BG shunt", es="0610-0164-5 + 0610-0073-2",
+     note="safe-start (ECR-011): RF armed only after open -> fitted since boot; Nano internal pull-up", pins={"1": "RF_ARM", "2": "GND"})
 for net in ("SPI_CLK_3V3", "SPI_DATA_3V3", "LE_3V3", "CE_3V3", "LD_5V", "MUXOUT_5V", "KEY_REF", "KEY_GATE",
             "ENV_PWM", "NANO_5V"):
     tp(f"TP_{net}", S, net)
@@ -370,10 +375,10 @@ for k, (pin_net, out_net, what) in enumerate((("RFOUTA_P", "RF1", "RFOUTA+ (used
                                               ("RFOUTA_N", "RFA_N_TERM", "RFOUTA- (complementary)"),
                                               ("RFOUTB_P", "RFB_P_TERM", "RFOUTB+ (aux, disabled in R4)"),
                                               ("RFOUTB_N", "RFB_N_TERM", "RFOUTB- (aux, disabled in R4)")), start=1):
-    two(f"R_RFPU{k}", S, "R", "R51", "3V3_RF", pin_net, f"{what} 51 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)")
+    two(f"R_RFPU{k}", S, "R", "R49R9", "3V3_RF", pin_net, f"{what} 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)")
     two(f"C_OUT{k}", S, "C", "C1n", pin_net, out_net, f"{what} 1 nF C0G DC block (-j1.1 Ohm at 147 MHz)")
     if out_net != "RF1":
-        two(f"R_RFT{k}", S, "R", "R51", out_net, "GND", f"{what} 51 Ohm termination (terminated like the used output)")
+        two(f"R_RFT{k}", S, "R", "R49R9", out_net, "GND", f"{what} 49.9 Ohm termination (terminated like the used output)")
 for net in ("LD", "MUXOUT", "VTUNE", "REF_LOAD"):
     tp(f"TP_{net}", S, net)
 tp("TP_GND4", S, "GND")

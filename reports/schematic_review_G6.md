@@ -16,7 +16,7 @@ What blocks G6:
 - 8 BLOCKED rows (S1, SS-23-832C): project-defined numbering and break-before-make not stated. **Finding S1-F1** (placeholder footprint with the wrong pad order) is **fixed** (§7.4).
 - Two real mismatches were found and fixed earlier: the **LP3470 pinout** and its pull-up value, and the **SS-23-832C**, which is a 2P3T switch, not SP3T (§7.1).
 - **DR-005 (owner, 2026-12-16): Configuration A (bench supply only) is adopted provisionally for G6.** The battery path stays in the schematic with its parts DNP. G6 condition: **"battery operation BLOCKED by RK-20 / G6-B1 / G6-B2"**.
-- 46 BOM lines are still TBD.
+- BOM TBD closure (Phase B, 2026-12-16): the 46 TBD references are closed except BH1 and F1 (DNP under DR-005) and A_MCU1 (RK-34). Generated BOM `bom/bom_from_schematic.md`: 65 lines, ES-only audit PASS (`py tools/gen_bom.py`, in the regression).
 - The protected-cell sourcing is BLOCKED.
 
 Status labels: everything is **PROPOSED** unless marked otherwise. Nothing is MEASURED.
@@ -673,7 +673,7 @@ The S0.2 report listed 82 PASS WITH CONDITIONS rows. After the owner's correctio
 
 Every part carries `Status`, `MPN`, `ES_PN`, `Manufacturer` and `Note` fields in the schematic. **Every value is PROPOSED.**
 
-**Status TBD: 46 BOM-relevant references.** S1 is now PROPOSED with an ES P/N. R_EN1 has joined the 10 kΩ group.
+**Status TBD (S0.3): 3 references remain**: BH1 and F1 (DNP, DR-005) and A_MCU1 (RK-34). The earlier 46 were closed on 2026-12-16 with dated ES lookups (`bom/es_lookup_2026-12-16.json`, `tools/es_lookup.py`); see `bom/bom_from_schematic.md`. The table below is the S0.2 list, kept for history.
 
 | Reference(s) | Value / item | Why TBD |
 |---|---|---|
@@ -730,7 +730,7 @@ BLOCKED rows are listed in §7.4. These carry conditions:
 | 4 | No datasheet values for the ADF4351 decoupling and TEMP/VCOM/VREF capacitors. Check against the EVAL-ADF4351 schematic. | PLL owner |
 | 5 | **LP3470 hysteresis is 35 mV typ**, not 3.0/3.3 V, so restart cycling near UVLO is possible. Consider external hysteresis or another supervisor. UVLO senses VIN_SYS (PTC/FET drop ≤ 0.29 V). | Power owner |
 | 6 | Damping capacitor DC-bias derating at 5 V; R_DAMP1 stock is only 40. Re-run `simulation/power`. | Power owner |
-| 7 | 46 TBD BOM lines (§8). Run `es-only-bom-audit` and update `bom/bom.csv` with the new rows and the reference map: not edited here. | BOM owner |
+| 7 | **CLOSED (2026-12-16):** TBD lines resolved from ES (dated lookups). Value changes: RFOUT terminations 51 → 49.9 Ω (closer to the DS-01 50 Ω); π pad nominal 220/20/220 Ω (select-on-test, 3.69 dB, S11 −32 dB CALCULATED); boost inductor Murata LQH44PN4R7MPRL (2050/1900 mA, DS-25) with a project footprint; bench input DINKLE ED350V-02P screw terminal (keyed XH not stocked; DS-26) with a project footprint. Authoritative BOM: `bom/bom_from_schematic.md`. | BOM owner |
 | 8 | Footprints that are placeholders or unchecked: AD18650 holder, **SS-23-832C (custom 2 × 4 needed)**, 7087-SJ7501 (custom per drawing), fuse holder, RXEF075, boost inductor. | Layout (G7) |
 | 9 | No PA bypass option for the "PA not fitted" build (A-03). | RF owner / TA |
 | 10 | ICD changes to propose: the `_3V3`/`_5V` nets, `RF4P`, MUXOUT buffer, JP_5V1, PDBRF pull-up, PA LDO = MCP1702, and **KEY_GATE = hard key-off clamp (D_KG1)**. | Main agent (ECR) |
@@ -749,7 +749,7 @@ BLOCKED rows are listed in §7.4. These carry conditions:
 
 | Item | Status | Evidence / what is missing |
 |---|---|---|
-| Exact MPN or explicit TBD | **PASS** (as a rule) / OPEN (content) | Test `test_bom_parts_have_mpn_or_tbd`. 46 references are TBD, and TBD parts in critical blocks block freeze. |
+| Exact MPN or explicit TBD | **PASS WITH CONDITIONS** | Tests `test_bom_parts_have_mpn_or_tbd`, `test_bom_generated_and_es_only` (ES-only audit PASS). Remaining TBD: BH1/F1 (DNP, DR-005), A_MCU1 (RK-34). |
 | Every pin matches the datasheet pinout and package drawing | **BLOCKED** (S1 only) | §7.4: 80 PASS, 74 PASS WITH CONDITIONS, 8 BLOCKED. The 52 AO3401/1N4148W/Nano rows are owner-confirmed (conditions TP-IN, RK-34); 8 rows (S1) need a continuity test of a sample (S1-F1 footprint fixed). Footprints compared with drawings so far: SOT-23 (AO3401), SOD-123F (1N4148W), Nano, SS-23-832C. |
 | Power pins, exposed pads, thermal pads and NC pins reviewed | **PASS WITH CONDITIONS** | ADF4351 EP to GND; LDL1117 tab = VOUT; MCP1702 tab = VIN; LP3470 VCC1 tied to VCC; all NC pins flagged. Decoupling values PROPOSED. |
 | Logic voltage compatibility | **PASS** | Nano 5 V → '245 (VI ≤ 5.5 V, V_IH 2 V at 3.3 V; SCAS218X p. 5) → ADF4351 (V_INH 1.5 V). LD/MUXOUT 3.3 V → 1T45 (VCCA 3.3 V / VCCB 5 V) → Nano. MCP1642B EN driven within V_IH/V_IL (§7.2a). |

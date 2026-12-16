@@ -29,7 +29,9 @@ KICAD_CLI = Path(os.environ.get(
 SHARE = gen_schematic.DEFAULT_SHARE
 GENERATED = ["cw_tx.kicad_sch", "power.kicad_sch", "mcu_interface.kicad_sch", "pll.kicad_sch",
              "rf_chain.kicad_sch", "cw_tx.kicad_pro", "cw_tx.kicad_sym", "sym-lib-table",
-             "fp-lib-table", "cw_tx.pretty/SS-23-832C.kicad_mod"]
+             "fp-lib-table", "cw_tx.pretty/SS-23-832C.kicad_mod",
+             "cw_tx.pretty/L_Murata_LQH44PN_4.0x4.0mm.kicad_mod",
+             "cw_tx.pretty/TerminalBlock_Dinkle_ED350V-02P_1x02_P3.50mm.kicad_mod"]
 
 need_libs = pytest.mark.skipif(not (SHARE / "symbols" / "Device.kicad_sym").exists(),
                                reason="KiCad symbol libraries not installed")
@@ -298,3 +300,24 @@ def test_critical_nets_detect_a_wrong_value(monkeypatch):
     rows, fails = cn.run()
     failed = {r[0] for r in rows if r[3] != "PASS"}
     assert "RSET" in failed and "GND (ADF4351)" in failed
+
+
+def test_project_footprints_match_drawings():
+    """LQH44PN land (Murata JELF243A_0190B-01 p.7) and ED350V (DINKLE drawing): pad geometry."""
+    lq = _kicad_mod_pads(HERE / "cw_tx.pretty" / "L_Murata_LQH44PN_4.0x4.0mm.kicad_mod")
+    assert round(lq["2"][0] - lq["1"][0], 3) == round(1.50 + 1.45, 3)      # gap 1.50 + land width 1.45
+    ed = _kicad_mod_pads(HERE / "cw_tx.pretty" / "TerminalBlock_Dinkle_ED350V-02P_1x02_P3.50mm.kicad_mod")
+    assert round(ed["2"][0] - ed["1"][0], 3) == 3.5
+    import netlist_spec as spec
+    assert spec.PARTS["L_BOOST1"]["footprint"] == "cw_tx:L_Murata_LQH44PN_4.0x4.0mm"
+    assert spec.PARTS["J_BENCH1"]["footprint"] == "cw_tx:TerminalBlock_Dinkle_ED350V-02P_1x02_P3.50mm"
+    assert spec.PARTS["J_BENCH1"]["MPN"] == "ED350V-02P"
+
+
+def test_bom_generated_and_es_only():
+    """bom/bom_from_schematic.* are current and every fitted line has an ES P/N (ADF4351: ECR-002)."""
+    import importlib.util
+    spec_ = importlib.util.spec_from_file_location("gen_bom", HERE.parents[1] / "tools" / "gen_bom.py")
+    gb = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(gb)
+    assert gb.main(["--check"]) == 0

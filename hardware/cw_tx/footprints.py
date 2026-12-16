@@ -75,7 +75,66 @@ def ss23_832c() -> str:
     return "".join(s)
 
 
-FOOTPRINTS = {"SS-23-832C": ss23_832c}
+# ---------------------------------------------------------------------------- Murata LQH44PN (boost inductor)
+# Source: Murata reference specification JELF243A_0190B-01 (LQH44PN_PR series), p.2 §5 "Appearance and
+# Dimensions" (4.0 +/-0.2 x 4.0 +/-0.2 mm, height 1.65 mm) and p.7 §12.1 "Land dimensions": lands 1.45 mm wide,
+# 1.50 mm gap (4.40 mm overall), trapezoids 3.3 mm (inner edge) to 2.7 mm (outer edge) high. Drawn as
+# 1.45 x 2.7 mm rectangles, which lie inside the recommended land. No polarity.
+def lqh44pn() -> str:
+    gap, w, h = 1.50, 1.45, 2.7
+    x = gap / 2 + w / 2
+    s = ['(footprint "L_Murata_LQH44PN_4.0x4.0mm"\n', '\t(version 20260206)\n', '\t(generator "cw_tx_footprints")\n',
+         '\t(layer "F.Cu")\n',
+         '\t(descr "Murata LQH44PN_PR 4.0 x 4.0 mm power inductor; land per JELF243A_0190B-01 p.7 12.1 '
+         '(1.45 x 2.7 mm rectangles inside the 3.3/2.7 mm trapezoid lands, 1.50 mm gap)")\n',
+         '\t(tags "inductor Murata LQH44PN")\n',
+         _text("property", "Reference", "REF**", 0, -3.2, "F.SilkS"),
+         _text("property", "Value", "LQH44PN", 0, 3.2, "F.Fab"),
+         '\t(attr smd)\n',
+         _rect(2.0, 2.0, "F.Fab", 0.1), _rect(2.6, 2.5, "F.CrtYd", 0.05),
+         _line(-1.2, -2.12, 1.2, -2.12, "F.SilkS", 0.12), _line(-1.2, 2.12, 1.2, 2.12, "F.SilkS", 0.12)]
+    for num, px in (("1", -x), ("2", x)):
+        s.append(f'\t(pad "{num}" smd rect\n\t\t(at {fmt(px)} 0)\n\t\t(size {fmt(w)} {fmt(h)})\n'
+                 f'\t\t(layers "F.Cu" "F.Paste" "F.Mask")\n\t)\n')
+    s.append(")\n")
+    return "".join(s)
+
+
+# ---------------------------------------------------------------------------- DINKLE ED350V-02P (bench input)
+# Source: DINKLE "Wire protector type terminal blocks / ED series, ED350V" (ES-hosted ED350V.PDF, 9/16/2009,
+# page 1-1): pitch 3.50 mm, PCB hole 1.30 mm, pin 0.77 mm, body 3.50 x P long with 1.75 mm end overhang,
+# 6.80 mm deep with the pin row 3.40 mm from the edge. Pad 1 square = VIN (+).
+def ed350v_02p() -> str:
+    pitch, drill, pad = 3.5, 1.3, 2.4
+    s = ['(footprint "TerminalBlock_Dinkle_ED350V-02P_1x02_P3.50mm"\n', '\t(version 20260206)\n',
+         '\t(generator "cw_tx_footprints")\n', '\t(layer "F.Cu")\n',
+         '\t(descr "DINKLE ED350V-02P screw terminal, 2 poles, pitch 3.50 mm, hole 1.30 mm (ED350V drawing, '
+         'ES-hosted, 9/16/2009)")\n', '\t(tags "terminal block Dinkle ED350V")\n',
+         _text("property", "Reference", "REF**", pitch / 2, -4.6, "F.SilkS"),
+         _text("property", "Value", "ED350V-02P", pitch / 2, 4.6, "F.Fab"),
+         '\t(attr through_hole)\n']
+    x0, x1, y0, y1 = -1.75, pitch + 1.75, -3.4, 3.4
+    s += [_line(x0, y0, x1, y0, "F.Fab", 0.1), _line(x1, y0, x1, y1, "F.Fab", 0.1),
+          _line(x1, y1, x0, y1, "F.Fab", 0.1), _line(x0, y1, x0, y0, "F.Fab", 0.1),
+          _line(x0 - 0.12, y0 - 0.12, x1 + 0.12, y0 - 0.12, "F.SilkS", 0.12),
+          _line(x1 + 0.12, y0 - 0.12, x1 + 0.12, y1 + 0.12, "F.SilkS", 0.12),
+          _line(x1 + 0.12, y1 + 0.12, x0 - 0.12, y1 + 0.12, "F.SilkS", 0.12),
+          _line(x0 - 0.12, y1 + 0.12, x0 - 0.12, y0 - 0.12, "F.SilkS", 0.12),
+          _line(x0 - 0.5, y0 - 0.5, x1 + 0.5, y0 - 0.5, "F.CrtYd", 0.05),
+          _line(x1 + 0.5, y0 - 0.5, x1 + 0.5, y1 + 0.5, "F.CrtYd", 0.05),
+          _line(x1 + 0.5, y1 + 0.5, x0 - 0.5, y1 + 0.5, "F.CrtYd", 0.05),
+          _line(x0 - 0.5, y1 + 0.5, x0 - 0.5, y0 - 0.5, "F.CrtYd", 0.05),
+          _text("fp_text", "", "+", 0, -2.4, "F.SilkS")]
+    for i, num in enumerate(("1", "2")):
+        shape = "rect" if num == "1" else "circle"
+        s.append(f'\t(pad "{num}" thru_hole {shape}\n\t\t(at {fmt(i * pitch)} 0)\n\t\t(size {fmt(pad)} {fmt(pad)})\n'
+                 f'\t\t(drill {fmt(drill)})\n\t\t(layers "*.Cu" "*.Mask")\n\t\t(remove_unused_layers no)\n\t)\n')
+    s.append(")\n")
+    return "".join(s)
+
+
+FOOTPRINTS = {"SS-23-832C": ss23_832c, "L_Murata_LQH44PN_4.0x4.0mm": lqh44pn,
+              "TerminalBlock_Dinkle_ED350V-02P_1x02_P3.50mm": ed350v_02p}
 
 
 def write(outdir: Path) -> list:

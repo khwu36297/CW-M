@@ -123,12 +123,12 @@ def _():
     return all(c and not e for c, e in res.values()), str(res)
 
 
-@check("RFOUTA_P -> RF1", "open-collector output: pull-up (50 ohm) to VVCO and AC coupling into the 50 ohm load",
+@check("RFOUTA_P -> RF1", "open-collector output: pull-up (50 ohm nominal: 49.9 ohm) to VVCO and AC coupling into the 50 ohm load",
        "DS-01 p.14 'Output Stage', Fig. 22; p.28 Fig. 37")
 def _():
     pu = [r for r in parts_on("RFOUTA_P", "R") if other(r, "RFOUTA_P") == "3V3_RF"]
     cb = [r for r in parts_on("RFOUTA_P", "C") if other(r, "RFOUTA_P") == "RF1"]
-    return len(pu) == 1 and value(pu[0]) == "51" and len(cb) == 1 and value(cb[0]) == "1n", f"pull-up {pu}; DC block {cb}"
+    return len(pu) == 1 and value(pu[0]) == "49.9" and len(cb) == 1 and value(cb[0]) == "1n", f"pull-up {pu}; DC block {cb}"
 
 
 @check("RFOUTA_N, RFOUTB_P, RFOUTB_N (WO-B6)", "unused complementary/aux outputs terminated like the used one "
@@ -141,7 +141,7 @@ def _():
         cb = [r for r in parts_on(n, "C") if r.startswith("C_")]
         far = other(cb[0], n) if cb else ""
         term = [r for r in parts_on(far, "R") if other(r, far) == "GND"] if far else []
-        res[n] = bool(pu) and bool(cb) and bool(term) and value(term[0]) == "51"
+        res[n] = bool(pu) and bool(cb) and bool(term) and value(term[0]) == "49.9"
     return all(res.values()), str(res)
 
 

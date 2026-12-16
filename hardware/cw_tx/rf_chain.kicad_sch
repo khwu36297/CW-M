@@ -6775,7 +6775,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "249"
+		(property "Value" "220"
 			(at 205.7 67.31 0)
 			(effects
 				(font
@@ -6804,7 +6804,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "pi pad shunt, select-on-test (~3.5 dB: 251 Ohm theoretical); pi pad shunt (input)"
+		(property "Description" "pi pad shunt, select-on-test; 251 Ohm theoretical not at ES; 220/20/220 = 3.69 dB, S11 -32 dB (CALCULATED); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json); pi pad shunt (input)"
 			(at 203.2 66.04 0)
 			(effects
 				(font
@@ -6814,7 +6814,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF2200T5E"
 			(at 203.2 66.04 0)
 			(effects
 				(font
@@ -6824,7 +6824,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 203.2 66.04 0)
 			(effects
 				(font
@@ -6834,7 +6834,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2399-9"
 			(at 203.2 66.04 0)
 			(effects
 				(font
@@ -6844,7 +6844,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 203.2 66.04 0)
 			(effects
 				(font
@@ -6854,7 +6854,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "pi pad shunt, select-on-test (~3.5 dB: 251 Ohm theoretical); pi pad shunt (input)"
+		(property "Note" "pi pad shunt, select-on-test; 251 Ohm theoretical not at ES; 220/20/220 = 3.69 dB, S11 -32 dB (CALCULATED); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json); pi pad shunt (input)"
 			(at 203.2 66.04 0)
 			(effects
 				(font
@@ -6897,7 +6897,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "20.5"
+		(property "Value" "20"
 			(at 223.48 67.31 0)
 			(effects
 				(font
@@ -6926,7 +6926,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "pi pad series, select-on-test (~3.5 dB: 20.7 Ohm theoretical); pi pad series"
+		(property "Description" "pi pad series, select-on-test (20.7 Ohm theoretical; 22 Ohm 0603WAF220JT5E also at ES); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json); pi pad series"
 			(at 220.98 66.04 0)
 			(effects
 				(font
@@ -6936,7 +6936,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF200JT5E"
 			(at 220.98 66.04 0)
 			(effects
 				(font
@@ -6946,7 +6946,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 220.98 66.04 0)
 			(effects
 				(font
@@ -6956,7 +6956,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-3981-1"
 			(at 220.98 66.04 0)
 			(effects
 				(font
@@ -6966,7 +6966,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 220.98 66.04 0)
 			(effects
 				(font
@@ -6976,7 +6976,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "pi pad series, select-on-test (~3.5 dB: 20.7 Ohm theoretical); pi pad series"
+		(property "Note" "pi pad series, select-on-test (20.7 Ohm theoretical; 22 Ohm 0603WAF220JT5E also at ES); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json); pi pad series"
 			(at 220.98 66.04 0)
 			(effects
 				(font
@@ -7019,7 +7019,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "249"
+		(property "Value" "220"
 			(at 241.26 67.31 0)
 			(effects
 				(font
@@ -7048,7 +7048,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "pi pad shunt, select-on-test (~3.5 dB: 251 Ohm theoretical); pi pad shunt (output)"
+		(property "Description" "pi pad shunt, select-on-test; 251 Ohm theoretical not at ES; 220/20/220 = 3.69 dB, S11 -32 dB (CALCULATED); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json); pi pad shunt (output)"
 			(at 238.76 66.04 0)
 			(effects
 				(font
@@ -7058,7 +7058,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "TBD"
+		(property "MPN" "0603WAF2200T5E"
 			(at 238.76 66.04 0)
 			(effects
 				(font
@@ -7068,7 +7068,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "TBD"
+		(property "Manufacturer" "Royalohm"
 			(at 238.76 66.04 0)
 			(effects
 				(font
@@ -7078,7 +7078,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "TBD (ES check)"
+		(property "ES_PN" "0150-2399-9"
 			(at 238.76 66.04 0)
 			(effects
 				(font
@@ -7088,7 +7088,7 @@
 				(hide yes)
 			)
 		)
-		(property "Status" "TBD"
+		(property "Status" "PROPOSED"
 			(at 238.76 66.04 0)
 			(effects
 				(font
@@ -7098,7 +7098,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "pi pad shunt, select-on-test (~3.5 dB: 251 Ohm theoretical); pi pad shunt (output)"
+		(property "Note" "pi pad shunt, select-on-test; 251 Ohm theoretical not at ES; 220/20/220 = 3.69 dB, S11 -32 dB (CALCULATED); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json); pi pad shunt (output)"
 			(at 238.76 66.04 0)
 			(effects
 				(font

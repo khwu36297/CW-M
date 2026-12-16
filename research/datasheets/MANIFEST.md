@@ -34,6 +34,8 @@ URL status:
 | DS-22 | vishay_ss12-ss16_88746.pdf | Vishay | SS12–SS16 (SS14-E3/5AT, ES 0135-0285-5) | **Document 88746, rev. 23-Apr-2020**, 5 pp | https://www.vishay.com/docs/88746/ss12.pdf (recorded 2026-12-16) | b32a2d93d2d2cf9f48d6cf678ab03713956b7501029c0424c6a554425df562da |
 | DS-23 | vishay_ss1p3l_88915.pdf | Vishay | SS1P3L (Arduino Nano D1, DS-20) | **Document 88915, rev. 08-Mar-2022** | https://www.vishay.com/docs/88915/ss1p3l.pdf (recorded 2026-12-16) | 1a381fec8a8616c4cc31c2d90280d8a3181f8c481d88388d3489e39e73872514 |
 | DS-24 | bourns_mf-fsmf_revK.pdf | Bourns | MF-FSMF050X (Arduino Nano F1, DS-20 label "MFFSMF050") | **REV. K, 09/26**, 7 pp | https://www.bourns.com/docs/Product-Datasheets/mf-fsmf.pdf (recorded 2026-12-16) | 1eea8b7793e05ea6b02c2df7b58120bf5823d74c01671ddc08259389fc006603 |
+| DS-25 | murata_LQH44PN_PR_JELF243A_0190B.pdf | Murata | LQH44PN4R7MPRL (boost inductor L_BOOST1) | **Reference specification JELF243A_0190B-01**, 10 pp | https://pim.murata.com/asset/pim4/inductor/JELF243A-0190_PDF_INDUCTOR (recorded 2026-12-16) | cc5e224c7d12cc31c7be510bb9cf2751ec282b9a196dd8f952f2ba9dc2d114b5 |
+| DS-26 | dinkle_ED350V.pdf | DINKLE | ED350V-02P (bench input J_BENCH1) | ED series ED350V, page 1-1, **9/16/2009** | https://www.es.co.th/Schemetic/PDF/ED350V.PDF (ES-hosted, recorded 2026-12-16) | d28f2700cfc1f1fc22c06d308ee9d521a49836a3850be92e57c97cf40f4a2aa2 |
 
 Vendor models (`research/models/murata/`, committed):
 - `LQW18AN33NJ10.s2p`, `LQW18AN56NG00.s2p` and `LQW18AN33NJ00.s2p` — Murata PIM API (recorded in `research/murata_lqw18an_q_notes.md`, with SHA-256 there).

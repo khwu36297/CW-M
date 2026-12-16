@@ -10,8 +10,8 @@ U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,8,CPGND,GND,ground,DS-01 Rev. B,7-8,Table 5,
 U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,9,AGND,GND,ground,DS-01 Rev. B,7-8,Table 5,PASS,,
 U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,10,AVDD,3V3_RF,"3.0-3.6 V, decouple at pin",DS-01 Rev. B,7-8,Table 5,PASS WITH CONDITIONS,datasheet ambiguity / value not stated,decoupling required close to pin; value not stated in DS-01 -> 100 nF + 10 pF PROPOSED
 U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,11,AGNDVCO,GND,VCO ground,DS-01 Rev. B,7-8,Table 5,PASS,,
-U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,12,RFOUTA+,RFOUTA_P,pull-up to VVCO (50 Ohm or shunt L) + AC coupling,DS-01 Rev. B,"14, 28","Fig. 22, Fig. 37",PASS WITH CONDITIONS,measurement-dependent,51 Ohm + 1 nF (Fig. 37 shows 100 pF for GHz); output level at 146.85 MHz to be measured
-U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,13,RFOUTA-,RFOUTA_N,unused complementary output terminated like the used one,DS-01 Rev. B,14,Output Stage text,PASS,,51 Ohm pull-up + 1 nF + 51 Ohm to GND
+U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,12,RFOUTA+,RFOUTA_P,pull-up to VVCO (50 Ohm or shunt L) + AC coupling,DS-01 Rev. B,"14, 28","Fig. 22, Fig. 37",PASS WITH CONDITIONS,measurement-dependent,49.9 Ohm + 1 nF (Fig. 37 shows 100 pF for GHz); output level at 146.85 MHz to be measured
+U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,13,RFOUTA-,RFOUTA_N,unused complementary output terminated like the used one,DS-01 Rev. B,14,Output Stage text,PASS,,49.9 Ohm pull-up + 1 nF + 49.9 Ohm to GND
 U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,14,RFOUTB+,RFOUTB_P,aux output; may be powered down if unused,DS-01 Rev. B,14,Output Stage text,PASS WITH CONDITIONS,design choice beyond datasheet,aux disabled (R4 DB8 = 0); terminated identically anyway (design choice)
 U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,15,RFOUTB-,RFOUTB_N,aux complementary output,DS-01 Rev. B,14,Output Stage text,PASS WITH CONDITIONS,design choice beyond datasheet,as pin 14
 U_PLL1,ADF4351BCPZ,LFCSP-32 CP-32-7,16,VVCO,3V3_RF,"3.0-3.6 V, decouple at pin",DS-01 Rev. B,7-8,Table 5,PASS WITH CONDITIONS,datasheet ambiguity / value not stated,decoupling required close to pin; value not stated in DS-01 -> 100 nF + 10 pF PROPOSED
