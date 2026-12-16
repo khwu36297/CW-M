@@ -1,4 +1,24 @@
-# Phase B progress (resume point)
+# Progress / resume point (renamed from phaseB_progress.md at the start of Phase C, per DR-008)
+
+**Standing authorization DR-008 (Message 14):** run to Design Freeze; pre-authorized changes recorded as DR/ECR; questions batched per phase; hard rules unchanged. Full instructions: `reports/work_order.md` (messages 1–14).
+
+## Current state (update at every checkpoint)
+- **Phase B: CLOSED** (report `reports/phaseB_report.md`, batched questions Q-B1…Q-B5 there). Last Phase B commits: see git log `6d6228a..HEAD`.
+- **Phase C: STARTING.** Plan below, in this order (each item: `sim/<block>/` with model files, run script, result file and README stating assumptions and model sources; wire into `tools/run_regression.py`; commit per item).
+
+| Order | Item | First concrete step | Inputs / notes |
+|---|---|---|---|
+| 1 | **C6 + C7 RK-31 real-model re-run** | Build `sim/rf_chain/`: LPF-C7 with Murata LQW18AN56NG00 S2P (`research/models/murata/`), capacitor ESR/ESL models; 560 nH choke LQW2BASR56J00L (needs Murata S2P via PIM API, see murata notes); 1N4148W TT/CJO sweep from DS-05 (trr < 4 ns, CT 2 pF at 0 V); ramp ≥ 32 points; PA gain at 293.7 MHz from the PA model; coherent sum of switch H2 + PA H2; Monte Carlo. Pass: H2 ≤ −46 dBc at J_ANT | If it fails: DR-008 item 2: 2f0 trap / extra LPF section with ES parts, then lower switch drive; PIN diode = STOP |
+| 2 | C8 key-off isolation, C9 envelope/OBW (actual firmware LUT), C10 Monte Carlo | Reuse `simulation/rf_switch`, firmware `envelope_table.h` | OBW99 ≤ 5 kHz; ≤ −50 dBc key-off |
+| 3 | C1 power (incl. WO-C1 UVLO motorboating with cell/lead resistance and PA load step; PWR-B1 +24 mA ADF4351 dividers; 10 µF/47 µF DC-bias derating) and power corners/Monte Carlo ≤ +10 dBm output | `simulation/power/run_power_sim.py` | G6-B2 Configuration A condition |
+| 4 | C2 ripple → RF spurs; C3 PLL (ADIsimPLL exports already in repo); C4 registers (Python vs firmware; ADI software pending Q-B1); C5 TCXO→REFin corners | | |
+| 5 | C11 thermal; C12 antenna (PyNEC venv, segment convergence < 1 %, radius 1 mm, real ground ≥ 1.5 m, choke balun with ES ferrite impedance at 146.85 MHz); C13 link budget | | R-09 stays BLOCKED (Appendix C) |
+| 6 | C14 firmware (warnings-as-errors build, host tests, static timing; no simavr: DR-004), C15 MiniCore 328PB build (RK-34) | | |
+| then | Phase D: first draw the J_ANT1 footprint from DS-17 "Recommended P.C.B Layout"; stack-up, 50 Ω geometry, layout design, DRC; no Gerber/drill/position | | |
+| then | Phase E: traceability matrix, hardware test plan, design freeze review, clean-worktree regression, final Thai report → STOP | | |
+
+---
+## Phase B history
 
 Updated 2026-12-16 at each checkpoint. Branch `wip/design-freeze`.
 
