@@ -27,6 +27,7 @@ BOMTBD = "BOM TBD"
 AMBIG = "datasheet ambiguity / value not stated"
 DESIGN = "design choice beyond datasheet"
 PINOUT = "pinout not confirmed from exact MPN/package document"
+PENDING = "self-checked, pending owner visual confirmation"  # owner Message 8: stays BLOCKED until the owner confirms
 
 # part evidence: ref -> (MPN, package, doc, {pin: (ds_name, required, page, tabfig, status, category, note)})
 P = OrderedDict()
@@ -131,12 +132,14 @@ add(["U_LD1", "U_MUX1"], "SN74LVC1T45DBVR", "SOT-23-6 (DBV)", "DS-10 SCES515N", 
     "5": ("DIR", "referenced to VCCA; low = B to A", *P1T, PASS, "", "tied to VCCA -> A to B"),
     "6": ("VCCB", "1.65-5.5 V", *P1T, PASS, "", "5V0"),
 })
-ao = ("1", "SOT23 top/bottom view (no pin numbers printed)")
-add(["Q_REV1", "Q_REV2"], "AO3401", "SOT-23", "DS-11 Rev 6.1", {
-    "1": ("G (position only)", "gate", *ao, BLOCKED, PINOUT,
-          "DS-11 labels G/S/D on a 3D view without pin numbers; pin 1 = G is the SOT-23 convention, not stated"),
-    "2": ("S (position only)", "source", *ao, BLOCKED, PINOUT, "as pin 1"),
-    "3": ("D (position only)", "drain", *ao, BLOCKED, PINOUT, "as pin 1"),
+ao = ("1", "SOT23 top/bottom view (named, no numbers); DS-18 PO-00001 ver. N outline")
+_ao_note = ("chain datasheet->symbol->footprint->net self-checked (review/pin_evidence/AO3401_chain.png, chain_check.md): "
+            "G at pin-1 dot, D single lead = pad 3; no AOS document numbers the pins (DS-11, DS-12, DS-18, DS-19), "
+            "so numbering rests on the JEDEC SOT-23 convention -> after owner confirmation: PASS WITH CONDITIONS")
+add(["Q_REV1", "Q_REV2"], "AO3401", "SOT-23", "DS-11 Rev 6.1 + DS-18 PO-00001 ver. N", {
+    "1": ("G", "gate", *ao, BLOCKED, PENDING, _ao_note),
+    "2": ("S", "source", *ao, BLOCKED, PENDING, "as pin 1"),
+    "3": ("D", "drain", *ao, BLOCKED, PENDING, "as pin 1"),
 })
 mm = ("1", "SOT-23 CASE 318 STYLE 6 pinout")
 add(["Q_SW1", "Q_SW2"], "MMBT2222ALT1G", "SOT-23", "DS-13 Rev. 13", {
@@ -178,9 +181,11 @@ for k, nm in NANO.items():
                         BLOCKED, PINOUT, "header NUMBER from KiCad symbol; DS-14 connector tables are internally "
                                          "inconsistent; DS-15 graphic not machine-readable; ES 328PB board (RK-34)")
 add(["A_MCU1"], "Arduino Nano A000005 (ES B0003 clone OPEN)", "2 x 15 header, 15.24 mm row", "DS-14 / DS-15", nano_pins)
-diode = {"1": ("K (cathode)", "cathode", "1", "SOD-123F outline (graphic)", BLOCKED, PINOUT,
-               "cathode band vs footprint pad 1 not confirmed: DS-05 outline is graphic-only and was not rendered"),
-         "2": ("A (anode)", "anode", "1", "SOD-123F outline (graphic)", BLOCKED, PINOUT, "as pin 1")}
+_d_note = ("chain self-checked for all 8 (review/pin_evidence/1N4148W_chain.png, chain_check.md): DS-05 p.1 band = "
+           "cathode; symbol pin 1 = K; D_SOD-123F (not generic SOD-123) pad 1 carries the cathode mark; DS-05 p.2 "
+           "outline fits the pads (no Diotec land pattern: G7 note) -> after owner confirmation: PASS")
+diode = {"1": ("K (cathode)", "cathode", "1-2", "p.1 3D view + symbol; p.2 Dimensions", BLOCKED, PENDING, _d_note),
+         "2": ("A (anode)", "anode", "1-2", "p.1 3D view + symbol; p.2 Dimensions", BLOCKED, PENDING, "as pin 1")}
 add(["D_SW1", "D_SW2", "D_SW3", "D_SW4", "D_SW5", "D_SH1", "D_SH2", "D_KG1"], "1N4148W", "SOD-123F",
     "DS-05 v2026-06-12", diode)
 

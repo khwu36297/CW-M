@@ -27,6 +27,8 @@ URL status:
 | DS-15 | A000005-full-pinout.pdf | Arduino | Nano A000005 | Full pinout (30/06/2021) | https://docs.arduino.cc/resources/pinouts/A000005-full-pinout.pdf (pattern) | 2b9140b09cb66c788c1c4e01da33498a63e245fc133ac7d32697e140b00ea317 |
 | DS-16 | SS-23-832C.PDF | JIALONG | SS-23-832C slide switch (2P3T) | Drawing (ES-hosted; ES P/N 0047-0004-3) | ES-hosted drawing via es.co.th product page (URL not recorded) | 309f646e918b20e7f5ec451094dbd0311c4a7d8202df674ff6f8db4fa4b7af30 |
 | DS-17 | 7087-SJ7501.PDF | Neltron | 7087-SJ7501 SMA end-launch | Drawing **rev D** (ES-hosted) | ES-hosted drawing via es.co.th 061003148 (URL not recorded) | 1362c9b1b9428f33dd2111fb38864decf16507a13bebd18cf560c2144c62337f |
+| DS-18 | AOS_SOT23_PO-00001_vN.pdf | Alpha & Omega Semi. | SOT-23 package outline + recommended land pattern (AO3401) | **PO-00001 version N** (no pin numbers) | https://www.aosmd.com/sites/default/files/res/package/SOT23.pdf (recorded 2026-12-16) | b6fac64d55f133ce74dd85ddddc618c3d5408e9531cb21e660f6a8ef3d8c5408 |
+| DS-19 | AOS_SOT23_tape_reel.pdf | Alpha & Omega Semi. | SOT-23 tape and reel data (pocket orientation, no pin numbers) | undated | https://www.aosmd.com/sites/default/files/res/tape_reel/SOT23_0.pdf (recorded 2026-12-16) | a89d3c7bc3a7a758482914248cc12eb0f16da0aa7c07efba283c71877feb3944 |
 
 Vendor models (`research/models/murata/`, committed):
 - `LQW18AN33NJ10.s2p`, `LQW18AN56NG00.s2p` and `LQW18AN33NJ00.s2p` — Murata PIM API (recorded in `research/murata_lqw18an_q_notes.md`, with SHA-256 there).
@@ -40,14 +42,14 @@ Vendor models (`research/models/murata/`, committed):
 | MCP1642B-50 | DS-02 | — |
 | LDL1117S33R | DS-03 | — |
 | 2SC3355 | DS-04 | No vendor SPICE/S2P exists at UTC. Rule-6 gap: decide on a model strategy |
-| 1N4148W | DS-05 | No Diotec SPICE model in DS-05; check diotec.com for a SPICE file |
+| 1N4148W | DS-05 (p.2 has the SOD-123F outline "Dimensions [mm]") | No Diotec SPICE model in DS-05; check diotec.com for a SPICE file; no recommended land pattern |
 | Epson TCXO | DS-06 | — |
 | Murata LQW18AN 33N/56N | S2P only | **Datasheet PDFs JELF243A-0026 / -0024** (pim.murata.com URLs recorded in the Murata notes) |
 | LP3470 | DS-07 | — |
 | MCP1702 | DS-08 | — |
 | SN74LVC245A | DS-09 | — |
 | SN74LVC1T45 | DS-10 | — |
-| AO3401 | DS-11 | — |
+| AO3401 | DS-11, DS-18, DS-19 | No AOS document numbers the SOT-23 pins (checked DS-11, DS-12, DS-18, DS-19) |
 | MMBT2222A | DS-13 | onsemi SPICE model (onsemi.com product page) for the switch-driver simulation |
 | Arduino Nano / ATmega328P | DS-14, DS-15 | **ATmega328P MCU datasheet** (Microchip DS40002061, microchip.com) — VIH, pin and timer facts are currently cited from memory or KiCad |
 | ATmega328PB (RK-34) | — | **ATmega328PB datasheet** (Microchip DS40001906, microchip.com); MiniCore documentation (github.com/MCUdude/MiniCore) |
