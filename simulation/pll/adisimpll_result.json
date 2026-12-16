@@ -5,7 +5,7 @@
   "settings_used": {
     "f_ref_MHz": 32.0,
     "R": 1,
-    "reference_setup": "doubler off, divide-by-2 ON, R=1 (ADIsimPLL choice; project registers use R=2 - see proposed ECR-005)",
+    "reference_setup": "doubler off, divide-by-2 ON, R=1 (ADIsimPLL setup; project registers now match it per ECR-005)",
     "f_pfd_MHz": 16.0,
     "N": 146.85,
     "MOD": 20,

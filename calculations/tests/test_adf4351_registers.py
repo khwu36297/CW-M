@@ -27,9 +27,9 @@ def test_r1_mod_prescaler_phase(regs):
 
 def test_r2_reference_and_cp(regs):
     r2 = regs["R2"]
-    assert ar.decode_field(r2, 14, 10) == 2           # R counter (32 MHz / 2 = 16 MHz PFD)
+    assert ar.decode_field(r2, 14, 10) == 1           # R counter (ECR-005)
     assert ar.decode_field(r2, 25, 1) == 0            # doubler off
-    assert ar.decode_field(r2, 24, 1) == 0            # /2 off
+    assert ar.decode_field(r2, 24, 1) == 1            # RDIV2 on (ECR-005): 32 MHz / 2 / 1 = 16 MHz, 50 % duty
     assert ar.decode_field(r2, 9, 4) == 7             # 2.50 mA with RSET 5.1k
     assert ar.decode_field(r2, 6, 1) == 1             # positive PD polarity
     assert ar.decode_field(r2, 8, 1) == 0             # FRAC-N lock detect

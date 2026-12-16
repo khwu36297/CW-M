@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "calculations"))
 
 import pll_loop_filter as lf  # noqa: E402
-from frequency_plan import plan  # noqa: E402
+from frequency_plan import plan_from_parameters  # noqa: E402
 from params import P  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
@@ -42,9 +42,7 @@ def load_components(res: dict) -> dict:
 
 def compare(res: dict, mc_runs: int = 2000) -> dict:
     s = res.get("settings_used", {})
-    fp = plan(P("carrier", "f_carrier_Hz"), P("synthesizer", "f_ref_Hz"),
-              r_counter=P("synthesizer", "r_counter"), output_divider=P("synthesizer", "output_divider"),
-              mod=P("synthesizer", "mod"))
+    fp = plan_from_parameters()
     icp = (s.get("Icp_mA") or P("synthesizer", "charge_pump_current_mA")) * 1e-3
     kvco = (s.get("Kvco_MHz_per_V") or P("synthesizer", "kvco_MHz_per_V")) * 1e6
     comp = load_components(res)

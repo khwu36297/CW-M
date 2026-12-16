@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for design parameters. Every value carries a status label per Master Brief V2.0.1. Scripts must read from here; do not hard-code these numbers elsewhere.",
-  "_revision": "P0.4 (2026-12-16) - Kvco and loop filter from ADIsimPLL V5.90 (run 2, Icp 2.5 mA); nothing approved for fabrication",
+  "_revision": "P0.5 (2026-12-16) - ECR-005 reference path RDIV2=1, R=1 (PFD 16 MHz, 50 % duty); nothing approved for fabrication",
   "carrier": {
     "f_carrier_Hz": {
       "value": 146850000.0,
@@ -86,13 +86,14 @@
       "status": "PROPOSED"
     },
     "ref_div2": {
-      "value": 0,
-      "status": "PROPOSED"
+      "value": 1,
+      "status": "PROPOSED",
+      "source": "ECR-005 (owner approved 2026-12-16): matches the ADIsimPLL setup; 50 % duty reference to the PFD, CSR becomes usable"
     },
     "r_counter": {
-      "value": 2,
+      "value": 1,
       "status": "PROPOSED",
-      "source": "ECR-003: PFD 16 MHz (32 MHz PFD would sit at the 32 MHz frac-N limit)"
+      "source": "ECR-005: 32 MHz / 2 (RDIV2) / 1 = 16 MHz PFD"
     },
     "output_divider": {
       "value": 16,

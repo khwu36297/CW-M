@@ -26,7 +26,7 @@ See `simulation/results/regression/<latest>/summary.json`. The latest run covers
 - the firmware header drift check;
 - pytest over `calculations/tests` and `firmware/tests`.
 
-**Firmware:** FW 0.1.0, `.hex` SHA-256 `8774823e…0121b9`. Rebuilding twice gives a byte-identical binary.
+**Firmware:** FW 0.1.0, parameters P0.5, `.hex` SHA-256 `e9cb4337…cbc288f`. Rebuilds are byte-identical. The previous hash `8774823e…` applied to P0.2–P0.4; ECR-005 changed the R2 word.
 
 ## Anomaly log
 

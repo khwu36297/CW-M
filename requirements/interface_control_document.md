@@ -6,7 +6,7 @@ Revision P0.3, 2026-12-15, after ECR-003 and ECR-004. All pin assignments and co
 
 ```
             SPI (D13 CLK, D11 DATA, D10 LE), D9 CE, D2 LD (via buffer)
- [Arduino Nano] ──(74LVC245 5→3.3 V)──► [ADF4351 + 32 MHz TCXO (R=2, PFD 16 MHz) + 3rd-order loop filter]
+ [Arduino Nano] ──(74LVC245 5→3.3 V)──► [ADF4351 + 32 MHz TCXO (RDIV2=1, R=1, PFD 16 MHz) + 3rd-order loop filter]
      │                                         │ RFOUTA, fixed +5 dBm setting, PLL always locked
      │                                         ▼
      │                                 [BPF-T3W: 3-pole top-C Chebyshev]       (designed, scored)

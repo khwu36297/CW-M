@@ -167,22 +167,33 @@ def frequency_error_budget(f_carrier_Hz: float, contributions_ppm: dict, synth_e
     }
 
 
+def plan_from_parameters() -> FreqPlan:
+    """The baseline plan exactly as design_parameters.json defines it (reference doubler,
+    RDIV2, R counter, divider, MOD). Every module must use this, so that no caller can
+    silently drop a reference-path setting."""
+    return plan(P("carrier", "f_carrier_Hz"), P("synthesizer", "f_ref_Hz"),
+                doubler=P("synthesizer", "ref_doubler"), div2=P("synthesizer", "ref_div2"),
+                r_counter=P("synthesizer", "r_counter"),
+                output_divider=P("synthesizer", "output_divider"), mod=P("synthesizer", "mod"))
+
+
 def reference_alternatives(f_out_Hz: float, divider: int) -> list[dict]:
     """Compare candidate reference/PFD plans. Phase-noise difference uses only the
     FOM-independent relation PN_inband ~ FOM + 10log(fPFD) + 20log(N) =>
     relative to plan A the in-band floor changes by -10log10(fPFD/fPFD_A) dB
     (same VCO frequency). Absolute PN is OPEN (needs ADIsimPLL)."""
-    cases = [
-        ("A: 32 MHz, R=2, frac-N (baseline, ECR-003; ES-listed TCXO)", 32e6, 2, None),
-        ("B: 25 MHz, R=1, frac-N (former baseline; no 25 MHz TCXO on ES)", 25e6, 1, 125),
-        ("C: 25 MHz, R=125, int-N", 25e6, 125, None),
-        ("D: 24 MHz, R=10, int-N", 24e6, 10, None),
-        ("E: 32 MHz, R=1, frac-N (PFD at 32 MHz limit)", 32e6, 1, None),
+    cases = [  # (name, f_ref, RDIV2, R, MOD)
+        ("A: 32 MHz, RDIV2=1, R=1, frac-N (baseline, ECR-005; ES-listed TCXO)", 32e6, 1, 1, None),
+        ("B: 25 MHz, R=1, frac-N (former baseline; no 25 MHz TCXO on ES)", 25e6, 0, 1, 125),
+        ("C: 25 MHz, R=125, int-N", 25e6, 0, 125, None),
+        ("D: 24 MHz, R=10, int-N", 24e6, 0, 10, None),
+        ("E: 32 MHz, R=1, frac-N (PFD at 32 MHz limit)", 32e6, 0, 1, None),
+        ("F: 32 MHz, R=2, frac-N (ECR-003 plan; same PFD as A, non-50 % duty)", 32e6, 0, 2, None),
     ]
     out, base_pfd = [], None
-    for name, fref, r, mod in cases:
+    for name, fref, d2, r, mod in cases:
         try:
-            fp = plan(f_out_Hz, fref, r_counter=r, output_divider=divider, mod=mod)
+            fp = plan(f_out_Hz, fref, div2=d2, r_counter=r, output_divider=divider, mod=mod)
         except ValueError as exc:
             out.append({"case": name, "valid": False, "reason": str(exc)})
             continue
@@ -203,10 +214,7 @@ def reference_alternatives(f_out_Hz: float, divider: int) -> list[dict]:
 
 def main() -> dict:
     f0 = P("carrier", "f_carrier_Hz")
-    fp = plan(f0, P("synthesizer", "f_ref_Hz"),
-              doubler=P("synthesizer", "ref_doubler"), div2=P("synthesizer", "ref_div2"),
-              r_counter=P("synthesizer", "r_counter"),
-              output_divider=P("synthesizer", "output_divider"), mod=P("synthesizer", "mod"))
+    fp = plan_from_parameters()
     tb = "tcxo_budget_assumptions"
     budget = frequency_error_budget(
         f0,

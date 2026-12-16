@@ -36,8 +36,8 @@
 | Warnings | **0 in sketch sources**. The 4 warnings are all `-Wunused-parameter` inside the Arduino core's `new.cpp`, which is not project code |
 | Flash | **3290 B** of 30720 B (10 %): .text 3264 + .data 26 |
 | RAM (static) | **84 B** of 2048 B (4 %): .data 26 + .bss 58 |
-| `cw_tx.ino.hex` SHA-256 | `8774823e6e9e4d3abace8e2a4359eec0303e7dc462a0556fc082ec08bc0121b9` (9271 B) |
-| `cw_tx.ino.elf` SHA-256 | `2695fd35f60d41bc89e3fa5fb7f4eccf59616d4650cb724f5967a723ee0b38d0` |
+| `cw_tx.ino.hex` SHA-256 | `e9cb43376ae3c1cdfbd8c076c3669e19d2ee874d290f9418646b2761ecbc288f` (9271 B), parameters P0.5 / ECR-005, 2026-12-16. Previous: `8774823e…0121b9` (P0.2–P0.4) |
+| `cw_tx.ino.elf` SHA-256 | `31d4e00e34792ac13b97955fb23a496b00dfd26883e2039e35ee8131a1a348a9` (P0.5) |
 | Early safe init | `cw_early_safe_init` is linked in `.init3` (checked with avr-objdump: DDRD = 0xB8, PORTB = 0x01) |
 | Timer1 ISR (`__vector_11`) | 326 B of code |
 

@@ -54,3 +54,5 @@ description: ADF4351 frequency plan, frequency-error budget, R0-R5 register gene
 
 ## Worked check (M1) — CALCULATED
 Baseline P0.2 (ECR-003): 32 MHz TCXO, R = 2 → f_PFD = 16 MHz, N = 146.85 = 146 + 17/20; integer boundary 147 × 16 = 2352 MHz is 2.4 MHz from the VCO → **±150 kHz** at the output. Former 25 MHz example for comparison: D = 16 → f_VCO = 2349.6 MHz; f_PFD = 25 MHz → N = 93.984 = 93 + 123/125 → f_RF = 93.984 × 25 / 16 = **146.850000 MHz** (0 Hz arithmetic error). ±0.5 ppm → ±73.4 Hz. Integer boundary: 94 × 25 = 2350 MHz is 400 kHz from f_VCO → appears ≈ **25 kHz** from the carrier after ÷16, outside ±12.5 kHz, so it is a spurious-domain emission that must be ≤ −40 dBc (close-in RBW measurement required).
+
+**Update 2026-12-16 (ECR-005/006):** the baseline reference path is now RDIV2 = 1, R = 1, which gives the same 16 MHz PFD with a 50 % duty reference. R2 = 0x19004E42. Always build the plan with `frequency_plan.plan_from_parameters()`. Loop filter from ADIsimPLL V5.90 (Kvco 30.46 MHz/V, I_CP 2.5 mA): C1 4.7 nF, C2 150 nF, C3 680 pF, R2 240 Ω, R3 1.6 kΩ. Check it with `py simulation/pll/compare_adisimpll.py`.

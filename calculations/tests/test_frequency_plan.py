@@ -121,3 +121,31 @@ def test_baseline_32MHz_tcxo_plan():
     e = alts["A"]
     assert e["valid"] and (e["INT"], e["FRAC"], e["MOD"]) == (146, 17, 20) and e["f_error_Hz"] == 0
     assert e["integer_boundary"]["offset_at_rf_output_kHz"] == pytest.approx(-150.0)
+
+
+def test_plan_from_parameters_is_ecr005_baseline():
+    fp = fpm.plan_from_parameters()
+    assert (fp.div2, fp.r_counter, fp.doubler) == (1, 1, 0)
+    assert fp.f_pfd_Hz == 16e6
+    assert (fp.INT, fp.FRAC, fp.MOD) == (146, 17, 20)
+    assert fp.f_out_Hz == 146_850_000.0
+
+
+def test_rdiv2_and_r2_plans_are_equivalent():
+    a = fpm.plan(F0, 32e6, div2=1, r_counter=1, output_divider=16, mod=20)
+    b = fpm.plan(F0, 32e6, div2=0, r_counter=2, output_divider=16, mod=20)
+    assert (a.f_pfd_Hz, a.INT, a.FRAC, a.MOD, a.f_out_Hz) == (b.f_pfd_Hz, b.INT, b.FRAC, b.MOD, b.f_out_Hz)
+
+
+def test_no_module_builds_its_own_plan():
+    """Guard against callers that drop a reference-path setting (found during ECR-005)."""
+    import re
+    from pathlib import Path
+    root = Path(fpm.__file__).resolve().parents[1]
+    offenders = []
+    for f in list((root / "calculations").glob("*.py")) + list((root / "simulation").rglob("*.py")):
+        if f.name in ("frequency_plan.py",) or f.name.startswith("test_"):
+            continue
+        if re.search(r'plan\(P\("carrier"', f.read_text(encoding="utf-8")):
+            offenders.append(f.name)
+    assert offenders == [], f"use frequency_plan.plan_from_parameters() in {offenders}"

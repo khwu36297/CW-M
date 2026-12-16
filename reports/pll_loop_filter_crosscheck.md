@@ -8,7 +8,7 @@ The loop filter stays **BLOCKED for fabrication** until it is designed in ADIsim
 
 | Parameter | Value | Status |
 |---|---|---|
-| f_PFD | 16 MHz (32 MHz TCXO, R = 2) | PROPOSED (ECR-003) |
+| f_PFD | 16 MHz (32 MHz TCXO; now RDIV2 = 1, R = 1 per ECR-005, same PFD) | PROPOSED (ECR-003/005) |
 | N | 146.85 (INT 146 + 17/20) | CALCULATED |
 | I_CP | 2.50 mA (RSET 5.1 kΩ, code 7) | I_CP,max = 25.5/RSET is excerpt-confirmed; the code-7 step is **not confirmed** |
 | Kvco | 40 MHz/V | Datasheet excerpt; the operating point is **not confirmed** |

@@ -28,7 +28,7 @@ import math
 import numpy as np
 from scipy.optimize import brentq
 
-from frequency_plan import plan
+from frequency_plan import plan_from_parameters
 from params import P, ensure_output_dir, revision
 
 E12 = [1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2]
@@ -134,9 +134,7 @@ def monte_carlo(comp, icp_A, kvco_HzV, N, runs=2000, seed=20261215,
 
 
 def main() -> dict:
-    fp = plan(P("carrier", "f_carrier_Hz"), P("synthesizer", "f_ref_Hz"),
-              r_counter=P("synthesizer", "r_counter"), output_divider=P("synthesizer", "output_divider"),
-              mod=P("synthesizer", "mod"))
+    fp = plan_from_parameters()
     icp = P("synthesizer", "charge_pump_current_mA") * 1e-3
     kvco = P("synthesizer", "kvco_MHz_per_V") * 1e6
     fc, pm = P("synthesizer", "loop_bandwidth_Hz"), P("synthesizer", "phase_margin_deg")

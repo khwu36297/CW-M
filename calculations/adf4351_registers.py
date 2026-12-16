@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass
 
-from frequency_plan import band_select_divider, plan
+from frequency_plan import band_select_divider, plan_from_parameters
 from params import P, ensure_output_dir, revision
 
 OUTPUT_POWER_CODES = {-4: 0b00, -1: 0b01, 2: 0b10, 5: 0b11}
@@ -122,10 +122,7 @@ def write_sequence(regs: dict[str, int]) -> list[tuple[str, int]]:
 
 
 def config_from_parameters(rf_enable: int = 1) -> RegisterConfig:
-    fp = plan(P("carrier", "f_carrier_Hz"), P("synthesizer", "f_ref_Hz"),
-              doubler=P("synthesizer", "ref_doubler"), div2=P("synthesizer", "ref_div2"),
-              r_counter=P("synthesizer", "r_counter"),
-              output_divider=P("synthesizer", "output_divider"), mod=P("synthesizer", "mod"))
+    fp = plan_from_parameters()
     cp_code, _ = cp_current_code(P("synthesizer", "charge_pump_current_mA"), P("synthesizer", "rset_ohm"))
     return RegisterConfig(
         INT=fp.INT, FRAC=fp.FRAC, MOD=fp.MOD,

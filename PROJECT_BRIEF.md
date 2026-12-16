@@ -1,4 +1,4 @@
-# Project brief (concise) — revision P0.3, 2026-12-15
+# Project brief (concise) — revision P0.5, 2026-12-15
 
 **Goal:** a CW (Morse) transmitter prototype at 146.850000 MHz sending `DE INSTED HELLO K` at 20 WPM to the KNACKSAT-2 INSTED ground station:
 - receiver: RTL-SDR, USB mode, dial 146.849300 MHz, 700 Hz tone, CW decoder;
@@ -6,7 +6,7 @@
 
 **Architecture (PROPOSED):**
 
-`Arduino Nano → (level shift) → ADF4351 + 32 MHz TCXO (R = 2, PFD 16 MHz; PLL always locked, frac-N INT 146 / FRAC 17 / MOD 20, ÷16) → BPF (3-pole Chebyshev) → select-on-test π pad → designed double-π 1N4148W switch with ~5 ms raised-cosine envelope → [PA 2SC3355, ≈ 6.9 dB; install TBD by TA] → LPF (7th-order Chebyshev) → J_ANT at +3 dBm → Ø 2 mm dipole ≈ 98 cm`
+`Arduino Nano → (level shift) → ADF4351 + 32 MHz TCXO (RDIV2 = 1, R = 1, PFD 16 MHz with 50 % duty, ECR-005; PLL always locked, frac-N INT 146 / FRAC 17 / MOD 20, ÷16) → BPF (3-pole Chebyshev) → select-on-test π pad → designed double-π 1N4148W switch with ~5 ms raised-cosine envelope → [PA 2SC3355, ≈ 6.9 dB; install TBD by TA] → LPF (7th-order Chebyshev) → J_ANT at +3 dBm → Ø 2 mm dipole ≈ 98 cm`
 
 **Power:** bench DC supply, or a protected 18650 cell → 5 V boost/buck-boost for the Nano, plus a low-noise 3.3 V LDO for the RF section (topology OPEN).
 

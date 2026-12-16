@@ -151,7 +151,7 @@ Current words (parameter revision P0.2, CALCULATED / PROVISIONAL; see `adf4351_r
 | R4 (safe) | 0x00C8041C | RF divider /16, band-select div 128, **MTLD = 1, RF_EN = 0**, +5 dBm power code |
 | R4 (RF on) | 0x00C8043C | same, with RF_EN = 1. A test and a `static_assert` check that **only DB5 differs** |
 | R3 | 0x000004B3 | clock divider 150 |
-| R2 | 0x18008E42 | MUXOUT = digital LD, R = 2, CP code 7, PD polarity positive |
+| R2 | 0x19004E42 | MUXOUT = digital LD, RDIV2 = 1, R = 1 (ECR-005), CP code 7, PD polarity positive |
 | R1 | 0x000080A1 | phase 1, MOD = 20, prescaler 4/5 |
 | R0 | 0x00490088 | INT = 146, FRAC = 17 → 2349.6 MHz / 16 = **146.850000 MHz** (f_PFD 16 MHz) |
 

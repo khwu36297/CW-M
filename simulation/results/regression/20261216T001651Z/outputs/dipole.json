@@ -1,0 +1,410 @@
+{
+  "_status": "CALCULATED - analytical model only; EM simulation BLOCKED (no solver); R-11 OPEN until MEASURED",
+  "_revision_params": "P0.5 (2026-12-16) - ECR-005 reference path RDIV2=1, R=1 (PFD 16 MHz, 50 % duty); nothing approved for fabrication",
+  "frequency_Hz": 146850000.0,
+  "lambda_m": 2.0414876268300985,
+  "half_wave_m": 1.0207438134150493,
+  "arrl_468_over_f_m": 0.9713748723186926,
+  "textbook_check_lambda_over_2_thin": {
+    "Z_ohm": [
+      73.07901028567134,
+      42.51511470581065
+    ],
+    "expected": "73.1 + j42.5 ohm (Balanis)"
+  },
+  "candidates": [
+    {
+      "diameter_mm": 1.0,
+      "length_to_diameter": 984.9726263141284,
+      "resonant_length_total_m": 0.9849726263141284,
+      "resonant_length_over_lambda": 0.48247788199604996,
+      "shortening_vs_half_wave_pct": 3.5044236007900076,
+      "arm_length_each_m_with_feed_gap": 0.4874863131570642,
+      "min_swr_length_total_m": 0.9830987815763023,
+      "Z_in_at_resonance_ohm": [
+        65.89690147907758,
+        -7.986731566332958e-08
+      ],
+      "swr_at_146p85_unmatched": 1.3179380295815515,
+      "return_loss_dB": 17.255186849709297,
+      "mismatch_loss_dB": 0.08248660491152102,
+      "swr2_band_MHz": [
+        142.1431789432341,
+        151.4033386439409
+      ],
+      "swr2_bandwidth_MHz": 9.26015970070684,
+      "swr2_bandwidth_note": null,
+      "tuning_MHz_per_cm_total_length": -1.4824751232364026,
+      "tuning_MHz_per_cm_trimmed_from_EACH_arm": -2.9649502464728053,
+      "directivity_dBi": 2.121780074928918,
+      "copper_loss_ohm": 0.49561807859805135,
+      "radiation_efficiency_copper": 0.9925350313273243,
+      "status": "CALCULATED"
+    },
+    {
+      "diameter_mm": 1.6,
+      "length_to_diameter": 613.8292663231327,
+      "resonant_length_total_m": 0.9821268261170124,
+      "resonant_length_over_lambda": 0.48108389843243915,
+      "shortening_vs_half_wave_pct": 3.78322031351217,
+      "arm_length_each_m_with_feed_gap": 0.4860634130585062,
+      "min_swr_length_total_m": 0.9800365501360571,
+      "Z_in_at_resonance_ohm": [
+        65.35524948100355,
+        -1.5268342332158193e-07
+      ],
+      "swr_at_146p85_unmatched": 1.307104989620071,
+      "return_loss_dB": 17.51560971685401,
+      "mismatch_loss_dB": 0.07764253070754577,
+      "swr2_band_MHz": [
+        141.761648995544,
+        151.7831004585968
+      ],
+      "swr2_bandwidth_MHz": 10.02145146305281,
+      "swr2_bandwidth_note": null,
+      "tuning_MHz_per_cm_total_length": -1.4853372355888783,
+      "tuning_MHz_per_cm_trimmed_from_EACH_arm": -2.9706744711777566,
+      "directivity_dBi": 2.1195244605566295,
+      "copper_loss_ohm": 0.30886633134238894,
+      "radiation_efficiency_copper": 0.9952962690882025,
+      "status": "CALCULATED"
+    },
+    {
+      "diameter_mm": 2.0,
+      "length_to_diameter": 490.3045470137318,
+      "resonant_length_total_m": 0.9806090940274637,
+      "resonant_length_over_lambda": 0.4803404542549668,
+      "shortening_vs_half_wave_pct": 3.9319091490066405,
+      "arm_length_each_m_with_feed_gap": 0.4853045470137318,
+      "min_swr_length_total_m": 0.978403360034593,
+      "Z_in_at_resonance_ohm": [
+        65.06808328566915,
+        -2.0745005655013515e-07
+      ],
+      "swr_at_146p85_unmatched": 1.301361665713383,
+      "return_loss_dB": 17.65793734012063,
+      "mismatch_loss_dB": 0.07511748482733113,
+      "swr2_band_MHz": [
+        141.55892062868517,
+        151.98672383436593
+      ],
+      "swr2_bandwidth_MHz": 10.427803205680759,
+      "swr2_bandwidth_note": null,
+      "tuning_MHz_per_cm_total_length": -1.4868221801958976,
+      "tuning_MHz_per_cm_trimmed_from_EACH_arm": -2.9736443603917952,
+      "directivity_dBi": 2.1183250318197056,
+      "copper_loss_ohm": 0.2467112192022834,
+      "radiation_efficiency_copper": 0.9962227360420788,
+      "status": "CALCULATED"
+    },
+    {
+      "diameter_mm": 3.0,
+      "length_to_diameter": 325.83936121138794,
+      "resonant_length_total_m": 0.9775180836341638,
+      "resonant_length_over_lambda": 0.4788263572050134,
+      "shortening_vs_half_wave_pct": 4.234728558997325,
+      "arm_length_each_m_with_feed_gap": 0.4837590418170819,
+      "min_swr_length_total_m": 0.9750553203265917,
+      "Z_in_at_resonance_ohm": [
+        64.48688736583662,
+        -3.62542199375614e-07
+      ],
+      "swr_at_146p85_unmatched": 1.2897377473167326,
+      "return_loss_dB": 17.955613290629756,
+      "mismatch_loss_dB": 0.07010085424596839,
+      "swr2_band_MHz": [
+        141.14802265820043,
+        152.40377596380847
+      ],
+      "swr2_bandwidth_MHz": 11.255753305608033,
+      "swr2_bandwidth_note": null,
+      "tuning_MHz_per_cm_total_length": -1.4897554325166344,
+      "tuning_MHz_per_cm_trimmed_from_EACH_arm": -2.979510865033269,
+      "directivity_dBi": 2.1158898833491913,
+      "copper_loss_ohm": 0.16395570173307678,
+      "radiation_efficiency_copper": 0.9974639820000226,
+      "status": "CALCULATED"
+    },
+    {
+      "diameter_mm": 6.0,
+      "length_to_diameter": 161.8235921405655,
+      "resonant_length_total_m": 0.970941552843393,
+      "resonant_length_over_lambda": 0.47560491676896116,
+      "shortening_vs_half_wave_pct": 4.879016646207768,
+      "arm_length_each_m_with_feed_gap": 0.4804707764216965,
+      "min_swr_length_total_m": 0.9679917731377595,
+      "Z_in_at_resonance_ohm": [
+        63.26638518337918,
+        -9.511897407360778e-07
+      ],
+      "swr_at_146p85_unmatched": 1.265327703667584,
+      "return_loss_dB": 18.626968756896243,
+      "mismatch_loss_dB": 0.05999064273411305,
+      "swr2_band_MHz": [
+        140.2848397620248,
+        153.3017064076882
+      ],
+      "swr2_bandwidth_MHz": 13.016866645663411,
+      "swr2_bandwidth_note": null,
+      "tuning_MHz_per_cm_total_length": -1.495578175394237,
+      "tuning_MHz_per_cm_trimmed_from_EACH_arm": -2.991156350788474,
+      "directivity_dBi": 2.110742623180933,
+      "copper_loss_ohm": 0.0814263215706499,
+      "radiation_efficiency_copper": 0.9987146150808337,
+      "status": "CALCULATED"
+    }
+  ],
+  "selected": {
+    "diameter_mm": 2.0,
+    "length_to_diameter": 490.3045470137318,
+    "resonant_length_total_m": 0.9806090940274637,
+    "resonant_length_over_lambda": 0.4803404542549668,
+    "shortening_vs_half_wave_pct": 3.9319091490066405,
+    "arm_length_each_m_with_feed_gap": 0.4853045470137318,
+    "min_swr_length_total_m": 0.978403360034593,
+    "Z_in_at_resonance_ohm": [
+      65.06808328566915,
+      -2.0745005655013515e-07
+    ],
+    "swr_at_146p85_unmatched": 1.301361665713383,
+    "return_loss_dB": 17.65793734012063,
+    "mismatch_loss_dB": 0.07511748482733113,
+    "swr2_band_MHz": [
+      141.55892062868517,
+      151.98672383436593
+    ],
+    "swr2_bandwidth_MHz": 10.427803205680759,
+    "swr2_bandwidth_note": null,
+    "tuning_MHz_per_cm_total_length": -1.4868221801958976,
+    "tuning_MHz_per_cm_trimmed_from_EACH_arm": -2.9736443603917952,
+    "directivity_dBi": 2.1183250318197056,
+    "copper_loss_ohm": 0.2467112192022834,
+    "radiation_efficiency_copper": 0.9962227360420788,
+    "status": "CALCULATED",
+    "feed_gap_m": 0.01,
+    "start_long_total_m": 0.03,
+    "start_cut_total_m": 1.0106090940274637,
+    "start_cut_arm_each_m": 0.5003045470137318,
+    "predicted_start_resonance_MHz": 142.52133097828693,
+    "length_window_swr_le_2_total_m": [
+      0.9447896207017752,
+      1.0149432277556427
+    ],
+    "realized_gain_dBi_free_space_copper_unmatched": 2.0267720378496086
+  },
+  "optional_L_match_for_selected": {
+    "topology": "shunt C at antenna terminals, series L to 50 ohm port",
+    "shunt_C_pF": 9.143704201700524,
+    "shunt_L_nH_if_negative_B": null,
+    "series_L_nH": 29.748165499556006,
+    "series_C_pF_if_negative_X": null,
+    "loaded_Q": 0.5489641752549824,
+    "status": "PROPOSED (not required for SWR<=2)",
+    "z_load_ohm": [
+      65.06808328566915,
+      -2.0745005655013515e-07
+    ]
+  },
+  "ground_effect_horizontal_PEC": [
+    {
+      "height_m": 0.5,
+      "height_over_lambda": 0.24491943689924317,
+      "Z_in_ohm": [
+        75.950283844004,
+        31.1275653212132
+      ],
+      "swr": 1.9085091163784167,
+      "resonance_shift_MHz": -4.663929917535156,
+      "status": "CALCULATED (PEC bound, horizontal)"
+    },
+    {
+      "height_m": 1.0,
+      "height_over_lambda": 0.48983887379848634,
+      "Z_in_ohm": [
+        63.27035952756911,
+        -18.44393039009227
+      ],
+      "swr": 1.4937360707327285,
+      "resonance_shift_MHz": 2.5316816349247993,
+      "status": "CALCULATED (PEC bound, horizontal)"
+    },
+    {
+      "height_m": 1.5,
+      "height_over_lambda": 0.7347583106977295,
+      "Z_in_ohm": [
+        64.59165205399594,
+        12.681217272863895
+      ],
+      "swr": 1.4029234305027458,
+      "resonance_shift_MHz": -1.801229015177518,
+      "status": "CALCULATED (PEC bound, horizontal)"
+    },
+    {
+      "height_m": 2.0,
+      "height_over_lambda": 0.9796777475969727,
+      "Z_in_ohm": [
+        66.39743591017348,
+        -9.520251213290694
+      ],
+      "swr": 1.3876455073509,
+      "resonance_shift_MHz": 1.349741323236078,
+      "status": "CALCULATED (PEC bound, horizontal)"
+    },
+    {
+      "height_m": 3.0,
+      "height_over_lambda": 1.469516621395459,
+      "Z_in_ohm": [
+        67.0049275022653,
+        -6.157838397379422
+      ],
+      "swr": 1.3650644439035702,
+      "resonance_shift_MHz": 0.8927123692822755,
+      "status": "CALCULATED (PEC bound, horizontal)"
+    },
+    {
+      "height_m": 5.0,
+      "height_over_lambda": 2.4491943689924316,
+      "Z_in_ohm": [
+        67.23523272006881,
+        -3.227853045296193
+      ],
+      "swr": 1.351595116496498,
+      "resonance_shift_MHz": 0.4847944953148663,
+      "status": "CALCULATED (PEC bound, horizontal)"
+    }
+  ],
+  "coax_choke_estimates_RG316": {
+    "tables": {
+      "former_20mm": [
+        {
+          "turns": 3,
+          "L_uH": 0.25443960462389015,
+          "C_self_pF": 1.316670865598093,
+          "SRF_MHz": 274.9724369751031,
+          "Z_cm_ohm_at_f": 328.444496845339,
+          "inductive_at_f": true
+        },
+        {
+          "turns": 4,
+          "L_uH": 0.3961461339071747,
+          "C_self_pF": 1.2038499999999999,
+          "SRF_MHz": 230.46566458613233,
+          "Z_cm_ohm_at_f": 615.3599450632794,
+          "inductive_at_f": true
+        },
+        {
+          "turns": 5,
+          "L_uH": 0.5505829381824509,
+          "C_self_pF": 1.1357967777986735,
+          "SRF_MHz": 201.26045072809086,
+          "Z_cm_ohm_at_f": 1086.4107770666476,
+          "inductive_at_f": true
+        },
+        {
+          "turns": 6,
+          "L_uH": 0.7139499353625574,
+          "C_self_pF": 1.0929325093703903,
+          "SRF_MHz": 180.17294619125005,
+          "Z_cm_ohm_at_f": 1962.3619734869721,
+          "inductive_at_f": true
+        },
+        {
+          "turns": 7,
+          "L_uH": 0.8838226386860012,
+          "C_self_pF": 1.0658902520593165,
+          "SRF_MHz": 163.97639172956505,
+          "Z_cm_ohm_at_f": 4119.057284447007,
+          "inductive_at_f": true
+        },
+        {
+          "turns": 8,
+          "L_uH": 1.0585813702747737,
+          "C_self_pF": 1.0495510543562414,
+          "SRF_MHz": 150.99279477111327,
+          "Z_cm_ohm_at_f": 18047.206823904457,
+          "inductive_at_f": true
+        }
+      ],
+      "former_25mm": [
+        {
+          "turns": 3,
+          "L_uH": 0.337059872232952,
+          "C_self_pF": 1.7262292550181622,
+          "SRF_MHz": 208.6495101703971,
+          "Z_cm_ohm_at_f": 616.270771532987,
+          "inductive_at_f": true
+        },
+        {
+          "turns": 4,
+          "L_uH": 0.5322658690010118,
+          "C_self_pF": 1.5638969534194425,
+          "SRF_MHz": 174.44228051428703,
+          "Z_cm_ohm_at_f": 1685.768991862436,
+          "inductive_at_f": true
+        },
+        {
+          "turns": 5,
+          "L_uH": 0.748080955960907,
+          "C_self_pF": 1.4620554753337056,
+          "SRF_MHz": 152.18221691247044,
+          "Z_cm_ohm_at_f": 10025.463089380535,
+          "inductive_at_f": true
+        },
+        {
+          "turns": 6,
+          "L_uH": 0.9788588070326826,
+          "C_self_pF": 1.3942497525737003,
+          "SRF_MHz": 136.23535171253286,
+          "Z_cm_ohm_at_f": -5578.667797920366,
+          "inductive_at_f": false
+        },
+        {
+          "turns": 7,
+          "L_uH": 1.2208430797614733,
+          "C_self_pF": 1.347823008234093,
+          "SRF_MHz": 124.07199796681546,
+          "Z_cm_ohm_at_f": -2809.9676468323305,
+          "inductive_at_f": false
+        },
+        {
+          "turns": 8,
+          "L_uH": 1.4714376919101329,
+          "C_self_pF": 1.315858425417224,
+          "SRF_MHz": 114.37855630353901,
+          "Z_cm_ohm_at_f": -2093.9324565011248,
+          "inductive_at_f": false
+        }
+      ]
+    },
+    "recommended": "5 turns RG-316 close-wound on 20 mm former (SRF ~200 MHz est., |Z_cm| ~1 kohm est.)",
+    "status": "CALCULATED (Wheeler L + Medhurst C; coax-shield coil approximated as wire solenoid - MEASURE SRF and CM impedance with VNA S21 before relying on it)"
+  },
+  "feed_assumptions": {
+    "RG-316_loss_dB_per_m_150MHz": {
+      "value": 0.3,
+      "status": "ASSUMED (typical datasheet order; verify)"
+    },
+    "RG-58_loss_dB_per_m_150MHz": {
+      "value": 0.16,
+      "status": "ASSUMED (typical datasheet order; verify)"
+    },
+    "SMA_pair_loss_dB": {
+      "value": 0.05,
+      "status": "ASSUMED"
+    },
+    "choke_loss_dB": {
+      "value": 0.0,
+      "status": "ASSUMED (coax choke: only the cable loss of its length)"
+    }
+  },
+  "tx_feed_loss_example_dB": {
+    "value": 0.4,
+    "basis": "1.0 m RG-316 + 2 SMA mates",
+    "status": "ASSUMED"
+  },
+  "cable_masking_example": {
+    "true_swr": 2.0,
+    "cable_loss_dB": 1.0,
+    "swr_seen_at_uncalibrated_cable_input": 1.7202596934226855
+  }
+}

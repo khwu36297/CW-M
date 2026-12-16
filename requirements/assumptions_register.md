@@ -31,7 +31,7 @@ Status key: **OPEN** = work outstanding · **BLOCKED** = an external input is ne
 | B-05 | Kvco | **30.46 MHz/V at 2349.6 MHz (ADIsimPLL V5.90 model, SIMULATED)**. The earlier 40 MHz/V excerpt value is superseded | Loop bandwidth / phase margin | Datasheet curve / ADIsimPLL | Team | OPEN |
 | B-06 | RSET / Icp | 5.1 kΩ → code 7 = 2.50 mA using I_CP,max = 25.5/RSET (to be confirmed against datasheet) | Loop dynamics | Datasheet | Team | OPEN |
 | B-07 | PLL loop filter | **ADIsimPLL run 2:** C1 4.7 nF, C2 150 nF, C3 680 pF, R2 240 Ω, R3 1.6 kΩ (E-series). Independent check passes. Reference phase noise not entered (ideal) | PLL stability, spurs, phase noise | ES MPNs + Epson PN | Team | SIMULATED — MPNs OPEN |
-| B-08 | Fundamental feedback (R4 DB23 = 1) | N counts the VCO; plan INT 146 / FRAC 17 / MOD 20 at PFD 16 MHz (R = 2) | Register image | Datasheet | Team | CALCULATED |
+| B-08 | Fundamental feedback (R4 DB23 = 1) | N counts the VCO; plan INT 146 / FRAC 17 / MOD 20 at PFD 16 MHz (RDIV2 = 1, R = 1, ECR-005) | Register image | Datasheet | Team | CALCULATED |
 | B-09 | Level translation | Datasheet excerpt: digital I/O abs-max = VDD + 0.3 V, VINH 1.5 V → **5 V drive not allowed; translator REQUIRED** | IC damage risk | Re-confirm in PDF; select ES-listed translator | Team | OPEN (requirement established) |
 | B-10 | Power tree | 1-cell 18650 (≈3.0–4.2 V) cannot feed Nano 5 V directly; boost or buck-boost to 5 V + low-noise LDO(s) for 3.3 V proposed | R-12, PLL spurs | Current budget + datasheets | Team | OPEN |
 | B-11 | Charging | Charging out of scope: cell removed/charged externally with an approved charger | Battery safety | Owner confirmation | Owner | PROPOSED |
