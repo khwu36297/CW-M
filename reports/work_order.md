@@ -370,3 +370,45 @@ Received: 2026-12-16T09:53:28.566Z
 
 Before I compact the context: finish or pause the current sub-task at a safe point, update reports/phaseB_progress.md (done / in progress / exact next step, current commit hash, open owner decisions), run the relevant tests, and commit a checkpoint to wip/design-freeze. Reply "READY TO COMPACT" with the commit hash.
 
+
+---
+
+# Message 10 — Reviewer/owner: resume confirmed; DR-005 (Configuration A provisional), DR-006 (ADI software approved), SOD-123F check
+
+Received: 2026-12-16 (after context compaction; pasted by the owner)
+
+
+**สรุป:** compact สำเร็จครับ agent จำได้ครบและจุดที่จะทำต่อตรงกับรายงานล่าสุด สั่งให้เริ่มงานได้เลย จำนวนแถวก็ตรงกัน: AO3401 2 ตัว × 3 ขา = 6 และ 1N4148W 8 ตัว × 2 ขา = 16
+
+มีจุดเดียวที่ควรเพิ่มให้ agent: datasheet ของ Diotec ระบุ package เป็น **SOD-123F** ซึ่งขนาด pad ไม่เท่ากับ SOD-123 ธรรมดา ต้องตรวจว่าใน KiCad เลือก footprint ตรงกับ package นี้
+
+---
+
+## เรื่องที่ต้องตัดสินใจ (คำแนะนำของผม)
+
+| เรื่อง | คำแนะนำ | เหตุผล |
+|---|---|---|
+| 1. Configuration A | **ใช้เป็นการชั่วคราว** โดยยังวาดวงจรส่วนแบตไว้ใน schematic แต่ตั้งเป็น DNP | ไม่ต้องลบอะไรออก G6 เดินต่อได้โดยไม่ต้องรอ ES/TA และถ้า TA ตอบว่าต้องใช้แบต ก็แค่เปลี่ยนกลับ |
+| 2. diode-OR | **ประเมินไว้ แต่ยังไม่ต้องใส่ในแบบ** | เลื่อนได้ถ้าใช้ Configuration A |
+| 3. ซอฟต์แวร์ ADI | **อนุมัติ** | ไฟล์ zip จาก analog.com ใช้เวลาไม่มาก และได้การตรวจซ้ำจากผู้ผลิตโดยตรง (ถ้าไม่อยากติดตั้ง ข้ามได้ ไม่กระทบเส้นทางวิกฤต) |
+| 4. RK-31 | **ยืนยันแผนตามที่ agent เสนอ** | ตรงกับที่สั่งไว้แล้ว |
+| 5. RK-34 | **ถามแล็บก่อนว่ามี Nano 328P ในสต็อกหรือไม่** | ถ้ามีจะปิด RK-34 ได้ทันที ถ้าไม่มีให้คงเงื่อนไขไว้ |
+
+ข้อความยืนยันส่ง agent (ถ้าไม่เห็นด้วยกับข้อไหน ลบหรือแก้บรรทัดนั้นได้เลย):
+
+```markdown
+Confirmed. Resume Phase B as stated, starting from 6d6228a.
+
+Addition: 1N4148W (Diotec) is SOD-123F. Verify the KiCad footprint matches SOD-123F pad dimensions from the Diotec drawing (not generic SOD-123), as part of the datasheet→symbol→footprint→net chain.
+
+Owner decisions:
+- DR-005: Adopt Configuration A (bench-supply only) PROVISIONALLY for G6. Keep the battery path in the schematic, mark battery-path parts DNP, and add a G6 condition: "battery operation BLOCKED by RK-20 / G6-B1 / G6-B2". Reversible if the TA requires the battery. Record in the change log.
+- Diode-OR back-feed: evaluate and document only; do not apply (deferred under DR-005).
+- DR-006: ADI ADF435x software install APPROVED from the reported analog.com URL only. Use it as a second cross-check of R0–R5 after the pin-matrix work. Not on the critical path.
+- RK-31: plan confirmed as you stated.
+- RK-34: owner will check lab stock for a genuine Nano (ATmega328P). Keep all Nano rows conditional on RK-34 until then.
+
+Checkpoint and commit after each sub-task, as before.
+```
+
+ระหว่างที่ agent ทำงาน คุณยังมีงานที่ทำเองได้สามอย่าง: **ส่งอีเมลถึง TA**, ถามแล็บเรื่อง Nano และตรวจภาพ pin_evidence ของ AO3401 ตามที่บอกไว้ก่อนหน้า
