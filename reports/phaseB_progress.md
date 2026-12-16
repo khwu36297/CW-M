@@ -13,11 +13,26 @@ Updated 2026-12-16 at each checkpoint. Branch `wip/design-freeze`.
 | ADI ADF435x software URL reported to the owner (not installed) | `https://www.analog.com/media/en/evaluation-boards-kits/evaluation-software/ADF435x_v4_5_0.zip` (EVAL-ADF4351 page, Rev. 4.5.0) | — |
 | TA email: question 10a added (is the battery mandatory for the demo?) | `reports/ta_insted_questions_draft.md` | this checkpoint |
 
-## In progress (stopped by usage limit; resume here)
-| Item | State | Next step |
+## In progress (paused at a safe point for context compaction)
+Last commit before this checkpoint: `014f356`. This checkpoint adds evidence only; no design change.
+
+| Item | State | Exact next step |
 |---|---|---|
-| Pin-matrix reclassification (correction 3) | **Partial:** `hardware/cw_tx/pin_matrix.py` → `review/pin_matrix.{csv,md}`: 162 rows = **82 PASS / 22 COND / 58 BLOCKED**. The 58 BLOCKED are "pinout not confirmed from exact MPN/package document". **`reports/schematic_review_G6.md` not yet updated** | Review the generator's rules; confirm the BLOCKED list per IC; write the condition breakdown into `schematic_review_G6.md`; then critical-nets report and WO-B6/B9–B17 checks |
-| BOM TBD closure + vendor models | **Not started in repo** (the job stopped while listing ES Royalohm 0603 pages; no files written) | Do sequentially in the main session: ES check per value group, then vendor models |
+| Pin-matrix BLOCKED closure (owner reviews 2 and 3, 2026-12-16) | 162 rows = 82 PASS / 22 COND / 58 BLOCKED, **unchanged**. `pin_matrix.py` now also writes `review/pin_matrix_summary.md` (per part: counts, reasons, document). The 58 BLOCKED rows come from 4 parts: AO3401 ×2 (6 rows), SS-23-832C (8), Nano (28), 1N4148W ×8 (16). | See the chain steps below |
+| Chain check: datasheet → symbol → footprint → net | **Self-checked, pending owner visual confirmation. No row is closed yet.** Evidence is in `hardware/cw_tx/review/pin_evidence/`: DS crops `AO3401_DS11_p1_SOT23_views.png` and `1N4148W_DS05_p1_SOD123F_views.png`; KiCad exports `AO3401A_unit1.svg`, `SOT-23.svg`, `1N4148W_unit1.svg`, `D_SOD-123F.svg`. Symbols used: `Transistor_FET:AO3401A`, `Diode:1N4148W`. Footprints: `Package_TO_SOT_SMD:SOT-23` (pads 1 at (−0.94, −0.95), 2 at (−0.94, +0.95), 3 at (+0.94, 0)); `Diode_SMD:D_SOD-123F` (pad 1 at x = −1.4, pad 2 at x = +1.4). Netlist: Q_REV1 1=G→QREV1_G, 2=S→VIN_BENCH_P, 3=D→VIN_BENCH; Q_REV2 1=G, 2=S→VBAT_PROT, 3=D→VBAT_P; diodes pin 1 = K, pin 2 = A. **Observations:** the AO3401 Rev 6.1 p.1 3D views put D alone on one side and G/S on the other, with the pin-1 dot next to G. That is consistent with 1=G, 2=S, 3=D, but the document never gives pin numbers, so the rows stay BLOCKED. The Diotec 1N4148W (Version 2026-06-12) p.1 has only a 3D view with the cathode band and a symbol; pp.2–3 hold no outline drawing. | (1) Look for official numbered pinouts: an AOS package/tape-reel drawing for SOT-23 and a Diotec SOD-123F outline (diotec.com). (2) Make side-by-side composite PNGs (DS crop \| symbol \| footprint) for the owner. (3) Mark rows "self-checked, pending owner visual confirmation". |
+| Nano 28 rows | Not started | Source of truth: the official Arduino Nano Rev3 schematic plus the ATmega328P datasheet. Check in detail only the used pins (SPI, D10/LE, CE, D3/OC2B, KEY_GATE, MUXOUT/LD, power, analog); mark unused pins NC with a reason; every row stays conditional on RK-34. |
+| SS-23-832C | Stays BLOCKED (break-before-make not stated) | Evaluate, do NOT apply: a Schottky diode-OR or an ES ideal-diode controller (Vf at max load, effect on UVLO and on the MCP1642B minimum VIN, loss, G6-B1/B2). Then STOP for the owner. Can be deferred if Configuration A is chosen. |
+| BOM TBD closure | Not started. Scope per owner: vendor RF models only for the RF, PLL, loop-filter and REFin paths; DC/bias/logic parts use generic tolerance | Order: RF path → PLL/REFin → power → rest |
+
+## Open owner decisions
+1. Configuration A (bench only, battery DNP) vs. the battery path (RK-20, G6-B1/B2).
+2. Back-feed protection independent of the switch (diode-OR / ideal diode): pending evaluation, then decision.
+3. ADI ADF435x software install: owner to confirm; not on the critical path.
+4. RK-31: no redesign until WO-C6 + WO-C7 are re-run with real models (TT/CJO sweep, ≥ 32 ramp points, PA gain at 293.7 MHz, coherent combination, Monte Carlo; pass if H2 ≤ −46 dBc at J_ANT). Fix options (2f₀ trap, lower switch drive, PIN diode) go back to the owner first.
+5. RK-34: MCU board (genuine Nano vs ES clone) still open.
+
+## Tools note
+PyMuPDF install stalled. **pypdfium2** (PyPI wheel, user site) is used for rendering PDF pages.
 
 ## Next (sequential, in the main session; one checkpoint each)
 1. Finish the pin-matrix reclassification and update `schematic_review_G6.md` → tests → commit.

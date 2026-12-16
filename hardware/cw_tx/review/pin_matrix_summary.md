@@ -1,0 +1,21 @@
+| Part (refs) | MPN | Package | PASS | COND | BLOCKED | Reasons (category: note) | Document used |
+|---|---|---|---|---|---|---|---|
+| U_PLL (U_PLL1) | ADF4351BCPZ | LFCSP-32 CP-32-7 | 18 | 15 | 0 | 6× datasheet ambiguity / value not stated: decoupling required close to pin; value not stated in DS-01 -> 100 nF + 10 pF PROPOSED<br>3× datasheet ambiguity / value not stated: value not stated -> 100 nF PROPOSED<br>1× datasheet ambiguity / value not stated: fast-lock unused -> no-connect; DS-01 gives no explicit NC rule<br>1× measurement-dependent: 51 Ohm + 1 nF (Fig. 37 shows 100 pF for GHz); output level at 146.85 MHz to be measured<br>1× design choice beyond datasheet: aux disabled (R4 DB8 = 0); terminated identically anyway (design choice)<br>1× design choice beyond datasheet: as pin 14<br>1× measurement-dependent: 10 nF + 10 kOhm + 10 nF network PROPOSED, NOT electrically verified; measure level<br>1× layout-dependent: via grid 1.2 mm, 0.3-0.33 mm (p.28) - layout | DS-01 Rev. B |
+| U_BOOST (U_BOOST1) | MCP1642B-50I/MS | MSOP-8 | 8 | 0 | 0 | — | DS-02 DS20005253A |
+| U_LDO_RF (U_LDO_RF1) | LDL1117S33R | SOT-223 | 2 | 1 | 0 | 1× layout-dependent: tab copper must be on 3V3_RF, not GND | DS-03 DS12022 Rev 7 |
+| U_LDO_LOGIC (U_LDO_LOGIC1) | MCP1702T-3302E/MB | SOT-89-3 | 2 | 1 | 0 | 1× layout-dependent: tab = VIN: tab copper on 5V0 | DS-08 DS22008E |
+| U_LDO_PA (U_LDO_PA1) | MCP1702T-3302E/MB | SOT-89-3 | 2 | 1 | 0 | 1× layout-dependent: tab = VIN: tab copper on 5V0 | DS-08 DS22008E |
+| U_UVLO (U_UVLO1) | LP3470M5-3.08/NOPB | SOT-23-5 (DBV) | 5 | 0 | 0 | — | DS-07 SNVS003G |
+| U_LVL (U_LVL1) | SN74LVC245APWR | TSSOP-20 (PW) | 19 | 1 | 0 | 1× design choice beyond datasheet: tied to GND: safe because inputs and CE/LE outputs are pulled down and Ioff holds outputs  | DS-09 SCAS218X |
+| U_LD (U_LD1) | SN74LVC1T45DBVR | SOT-23-6 (DBV) | 6 | 0 | 0 | — | DS-10 SCES515N |
+| U_MUX (U_MUX1) | SN74LVC1T45DBVR | SOT-23-6 (DBV) | 6 | 0 | 0 | — | DS-10 SCES515N |
+| Q_REV (Q_REV1, Q_REV2) | AO3401 | SOT-23 | 0 | 0 | 6 | 4× pinout not confirmed from exact MPN/package document: as pin 1<br>2× pinout not confirmed from exact MPN/package document: DS-11 labels G/S/D on a 3D view without pin numbers; pin 1 = G is the SOT-23 convention, n | DS-11 Rev 6.1 |
+| Q_SW (Q_SW1, Q_SW2) | MMBT2222ALT1G | SOT-23 | 6 | 0 | 0 | — | DS-13 Rev. 13 |
+| Q_PA (Q_PA1) | 2SC3355G-AL3-R | SOT-323 (AL3) | 3 | 0 | 0 | — | DS-04 QW-R201-036.H |
+| Y_REF (Y_REF1) | X1G005421030514 (TG2520SMN) | 2.5 x 2.0 mm SMD | 3 | 1 | 0 | 1× measurement-dependent: REFIN network PROPOSED, NOT electrically verified | DS-06 ver.2.0 |
+| S (S1) | SS-23-832C | 2P3T vertical slide, THT | 0 | 0 | 8 | 8× pinout not confirmed from exact MPN/package document: contact order read from drawing; pin NUMBERS project-defined; break-before-make not stated | DS-16 (ES-hosted drawing) |
+| J_ANT (J_ANT1) | 7087-SJ7501 | SMA end-launch PCB | 0 | 2 | 0 | 1× layout-dependent: footprint per drawing 'Recommended P.C.B Layout' (G7)<br>1× layout-dependent: as pin 1 | DS-17 rev D |
+| A_MCU (A_MCU1) | Arduino Nano A000005 (ES B0003 clone OPEN) | 2 x 15 header, 15.24 mm row | 2 | 0 | 28 | 28× pinout not confirmed from exact MPN/package document: header NUMBER from KiCad symbol; DS-14 connector tables are internally inconsistent; DS-15 | DS-14 / DS-15 |
+| D_SW (D_SW1, D_SW2, D_SW3, D_SW4, D_SW5) | 1N4148W | SOD-123F | 0 | 0 | 10 | 5× pinout not confirmed from exact MPN/package document: cathode band vs footprint pad 1 not confirmed: DS-05 outline is graphic-only and was not r<br>5× pinout not confirmed from exact MPN/package document: as pin 1 | DS-05 v2026-06-12 |
+| D_SH (D_SH1, D_SH2) | 1N4148W | SOD-123F | 0 | 0 | 4 | 2× pinout not confirmed from exact MPN/package document: cathode band vs footprint pad 1 not confirmed: DS-05 outline is graphic-only and was not r<br>2× pinout not confirmed from exact MPN/package document: as pin 1 | DS-05 v2026-06-12 |
+| D_KG (D_KG1) | 1N4148W | SOD-123F | 0 | 0 | 2 | 1× pinout not confirmed from exact MPN/package document: cathode band vs footprint pad 1 not confirmed: DS-05 outline is graphic-only and was not r<br>1× pinout not confirmed from exact MPN/package document: as pin 1 | DS-05 v2026-06-12 |

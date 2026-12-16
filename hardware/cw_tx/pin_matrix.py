@@ -224,6 +224,20 @@ def main():
     for r in rs:
         lines.append("| " + " | ".join(str(x).replace("|", "/") for x in r) + " |")
     (rev / "pin_matrix.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # Per-IC summary (owner review: IC | MPN | package | rows BLOCKED | reason | exact document needed)
+    per = OrderedDict()
+    for r in rs:
+        k = (r[0].rstrip("0123456789"), r[1], r[2])
+        e = per.setdefault(k, {"refs": set(), "n": Counter(), "why": Counter(), "doc": r[7]})
+        e["refs"].add(r[0]); e["n"][r[10]] += 1
+        if r[10] != PASS:
+            e["why"][f"{r[11]}: {r[12][:90]}"] += 1
+    s = ["| Part (refs) | MPN | Package | PASS | COND | BLOCKED | Reasons (category: note) | Document used |", "|---|---|---|---|---|---|---|---|"]
+    for (base, mpn, pkg), e in per.items():
+        why = "<br>".join(f"{n}× {w}" for w, n in e["why"].most_common()) or "—"
+        s.append(f"| {base} ({', '.join(sorted(e['refs']))}) | {mpn} | {pkg} | {e['n'][PASS]} | {e['n'][COND]} | "
+                 f"{e['n'][BLOCKED]} | {why.replace('|', '/')} | {e['doc']} |")
+    (rev / "pin_matrix_summary.md").write_text("\n".join(s) + "\n", encoding="utf-8")
     print(lines[0])
     for line in lines[4:4 + len(cat)]:
         print(line)
