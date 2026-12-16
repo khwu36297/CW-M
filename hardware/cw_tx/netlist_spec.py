@@ -197,7 +197,7 @@ two("R_QREV2", S, "R", "R10k", "QREV2_G", "GND", "AO3401 gate pull-down")
 part("S1", S, "cw_tx:SS-23-832C", "BENCH/OFF/BATT", "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
      mfr="JIALONG", mpn="SS-23-832C", es="0047-0004-3", status="PROPOSED",
      note="2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). "
-          "Footprint is a PLACEHOLDER (drawing: 2 x 4 pins, 3.0 mm pitch class) - custom footprint needed (G7); "
+          "Footprint is a PLACEHOLDER with the WRONG pad order (2x04 header zig-zags across rows; S1-F1): custom footprint needed before layout (DS-16: pitch 6.5 mm, rows 8.2 mm, tabs 3 x 0.5 mm, pads 1-4 one row, 5-8 the other); "
           "verify the bridging sequence with a continuity check before fitting",
      pins={"1": "VIN_BENCH_P", "2": "VIN_SYS", "3": "VIN_SYS", "4": "VBAT_PROT",
            "5": "VIN_BENCH_P", "6": "VIN_SYS", "7": "VIN_SYS", "8": "VBAT_PROT"})

@@ -260,6 +260,143 @@ def n4148w(lines):
     lines.append("- Status: **self-checked, pending owner visual confirmation**.\n")
 
 
+# ---------------------------------------------------------------- Arduino Nano (A_MCU1)
+# Official Arduino NanoV3.3 schematic (DS-20, sheet 1/1, 23/01/19): J1 1-15 = D1/TX, D0/RX, RESET, GND, D2..D12;
+# J2 1-15 = VIN, GND, RESET, +5V, A7..A0, AREF, 3V3, D13/SCK. KiCad numbers J2 pin n as 31 - n (DIP-30 order).
+# MCU column: ATmega328P 32-TQFP pin and port, DS-20 IC3 and DS-21 Figure 1-1 (p.12).
+NANO_MAP = {
+    "1": ("J1-1", "D1/TX", "PD1 (31)"), "2": ("J1-2", "D0/RX", "PD0 (30)"), "3": ("J1-3", "RESET", "PC6 (29)"),
+    "4": ("J1-4", "GND", "-"), "5": ("J1-5", "D2", "PD2 (32)"), "6": ("J1-6", "D3", "PD3/OC2B (1)"),
+    "7": ("J1-7", "D4", "PD4 (2)"), "8": ("J1-8", "D5", "PD5 (9)"), "9": ("J1-9", "D6", "PD6 (10)"),
+    "10": ("J1-10", "D7", "PD7 (11)"), "11": ("J1-11", "D8", "PB0 (12)"), "12": ("J1-12", "D9", "PB1 (13)"),
+    "13": ("J1-13", "D10", "PB2/SS (14)"), "14": ("J1-14", "D11/MOSI", "PB3/MOSI (15)"),
+    "15": ("J1-15", "D12/MISO", "PB4/MISO (16)"), "16": ("J2-15", "D13/SCK", "PB5/SCK (17)"),
+    "17": ("J2-14", "3V3", "FT232RL 3V3OUT"), "18": ("J2-13", "AREF", "AREF (20)"), "19": ("J2-12", "A0", "PC0 (23)"),
+    "20": ("J2-11", "A1", "PC1 (24)"), "21": ("J2-10", "A2", "PC2 (25)"), "22": ("J2-9", "A3", "PC3 (26)"),
+    "23": ("J2-8", "A4", "PC4 (27)"), "24": ("J2-7", "A5", "PC5 (28)"), "25": ("J2-6", "A6", "ADC6 (19)"),
+    "26": ("J2-5", "A7", "ADC7 (22)"), "27": ("J2-4", "+5V", "VCC/AVCC"), "28": ("J2-3", "RESET", "PC6 (29)"),
+    "29": ("J2-2", "GND", "-"), "30": ("J2-1", "VIN", "LM1117 IN"),
+}
+# firmware/cw_tx/config.h lines 78-88
+FW = {"5": "PIN_LD 2 (in)", "6": "PIN_ENV_PWM 3 (OC2B out)", "7": "PIN_KEY_GATE 4 (out)", "8": "PIN_KEY_REF 5 (out)",
+      "10": "PIN_LED 7 (out)", "11": "PIN_RF_ARM 8 (in, pull-up)", "12": "PIN_CE 9 (out)", "13": "PIN_LE 10 (out; SS)",
+      "14": "PIN_DATA 11 (MOSI out)", "16": "PIN_CLK 13 (SCK out)", "19": "PIN_MUXOUT A0 (in)"}
+
+
+def nano(lines):
+    pins = symbol_pins("MCU_Module", "Arduino_Nano_v3.x")
+    pads = footprint_pads("Module", "Arduino_Nano")
+    inst = netlist_nodes(["A_MCU1"])["A_MCU1"]
+    rows, bad = [], []
+    for k in sorted(NANO_MAP, key=int):
+        hdr, name, mcu = NANO_MAP[k]
+        net = inst[1].get(k, ("no-connect", ""))[0]
+        net = "NC (intentional)" if net.startswith("unconnected-") else net
+        fw = FW.get(k, "-")
+        rows.append([k, pins.get(k, "?"), hdr, name, mcu, fw, net])
+        sym = pins.get(k, "?").replace("/", "").upper()
+        if not any(t in sym for t in name.replace("/", " ").upper().split()) and name not in ("+5V", "3V3", "VIN"):
+            bad.append((k, pins.get(k), name))
+    fig, ax = plt.subplots(figsize=(9.5, 8.2))
+    ax.axis("off")
+    t = ax.table(cellText=rows, colLabels=["KiCad pin", "KiCad name", "DS-20 header", "DS-20 name",
+                                           "328P port (TQFP pin)", "firmware config.h", "net (cw_tx.net)"], loc="center")
+    t.auto_set_font_size(False), t.set_fontsize(7.5), t.scale(1.25, 1.2)
+    tab = fig_png(fig)
+    panels = []
+    sch = DS / "A000005-schematics.pdf"
+    if sch.exists():
+        panels.append(("DS-20 Arduino NanoV3.3 schematic\nJ1/J2 header strips", pdf_crop(sch, 1, (0.071, 0.089, 0.302, 0.261))))
+        panels.append(("DS-20 IC3 328P-MUR pins\n(cf. DS-21 Fig. 1-1 p.12)", pdf_crop(sch, 1, (0.218, 0.341, 0.462, 0.552))))
+    panels.append(("KiCad MCU_Module:Arduino_Nano_v3.x", svg_png(OUT / "Arduino_Nano_v3.x_unit1.svg", zoom=4)))
+    panels.append(("KiCad Module:Arduino_Nano\n(pad 1 square; 'USB' silk at pads 15/16)", svg_png(OUT / "Arduino_Nano.svg", zoom=8)))
+    panels.append(("chain table (used pins have a firmware entry)", tab))
+    compose(panels, "Arduino Nano chain: official schematic + 328P datasheet -> symbol -> footprint -> net -> firmware  "
+            "(self-checked, pending owner visual confirmation; conditional on RK-34)", OUT / "Nano_chain.png", height=700)
+
+    lines.append("## Arduino Nano (A_MCU1)\n")
+    lines.append("Sources: DS-20 official Arduino NanoV3.3 schematic (A000005-schematics.pdf, sheet 1/1, 23/01/19) and "
+                 "DS-21 ATmega328P datasheet DS40002061B (Figure 1-1 p.12; Table 14-9 p.97; Table 19-1 p.171; "
+                 "Unconnected Pins p.88; VIH = 0.6 VCC at VCC 2.4-5.5 V from Table 30-1 p.322, which is the -40 to 105 C common DC table; the -40 to 85 C section 29.2 (p.308 ff.) gives no machine-readable VIH, so the 105 C table is cited).\n")
+    lines.append("| KiCad pin | KiCad name | DS-20 header | DS-20 name | 328P port (TQFP pin) | firmware config.h | net |")
+    lines.append("|---|---|---|---|---|---|---|")
+    for r in rows:
+        lines.append("| " + " | ".join(r) + " |")
+    lines.append("")
+    lines.append(f"- Footprint `Module:Arduino_Nano`: pad 1 at {pads['1'][:2]}, pad 15 at {pads['15'][:2]}, pad 16 at "
+                 f"{pads['16'][:2]}, pad 30 at {pads['30'][:2]} (DIP-30 order, 'USB' silk text at the pad 15/16 end, as "
+                 "on the real board where D12/D13 are next to USB).")
+    lines.append(f"- Self-check, symbol name vs official header name: **{'consistent' if not bad else 'CHECK ' + str(bad)}** "
+                 "for all 30 pins; every used pin's port agrees with firmware/cw_tx/config.h comments.")
+    lines.append("- Finding NANO-F1 (firmware, no circuit change): unused digital inputs D6 (PD6), D12/MISO (PB4) and "
+                 "A1-A5 (PC1-PC5) are left floating: `cw_early_safe_init()` writes PORTD = 0 and PORTC = 0 and sets no "
+                 "pull-up on PB4. DS-21 p.88 'Unconnected Pins' recommends a defined level. MISO stays an input in SPI "
+                 "master mode (DS-21 Table 19-1), so its pull-up (PORTB4 = 1) is valid. A6/A7 are ADC-only (no digital "
+                 "buffer). Proposed fix: enable pull-ups on PD6, PB4, PC1-PC5 in firmware. Not applied yet.")
+    lines.append("- Note NANO-N1: the board feeds the Nano +5V pin (KiCad 27) with VIN (30) open. On DS-20, USB feeds +5V "
+                 "through the SS1P3L Schottky D1, so the board 5V0 cannot back-feed USB; LM1117 IC2 sees VOUT > VIN with "
+                 "its input open (no load on VIN). Recorded as a condition: avoid USB and board power together except "
+                 "for programming, or accept USB sourcing ~4.9 V into 5V0 through D1.")
+    lines.append("- All Nano rows stay **conditional on RK-34** (MCU board not decided: genuine A000005 vs ES clone; DS-20/21 "
+                 "describe the genuine board with ATmega328P). Status: **self-checked, pending owner visual confirmation**.\n")
+
+
+# ---------------------------------------------------------------- S1 SS-23-832C (project numbering)
+def ss23(lines):
+    pins = {}
+    root = parse((HERE.parent / "cw_tx.kicad_sym").read_text(encoding="utf-8"))[0]
+    for sym in find_all(root, "symbol"):
+        if str(sym[1]) == "SS-23-832C":
+            for unit in find_all(sym, "symbol"):
+                for pp in find_all(unit, "pin"):
+                    pins[str(find(pp, "number")[1])] = str(find(pp, "name")[1])
+    inst = netlist_nodes(["S1"])["S1"]
+    pads = footprint_pads("Connector_PinHeader_2.54mm", "PinHeader_2x04_P2.54mm_Vertical")
+    fig, axs = plt.subplots(1, 2, figsize=(9.5, 4.6))
+    ax = axs[0]
+    for num, (x, y, sx, sy) in pads.items():
+        ax.add_patch(Rectangle((x - 0.8, -y - 0.8), 1.6, 1.6, color="tab:red", alpha=0.45))
+        ax.text(x, -y + 0.2, num, ha="center", fontsize=11, weight="bold")
+        ax.text(x, -y - 0.5, inst[1].get(num, ("?",))[0], ha="center", fontsize=6.5)
+    ax.set_xlim(-2.5, 5), ax.set_ylim(-9.5, 1.8), ax.set_aspect("equal"), ax.axis("off")
+    ax.set_title("CURRENT placeholder PinHeader_2x04 (2.54 mm):\npads zig-zag across rows -> WRONG contact order", fontsize=8, color="darkred")
+    ax = axs[1]
+    for i in range(4):                                   # drawing: 4 contacts per row at 6.5 mm, rows 8.2 mm apart
+        for row, base in ((0, 1), (1, 5)):
+            num = str(base + i)
+            x, y = i * 6.5, -row * 8.2
+            ax.add_patch(Rectangle((x - 1.5, y - 0.6), 3.0, 1.2, color="tab:green", alpha=0.45))
+            ax.text(x, y + 0.9, num, ha="center", fontsize=11, weight="bold")
+            ax.text(x, y - 1.6, inst[1].get(num, ("?",))[0], ha="center", fontsize=6.5)
+    ax.set_xlim(-3, 22.5), ax.set_ylim(-11, 3), ax.set_aspect("equal"), ax.axis("off")
+    ax.set_title("REQUIRED custom footprint (DS-16): one pole per row, pitch 6.5 mm,\nrows 8.2 mm; slider bridges adjacent contacts in a row", fontsize=8, color="darkgreen")
+    fp_img = fig_png(fig)
+    panels = []
+    if (DS / "SS-23-832C.PDF").exists():
+        panels.append(("DS-16 CIRCUIT view\n(2 x 4 contacts, no numbers)", pdf_crop(DS / "SS-23-832C.PDF", 1, (0.57, 0.08, 0.72, 0.35))))
+        panels.append(("DS-16 side views: pitch 6.5 mm,\nrow 8.2 mm, tab 3 x 0.5 mm, hole 1.6", pdf_crop(DS / "SS-23-832C.PDF", 1, (0.19, 0.42, 0.80, 0.72))))
+    panels.append(("project symbol cw_tx:SS-23-832C", svg_png(OUT / "SS-23-832C_unit1.svg", zoom=5)))
+    panels.append(("footprint: placeholder vs required\n+ nets (cw_tx.net)", fp_img))
+    compose(panels, "SS-23-832C (S1) chain: drawing -> symbol -> footprint -> net  (BLOCKED: S1-F1 footprint order; "
+            "break-before-make not stated)", OUT / "SS-23-832C_chain.png", height=520)
+    lines.append("## SS-23-832C (S1)\n")
+    lines.append(f"- Project symbol pins: {pins}")
+    lines.append("- Nets (cw_tx.net): " + ", ".join(f"{k} -> {v[0]}" for k, v in sorted(inst[1].items(), key=lambda kv: int(kv[0]))))
+    lines.append("- DS-16 (JIALONG 11-SS-23-832C drawing, rev A0) gives a 2 x 4 contact layout in the CIRCUIT view, contact pitch "
+                 "6.5 +/-0.2 mm, row spacing 8.2 +/-0.2 mm, tabs 3 mm wide x 0.5 mm thick with 1.6 mm holes, 6 mm travel. It "
+                 "gives no contact numbers and does not state break-before-make.")
+    lines.append("- **Finding S1-F1 (BLOCKED, layout/footprint):** the placeholder footprint "
+                 "`Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical` numbers pads across the rows (1|2, 3|4, 5|6, "
+                 "7|8), while the project numbering puts contacts 1-4 on one pole row and 5-8 on the other. On a real "
+                 "switch, row 1 would read BENCH, SYS, BENCH, SYS and row 2 SYS, BATT, SYS, BATT: the OFF position would "
+                 "connect BENCH to VIN_SYS and the BENCH position would also connect the battery (back-feed). Required fix "
+                 "(G7, before any layout): a custom footprint from DS-16 with pads 1-4 along one row and 5-8 along the "
+                 "other in contact order, pitch 6.5 mm, rows 8.2 mm, slotted pads for 3 x 0.5 mm tabs. The earlier netlist "
+                 "note '3.0 mm pitch class' was wrong (3 mm is the tab width).")
+    lines.append("- Status: **BLOCKED** (project numbering, S1-F1, break-before-make not stated). Under DR-005 the battery "
+                 "path is DNP, which removes the battery back-feed but not the BENCH-in-OFF error of the placeholder.\n")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     lines = ["# Pin-evidence chain check (datasheet -> KiCad symbol -> KiCad footprint -> net)\n",
@@ -267,6 +404,8 @@ def main():
              "**self-checked, pending owner visual confirmation** until the owner looks at the PNGs in this folder.\n"]
     ao3401(lines)
     n4148w(lines)
+    nano(lines)
+    ss23(lines)
     (OUT / "chain_check.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

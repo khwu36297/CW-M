@@ -158,10 +158,10 @@ add(["Y_REF1"], "X1G005421030514 (TG2520SMN)", "2.5 x 2.0 mm SMD", "DS-06 ver.2.
           COND, MEAS, "REFIN network PROPOSED, NOT electrically verified"),
     "4": ("Vcc", "3.3 V +/-5 %, 0.01-0.1 uF bypass", "1, 13", "Pin information", PASS, "", ""),
 })
-s1 = ("1", "drawing: CIRCUIT view (2 x 4 contacts, no numbers)")
+s1 = ("1", "drawing: CIRCUIT view (2 x 4 contacts, no numbers); side views pitch 6.5 / rows 8.2 mm")
 add(["S1"], "SS-23-832C", "2P3T vertical slide, THT", "DS-16 (ES-hosted drawing)",
     {str(i): (f"contact {i} (project numbering)", "bridging slider, adjacent contacts", *s1, BLOCKED, PINOUT,
-              "contact order read from drawing; pin NUMBERS project-defined; break-before-make not stated")
+              "contact order read from drawing; pin NUMBERS project-defined; break-before-make not stated; S1-F1: placeholder 2x04 footprint pad order wrong (zig-zag across rows) -> custom footprint before layout (review/pin_evidence/SS-23-832C_chain.png)")
      for i in range(1, 9)})
 add(["J_ANT1"], "7087-SJ7501", "SMA end-launch PCB", "DS-17 rev D", {
     "1": ("centre contact", "50 Ohm signal", "1", "drawing views", COND, LAYOUT,
@@ -173,14 +173,28 @@ NANO = {"1": "D1/TX", "2": "D0/RX", "3": "RESET", "4": "GND", "5": "D2", "6": "D
         "18": "AREF", "19": "A0", "20": "A1", "21": "A2", "22": "A3", "23": "A4", "24": "A5", "25": "A6", "26": "A7",
         "27": "+5V", "28": "RESET", "29": "GND", "30": "VIN"}
 nano_pins = {}
+# Official sources (Message 8): DS-20 Arduino NanoV3.3 schematic (J1/J2, IC3) + DS-21 ATmega328P DS40002061B Fig. 1-1.
+# Chain evidence: review/pin_evidence/Nano_chain.png and chain_check.md. All rows conditional on RK-34.
+NANO_USED = {"4": "GND", "5": "PD2 in, LD from U_LD1 (5 V side)", "6": "PD3/OC2B out, envelope PWM",
+             "7": "PD4 out, KEY_GATE", "8": "PD5 out, KEY_REF", "10": "PD7 out, status LED",
+             "11": "PB0 in with pull-up, RF_ARM", "12": "PB1 out, CE", "13": "PB2 out (SS must be output), LE",
+             "14": "PB3/MOSI out, DATA", "16": "PB5/SCK out, CLK", "19": "PC0 digital in, MUXOUT from U_MUX1",
+             "27": "+5V supply input (board 5V0 -> NANO_5V; NANO-N1)", "29": "GND"}
+NANO_NC = {"1": "D1/TX: USART unused; FT232RL drives it via 1k (DS-20); needed for upload only",
+           "2": "D0/RX: as D1", "3": "RESET: on-board pull-up and button (DS-20); not used by the design",
+           "28": "RESET: as pin 3", "9": "D6/PD6 spare; floating input -> NANO-F1",
+           "15": "D12/PB4/MISO: ADF4351 has no readback; SPI master input floating -> NANO-F1",
+           "17": "3V3 (FT232RL 3V3OUT): not used as a supply", "18": "AREF: ADC unused; C1 100 nF on board",
+           "20": "A1/PC1 spare -> NANO-F1", "21": "A2/PC2 spare -> NANO-F1", "22": "A3/PC3 spare -> NANO-F1",
+           "23": "A4/PC4 spare -> NANO-F1", "24": "A5/PC5 spare -> NANO-F1",
+           "25": "A6: ADC-only, no digital buffer", "26": "A7: ADC-only, no digital buffer",
+           "30": "VIN: board powers the Nano at +5V (pin 27), LM1117 input left open (NANO-N1)"}
 for k, nm in NANO.items():
-    if k in ("27", "30"):
-        nano_pins[k] = (nm, "power", "2", "Power supply text ('pin 27' / 'pin 30')", PASS, "", "")
-    else:
-        nano_pins[k] = (nm, "per firmware pin map" if nm[0] in "DA" else "-", "10", "5.1/5.2 connector tables",
-                        BLOCKED, PINOUT, "header NUMBER from KiCad symbol; DS-14 connector tables are internally "
-                                         "inconsistent; DS-15 graphic not machine-readable; ES 328PB board (RK-34)")
-add(["A_MCU1"], "Arduino Nano A000005 (ES B0003 clone OPEN)", "2 x 15 header, 15.24 mm row", "DS-14 / DS-15", nano_pins)
+    note = (NANO_USED.get(k) or "intentional NC: " + NANO_NC[k]) + \
+        "; -> after owner confirmation: PASS WITH CONDITIONS (RK-34)"
+    nano_pins[k] = (nm, "used" if k in NANO_USED else "unused (NC)", "DS-20 sheet 1; DS-21 p.12",
+                    "J1/J2 + IC3; Fig. 1-1", BLOCKED, PENDING, note)
+add(["A_MCU1"], "Arduino Nano A000005 (ES B0003 clone OPEN, RK-34)", "2 x 15 header, 15.24 mm row", "DS-20 NanoV3.3 + DS-21 DS40002061B", nano_pins)
 _d_note = ("chain self-checked for all 8 (review/pin_evidence/1N4148W_chain.png, chain_check.md): DS-05 p.1 band = "
            "cathode; symbol pin 1 = K; D_SOD-123F (not generic SOD-123) pad 1 carries the cathode mark; DS-05 p.2 "
            "outline fits the pads (no Diotec land pattern: G7 note) -> after owner confirmation: PASS")
