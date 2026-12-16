@@ -449,3 +449,49 @@ Follow-up message, same session (verbatim):
 Owner visual check: AO3401 OK, 1N4148W OK, Nano OK
 
 (Interpretation recorded by the agent: AO3401_chain.png, 1N4148W_chain.png and Nano_chain.png confirmed by the owner. Per Message 11 item 2 these rows become PASS WITH CONDITIONS: AO3401 and 1N4148W conditional on incoming inspection TP-IN IN-1/IN-2 (and the SOD-123F land pattern at G7); Nano conditional on RK-34. SS-23-832C is not covered by this confirmation.)
+
+---
+
+# Message 13 — Reviewer: checkpoint 5bd99da, NANO-N2 follow-up, continue Phase B
+
+Received: 2026-12-16 (pasted by the owner mid-turn; the owner's visual check had already arrived as Message 12).
+
+## Review — checkpoint 5bd99da: good work, continue
+
+NANO-N2 follow-up (add before continuing the remaining Phase B tasks):
+1. Compute the 5V0-rail current budget in the USB-powered programming state (MCU + LDO + ADF4351 + PA bias + switch driver + anything else on 5V0), using datasheet max values. Compare with the USB limit and the Nano D1 rating (cite). Report the margin.
+2. RF safety in USB state: after upload the firmware runs immediately. Either (a) add to TP-0 a mandatory rule "50 Ω dummy load / attenuator on J_ANT whenever USB or any supply is connected", and/or (b) evaluate a firmware safe-start: RF output disabled (R4 safe = 0x00C8241C, KEY_GATE off) until an explicit start condition. Recommend one; do not change firmware without reporting.
+
+Then continue: critical-nets report → WO-B6, B9–B17 → BOM TBD closure (RF → PLL/REFin → power → rest) → Configuration A G6 assessment → clean-worktree regression → Phase B report and STOP.
+
+Owner visual check will be sent separately.
+
+---
+
+# Message 14 — Owner: standing authorization, run to Design Freeze (end of Phase E)
+
+Received: 2026-12-16 (pasted by the owner mid-turn). Recorded as DR-008.
+
+## Standing authorization — run to Design Freeze (end of Phase E)
+
+Goal: complete the remaining work order (Phase B rest → C1–C15 → D layout design → E) in one continuous run, with minimal stops. Follow reports/work_order.md; this message overrides only the stop-point rules below.
+
+### Pre-authorized (decide, record in change log as DR/ECR, continue — do NOT stop)
+1. Component value changes inside an existing block that keep the same part family, use ES-stocked parts, and pass all affected tests/simulations.
+2. RK-31: if the real-model re-run fails H2 ≤ −46 dBc, apply the cheapest fix that passes: first a 2f0 (293.7 MHz) trap or extra LPF section using ES parts; then reduce RF level through the switch. Re-run C6/C9/C10 and output power. (A PIN diode change needs a stop, see below.)
+3. Firmware fixes that do not change Morse content, timing spec, or register plan. Includes adding an RF safe-start (RF output disabled until explicit start), if you recommend it.
+4. Documentation, test, model, and tooling fixes. Installing tools from official sources that need no admin rights.
+5. Choosing between equivalent ES parts (same function and rating; the better-documented one wins).
+6. Layout design decisions (placement, stackup assumptions, trace widths), following datasheet layout guidance.
+
+### Still STOP and ask (batch these: keep working on everything else, then ask all questions together at the end of a phase)
+- Any part not available from ES, or any architecture/topology change (including a PIN diode or a different PA/switch topology).
+- Anything that affects safety (battery, mains, RF exposure), or a requirement interpretation (R-xx meaning).
+- A UAC/admin installer (report the signer + SHA-256 first).
+- Hard rules unchanged: no Gerber/drill/position export, no fabrication, no purchase, no merge to master.
+
+### Working rules
+- Commit a checkpoint after every sub-task and update reports/phaseB_progress.md (rename it to reports/progress.md when Phase C starts).
+- If the context gets large, checkpoint first, then continue (the owner will run /compact when you say "READY TO COMPACT").
+- Owner-dependent items (visual checks, TA answers, lab Nano stock) must NOT block other work. Keep them marked pending and continue.
+- At the end of Phase E: full regression on a clean worktree, then one final report in Thai containing: status per block and requirement (traceability matrix), every DR/ECR made under this authorization, all BLOCKED / PASS WITH CONDITIONS items, the batched owner questions, and the proposed merge. Then STOP.
