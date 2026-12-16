@@ -1,6 +1,13 @@
 # TP-0 Power and subsystem bring-up (engineering gate G9)
 
-**Pre-conditions:** visual inspection done; continuity and short checks done; battery disconnected; RF output terminated in a rated 50 Ω load; ADF4351 CE held low.
+**Pre-conditions:** visual inspection done; TP-IN incoming inspection passed for the lots fitted; continuity and short checks done; battery disconnected; RF output terminated in a rated 50 Ω load; ADF4351 CE held low.
+
+**Operating rule NANO-N1 (USB and external power; owner Message 11 item 4):**
+- Connect the Nano USB cable **only for programming, with the bench supply OFF** (output disabled or disconnected).
+- Reason (DS-20 Arduino NanoV3.3 schematic): USB 5 V reaches the Nano +5V net through the on-board SS1P3L Schottky D1, and the board feeds the same +5V pin (NANO_5V) from its 5V0 rail with VIN open. The board cannot back-feed USB through D1, but with both present USB can source about 4.9 V into 5V0 and the LDOs, the PLL and the PA, bypassing the board UVLO and current limit. Running both together is not proven safe, so it is not allowed.
+- After programming: unplug USB, then switch the bench supply on.
+
+**DR-005 (Configuration A, provisional):** the battery path (BH1, F1, F2, Q_REV2, R_QREV2) is DNP. Skip step 7 until the owner reinstates the battery path; then G6-B1 (protected cell) and G6-B2 (UVLO hysteresis) must be closed first.
 
 1. Bench supply: current limit 100 mA (adjust after the current budget is calculated), input voltage at the nominal value. Check polarity with a DMM before connecting.
 2. Measure every rail with no load ICs fitted (if sockets/0 Ω links allow): 5V0 and 3V3_RF. Record values and ripple (oscilloscope, 20 MHz BW limit, ground spring).

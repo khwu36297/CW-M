@@ -736,8 +736,10 @@ BLOCKED rows are listed in §7.4. These carry conditions:
 | 12 | Hardware check of the KEY_GATE clamp: scope V_CTL and the RF envelope with KEY_GATE forced low during key-down (add to TP-FW / fault injection). | Test owner |
 | 13 | **S1-F1: FIXED.** Project footprint `cw_tx:SS-23-832C` (`hardware/cw_tx/footprints.py`, DS-16: pitch 6.5 mm, rows 8.2 mm, terminals 3 × 0.5 mm). `test_s1_footprint_switch_positions` checks BENCH = {VIN_BENCH_P, VIN_SYS}, OFF = {VIN_SYS}, BATT = {VIN_SYS, VBAT_PROT}; `test_placeholder_footprint_would_fail` shows the old placeholder tied all three together in every position. Still open: continuity test of a sample. | Layout (G7) / Test owner |
 | 14 | **NANO-F1: CLOSED by ECR-010.** Unused MCU inputs PD6, PB4 (MISO), PC1–PC5 now have internal pull-ups (DS-21 p.88); SS (PB2) is an output before SPI master mode (DS-21 §19.3.2 p.174). Host test `firmware/tests/test_firmware_pin_init.py`. | Firmware |
-| 15 | **NANO-N1:** the board feeds the Nano +5V pin with VIN open. USB feeds +5V through the on-board SS1P3L Schottky (DS-20), so the board cannot back-feed USB. Avoid USB and board power together except when programming. | Test owner |
+| 15 | **NANO-N1:** the board feeds the Nano +5V pin with VIN open. USB feeds +5V through the on-board SS1P3L Schottky (DS-20), so the board cannot back-feed USB. **Operating rule in TP-0:** USB only for programming, bench supply off. | Test owner |
 | 16 | **DR-005:** battery-path parts are DNP (Configuration A). Battery operation stays BLOCKED by RK-20 / G6-B1 / G6-B2 until the owner reverses DR-005. | Owner |
+| 17 | **Incoming inspection (owner Message 11 item 2):** AO3401 and 1N4148W pin numbering rests on the JEDEC SOT-23 convention and the band marking; condition = DMM diode test of each lot before placement (`test/procedures/TP-IN_incoming_inspection.md` IN-1, IN-2). S1 contact sequence: IN-3. | Test owner |
+| 18 | **SOD-123F land pattern:** Diotec gives no land pattern; compute it with IPC-7351 from DS-05 p.2 (body 2.7 × 1.6, length 3.8 +0.2/−0.4, lead 0.6 mm) and compare with `Diode_SMD:D_SOD-123F` before routing. | Layout (G7) |
 
 ## 11. G6 checklist (Master Brief V2.1.8, "Before schematic freeze")
 

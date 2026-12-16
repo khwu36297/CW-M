@@ -2,6 +2,7 @@
 
 | ID | Stage | Requirements | Status |
 |---|---|---|---|
+| TP-IN_incoming_inspection.md | Before placement | pin-matrix conditions (AO3401, 1N4148W, SS-23-832C) | Draft, NOT RUN |
 | TP-0_power_bringup.md | Stage 0 (internal gate) | R-12, safety | Draft, NOT RUN |
 | TP-FW_morse_timing.md | Firmware bench | R-03, R-05 | Draft, NOT RUN |
 | TP-1A_rf_parameters.md | Stage 1a | R-02, R-04, R-06, R-07, R-08, R-11 | Draft, NOT RUN |
