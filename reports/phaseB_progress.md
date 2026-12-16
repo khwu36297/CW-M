@@ -21,7 +21,7 @@ Checkpoints this session: `47c2547` (DR-005/DR-006 recorded), `2a81ede` (AO3401 
 | Pin-matrix chain check (Messages 7, 8, 10) | **Done as self-check.** 162 rows = 80 PASS / 22 COND / 60 BLOCKED. 52 BLOCKED rows are "self-checked, pending owner visual confirmation" (AO3401 6, 1N4148W 16, Nano 30); 8 S1 rows BLOCKED (S1-F1). Evidence: `hardware/cw_tx/review/pin_evidence/*_chain.png` + `chain_check.md` (`py hardware/cw_tx/review/make_pin_evidence.py`). G6 review S0.3 §7.4–7.6 updated | Owner looks at the 4 PNGs. Then set the confirmed rows (PASS / PASS WITH CONDITIONS as noted per row) |
 | Findings to act on | S1-F1 (SS-23-832C placeholder footprint pad order wrong: custom footprint before layout); NANO-F1 (floating unused inputs, firmware pull-ups proposed, not applied); NANO-N1 (USB + board 5V) | NANO-F1 fix is firmware only: ask owner whether to apply now (rebuilds the hex) |
 | DR-005 Configuration A | **Done** (`a82b2b9`): BH1, F1, F2, Q_REV2, R_QREV2 DNP; netlist check enforces the set; bom.csv annotated | — |
-| SS-23-832C back-feed (diode-OR / ideal diode) | **Evaluated, not applied**: `reports/backfeed_diode_or_evaluation.md` (SS14-E3/5AT ES 0135-0285-5, DS-22; VF ≤ 0.50 V; cell cutoff rises to ≈ 3.6 V; **makes G6-B2 motorboating worse**; B1 unchanged; no ideal-diode IC at ES) | STOP: owner decision (recommended: defer under DR-005; fix S1-F1 anyway) |
+| SS-23-832C back-feed (diode-OR / ideal diode) | **Evaluated, not applied**: `reports/backfeed_diode_or_evaluation.md` (SS14-E3/5AT ES 0135-0285-5, DS-22; VF ≤ 0.50 V; cell cutoff rises to ≈ 3.6 V; **makes G6-B2 motorboating worse**; B1 unchanged; no ideal-diode IC at ES) | **Deferred by the owner (DR-007)**; rule: fix G6-B2 before any diode-OR if the battery returns |
 | DR-006 ADI ADF435x software | Approved; not installed yet | After the items above: download from the analog.com URL only, report before UAC, cross-check R0–R5 |
 | BOM TBD closure | Not started (scope: vendor RF models only for RF/PLL/loop-filter/REFin) | RF path → PLL/REFin → power → rest |
 
@@ -29,7 +29,7 @@ Source of all instructions: `reports/work_order.md` (verbatim work order plus me
 
 ## Open owner decisions
 1. ~~Configuration A~~ **Decided: DR-005, Configuration A provisional** (battery path DNP; reversible if the TA requires the battery).
-2. Back-feed protection independent of the switch (diode-OR / ideal diode): evaluate and document only (deferred under DR-005).
+2. ~~Back-feed protection~~ **Decided: DR-007, deferred under DR-005** (G6-B2 first if the battery returns).
 3. ~~ADI software~~ **Decided: DR-006 approved** (analog.com URL only; second R0–R5 cross-check).
 4. RK-31: no redesign until WO-C6 + WO-C7 are re-run with real models (TT/CJO sweep, ≥ 32 ramp points, PA gain at 293.7 MHz, coherent combination, Monte Carlo; pass if H2 ≤ −46 dBc at J_ANT). Fix options (2f₀ trap, lower switch drive, PIN diode) go back to the owner first.
 5. RK-34: owner is checking lab stock for a genuine Nano (ATmega328P); Nano rows stay conditional.

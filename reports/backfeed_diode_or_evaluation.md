@@ -2,7 +2,9 @@
 
 Date: 2026-12-16. Requested by the owner in Message 8 (item 4) and Message 10 ("evaluate and document only; do not apply (deferred under DR-005)"). Branch `wip/design-freeze`.
 
-**Status: EVALUATED, NOT APPLIED. Decision deferred under DR-005 (Configuration A, battery path DNP). STOP for the owner.**
+**Status: EVALUATED, NOT APPLIED. DEFERRED under DR-005 (owner decision, Message 11 item 5, 2026-12-16).**
+
+**Owner rule (recorded verbatim):** "If the battery path is reinstated, UVLO hysteresis (G6-B2) must be fixed BEFORE adding diode-OR, because the diode drop collapse at boost shutdown worsens motorboating."
 
 Labels: values read from datasheets are cited by page; losses and thresholds are **CALCULATED** from those values; readings from typical curves are **ESTIMATED (typical curve)**. Nothing here is simulated or measured.
 
@@ -83,4 +85,4 @@ Reverse leakage into the cell when the bench is connected: VR ≤ 5.5 V − 3.0 
 2. If the battery path is reinstated (TA answer to question 10a, or the owner reverses DR-005): use 2 × Vishay SS14-E3/5AT (ES 0135-0285-5) **and** move the UVLO sense to the cell side of D_BAT or add external hysteresis, then re-run WO-C1 with the diode in the model and re-compute R-12.
 3. An ideal-diode controller would avoid most of the loss and the B2 interaction, but none is stocked at ES (procurement conflict). Not substituted.
 
-**STOP: owner decision required before any of this enters the schematic.**
+**Owner decision (Message 11): deferred under DR-005.** Nothing here enters the schematic unless the battery path is reinstated, and then only after G6-B2 is fixed.
