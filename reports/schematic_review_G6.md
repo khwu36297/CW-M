@@ -740,6 +740,7 @@ BLOCKED rows are listed in §7.4. These carry conditions:
 | 16 | **DR-005:** battery-path parts are DNP (Configuration A). Battery operation stays BLOCKED by RK-20 / G6-B1 / G6-B2 until the owner reverses DR-005. | Owner |
 | 17 | **Incoming inspection (owner Message 11 item 2):** AO3401 and 1N4148W pin numbering rests on the JEDEC SOT-23 convention and the band marking; condition = DMM diode test of each lot before placement (`test/procedures/TP-IN_incoming_inspection.md` IN-1, IN-2). S1 contact sequence: IN-3. | Test owner |
 | 18 | **SOD-123F land pattern:** Diotec gives no land pattern; compute it with IPC-7351 from DS-05 p.2 (body 2.7 × 1.6, length 3.8 +0.2/−0.4, lead 0.6 mm) and compare with `Diode_SMD:D_SOD-123F` before routing. | Layout (G7) |
+| 19 | **NANO-N2:** during programming USB powers the board 5V0 loads through the Nano D1 even with the bench off; the MCP1642B output is isolated by its true output disconnect with EN low (DS-02 §4.1.1 p.13), not stated for VIN = 0. TP-0 step 5 checks VIN_SYS = 0 V and records the USB current (≤ 400 mA). | Test owner |
 
 ## 11. G6 checklist (Master Brief V2.1.8, "Before schematic freeze")
 
