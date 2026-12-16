@@ -4,7 +4,12 @@
 
 ## Current state (update at every checkpoint)
 - **Phase B: CLOSED** at checkpoint `dcfba0d` (report `reports/phaseB_report.md`; clean-worktree `verify_all.py` PASS, 297 passed / 2 skipped; batched questions Q-B1…Q-B5). ADI zip: three automated download attempts failed → Q-B1.
-- **Resume here:** Phase C item 1 (C6 + C7 RK-31 real-model re-run).
+- **Resume here:** Phase C item 1 in progress (RK-31). Done so far (uncommitted until the C7E chain run finishes):
+  - `simulation/rf_chain/` built (chain switch → PA → LPF → J_ANT, 33 ramp points, TT × CJO grid from DS-05, choke S2P, LPF S2P fit, MC); Murata S2P LQW2BASR56J00 + LQW18AN47NG00 downloaded.
+  - Baseline LPF-C7: **FAIL** H2 −43.0 dBc (worst card TT 5.77 ns CJO 1 pF; pass corner 33.1 dB). H3–H5 PASS. `results/rf_chain_sim_C7_baseline.json`.
+  - Fix ECR-012 LPF-C7E (L4 → LQW18AN33NJ10D ∥ 9.0 pF; C1/C7 → 27 pF) designed with `lpf_elliptic_design.py`; netlist_spec, schematic, BOM, design_parameters updated; chain run with C7E running (`CW_LPF=C7E`).
+  - Message 15 items 1 (BOM scope + non-ES list) and 5 (RF_ARM steps in TP-1A/1B/2, DEMO_checklist, 4 host tests) done.
+  - Next: finish C7E result → report `reports/rk31_real_model_rerun.md` §3 → ECR-012 in the change log → regenerate schematic (gen_schematic text) → full regression → commit.
 - **Phase C: STARTING.** Plan below, in this order (each item: `sim/<block>/` with model files, run script, result file and README stating assumptions and model sources; wire into `tools/run_regression.py`; commit per item).
 
 | Order | Item | First concrete step | Inputs / notes |

@@ -66,7 +66,7 @@ Not obtained: FTDI DS_FT232R (FT232RL on the genuine Nano): ftdichip.com returns
 | SMA connector | DS-17 | — |
 | Damping 47 µF GRM32ER61C476ME15L | — | **Murata datasheet + DC-bias/S-parameter data** (murata.com product page / SimSurfing) |
 | Damping 0.15 Ω KRL2012E-C-R150-F-T5 | — | **Susumu KRL series datasheet** (susumu.co.jp) |
-| 560 nH choke LQW2BASR56J00L (RK-32) | — | **Murata datasheet + S2P** (murata.com product page / PIM API) |
+| 560 nH choke LQW2BASR56J00L (RK-32) | S2P obtained 2026-12-16 (murata notes S12) | **Murata datasheet** still not read (S2P done) |
 | 1 nF C0G 0805N102J500CT (DC blocks) | — | **Walsin MLCC NP0 datasheet + S-parameters/ESL** (passivecomponent.com) |
 | BPF/LPF capacitors: KEMET C0603C180J5GACTU, Samsung CL10C220JB8NNNC, Yageo CC0603CRNPO0BN6R8, Walsin 0603N330J500CT | — | **Vendor S2P/ESR models:** KEMET K-SIM (kemet.com), Samsung (samsungsem.com), Yageo (yageo.com), Walsin (passivecomponent.com) — needed for rule 6 (real models in C6/C10) |
 | Loop filter C/R (Walsin 0805N222J500CT, KEMET LDEDB3100JA0N00 PEN, Murata GRM31M5C1H473JA01L, GRM31B5C2J681JW01L, ROHM MCR03) | — | Datasheets (KEMET LDE series; Murata; ROHM; Walsin). Not RF-critical, but needed for tolerance and voltage coefficient |

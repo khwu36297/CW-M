@@ -2,6 +2,14 @@
 
 **Setup (course s7, App. B.5):** TX → 30 dB attenuator (power rating ≥ 1 W, frequency range ≥ 1.5 GHz, calibrated loss recorded) → signal analyser. Expected analyser input level: at most +10 − 30 = −20 dBm. Check analyser maximum input before connecting.
 
+**RF arming (ECR-011 safe-start; do this every time power is applied or the board is reset):**
+a. Connect the load first (attenuator/dummy load per this procedure, or the antenna in TP-2). Never arm into an open port (TP-0 50 Ω rule).
+b. Power up with the RF_ARM jumper (JP_ARM1) **removed**. LED = slow blink (SAFE TEST, RF disabled).
+c. Fit the RF_ARM jumper. LED = steady (NORMAL, RF armed). The firmware accepts each state only after 5 stable reads (≈ 5 ms debounce).
+d. If the jumper was already fitted at power-up, after a reset or after re-programming, the board stays in SAFE TEST and does **not** transmit: remove the jumper, wait ≥ 1 s, fit it again.
+e. Removing the jumper while transmitting stops RF (FAULT_ARM_REMOVED); repeat b–c to restart.
+Record "armed: LED steady" in the log before the first measurement/trial.
+
 1. **Frequency (R-02):** continuous carrier (test mode). Analyser counter or marker count with the analyser referenced to a known standard; record the reference accuracy. Pass: |Δf| + U ≤ 1 kHz.
 2. **Power (R-06):** mean carrier power with the attenuator and cable loss corrected to the J_ANT plane; power meter preferred. Pass: P + U ≤ +10 dBm. Record repeatability over 3 reconnections.
 3. **Envelope (R-04):** RF detector or analyser zero-span; RBW ≥ 30 kHz. Measure rise and fall (10–90 % amplitude, pending A-14). Pass: ≈ 5 ms (agreed tolerance).

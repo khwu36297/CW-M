@@ -24,6 +24,20 @@ COLS = ["Line", "Refs", "Qty", "Value", "Manufacturer", "MPN", "ES P/N", "Footpr
 EXCEPTION_MPN = "ADF4351BCPZ"          # ECR-002
 OWNER_DECISION = {"A_MCU1": "RK-34 (MCU board: genuine Nano vs ES clone)"}
 
+# Items outside the board count or outside ES. Review 2026-12-16 (work_order Message 15 item 1): keep visible.
+NON_ES_ITEMS = [
+    ("ADF4351BCPZ (U_PLL1)", "yes (fitted line 28)", "NOT at ES", "Owner exception ECR-002: bare IC from an authorised ADI channel"),
+    ("Arduino Nano (A_MCU1)", "yes (fitted)", "ES listing says ATmega328PB, 0 stock", "RK-34 / Q-B3: genuine 328P Nano from lab stock or ES clone"),
+    ("Battery path BH1, F1, F2, Q_REV2, R_QREV2", "yes, as DNP (not fitted)", "ES P/N for all except F1 (part TBD)", "DR-005 Configuration A; battery operation BLOCKED (RK-20 / G6-B1 / G6-B2)"),
+    ("18650 cell BT1 (protected)", "no (not on the schematic)", "Protected cell NOT found at ES", "DNP under DR-005; owner/safety decision if the battery returns"),
+    ("Antenna element wire / tube (dipole)", "no", "Not yet checked at ES", "OPEN: C12 antenna design picks the material; ES check then"),
+    ("Coax feed line (50 ohm) and antenna-side SMA", "no", "Not yet checked at ES", "OPEN: C12"),
+    ("Ferrite for the choke balun", "no", "Not yet checked at ES (impedance at 146.85 MHz needed)", "OPEN: C12"),
+    ("Attenuators 30/60 dB and 50 ohm dummy loads", "no", "NOT found at ES", "Course: provided by INSTED; confirm with TA"),
+    ("Copper-clad FR-4 laminate and etchant (ferric chloride)", "no", "NOT found at ES", "OPEN: owner decision; PCB fabrication route (CNC / etch) not chosen; no fabrication without approval"),
+    ("SMA end-launch J_ANT1 (7087-SJ7501)", "yes (fitted)", "ES 061003148", "Footprint still a placeholder: draw from DS-17 at the start of Phase D"),
+]
+
 
 def lines():
     groups = OrderedDict()
@@ -77,7 +91,15 @@ def render(rows):
           f"**{'PASS' if not errors else 'FAIL'}** ({len(errors)} errors).", ""]
     if errors:
         md += ["Errors:", ""] + [f"- {e}" for e in errors] + [""]
-    md += ["Reported (not errors):", ""] + [f"- {n}" for n in notes] + ["",
+    md += ["Reported (not errors):", ""] + [f"- {n}" for n in notes] + [""]
+    md += ["## Scope of the count and the non-ES / unresolved procurement list", "",
+           "The count above covers **only the parts placed on the cw_tx schematic** (fitted and DNP). "
+           "\"ES-only audit PASS\" means every fitted line has an ES P/N **except the ADF4351 (ECR-002)**; it "
+           "does NOT mean the whole project can be bought at ES. Kept visible here (source: `bom/bom.csv`, "
+           "`bom/es_stock_check_2026-12-16.md`):", "",
+           "| Item | In the count above? | ES status | State |", "|---|---|---|---|"]
+    md += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in NON_ES_ITEMS] + [""]
+    md += ["## Board lines", "",
            "| " + " | ".join(COLS[:-1]) + " |", "|" + "---|" * (len(COLS) - 1)]
     for r in rows:
         md.append("| " + " | ".join(str(r[c]).replace("|", "/") for c in COLS[:-1]) + " |")

@@ -495,3 +495,40 @@ Goal: complete the remaining work order (Phase B rest → C1–C15 → D layout 
 - If the context gets large, checkpoint first, then continue (the owner will run /compact when you say "READY TO COMPACT").
 - Owner-dependent items (visual checks, TA answers, lab Nano stock) must NOT block other work. Keep them marked pending and continue.
 - At the end of Phase E: full regression on a clean worktree, then one final report in Thai containing: status per block and requirement (traceability matrix), every DR/ECR made under this authorization, all BLOCKED / PASS WITH CONDITIONS items, the batched owner questions, and the proposed merge. Then STOP.
+
+---
+
+# Message 15 — Owner review: Phase B closed, Phase C RK-31 in progress
+
+Received: 2026-12-16 (pasted by the owner mid-turn). Agent part verbatim:
+
+## Review — Phase B closed, Phase C RK-31 in progress: continue, add these
+
+1. BOM claim "all 185 parts from ES": state explicitly whether this includes/excludes ADF4351 (ECR-002 exception), DNP battery parts, antenna materials (coax, SMA, ferrite/balun, wire), PCB material/etchant, and the PLL board route. Keep a separate "non-ES / unresolved procurement" list visible in the BOM report.
+2. Report all harmonics, not only H2: H2, H3, H4, H5 at J_ANT, each vs −40 dBc (and vs the −46 dBc design target). Note that the choke SRF (~440 MHz typ.) ≈ 3f0 (440.55 MHz); include both SRF corners.
+3. Diode TT range: cite the DS-05 trr test conditions (IF, IR, recovery current) and the trr→TT formula used. State which TT end is worst for H2 (expected: short TT, less PIN-like) and justify that the sweep covers it.
+4. LPF fit from S2P: report the fit error (|S21| dB and phase) at f0, 2f0, 3f0. If the error at 2f0 or 3f0 is > 1 dB, use the S2P directly (e.g. Qucs-S harmonic-balance/S-parameter path) or refit.
+5. ECR-011 RF_ARM: add the arming step to every RF-transmitting procedure (TP-1A, TP-1B, TP-2) and the demo checklist. Confirm jumper debounce in firmware, and confirm that with the jumper absent at boot, RF stays disabled (host test).
+
+Continue with the standing authorization. Q-B1–Q-B5 will be answered separately.
+
+(Owner-side note in the same paste: the owner will download the ADI zip manually from the EVAL-ADF4351 page on analog.com if the agent cannot, and place it in the folder the agent names.)
+
+---
+
+# Message 16 — Owner review: RK-31 in progress
+
+Received: 2026-12-16 (pasted by the owner mid-turn). Verbatim:
+
+## Review — RK-31 in progress
+
+1. Design corner: use the layout-degraded LPF rejection (33.1 dB at 2f0) as the pass/fail corner, not 34.9 dB. Layout does not exist yet. Note: −12.4 dBc − 33.1 dB = −45.5 dBc already fails −46 dBc with the TI card.
+2. The TI card (TT 25.9 ns) is the most PIN-like case and likely the BEST case for H2, not the worst. Do not report −47.8 dBc as representative; report the worst over the full TT × CJO sweep.
+3. If the result fails (expected), apply the fix under DR-008 item 2. Preferred: convert part of LPF-C7 to an elliptic (Cauer) section with a transmission zero at 2f0 (293.7 MHz), instead of a separate trap. Requirements:
+   - Monte Carlo with actual ES part tolerances (L and C). The notch shifts about ±2.5% for ±5% L. Pass criterion must hold across the MC spread: H2 ≤ −46 dBc at the 33.1-dB-equivalent layout corner, ≥ 95% yield.
+   - Use S2P/vendor models for the new parts (SRF of the new inductor must be well above 2f0).
+   - Report IL at f0 (impact on output power and the min-power corner), H3–H5, and the return loss at f0.
+   - Re-run C9 (OBW/envelope) if the filter group delay changes.
+4. Record as ECR, update BOM via gen_bom.py, re-run full regression, commit.
+
+Answers to Q-B1–Q-B5 are in the owner's separate message.

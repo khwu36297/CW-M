@@ -67,7 +67,8 @@ def main() -> int:
     for name, script in (("sim_filters", "simulation/filters/run_filter_sims.py"),
                          ("sim_rf_switch", "simulation/rf_switch/run_rf_switch.py"),
                          ("sim_pa", "simulation/amplifier/run_pa.py"),
-                         ("sim_power", "simulation/power/run_power_sim.py")):
+                         ("sim_power", "simulation/power/run_power_sim.py"),
+                         ("sim_rf_chain", "simulation/rf_chain/run_rf_chain.py")):   # RK-31 WO-C6+C7 (~15 min)
         r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True)
         (out / f"{name}.log").write_text(r.stdout + r.stderr, encoding="utf-8")
         steps.append({"step": name, "returncode": r.returncode, "passed": r.returncode == 0})
@@ -75,7 +76,7 @@ def main() -> int:
     r = subprocess.run([sys.executable, "tools/tool_smoke_test.py"], cwd=ROOT, capture_output=True, text=True)
     (out / "tool_smoke_test.json").write_text(r.stdout + r.stderr, encoding="utf-8")
     r = subprocess.run([sys.executable, "-m", "pytest", "calculations/tests", "firmware/tests",
-                        "simulation/filters", "simulation/rf_switch", "simulation/amplifier", "simulation/pll", "simulation/power", "hardware/cw_tx", "-q", "-p", "no:anyio",
+                        "simulation/filters", "simulation/rf_switch", "simulation/amplifier", "simulation/pll", "simulation/power", "simulation/rf_chain", "hardware/cw_tx", "-q", "-p", "no:anyio",
                         f"--junitxml={out / 'pytest_junit.xml'}"], cwd=ROOT, capture_output=True, text=True)
     (out / "pytest.log").write_text(r.stdout + r.stderr, encoding="utf-8")
     steps.append({"step": "pytest", "returncode": r.returncode, "passed": r.returncode == 0})

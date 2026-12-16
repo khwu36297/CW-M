@@ -71,3 +71,40 @@ def test_rf_enable_still_gated_by_safe_mode():
     assert "if (adf_rf_enable(g_safe_mode))" in INO
     adf = (ROOT / "firmware" / "cw_tx" / "adf4351.cpp").read_text(encoding="utf-8")
     assert "if (safe_mode) return false;" in adf
+
+
+# ---- Review 2026-12-16 (work_order Message 15 item 5): jumper absent at boot, and debounce --------------------
+def debounced(raw, n=5):
+    """Model of read_arm_jumper_stable / read_arm_open_stable: a state is accepted only after n equal raw reads."""
+    out, run, last = [], 0, None
+    for s in raw:
+        run = run + 1 if s == last else 1
+        last = s
+        out.append(s if run >= n else None)      # None = no stable decision yet
+    return [s for s in out if s is not None]
+
+
+def test_jumper_absent_at_boot_rf_stays_disabled():
+    # open at boot (pull-up reads high = not fitted) and never fitted: never armed, however long it runs
+    assert set(armed_after([False] * 200)) == {"SAFE"}
+    assert set(armed_after(debounced([False] * 200))) == {"SAFE"}
+
+
+def test_bounce_shorter_than_debounce_does_not_arm():
+    raw = [False] * 10 + [True, True, False, True, True, True, False] + [False] * 10   # contact bounce, <5 fitted
+    assert set(armed_after(debounced(raw))) == {"SAFE"}
+    raw_ok = [False] * 10 + [True] * 5
+    assert armed_after(debounced(raw_ok))[-1] == "NORMAL"
+
+
+def test_source_debounce_is_five_consecutive_reads_both_ways():
+    for fn, cond in (("read_arm_jumper_stable", r"if \(!hal_rf_arm_jumper\(\)\) return false;"),
+                     ("read_arm_open_stable", r"if \(hal_rf_arm_jumper\(\)\) return false;")):
+        body = re.search(rf"{fn}\(\) \{{(.*?)\n\}}", INO, re.S).group(1)
+        assert "i < 5" in body and re.search(cond, body) and "delay(1)" in body, fn
+
+
+def test_hal_open_jumper_reads_not_fitted():
+    hal = (ROOT / "firmware" / "cw_tx" / "cw_hal.cpp").read_text(encoding="utf-8")
+    assert re.search(r"PORTB = _BV\(ARM_BIT\)", hal)                    # pull-up enabled on RF_ARM
+    assert "return (ARM_PINR & _BV(ARM_BIT)) == 0;" in hal              # fitted = pulled low; open = high = SAFE

@@ -87,3 +87,14 @@ Independent cross-check against Murata's own Q-f chart images (S11; E4991A-type 
 3. The S6 (LQW18AN_10) Reference Data row for 33N could not be reliably column-parsed from the PDF text: the values do not fall monotonically as the SRF approaches. It is not used.
 4. All figures are Murata *typical* data at about 0 dBm and room temperature. There is no lot-to-lot spread, no PCB pad effect and no temperature or power dependence. Q min (S3/S4) is the only guaranteed figure, and it is given only at 250 / 200 MHz. **No guaranteed Q at 146.85 MHz is published.**
 5. The 56NG00 typical L at 100 MHz is 54.88 nH (−2.0 % from nominal). This is at the edge of the ±2 % G tolerance in this typical dataset. The tolerance applies to production parts measured per S4 §7.1.
+
+## 5. Added 2026-12-16 (Phase C, RK-31)
+
+| # | File | URL | Header | SHA-256 |
+|---|---|---|---|---|
+| S12 | `models/murata/LQW2BASR56J00.s2p` (560 nH choke, ES LQW2BASR56J00L) | https://pimapi.murata.com/public/api/pim/v1/characteristics/search/s-parameter?partNum=LQW2BASR56J00%23&productCategoryId=inductor&languageRegion=en-us | "Measured in Series Mode Connection", 50 MHz–20 GHz, 401 points | c4e2600c8868fad5c349b65c0c8928e525e8026fe4d9618322590728ed5b24d5 |
+| S13 | `models/murata/LQW18AN47NG00.s2p` (47 nH, ES LQW18AN47NG00D; candidate in the LPF-C7E search) | same API, partNum=LQW18AN47NG00%23 | same format | 60c141a2de5e85cd8619b76928fe3957f10b9876a41a1f2b7d4416ad260b57c9 |
+
+Extracted (same method as §3): LQW2BASR56J00 L 572.6 nH at 50 MHz; at f0 Z = 13.9 + j579.5 Ω (Q 41.7); at 2f0 Z = 89.8 + j1832 Ω
+(Q 20.4); SRF (Im Z = 0) 438.7 MHz typical, i.e. ≈ 3f0. The ES listing gives SRF 270 MHz (minimum); both are used as corners
+in `simulation/rf_chain`. LQW18AN47NG00: 46 nH, Q 33.7 at f0; SRF 3.36 GHz.

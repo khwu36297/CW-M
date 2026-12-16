@@ -345,7 +345,7 @@ SHEET_NOTES = {
     ],
     "rf_chain": [
         "STATUS: PROPOSED. RF1 -> BPF-ES -> RF2 -> pi pad (select-on-test ~3.5 dB) -> RF3 -> double-pi switch -> RF4",
-        "  -> PA (2SC3355, install TBD by TA) -> RF4P -> LPF-C7 -> RF5 -> J_ANT (R-06 measurement plane). All 50 Ohm.",
+        "  -> PA (2SC3355, install TBD by TA) -> RF4P -> LPF-C7E (ECR-012) -> RF5 -> J_ANT (R-06 measurement plane). All 50 Ohm.",
         "Switch P0.2 (switch_pa_es_retune.md): V_A = 5V0, V_SH = V_A - 2 x 1N4148W, A' island, 4.7k pull-ups, 22 Ohm ballasts.",
         "Driver: ENV_PWM -> 330/470n -> 2.2k/330n -> V_CTL (2.2k to 5V0, 1k to GND); Q2 ref 1.2k/680; Re 10; tail 49.9.",
         "Layout notes: ground via pair at every shunt part; fenced short RF path; LPF last before J_ANT.",

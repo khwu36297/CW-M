@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\CW\\hardware\\cw_tx\\cw_tx.kicad_sch")
-		(date "2026-12-16T18:19:12")
+		(date "2026-12-16T23:08:33")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -11746,27 +11746,27 @@
 		)
 		(comp
 			(ref "C_LPF1")
-			(value "18p")
+			(value "27p")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "LPF C1")
+			(description "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C1")
 			(fields
 				(field
-					(name "MPN") "C0603C180J5GACTU")
+					(name "MPN") "0603N270J500CT")
 				(field
-					(name "Manufacturer") "KEMET")
+					(name "Manufacturer") "Walsin")
 				(field
-					(name "ES_PN") "0306-0077-8")
+					(name "ES_PN") "0328-0173-7")
 				(field
 					(name "Status") "PROPOSED")
 				(field
-					(name "Note") "LPF C1")
+					(name "Note") "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C1")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "LPF C1")
+					(name "Description") "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C1")
 			)
 			(libsource
 				(lib "Device")
@@ -11775,15 +11775,15 @@
 			)
 			(property
 				(name "MPN")
-				(value "C0603C180J5GACTU")
+				(value "0603N270J500CT")
 			)
 			(property
 				(name "Manufacturer")
-				(value "KEMET")
+				(value "Walsin")
 			)
 			(property
 				(name "ES_PN")
-				(value "0306-0077-8")
+				(value "0328-0173-7")
 			)
 			(property
 				(name "Status")
@@ -11791,7 +11791,7 @@
 			)
 			(property
 				(name "Note")
-				(value "LPF C1")
+				(value "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C1")
 			)
 			(property
 				(name "Sheetname")
@@ -11913,6 +11913,90 @@
 			)
 		)
 		(comp
+			(ref "C_LPF4")
+			(value "9p")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "9.0 pF +-0.25 pF C0G 0603; ECR-012 LPF tank; ES lookup 2026-12-16: 6,407 pcs; LPF tank capacitor across L4, zero at 2f0 = 293.7 MHz (ECR-012)")
+			(fields
+				(field
+					(name "MPN") "CC0603CRNPO9BN9R0")
+				(field
+					(name "Manufacturer") "Yageo")
+				(field
+					(name "ES_PN") "0151-0855-6")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "9.0 pF +-0.25 pF C0G 0603; ECR-012 LPF tank; ES lookup 2026-12-16: 6,407 pcs; LPF tank capacitor across L4, zero at 2f0 = 293.7 MHz (ECR-012)")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "9.0 pF +-0.25 pF C0G 0603; ECR-012 LPF tank; ES lookup 2026-12-16: 6,407 pcs; LPF tank capacitor across L4, zero at 2f0 = 293.7 MHz (ECR-012)")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "CC0603CRNPO9BN9R0")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Yageo")
+			)
+			(property
+				(name "ES_PN")
+				(value "0151-0855-6")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "9.0 pF +-0.25 pF C0G 0603; ECR-012 LPF tank; ES lookup 2026-12-16: 6,407 pcs; LPF tank capacitor across L4, zero at 2f0 = 293.7 MHz (ECR-012)")
+			)
+			(property
+				(name "Sheetname")
+				(value "rf_chain")
+			)
+			(property
+				(name "Sheetfile")
+				(value "rf_chain.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/rf_chain/")
+				(tstamps "/6bdcd30a-1592-5689-bda5-72d046c23f08/")
+			)
+			(tstamps "49f1162c-5219-5d67-b1e4-949847d00d95")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "C_LPF5")
 			(value "33p")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
@@ -11998,27 +12082,27 @@
 		)
 		(comp
 			(ref "C_LPF7")
-			(value "18p")
+			(value "27p")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(description "LPF C7 (last element before J_ANT)")
+			(description "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C7 (last element before J_ANT)")
 			(fields
 				(field
-					(name "MPN") "C0603C180J5GACTU")
+					(name "MPN") "0603N270J500CT")
 				(field
-					(name "Manufacturer") "KEMET")
+					(name "Manufacturer") "Walsin")
 				(field
-					(name "ES_PN") "0306-0077-8")
+					(name "ES_PN") "0328-0173-7")
 				(field
 					(name "Status") "PROPOSED")
 				(field
-					(name "Note") "LPF C7 (last element before J_ANT)")
+					(name "Note") "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C7 (last element before J_ANT)")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "LPF C7 (last element before J_ANT)")
+					(name "Description") "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C7 (last element before J_ANT)")
 			)
 			(libsource
 				(lib "Device")
@@ -12027,15 +12111,15 @@
 			)
 			(property
 				(name "MPN")
-				(value "C0603C180J5GACTU")
+				(value "0603N270J500CT")
 			)
 			(property
 				(name "Manufacturer")
-				(value "KEMET")
+				(value "Walsin")
 			)
 			(property
 				(name "ES_PN")
-				(value "0306-0077-8")
+				(value "0328-0173-7")
 			)
 			(property
 				(name "Status")
@@ -12043,7 +12127,7 @@
 			)
 			(property
 				(name "Note")
-				(value "LPF C7 (last element before J_ANT)")
+				(value "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C7 (last element before J_ANT)")
 			)
 			(property
 				(name "Sheetname")
@@ -14854,27 +14938,27 @@
 		)
 		(comp
 			(ref "L_LPF4")
-			(value "56n")
+			(value "33n")
 			(footprint "Inductor_SMD:L_0603_1608Metric")
-			(description "LPF L4")
+			(description "LPF L4: elliptic tank inductor (ECR-012)")
 			(fields
 				(field
-					(name "MPN") "LQW18AN56NG00D")
+					(name "MPN") "LQW18AN33NJ10D")
 				(field
 					(name "Manufacturer") "Murata")
 				(field
-					(name "ES_PN") "0160-1354-1")
+					(name "ES_PN") "0160-1065-3")
 				(field
 					(name "Status") "PROPOSED")
 				(field
-					(name "Note") "LPF L4")
+					(name "Note") "LPF L4: elliptic tank inductor (ECR-012)")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0603_1608Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "LPF L4")
+					(name "Description") "LPF L4: elliptic tank inductor (ECR-012)")
 			)
 			(libsource
 				(lib "Device")
@@ -14883,7 +14967,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "LQW18AN56NG00D")
+				(value "LQW18AN33NJ10D")
 			)
 			(property
 				(name "Manufacturer")
@@ -14891,7 +14975,7 @@
 			)
 			(property
 				(name "ES_PN")
-				(value "0160-1354-1")
+				(value "0160-1065-3")
 			)
 			(property
 				(name "Status")
@@ -14899,7 +14983,7 @@
 			)
 			(property
 				(name "Note")
-				(value "LPF L4")
+				(value "LPF L4: elliptic tank inductor (ECR-012)")
 			)
 			(property
 				(name "Sheetname")
@@ -21715,6 +21799,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C_LPF4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "L_LPF2")
 				(pin "2")
 				(pinfunction "2_2")
@@ -21731,6 +21820,11 @@
 			(code "27")
 			(name "LPF_N3")
 			(class "Default")
+			(node
+				(ref "C_LPF4")
+				(pin "2")
+				(pintype "passive")
+			)
 			(node
 				(ref "C_LPF5")
 				(pin "1")

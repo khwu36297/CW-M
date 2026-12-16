@@ -769,3 +769,17 @@ BLOCKED rows are listed in §7.4. These carry conditions:
 - owner approval.
 
 Pin-level verification is a blocker only for S1 until its contact sequence is confirmed by a continuity test (TP-IN IN-3). **Do not start the PCB layout.**
+
+## Addendum 2026-12-16: ECR-012 (LPF-C7 → LPF-C7E)
+
+| Check | Result | Evidence |
+|---|---|---|
+| Parts changed | C_LPF1/C_LPF7 18 → 27 pF (Walsin 0603N270J500CT, ES 0328-0173-7); L_LPF4 56 → 33 nH (Murata LQW18AN33NJ10D, ES 0160-1065-3, already used in the BPF); new C_LPF4 9.0 pF across L_LPF4 (Yageo CC0603CRNPO9BN9R0, ES 0151-0855-6) | `hardware/cw_tx/netlist_spec.py`; `tools/es_lookup.py` 2026-12-16 |
+| Pin mapping | Two-terminal 0603 C/L, non-polarised: no pin-order risk; same 0603 footprints as the existing LPF parts | netlist_spec `two()` |
+| Netlist vs spec | PASS (C_LPF4 between LPF_N2 and LPF_N3, parallel to L_LPF4) | `py hardware/cw_tx/check_netlist.py` |
+| Critical nets | 20/20 PASS (RF5 / J_ANT1 unchanged) | `review/critical_nets.md` |
+| ERC | 0 errors, 4 pin_to_pin warnings (unchanged) | `review/erc_report.json` |
+| BOM | 67 lines, ES-only PASS | `bom/bom_from_schematic.md` |
+| RF performance | RK-31 PASS WITH CONDITIONS (SIMULATED) | `reports/rk31_real_model_rerun.md` |
+
+G6 status of the LPF block: **PASS WITH CONDITIONS** (simulation only; confirm with TP-1A step 5 Appendix B sweep while keying).

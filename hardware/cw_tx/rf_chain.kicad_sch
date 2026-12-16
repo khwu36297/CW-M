@@ -1489,7 +1489,7 @@
 		)
 		(uuid "4f197038-c288-5b9d-8c7e-1863755c7c3e")
 	)
-	(text "  -> PA (2SC3355, install TBD by TA) -> RF4P -> LPF-C7 -> RF5 -> J_ANT (R-06 measurement plane). All 50 Ohm."
+	(text "  -> PA (2SC3355, install TBD by TA) -> RF4P -> LPF-C7E (ECR-012) -> RF5 -> J_ANT (R-06 measurement plane). All 50 Ohm."
 		(exclude_from_sim no)
 		(at 20 22 0)
 		(effects
@@ -5251,9 +5251,9 @@
 			)
 		)
 	)
-	(global_label "LPF_N3"
+	(global_label "LPF_N2"
 		(shape passive)
-		(at 259.08 168.91 90)
+		(at 259.08 171.45 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5261,9 +5261,9 @@
 			)
 			(justify left)
 		)
-		(uuid "8cc7f0b7-c31a-5a45-8f9a-07318ee6c4fa")
+		(uuid "887589e9-74e8-5c76-8191-00280a9ee567")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 168.91 0)
+			(at 259.08 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5273,9 +5273,9 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "LPF_N3"
 		(shape passive)
-		(at 259.08 176.53 270)
+		(at 259.08 179.07 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5283,9 +5283,9 @@
 			)
 			(justify right)
 		)
-		(uuid "d4591f76-da85-5db0-bdc9-c87508e4bfe7")
+		(uuid "45b6c502-459c-540e-9bce-84b7c9d29998")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 176.53 0)
+			(at 259.08 179.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5305,7 +5305,7 @@
 			)
 			(justify left)
 		)
-		(uuid "bc731d21-8084-5019-b2a8-af3c436b0b70")
+		(uuid "8cc7f0b7-c31a-5a45-8f9a-07318ee6c4fa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 276.86 168.91 0)
 			(effects
@@ -5317,7 +5317,7 @@
 			)
 		)
 	)
-	(global_label "RF5"
+	(global_label "GND"
 		(shape passive)
 		(at 276.86 176.53 270)
 		(fields_autoplaced yes)
@@ -5327,7 +5327,7 @@
 			)
 			(justify right)
 		)
-		(uuid "0a5f6b73-2f74-5d82-b708-bbf7dc93a9d9")
+		(uuid "d4591f76-da85-5db0-bdc9-c87508e4bfe7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 276.86 176.53 0)
 			(effects
@@ -5339,7 +5339,7 @@
 			)
 		)
 	)
-	(global_label "RF5"
+	(global_label "LPF_N3"
 		(shape passive)
 		(at 294.64 168.91 90)
 		(fields_autoplaced yes)
@@ -5349,7 +5349,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4bcdb558-5a7a-57e4-bd2f-ee9eef64075f")
+		(uuid "bc731d21-8084-5019-b2a8-af3c436b0b70")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 294.64 168.91 0)
 			(effects
@@ -5361,7 +5361,7 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "RF5"
 		(shape passive)
 		(at 294.64 176.53 270)
 		(fields_autoplaced yes)
@@ -5371,7 +5371,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5acf3605-954f-5b11-b4f7-e32af462435c")
+		(uuid "0a5f6b73-2f74-5d82-b708-bbf7dc93a9d9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 294.64 176.53 0)
 			(effects
@@ -5385,7 +5385,51 @@
 	)
 	(global_label "RF5"
 		(shape passive)
-		(at 320.04 167.64 180)
+		(at 312.42 168.91 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4bcdb558-5a7a-57e4-bd2f-ee9eef64075f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 312.42 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 312.42 176.53 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5acf3605-954f-5b11-b4f7-e32af462435c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 312.42 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "RF5"
+		(shape passive)
+		(at 337.82 167.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5395,7 +5439,7 @@
 		)
 		(uuid "47b53c7e-cea4-510d-a197-205ade4cb742")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 320.04 167.64 0)
+			(at 337.82 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5407,7 +5451,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 325.12 172.72 270)
+		(at 342.9 172.72 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5417,7 +5461,7 @@
 		)
 		(uuid "75bf5a53-701d-5d5e-9c6e-ce94932624ce")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 325.12 172.72 0)
+			(at 342.9 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5429,28 +5473,6 @@
 	)
 	(global_label "VCTL"
 		(shape passive)
-		(at 342.9 167.64 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "71ec08b5-2c56-5d8e-9589-a76c3ed23aeb")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 342.9 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "V_SH"
-		(shape passive)
 		(at 360.68 167.64 270)
 		(fields_autoplaced yes)
 		(effects
@@ -5459,7 +5481,7 @@
 			)
 			(justify right)
 		)
-		(uuid "79246781-43b4-5de7-b114-e458530d84fe")
+		(uuid "71ec08b5-2c56-5d8e-9589-a76c3ed23aeb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 360.68 167.64 0)
 			(effects
@@ -5471,7 +5493,7 @@
 			)
 		)
 	)
-	(global_label "Q1C"
+	(global_label "V_SH"
 		(shape passive)
 		(at 378.46 167.64 270)
 		(fields_autoplaced yes)
@@ -5481,7 +5503,7 @@
 			)
 			(justify right)
 		)
-		(uuid "458940b5-ce3f-506c-86b2-81995d8a07ff")
+		(uuid "79246781-43b4-5de7-b114-e458530d84fe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 378.46 167.64 0)
 			(effects
@@ -5493,7 +5515,7 @@
 			)
 		)
 	)
-	(global_label "Q2C"
+	(global_label "Q1C"
 		(shape passive)
 		(at 396.24 167.64 270)
 		(fields_autoplaced yes)
@@ -5503,7 +5525,7 @@
 			)
 			(justify right)
 		)
-		(uuid "645664ca-67e5-544a-bbf7-8358546d0c45")
+		(uuid "458940b5-ce3f-506c-86b2-81995d8a07ff")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 396.24 167.64 0)
 			(effects
@@ -5515,7 +5537,7 @@
 			)
 		)
 	)
-	(global_label "GND"
+	(global_label "Q2C"
 		(shape passive)
 		(at 414.02 167.64 270)
 		(fields_autoplaced yes)
@@ -5525,9 +5547,31 @@
 			)
 			(justify right)
 		)
-		(uuid "fb61de77-c663-5799-97d6-199375e30753")
+		(uuid "645664ca-67e5-544a-bbf7-8358546d0c45")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 414.02 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 431.8 167.64 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fb61de77-c663-5799-97d6-199375e30753")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 431.8 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15202,7 +15246,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18p"
+		(property "Value" "27p"
 			(at 187.92 173.99 0)
 			(effects
 				(font
@@ -15231,7 +15275,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "LPF C1"
+		(property "Description" "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C1"
 			(at 185.42 172.72 0)
 			(effects
 				(font
@@ -15241,7 +15285,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "C0603C180J5GACTU"
+		(property "MPN" "0603N270J500CT"
 			(at 185.42 172.72 0)
 			(effects
 				(font
@@ -15251,7 +15295,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Walsin"
 			(at 185.42 172.72 0)
 			(effects
 				(font
@@ -15261,7 +15305,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "0306-0077-8"
+		(property "ES_PN" "0328-0173-7"
 			(at 185.42 172.72 0)
 			(effects
 				(font
@@ -15281,7 +15325,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "LPF C1"
+		(property "Note" "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C1"
 			(at 185.42 172.72 0)
 			(effects
 				(font
@@ -15568,7 +15612,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "56n"
+		(property "Value" "33n"
 			(at 241.26 176.53 0)
 			(effects
 				(font
@@ -15597,7 +15641,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "LPF L4"
+		(property "Description" "LPF L4: elliptic tank inductor (ECR-012)"
 			(at 238.76 175.26 0)
 			(effects
 				(font
@@ -15607,7 +15651,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "LQW18AN56NG00D"
+		(property "MPN" "LQW18AN33NJ10D"
 			(at 238.76 175.26 0)
 			(effects
 				(font
@@ -15627,7 +15671,7 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "0160-1354-1"
+		(property "ES_PN" "0160-1065-3"
 			(at 238.76 175.26 0)
 			(effects
 				(font
@@ -15647,7 +15691,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "LPF L4"
+		(property "Note" "LPF L4: elliptic tank inductor (ECR-012)"
 			(at 238.76 175.26 0)
 			(effects
 				(font
@@ -15674,23 +15718,14 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 259.08 172.72 0)
+		(at 259.08 175.26 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "1f387602-57d3-53d2-8dd1-79ba4b017ce9")
-		(property "Reference" "C_LPF5"
-			(at 261.58 171.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "33p"
+		(uuid "49f1162c-5219-5d67-b1e4-949847d00d95")
+		(property "Reference" "C_LPF4"
 			(at 261.58 173.99 0)
 			(effects
 				(font
@@ -15699,8 +15734,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "9p"
+			(at 261.58 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 259.08 172.72 0)
+			(at 259.08 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15710,7 +15754,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 259.08 172.72 0)
+			(at 259.08 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15719,8 +15763,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "LPF C5"
-			(at 259.08 172.72 0)
+		(property "Description" "9.0 pF +-0.25 pF C0G 0603; ECR-012 LPF tank; ES lookup 2026-12-16: 6,407 pcs; LPF tank capacitor across L4, zero at 2f0 = 293.7 MHz (ECR-012)"
+			(at 259.08 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15729,8 +15773,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0603N330J500CT"
-			(at 259.08 172.72 0)
+		(property "MPN" "CC0603CRNPO9BN9R0"
+			(at 259.08 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15739,8 +15783,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Walsin"
-			(at 259.08 172.72 0)
+		(property "Manufacturer" "Yageo"
+			(at 259.08 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15749,8 +15793,8 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "0328-0211-9"
-			(at 259.08 172.72 0)
+		(property "ES_PN" "0151-0855-6"
+			(at 259.08 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15760,7 +15804,129 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 259.08 172.72 0)
+			(at 259.08 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "9.0 pF +-0.25 pF C0G 0603; ECR-012 LPF tank; ES lookup 2026-12-16: 6,407 pcs; LPF tank capacitor across L4, zero at 2f0 = 293.7 MHz (ECR-012)"
+			(at 259.08 175.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "43b0dd6f-6fae-5c09-a8e1-757ee85b73c9")
+		)
+		(pin "2"
+			(uuid "9ad7105e-e9f7-575f-9b46-62028beb9492")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/6bdcd30a-1592-5689-bda5-72d046c23f08"
+					(reference "C_LPF4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 276.86 172.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1f387602-57d3-53d2-8dd1-79ba4b017ce9")
+		(property "Reference" "C_LPF5"
+			(at 279.36 171.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "33p"
+			(at 279.36 173.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "LPF C5"
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603N330J500CT"
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Walsin"
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "0328-0211-9"
+			(at 276.86 172.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 276.86 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15770,7 +15936,7 @@
 			)
 		)
 		(property "Note" "LPF C5"
-			(at 259.08 172.72 0)
+			(at 276.86 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15796,7 +15962,7 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 276.86 172.72 0)
+		(at 294.64 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15804,7 +15970,7 @@
 		(dnp no)
 		(uuid "3e0932b4-a044-57af-a892-6b8c9a6ed445")
 		(property "Reference" "L_LPF6"
-			(at 279.36 171.45 0)
+			(at 297.14 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15813,7 +15979,7 @@
 			)
 		)
 		(property "Value" "56n"
-			(at 279.36 173.99 0)
+			(at 297.14 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15822,7 +15988,7 @@
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
-			(at 276.86 172.72 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15832,7 +15998,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 276.86 172.72 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15842,7 +16008,7 @@
 			)
 		)
 		(property "Description" "LPF L6"
-			(at 276.86 172.72 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15852,7 +16018,7 @@
 			)
 		)
 		(property "MPN" "LQW18AN56NG00D"
-			(at 276.86 172.72 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15862,7 +16028,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 276.86 172.72 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15872,7 +16038,7 @@
 			)
 		)
 		(property "ES_PN" "0160-1354-1"
-			(at 276.86 172.72 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15882,7 +16048,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 276.86 172.72 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15892,7 +16058,7 @@
 			)
 		)
 		(property "Note" "LPF L6"
-			(at 276.86 172.72 0)
+			(at 294.64 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15918,7 +16084,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 294.64 172.72 0)
+		(at 312.42 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15926,7 +16092,7 @@
 		(dnp no)
 		(uuid "01c9d641-55b1-5bb3-aa2a-7cc2d8fdef1c")
 		(property "Reference" "C_LPF7"
-			(at 297.14 171.45 0)
+			(at 314.92 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15934,8 +16100,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "18p"
-			(at 297.14 173.99 0)
+		(property "Value" "27p"
+			(at 314.92 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15944,7 +16110,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 294.64 172.72 0)
+			(at 312.42 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15954,7 +16120,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 172.72 0)
+			(at 312.42 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15963,8 +16129,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "LPF C7 (last element before J_ANT)"
-			(at 294.64 172.72 0)
+		(property "Description" "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C7 (last element before J_ANT)"
+			(at 312.42 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15973,8 +16139,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "C0603C180J5GACTU"
-			(at 294.64 172.72 0)
+		(property "MPN" "0603N270J500CT"
+			(at 312.42 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15983,8 +16149,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "KEMET"
-			(at 294.64 172.72 0)
+		(property "Manufacturer" "Walsin"
+			(at 312.42 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15993,8 +16159,8 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "0306-0077-8"
-			(at 294.64 172.72 0)
+		(property "ES_PN" "0328-0173-7"
+			(at 312.42 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16004,7 +16170,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 294.64 172.72 0)
+			(at 312.42 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16013,8 +16179,8 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "LPF C7 (last element before J_ANT)"
-			(at 294.64 172.72 0)
+		(property "Note" "27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C7 (last element before J_ANT)"
+			(at 312.42 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16040,7 +16206,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 325.12 167.64 0)
+		(at 342.9 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16048,7 +16214,7 @@
 		(dnp no)
 		(uuid "3382c9e6-b5c1-52eb-876d-ab6ca13c2cb4")
 		(property "Reference" "J_ANT1"
-			(at 326.62 166.37 0)
+			(at 344.4 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16057,7 +16223,7 @@
 			)
 		)
 		(property "Value" "SMA J_ANT"
-			(at 326.62 168.91 0)
+			(at 344.4 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16066,7 +16232,7 @@
 			)
 		)
 		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
-			(at 325.12 167.64 0)
+			(at 342.9 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16076,7 +16242,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 325.12 167.64 0)
+			(at 342.9 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16086,7 +16252,7 @@
 			)
 		)
 		(property "Description" "end-launch SMA; flange = R-06 measurement plane; footprint placeholder (Samtec edge-mount) to replace with the 7087-SJ7501 drawing"
-			(at 325.12 167.64 0)
+			(at 342.9 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16096,7 +16262,7 @@
 			)
 		)
 		(property "MPN" "7087-SJ7501"
-			(at 325.12 167.64 0)
+			(at 342.9 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16106,7 +16272,7 @@
 			)
 		)
 		(property "Manufacturer" "NELTRON"
-			(at 325.12 167.64 0)
+			(at 342.9 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16116,7 +16282,7 @@
 			)
 		)
 		(property "ES_PN" "0610-0314-8"
-			(at 325.12 167.64 0)
+			(at 342.9 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16126,7 +16292,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 325.12 167.64 0)
+			(at 342.9 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16136,7 +16302,7 @@
 			)
 		)
 		(property "Note" "end-launch SMA; flange = R-06 measurement plane; footprint placeholder (Samtec edge-mount) to replace with the 7087-SJ7501 drawing"
-			(at 325.12 167.64 0)
+			(at 342.9 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16162,7 +16328,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 342.9 167.64 0)
+		(at 360.68 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -16170,125 +16336,6 @@
 		(dnp no)
 		(uuid "75057d69-4ef5-5327-9170-63aee1e00e97")
 		(property "Reference" "TP_VCTL1"
-			(at 345.4 166.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "VCTL"
-			(at 345.4 168.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 342.9 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 342.9 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 342.9 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "MPN" "PCB test pad (no part)"
-			(at 342.9 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "-"
-			(at 342.9 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "ES_PN" "-"
-			(at 342.9 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Status" "PROPOSED"
-			(at 342.9 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Note" ""
-			(at 342.9 167.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "78da1816-0d8e-57eb-b9b1-dcd0b0338bb4")
-		)
-		(instances
-			(project "cw_tx"
-				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/6bdcd30a-1592-5689-bda5-72d046c23f08"
-					(reference "TP_VCTL1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 360.68 167.64 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "ca15e6ab-1a7f-597b-bbf4-55c983687fdf")
-		(property "Reference" "TP_V_SH1"
 			(at 363.18 166.37 0)
 			(effects
 				(font
@@ -16297,7 +16344,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "V_SH"
+		(property "Value" "VCTL"
 			(at 363.18 168.91 0)
 			(effects
 				(font
@@ -16387,12 +16434,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d274f8b-10fc-5d23-b975-de4886239be8")
+			(uuid "78da1816-0d8e-57eb-b9b1-dcd0b0338bb4")
 		)
 		(instances
 			(project "cw_tx"
 				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/6bdcd30a-1592-5689-bda5-72d046c23f08"
-					(reference "TP_V_SH1")
+					(reference "TP_VCTL1")
 					(unit 1)
 				)
 			)
@@ -16406,8 +16453,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "bfd3f80d-663c-51f4-8a88-746546c61201")
-		(property "Reference" "TP_Q1C1"
+		(uuid "ca15e6ab-1a7f-597b-bbf4-55c983687fdf")
+		(property "Reference" "TP_V_SH1"
 			(at 380.96 166.37 0)
 			(effects
 				(font
@@ -16416,7 +16463,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Q1C"
+		(property "Value" "V_SH"
 			(at 380.96 168.91 0)
 			(effects
 				(font
@@ -16506,12 +16553,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "502b1b79-1d1b-5821-b3a5-23ef3b62cc33")
+			(uuid "2d274f8b-10fc-5d23-b975-de4886239be8")
 		)
 		(instances
 			(project "cw_tx"
 				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/6bdcd30a-1592-5689-bda5-72d046c23f08"
-					(reference "TP_Q1C1")
+					(reference "TP_V_SH1")
 					(unit 1)
 				)
 			)
@@ -16525,8 +16572,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "09cfa06b-097d-5842-ae84-fec4fd13db5b")
-		(property "Reference" "TP_Q2C1"
+		(uuid "bfd3f80d-663c-51f4-8a88-746546c61201")
+		(property "Reference" "TP_Q1C1"
 			(at 398.74 166.37 0)
 			(effects
 				(font
@@ -16535,7 +16582,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Q2C"
+		(property "Value" "Q1C"
 			(at 398.74 168.91 0)
 			(effects
 				(font
@@ -16625,12 +16672,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9ec819a6-bd4d-5423-b0dc-acc796d39138")
+			(uuid "502b1b79-1d1b-5821-b3a5-23ef3b62cc33")
 		)
 		(instances
 			(project "cw_tx"
 				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/6bdcd30a-1592-5689-bda5-72d046c23f08"
-					(reference "TP_Q2C1")
+					(reference "TP_Q1C1")
 					(unit 1)
 				)
 			)
@@ -16644,8 +16691,8 @@
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(uuid "31f457eb-c60f-5f06-a559-4c279c6cda3a")
-		(property "Reference" "TP_GND5"
+		(uuid "09cfa06b-097d-5842-ae84-fec4fd13db5b")
+		(property "Reference" "TP_Q2C1"
 			(at 416.52 166.37 0)
 			(effects
 				(font
@@ -16654,7 +16701,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "GND"
+		(property "Value" "Q2C"
 			(at 416.52 168.91 0)
 			(effects
 				(font
@@ -16735,6 +16782,125 @@
 		)
 		(property "Note" ""
 			(at 414.02 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9ec819a6-bd4d-5423-b0dc-acc796d39138")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/6bdcd30a-1592-5689-bda5-72d046c23f08"
+					(reference "TP_Q2C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 431.8 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "31f457eb-c60f-5f06-a559-4c279c6cda3a")
+		(property "Reference" "TP_GND5"
+			(at 434.3 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 434.3 168.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 431.8 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 431.8 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 431.8 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "PCB test pad (no part)"
+			(at 431.8 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "-"
+			(at 431.8 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "-"
+			(at 431.8 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 431.8 167.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" ""
+			(at 431.8 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)

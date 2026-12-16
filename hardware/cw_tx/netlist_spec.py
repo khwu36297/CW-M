@@ -76,8 +76,12 @@ CAT = {
     "C6p8": dict(value="6.8p", fp=C0603, mfr="Yageo", mpn="CC0603CRNPO0BN6R8", es="0151-0840-3"),
     "C10p": dict(value="10p", fp=C0603, mfr="Samsung", mpn="CL10C100JB8NNNC", es="0082-0168-1",
                  note="10 pF C0G 0603 HF decoupling; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 19,601 pcs"),
+    "C9p0": dict(value="9p", fp=C0603, mfr="Yageo", mpn="CC0603CRNPO9BN9R0", es="0151-0855-6",
+                 note="9.0 pF +-0.25 pF C0G 0603; ECR-012 LPF tank; ES lookup 2026-12-16: 6,407 pcs"),
     "C18p": dict(value="18p", fp=C0603, mfr="KEMET", mpn="C0603C180J5GACTU", es="0306-0077-8"),
     "C22p": dict(value="22p", fp=C0603, mfr="Samsung", mpn="CL10C220JB8NNNC", es="0082-0200-6"),
+    "C27p": dict(value="27p", fp=C0603, mfr="Walsin", mpn="0603N270J500CT", es="0328-0173-7",
+                 note="27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs"),
     "C33p": dict(value="33p", fp=C0603, mfr="Walsin", mpn="0603N330J500CT", es="0328-0211-9"),
     "C100p": dict(value="100p", fp=C0603, mfr="Walsin", mpn="0603N101J500CT", es="0328-0164-6"),
     "C680p": dict(value="680p", fp=C1206, mfr="Murata", mpn="GRM31B5C2J681JW01L", es="0160-0373-9"),
@@ -485,14 +489,15 @@ two("C_PAD2", S, "C", "C100n", "PA_VS", "GND", "PA decoupling")
 two("C_PAD3", S, "C", "C1u", "3V3_PA", "GND", "PA bulk decoupling")
 two("L_PA", S, "L", "L560n", "PA_VS", "PA_C", "collector RFC")
 two("C_PAOUT", S, "C", "C1n", "PA_C", "RF4P", "PA output DC block")
-# LPF-C7: shunt-C first 18p / 56n / 33p / 56n / 33p / 56n / 18p
-two("C_LPF1", S, "C", "C18p", "RF4P", "GND", "LPF C1")
+# LPF-C7E (ECR-012, RK-31 fix): shunt-C first 27p / 56n / 33p / (33n || 9.0p, zero at 2f0) / 33p / 56n / 27p
+two("C_LPF1", S, "C", "C27p", "RF4P", "GND", "LPF C1")
 two("L_LPF2", S, "L", "L56n", "RF4P", "LPF_N2", "LPF L2")
 two("C_LPF3", S, "C", "C33p", "LPF_N2", "GND", "LPF C3")
-two("L_LPF4", S, "L", "L56n", "LPF_N2", "LPF_N3", "LPF L4")
+two("L_LPF4", S, "L", "L33n", "LPF_N2", "LPF_N3", "LPF L4: elliptic tank inductor (ECR-012)")
+two("C_LPF4", S, "C", "C9p0", "LPF_N2", "LPF_N3", "LPF tank capacitor across L4, zero at 2f0 = 293.7 MHz (ECR-012)")
 two("C_LPF5", S, "C", "C33p", "LPF_N3", "GND", "LPF C5")
 two("L_LPF6", S, "L", "L56n", "LPF_N3", "RF5", "LPF L6")
-two("C_LPF7", S, "C", "C18p", "RF5", "GND", "LPF C7 (last element before J_ANT)")
+two("C_LPF7", S, "C", "C27p", "RF5", "GND", "LPF C7 (last element before J_ANT)")
 part("J_ANT", S, "Connector:Conn_Coaxial", "SMA J_ANT", "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount",
      mfr="NELTRON", mpn="7087-SJ7501", es="0610-0314-8", status="PROPOSED",
      note="end-launch SMA; flange = R-06 measurement plane; footprint placeholder (Samtec edge-mount) "

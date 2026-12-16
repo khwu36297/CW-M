@@ -39,8 +39,8 @@ Line,Refs,Qty,Value,Manufacturer,MPN,ES P/N,Footprint,Fitted,Status,Notes
 38,C_PAE1 C_REF1 C_REF2 C_SW12 C_SW13,5,10n,Samsung,CL10B103KB8NNNC,0082-0223-8,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,Epson DC-cut capacitor >= 10 nF
 39,R_RFPU1 R_RFPU2 R_RFPU3 R_RFPU4 R_RFT2 R_RFT3 R_RFT4 R_T1,8,49.9,Royalohm,0603WAF499JT5E,0150-4273-8,Resistor_SMD:R_0603_1608Metric,yes,PROPOSED,"RFOUTA+ (used, to BPF) 49.9 Ohm pull-up to VVCO (Fig. 37, 50 Ohm nominal)"
 40,C_OUT1 C_OUT2 C_OUT3 C_OUT4 C_PAF1 C_PAIN1 C_PAOUT1 C_SW1 C_SW2 C_SW3 C_SW4 C_SW5 C_SW6 C_SW7 C_SW8 C_SW9 C_SW10 C_SW11,18,1n,Walsin,0805N102J500CT,0328-0182-8,Capacitor_SMD:C_0805_2012Metric,yes,PROPOSED,"RFOUTA+ (used, to BPF) 1 nF C0G DC block (-j1.1 Ohm at 147 MHz)"
-41,C_BPF01 C_BPF34 C_BPFR1 C_BPFR3 C_LPF1 C_LPF7,6,18p,KEMET,C0603C180J5GACTU,0306-0077-8,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,BPF end coupling C01
-42,L_BPF1 L_BPF2 L_BPF3,3,33n,Murata,LQW18AN33NJ10D,0160-1065-3,Inductor_SMD:L_0603_1608Metric,yes,PROPOSED,BPF resonator R1 inductor
+41,C_BPF01 C_BPF34 C_BPFR1 C_BPFR3,4,18p,KEMET,C0603C180J5GACTU,0306-0077-8,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,BPF end coupling C01
+42,L_BPF1 L_BPF2 L_BPF3 L_LPF4,4,33n,Murata,LQW18AN33NJ10D,0160-1065-3,Inductor_SMD:L_0603_1608Metric,yes,PROPOSED,BPF resonator R1 inductor
 43,C_BPF12 C_BPF23,2,6.8p,Yageo,CC0603CRNPO0BN6R8,0151-0840-3,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,BPF internal coupling C12
 44,C_BPFR2,1,22p,Samsung,CL10C220JB8NNNC,0082-0200-6,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,BPF resonator R2 capacitor
 45,R_PAD1 R_PAD3,2,220,Royalohm,0603WAF2200T5E,0150-2399-9,Resistor_SMD:R_0603_1608Metric,yes,PROPOSED,"pi pad shunt, select-on-test; 251 Ohm theoretical not at ES; 220/20/220 = 3.69 dB, S11 -32 dB (CALCULATED); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json); pi pad shunt (input)"
@@ -61,6 +61,8 @@ Line,Refs,Qty,Value,Manufacturer,MPN,ES P/N,Footprint,Fitted,Status,Notes
 60,R_PAE1,1,12,Royalohm,0603WAF120JT5E,0150-3869-6,Resistor_SMD:R_0603_1608Metric,yes,PROPOSED,unbypassed emitter
 61,R_PAF1,1,150,Royalohm,0603WAF1500T5E,0150-3209-4,Resistor_SMD:R_0603_1608Metric,yes,PROPOSED,feedback Rf part 1 (Rf = 150 + 10)
 62,C_PAD1,1,100p,Walsin,0603N101J500CT,0328-0164-6,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,PA RF decoupling
-63,L_LPF2 L_LPF4 L_LPF6,3,56n,Murata,LQW18AN56NG00D,0160-1354-1,Inductor_SMD:L_0603_1608Metric,yes,PROPOSED,LPF L2
-64,C_LPF3 C_LPF5,2,33p,Walsin,0603N330J500CT,0328-0211-9,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,LPF C3
-65,J_ANT1,1,SMA J_ANT,NELTRON,7087-SJ7501,0610-0314-8,Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount,yes,PROPOSED,end-launch SMA; flange = R-06 measurement plane; footprint placeholder (Samtec edge-mount) to replace with the 7087-SJ7501 drawing
+63,C_LPF1 C_LPF7,2,27p,Walsin,0603N270J500CT,0328-0173-7,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,"27 pF +-5 % NP0 0603; ECR-012 LPF end caps; ES lookup 2026-12-16: 12,814 pcs; LPF C1"
+64,L_LPF2 L_LPF6,2,56n,Murata,LQW18AN56NG00D,0160-1354-1,Inductor_SMD:L_0603_1608Metric,yes,PROPOSED,LPF L2
+65,C_LPF3 C_LPF5,2,33p,Walsin,0603N330J500CT,0328-0211-9,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,LPF C3
+66,C_LPF4,1,9p,Yageo,CC0603CRNPO9BN9R0,0151-0855-6,Capacitor_SMD:C_0603_1608Metric,yes,PROPOSED,"9.0 pF +-0.25 pF C0G 0603; ECR-012 LPF tank; ES lookup 2026-12-16: 6,407 pcs; LPF tank capacitor across L4, zero at 2f0 = 293.7 MHz (ECR-012)"
+67,J_ANT1,1,SMA J_ANT,NELTRON,7087-SJ7501,0610-0314-8,Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount,yes,PROPOSED,end-launch SMA; flange = R-06 measurement plane; footprint placeholder (Samtec edge-mount) to replace with the 7087-SJ7501 drawing

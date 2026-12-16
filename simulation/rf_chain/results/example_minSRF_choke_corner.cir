@@ -1,0 +1,136 @@
+* RF chain s2_c0_27: switch -> PA -> LPF-C7 -> J_ANT 50 ohm
+VA va 0 DC 5
+DV1 va vs1 DMOD
+DV2 vs1 vsh DMOD
+Rbleed vsh 0 1000
+Cvsh1 vsh 0 1n
+Cvsh2 vsh 0 10n
+.ic v(vsh)=3.66743416
+Vs src 0 DC 0 AC 1 SIN(0 0.843393007 146850000)
+Rs src p1 50
+XCin p1 a CBLK
+XRFA vsh a RFC
+XD2 a k2 DIO
+XCb2 k2 0 CBLK
+Rbal2 k2 s2 22
+VamS2 s2 s2x DC 0
+Ish2 s2x 0 DC 0.000431349794
+Rpu2 va k2 4700
+XD3 m k3 DIO
+XCb3 k3 0 CBLK
+Rbal3 k3 s3 22
+VamS3 s3 s3x DC 0
+Ish3 s3x 0 DC 0.000431349794
+Rpu3 va k3 4700
+XD5 b k5 DIO
+XCb5 k5 0 CBLK
+Rbal5 k5 s5 22
+VamS5 s5 s5x DC 0
+Ish5 s5x 0 DC 0.000431349794
+Rpu5 va k5 4700
+XCa a a1 CBLK
+XRFA2 va a1 RFC
+VamD1 a1 a1d DC 0
+XD1 a1d mp DIO
+RpuI va mp 4.7k
+XCm1 mp m CBLK
+XRFST mp mpp RFC
+XRFM vsh m RFC
+XCm2 m mpp CBLK
+VamD4 mpp mpp1 DC 0
+XD4 mpp1 bp DIO
+RpuB va bp 4.7k
+XCb bp b CBLK
+XRFQ bp q1 RFC
+Iser q1 0 DC 0.0222828098
+Rrefq q1 0 10Meg
+XRFB vsh b RFC
+XCout b p2 CBLK
+.subckt CBLK 1 2
+L1 1 x 6e-10
+RLd 1 x 1k
+C1 x 2 1e-09
+.ends CBLK
+.model DMOD D(IS=1N N=1.7 BV=75 IBV=5U RS=2M CJO=4P VJ=750M M=330M FC=500M TT=25.9N EG=1.11 XTI=3 KF=0 AF=1)
+.subckt DIO a k
+L1 a x 1e-09
+RLd a x 1k
+Rpk x y 1
+D1 y k DMOD
+.ends DIO
+.options reltol=1e-5 vntol=1e-9 itl4=200
+VCCQ qvcc 0 DC 3.3
+RrfcsQ qvcc qxs 10.0
+Cdec1Q qxs 0 100n
+Cdec2Q qxs 0 100p
+XRFCQ qxs qc RFC
+CinQ p2 inQ_m 1e-09
+LinQ inQ_m qbx 6e-10
+RstabQ qbx qb 10.0
+R1Q qvcc qb 680.0
+R2Q qb 0 1000.0
+LbQ qb qbint 8e-10
+Q1Q qc qbint qeint QCONC
+LeQ qeint qe 1e-09
+.model QCONC NPN(IS=7.83333e-15 BF=120 NF=1 VAF=30 BR=1 RB=10 RE=0.2 RC=1 CJE=1.5e-12 VJE=0.8 MJE=0.4 CJC=8.02554e-13 VJC=0.75 MJC=0.33 FC=0.5 TF=2.92078e-11 TR=1e-09)
+RE1Q qe qx 12.0
+RE2Q qx 0 22.0
+CceQ qx ceQ_m 1e-08
+LceQ ceQ_m 0 6e-10
+RfQ qc qfx 160.0
+CfQ qfx fQ_m 1e-09
+LfQ fQ_m qbx 6e-10
+CoutQ qc outQ_m 1e-09
+LoutQ outQ_m lpfin 6e-10
+CLP0 lpfin lc0a 2.7e-11
+RLP0 lc0a lc0b 0.2
+LLP0 lc0b 0 1.1e-09
+CPAD0 lpfin 0 1.5e-13
+CLP1 lpf2 lc1a 3.3e-11
+RLP1 lc1a lc1b 0.2
+LLP1 lc1b 0 1.1e-09
+CPAD1 lpf2 0 1.5e-13
+CLP2 lpf3 lc2a 3.3e-11
+RLP2 lc2a lc2b 0.2
+LLP2 lc2b 0 1.1e-09
+CPAD2 lpf3 0 1.5e-13
+CLP3 jant lc3a 2.7e-11
+RLP3 lc3a lc3b 0.2
+LLP3 lc3b 0 1.1e-09
+CPAD3 jant 0 1.5e-13
+XL56_0 lpfin lpf2 L56
+XLT_1 lpf2 lpf3 L33
+CT_1 lpf2 ct1m 9e-12
+LCT_1 ct1m lpf3 6e-10
+XL56_2 lpf3 jant L56
+.subckt L56 1 2
+L1 1 x 5.43543e-08
+R1 x 2 1.33694
+Rp 1 2 21064.9
+C1 1 2 1.82504e-14
+.ends L56
+.subckt L33 1 2
+L1 1 x 3.23708e-08
+R1 x 2 0.650656
+Rp 1 2 31681.8
+C1 1 2 2.35207e-14
+.ends L33
+RLANT jant 0 50
+RBLEEDP2 p2 0 1e6
+.subckt RFC 1 2
+L1 1 x 5.6e-07
+R1 x 2 1.9
+Rp 1 2 12917.6
+C1 1 2 6.20476e-13
+.ends RFC
+.options reltol=1e-5 vntol=1e-9 itl4=200
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=12
+save v(jant) v(p2) v(lpfin)
+tran 1e-12 3e-6 0 3.40483e-11
+wrdata tr_s2_c0_27.txt v(jant) v(p2) v(lpfin)
+quit
+.endc
+.end

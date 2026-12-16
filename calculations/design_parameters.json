@@ -318,17 +318,17 @@
     },
     "lpf": {
       "value": {
-        "design": "LPF-C7",
-        "L_nH": 56,
+        "design": "LPF-C7E",
+        "L_nH": [56, "33 || 9.0 pF (tank, zero at 2f0)", 56],
         "C_pF": [
-          18,
+          27,
           33,
           33,
-          18
+          27
         ]
       },
       "status": "PROPOSED",
-      "source": "reports/filter_design.md"
+      "source": "ECR-012 (RK-31 fix, DR-008 item 2): simulation/rf_chain/lpf_elliptic_design.py + run_rf_chain.py; reports/rk31_real_model_rerun.md. Supersedes LPF-C7 (18/33/33/18 pF, 3 x 56 nH; reports/filter_design.md), whose lumped-model figures in filter_synthesis / simulation/filters remain as history only"
     },
     "bpf_credit_max_harmonic": {
       "value": 5,
