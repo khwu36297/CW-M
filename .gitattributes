@@ -6,3 +6,5 @@ hardware/cw_tx/*.kicad_sym text eol=lf
 hardware/cw_tx/sym-lib-table text eol=lf
 hardware/cw_tx/fp-lib-table text eol=lf
 hardware/cw_tx/cw_tx.pretty/*.kicad_mod text eol=lf
+bom/bom_from_schematic.csv text eol=lf
+bom/bom_from_schematic.md text eol=lf
