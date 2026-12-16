@@ -17,7 +17,7 @@ Updated 2026-12-16 at each checkpoint. Branch `wip/design-freeze`.
 Checkpoints this session: `47c2547` (DR-005/DR-006 recorded), `2a81ede` (AO3401 + 1N4148W chain), `1e48341` (Nano + SS-23-832C chain), then this checkpoint (G6 review S0.3).
 Later checkpoints: `a82b2b9` DR-005 DNP; `bb05ff2` diode-OR evaluation; `30ee2a1` ECR-010 NANO-F1 (pull-ups, SS evidence, pin-init host test); `c2b7d6c` S1-F1 fixed (project footprint + switch-position test); `aa29406` .gitattributes LF for generated KiCad files (fresh worktree passes); `15586e2` TP-IN incoming inspection + NANO-N1; `af74921` NANO-N2; `e093192` DR-007 diode-OR deferred.
 
-**Next (exact):** (1) ADI ADF435x v4.5.0 zip: download retry running; then report the Authenticode signer and SHA-256 of the installer and wait for the owner before UAC (Message 11 item 6). (2) After the owner fills the visual check (AO3401 / 1N4148W / Nano): set those rows to PASS WITH CONDITIONS (TP-IN condition; Nano also RK-34). (3) Critical-nets report, WO-B6/B9–B17, BOM TBD closure, Configuration A G6 status, clean-checkout regression, Phase B report (Thai) → STOP.
+**Next (exact):** (1) ADI ADF435x v4.5.0 zip: download retry running; then report the Authenticode signer and SHA-256 of the installer and wait for the owner before UAC (Message 11 item 6). (2) DONE: owner confirmed AO3401 / 1N4148W / Nano images (Message 12) → 80 PASS / 74 COND / 8 BLOCKED (S1 only, needs TP-IN IN-3). (3) Critical-nets report, WO-B6/B9–B17, BOM TBD closure, Configuration A G6 status, clean-checkout regression, Phase B report (Thai) → STOP.
 
 | Item | State | Exact next step |
 |---|---|---|
@@ -36,7 +36,7 @@ Source of all instructions: `reports/work_order.md` (verbatim work order plus me
 3. ~~ADI software~~ **Decided: DR-006 approved** (analog.com URL only; second R0–R5 cross-check).
 4. RK-31: no redesign until WO-C6 + WO-C7 are re-run with real models (TT/CJO sweep, ≥ 32 ramp points, PA gain at 293.7 MHz, coherent combination, Monte Carlo; pass if H2 ≤ −46 dBc at J_ANT). Fix options (2f₀ trap, lower switch drive, PIN diode) go back to the owner first.
 5. RK-34: owner is checking lab stock for a genuine Nano (ATmega328P); Nano rows stay conditional.
-6. NEW: owner visual confirmation of the 4 evidence images; whether to apply the NANO-F1 firmware fix now.
+6. ~~Visual confirmation~~ done (Message 12); ~~NANO-F1~~ applied (ECR-010).
 
 ## Tools note
 PyMuPDF install stalled. **pypdfium2** (PyPI wheel, user site) is used for rendering PDF pages.

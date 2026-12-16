@@ -11,8 +11,8 @@ What is done:
 
 What blocks G6:
 - An ERC pass is not enough (owner review, 2026-12-16).
-- **Datasheet pin-to-pin verification (S0.3): 80 PASS, 22 PASS WITH CONDITIONS, 60 BLOCKED** of 162 rows (§7.4). The S0.2 figure "0 BLOCKED" hid rows whose pin numbers were not confirmed from an exact MPN/package document; the owner's reclassification exposed them.
-- 52 BLOCKED rows (AO3401 ×2, 1N4148W ×8, Nano) are **self-checked, pending owner visual confirmation**; the evidence images are in `hardware/cw_tx/review/pin_evidence/`.
+- **Datasheet pin-to-pin verification (S0.3, after owner visual confirmation): 80 PASS, 74 PASS WITH CONDITIONS, 8 BLOCKED** of 162 rows (§7.4). The S0.2 figure "0 BLOCKED" hid rows whose pin numbers were not confirmed from an exact MPN/package document; the owner's reclassification exposed them.
+- 52 rows (AO3401 ×2, 1N4148W ×8, Nano) were self-checked and **confirmed by the owner** from the evidence images in `hardware/cw_tx/review/pin_evidence/` (2026-12-16, `reports/work_order.md` Message 12). They are PASS WITH CONDITIONS: AO3401 and 1N4148W on incoming inspection (TP-IN IN-1/IN-2), Nano on RK-34.
 - 8 BLOCKED rows (S1, SS-23-832C): project-defined numbering and break-before-make not stated. **Finding S1-F1** (placeholder footprint with the wrong pad order) is **fixed** (§7.4).
 - Two real mismatches were found and fixed earlier: the **LP3470 pinout** and its pull-up value, and the **SS-23-832C**, which is a 2P3T switch, not SP3T (§7.1).
 - **DR-005 (owner, 2026-12-16): Configuration A (bench supply only) is adopted provisionally for G6.** The battery path stays in the schematic with its parts DNP. G6 condition: **"battery operation BLOCKED by RK-20 / G6-B1 / G6-B2"**.
@@ -269,7 +269,7 @@ How the text was obtained:
 - The SOT-23 view of the AO3401 was read from a layout-mode text extraction.
 - The SS-23-832C and 7087-SJ7501 drawings are vector-only, so they were read visually in the built-in PDF viewer.
 
-**Totals (S0.3): 80 PASS, 22 PASS WITH CONDITIONS, 60 BLOCKED pin rows** (`py hardware/cw_tx/pin_matrix.py`). History: S0.1 31 / 34 / 85; S0.2 80 / 82 / 0; reclassification 82 / 22 / 58; S0.3 80 / 22 / 60 (§7.4).
+**Totals (S0.3): 80 PASS, 74 PASS WITH CONDITIONS, 8 BLOCKED pin rows** (`py hardware/cw_tx/pin_matrix.py`). History: S0.1 31 / 34 / 85; S0.2 80 / 82 / 0; reclassification 82 / 22 / 58; self-check 80 / 22 / 60; S0.3 after owner confirmation 80 / 74 / 8 (§7.4).
 
 ### 7.1 Mismatches found and fixed in S0.2
 
@@ -606,11 +606,11 @@ Datasheet reference: Diotec 1N4148W 2026-06-12 (`1n4148w.pdf`; research/datashee
 
 The status and category of each row are entered by hand in `hardware/cw_tx/pin_matrix.py`, each with its document, page and table. There is no automatic rule engine; §7.5 re-reads three parts against the cited pages to check the hand classification.
 
-| Part | MPN | Package | Rows BLOCKED | Reason | Document used / exact document needed (official URL) | What closes it |
+| Part | MPN | Package | Rows (BLOCKED before owner confirmation) | Reason | Document used / exact document needed (official URL) | What closes it |
 |---|---|---|---|---|---|---|
-| Q_REV1, Q_REV2 | AO3401 | SOT-23 | 6 | AOS never numbers the SOT-23 pins: DS-11 Rev 6.1 p.1 names G/S/D on a 3D view; DS-12, DS-18 (outline PO-00001 ver. N) and DS-19 (tape/reel) give no numbers. The chain is self-checked (`pin_evidence/AO3401_chain.png`): G at the pin-1 dot, D the single lead = pad 3, symbol 1=G 2=S 3=D | Used: DS-11; DS-18 https://www.aosmd.com/sites/default/files/res/package/SOT23.pdf. No AOS document with pin numbers exists | Owner visual confirmation → PASS WITH CONDITIONS (JEDEC SOT-23 numbering convention) |
-| D_SW1–5, D_SH1–2, D_KG1 | 1N4148W (Diotec) | SOD-123F | 16 | Self-checked for all 8 (`pin_evidence/1N4148W_chain.png`): DS-05 p.1 band = cathode; symbol pin 1 = K; `Diode_SMD:D_SOD-123F` (not generic SOD-123) pad 1 carries the cathode mark; DS-05 p.2 "Dimensions" (body 2.7 × 1.6, length 3.8 +0.2/−0.4, lead 0.6 mm) fits the pads | Used: DS-05 https://diotec.com/request/datasheet/1n4148w.pdf (p.2 outline). Diotec gives no land pattern | Owner visual confirmation → PASS; land-pattern toe margin is a G7 note |
-| A_MCU1 | Arduino Nano A000005 | 2 × 15 header | 30 | All 30 pins traced header → ATmega328P port → KiCad symbol/footprint → net → `firmware/cw_tx/config.h` (`pin_evidence/Nano_chain.png`); used pins and intentional NC listed in `chain_check.md`. All rows conditional on RK-34 | Used: DS-20 https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf (NanoV3.3); DS-21 https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf (Fig. 1-1 p.12) | Owner visual confirmation → PASS WITH CONDITIONS (RK-34: board actually bought; NANO-F1 closed by ECR-010) |
+| Q_REV1, Q_REV2 | AO3401 | SOT-23 | 6 | AOS never numbers the SOT-23 pins: DS-11 Rev 6.1 p.1 names G/S/D on a 3D view; DS-12, DS-18 (outline PO-00001 ver. N) and DS-19 (tape/reel) give no numbers. The chain is self-checked (`pin_evidence/AO3401_chain.png`): G at the pin-1 dot, D the single lead = pad 3, symbol 1=G 2=S 3=D | Used: DS-11; DS-18 https://www.aosmd.com/sites/default/files/res/package/SOT23.pdf. No AOS document with pin numbers exists | **Owner-confirmed (Message 12) → PASS WITH CONDITIONS**: JEDEC SOT-23 numbering; TP-IN IN-1 |
+| D_SW1–5, D_SH1–2, D_KG1 | 1N4148W (Diotec) | SOD-123F | 16 | Self-checked for all 8 (`pin_evidence/1N4148W_chain.png`): DS-05 p.1 band = cathode; symbol pin 1 = K; `Diode_SMD:D_SOD-123F` (not generic SOD-123) pad 1 carries the cathode mark; DS-05 p.2 "Dimensions" (body 2.7 × 1.6, length 3.8 +0.2/−0.4, lead 0.6 mm) fits the pads | Used: DS-05 https://diotec.com/request/datasheet/1n4148w.pdf (p.2 outline). Diotec gives no land pattern | **Owner-confirmed (Message 12) → PASS WITH CONDITIONS**: TP-IN IN-2; IPC-7351 land pattern at G7 |
+| A_MCU1 | Arduino Nano A000005 | 2 × 15 header | 30 | All 30 pins traced header → ATmega328P port → KiCad symbol/footprint → net → `firmware/cw_tx/config.h` (`pin_evidence/Nano_chain.png`); used pins and intentional NC listed in `chain_check.md`. All rows conditional on RK-34 | Used: DS-20 https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf (NanoV3.3); DS-21 https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf (Fig. 1-1 p.12) | **Owner-confirmed (Message 12) → PASS WITH CONDITIONS**: RK-34 (board actually bought); NANO-F1 closed by ECR-010 |
 | S1 | SS-23-832C (JIALONG) | 2P3T slide, THT | 8 | Contact numbers project-defined; break-before-make not stated. **S1-F1 FIXED**: the old placeholder `PinHeader_2x04_P2.54mm` numbered pads across the rows, so every position would have tied BENCH, BATT and VIN_SYS together; replaced by `cw_tx:SS-23-832C` from DS-16, checked by `test_s1_footprint_switch_positions` | Used: DS-16 (ES-hosted JIALONG drawing 11-SS-23-832C, rev A0). Needed: a JIALONG specification with contact numbering and break-before-make (not found on ES; no manufacturer URL recorded) | Continuity test of a sample (bridging sequence) + G7 land-pattern review; back-feed independent of the switch (diode-OR, deferred under DR-005) |
 
 Status/category totals:
@@ -618,11 +618,12 @@ Status/category totals:
 | Status | Category | Rows |
 |---|---|---|
 | BLOCKED | pinout not confirmed from exact MPN/package document | 8 |
-| BLOCKED | self-checked, pending owner visual confirmation | 52 |
 | PASS WITH CONDITIONS | datasheet ambiguity / value not stated | 10 |
 | PASS WITH CONDITIONS | design choice beyond datasheet | 3 |
 | PASS WITH CONDITIONS | layout-dependent | 6 |
 | PASS WITH CONDITIONS | measurement-dependent | 3 |
+| PASS WITH CONDITIONS | owner-confirmed; MCU board not decided (RK-34) | 30 |
+| PASS WITH CONDITIONS | owner-confirmed; incoming inspection (TP-IN) | 22 |
 
 ### 7.5 Spot-check of the classification on three parts (owner review, Message 7)
 
@@ -712,7 +713,8 @@ BLOCKED rows are listed in §7.4. These carry conditions:
 
 | Ref | Condition |
 |---|---|
-| A_MCU1 | After owner confirmation: conditional on RK-34 (genuine A000005 vs ES clone) NANO-F1 closed by ECR-010; NANO-N1 (USB and board 5V together). |
+| A_MCU1 | Owner-confirmed (Message 12): conditional on RK-34 (genuine A000005 vs ES clone) NANO-F1 closed by ECR-010; NANO-N1 (USB and board 5V together). |
+| Q_REV1, Q_REV2; 1N4148W × 8 | Owner-confirmed (Message 12): incoming inspection TP-IN IN-1 (AO3401 body diode D→S) and IN-2 (1N4148W band = cathode) for each lot; SOD-123F land pattern by IPC-7351 at G7. |
 | J_ANT1 | The footprint must follow the drawing's "Recommended P.C.B Layout" (G7). |
 | U_LVL1 pin 19 | OE is tied low, which deviates from TI's "OE pull-up for Hi-Z at power-up". It is justified by the pull-downs and Ioff. |
 | U_PLL1 | Decoupling values are not stated in the datasheet; RFOUTB termination is a design choice; the REFin network is not electrically verified. |
@@ -747,7 +749,7 @@ BLOCKED rows are listed in §7.4. These carry conditions:
 | Item | Status | Evidence / what is missing |
 |---|---|---|
 | Exact MPN or explicit TBD | **PASS** (as a rule) / OPEN (content) | Test `test_bom_parts_have_mpn_or_tbd`. 46 references are TBD, and TBD parts in critical blocks block freeze. |
-| Every pin matches the datasheet pinout and package drawing | **BLOCKED** | §7.4: 80 PASS, 22 PASS WITH CONDITIONS, 60 BLOCKED. 52 rows wait for owner visual confirmation of the evidence images; 8 rows (S1) need a continuity test of a sample (S1-F1 footprint fixed). Footprints compared with drawings so far: SOT-23 (AO3401), SOD-123F (1N4148W), Nano, SS-23-832C. |
+| Every pin matches the datasheet pinout and package drawing | **BLOCKED** (S1 only) | §7.4: 80 PASS, 74 PASS WITH CONDITIONS, 8 BLOCKED. The 52 AO3401/1N4148W/Nano rows are owner-confirmed (conditions TP-IN, RK-34); 8 rows (S1) need a continuity test of a sample (S1-F1 footprint fixed). Footprints compared with drawings so far: SOT-23 (AO3401), SOD-123F (1N4148W), Nano, SS-23-832C. |
 | Power pins, exposed pads, thermal pads and NC pins reviewed | **PASS WITH CONDITIONS** | ADF4351 EP to GND; LDL1117 tab = VOUT; MCP1702 tab = VIN; LP3470 VCC1 tied to VCC; all NC pins flagged. Decoupling values PROPOSED. |
 | Logic voltage compatibility | **PASS** | Nano 5 V → '245 (VI ≤ 5.5 V, V_IH 2 V at 3.3 V; SCAS218X p. 5) → ADF4351 (V_INH 1.5 V). LD/MUXOUT 3.3 V → 1T45 (VCCA 3.3 V / VCCB 5 V) → Nano. MCP1642B EN driven within V_IH/V_IL (§7.2a). |
 | Reset and boot states safe | **PASS WITH CONDITIONS** | Pull-downs on CE/LE (both sides), KEY_GATE, ENV_PWM, LD_5V, MUXOUT_5V. **KEY_GATE now forces key-off in hardware (SIMULATED).** Hardware scope check NOT RUN. |
@@ -765,4 +767,4 @@ BLOCKED rows are listed in §7.4. These carry conditions:
 - footprint and drawing checks (G7 inputs);
 - owner approval.
 
-Pin-level verification is again a blocker until the owner confirms the evidence images (§7.4) and the S1 contact sequence is confirmed. **Do not start the PCB layout.**
+Pin-level verification is a blocker only for S1 until its contact sequence is confirmed by a continuity test (TP-IN IN-3). **Do not start the PCB layout.**

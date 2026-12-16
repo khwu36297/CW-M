@@ -28,6 +28,8 @@ AMBIG = "datasheet ambiguity / value not stated"
 DESIGN = "design choice beyond datasheet"
 PINOUT = "pinout not confirmed from exact MPN/package document"
 PENDING = "self-checked, pending owner visual confirmation"  # owner Message 8: stays BLOCKED until the owner confirms
+INSPECT = "owner-confirmed; incoming inspection (TP-IN)"     # owner Message 11 item 2 + Message 12
+RK34 = "owner-confirmed; MCU board not decided (RK-34)"      # owner Message 8 item 3 + Message 12
 
 # part evidence: ref -> (MPN, package, doc, {pin: (ds_name, required, page, tabfig, status, category, note)})
 P = OrderedDict()
@@ -135,11 +137,11 @@ add(["U_LD1", "U_MUX1"], "SN74LVC1T45DBVR", "SOT-23-6 (DBV)", "DS-10 SCES515N", 
 ao = ("1", "SOT23 top/bottom view (named, no numbers); DS-18 PO-00001 ver. N outline")
 _ao_note = ("chain datasheet->symbol->footprint->net self-checked (review/pin_evidence/AO3401_chain.png, chain_check.md): "
             "G at pin-1 dot, D single lead = pad 3; no AOS document numbers the pins (DS-11, DS-12, DS-18, DS-19), "
-            "so numbering rests on the JEDEC SOT-23 convention -> after owner confirmation: PASS WITH CONDITIONS")
+            "so numbering rests on the JEDEC SOT-23 convention; owner confirmed the image (Message 12); condition: TP-IN IN-1 DMM body-diode test (anode D, cathode S) of each lot")
 add(["Q_REV1", "Q_REV2"], "AO3401", "SOT-23", "DS-11 Rev 6.1 + DS-18 PO-00001 ver. N", {
-    "1": ("G", "gate", *ao, BLOCKED, PENDING, _ao_note),
-    "2": ("S", "source", *ao, BLOCKED, PENDING, "as pin 1"),
-    "3": ("D", "drain", *ao, BLOCKED, PENDING, "as pin 1"),
+    "1": ("G", "gate", *ao, COND, INSPECT, _ao_note),
+    "2": ("S", "source", *ao, COND, INSPECT, "as pin 1"),
+    "3": ("D", "drain", *ao, COND, INSPECT, "as pin 1"),
 })
 mm = ("1", "SOT-23 CASE 318 STYLE 6 pinout")
 add(["Q_SW1", "Q_SW2"], "MMBT2222ALT1G", "SOT-23", "DS-13 Rev. 13", {
@@ -191,15 +193,15 @@ NANO_NC = {"1": "D1/TX: USART unused; FT232RL drives it via 1k (DS-20); needed f
            "30": "VIN: board powers the Nano at +5V (pin 27), LM1117 input left open (NANO-N1)"}
 for k, nm in NANO.items():
     note = (NANO_USED.get(k) or "intentional NC: " + NANO_NC[k]) + \
-        "; -> after owner confirmation: PASS WITH CONDITIONS (RK-34)"
+        "; owner confirmed the image (Message 12); condition: RK-34 (board actually bought)"
     nano_pins[k] = (nm, "used" if k in NANO_USED else "unused (NC)", "DS-20 sheet 1; DS-21 p.12",
-                    "J1/J2 + IC3; Fig. 1-1", BLOCKED, PENDING, note)
+                    "J1/J2 + IC3; Fig. 1-1", COND, RK34, note)
 add(["A_MCU1"], "Arduino Nano A000005 (ES B0003 clone OPEN, RK-34)", "2 x 15 header, 15.24 mm row", "DS-20 NanoV3.3 + DS-21 DS40002061B", nano_pins)
 _d_note = ("chain self-checked for all 8 (review/pin_evidence/1N4148W_chain.png, chain_check.md): DS-05 p.1 band = "
            "cathode; symbol pin 1 = K; D_SOD-123F (not generic SOD-123) pad 1 carries the cathode mark; DS-05 p.2 "
-           "outline fits the pads (no Diotec land pattern: G7 note) -> after owner confirmation: PASS")
-diode = {"1": ("K (cathode)", "cathode", "1-2", "p.1 3D view + symbol; p.2 Dimensions", BLOCKED, PENDING, _d_note),
-         "2": ("A (anode)", "anode", "1-2", "p.1 3D view + symbol; p.2 Dimensions", BLOCKED, PENDING, "as pin 1")}
+           "outline fits the pads; owner confirmed the image (Message 12); conditions: TP-IN IN-2 DMM test (band = cathode) of each lot; IPC-7351 land pattern at G7")
+diode = {"1": ("K (cathode)", "cathode", "1-2", "p.1 3D view + symbol; p.2 Dimensions", COND, INSPECT, _d_note),
+         "2": ("A (anode)", "anode", "1-2", "p.1 3D view + symbol; p.2 Dimensions", COND, INSPECT, "as pin 1")}
 add(["D_SW1", "D_SW2", "D_SW3", "D_SW4", "D_SW5", "D_SH1", "D_SH2", "D_KG1"], "1N4148W", "SOD-123F",
     "DS-05 v2026-06-12", diode)
 
