@@ -194,10 +194,10 @@ two("R_QREV2", S, "R", "R10k", "QREV2_G", "GND", "AO3401 gate pull-down")
 # SS-23-832C (JIALONG, ES 0047-0004-3): 2P3T vertical slide, 2 rows x 4 contacts, the slider bridges adjacent
 # contacts (ES drawing "CIRCUIT"). Position 1 bridges 1-2, 2 bridges 2-3 (OFF), 3 bridges 3-4. BENCH (1) and BATT (4)
 # are never bridged together. Both poles in parallel. Pin numbers are project-defined (drawing gives none).
-part("S1", S, "cw_tx:SS-23-832C", "BENCH/OFF/BATT", "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical",
+part("S1", S, "cw_tx:SS-23-832C", "BENCH/OFF/BATT", "cw_tx:SS-23-832C",
      mfr="JIALONG", mpn="SS-23-832C", es="0047-0004-3", status="PROPOSED",
      note="2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). "
-          "Footprint is a PLACEHOLDER with the WRONG pad order (2x04 header zig-zags across rows; S1-F1): custom footprint needed before layout (DS-16: pitch 6.5 mm, rows 8.2 mm, tabs 3 x 0.5 mm, pads 1-4 one row, 5-8 the other); "
+          "Footprint cw_tx:SS-23-832C from DS-16 (pitch 6.5 mm, rows 8.2 mm, pads 1-4 one row, 5-8 the other; S1-F1 fixed); "
           "verify the bridging sequence with a continuity check before fitting",
      pins={"1": "VIN_BENCH_P", "2": "VIN_SYS", "3": "VIN_SYS", "4": "VBAT_PROT",
            "5": "VIN_BENCH_P", "6": "VIN_SYS", "7": "VIN_SYS", "8": "VBAT_PROT"})

@@ -28,7 +28,8 @@ KICAD_CLI = Path(os.environ.get(
     "KICAD_CLI", r"C:\Users\ACER\AppData\Local\Programs\KiCad\10.0\bin\kicad-cli.exe"))
 SHARE = gen_schematic.DEFAULT_SHARE
 GENERATED = ["cw_tx.kicad_sch", "power.kicad_sch", "mcu_interface.kicad_sch", "pll.kicad_sch",
-             "rf_chain.kicad_sch", "cw_tx.kicad_pro", "cw_tx.kicad_sym", "sym-lib-table"]
+             "rf_chain.kicad_sch", "cw_tx.kicad_pro", "cw_tx.kicad_sym", "sym-lib-table",
+             "fp-lib-table", "cw_tx.pretty/SS-23-832C.kicad_mod"]
 
 need_libs = pytest.mark.skipif(not (SHARE / "symbols" / "Device.kicad_sym").exists(),
                                reason="KiCad symbol libraries not installed")
@@ -215,3 +216,62 @@ def test_dr005_battery_path_dnp():
         assert any(n.startswith(r + ".") for nodes in spec.NETS.values() for n in nodes), r
     sch = (HERE / "power.kicad_sch").read_text(encoding="utf-8")
     assert sch.count("(dnp yes)") == len(dnp)
+
+
+# --- S1-F1 (owner Message 11 item 1): switch-position connectivity from footprint geometry ------------
+# DS-16 (JIALONG 11-SS-23-832C rev A0) CIRCUIT view: 2 rows x 4 contacts; the slider of each pole bridges two
+# ADJACENT contacts of its row. Knob position k (1 = BENCH, 2 = OFF, 3 = BATT) bridges contacts k and k+1,
+# counted along the row from the contact-1 end. The sequence itself still needs a continuity test of a sample.
+EXPECTED_POSITIONS = {"BENCH": {"VIN_BENCH_P", "VIN_SYS"}, "OFF": {"VIN_SYS"}, "BATT": {"VIN_SYS", "VBAT_PROT"}}
+
+
+def _kicad_mod_pads(path):
+    from kicad_sexpr import find, find_all, parse
+    root = parse(Path(path).read_text(encoding="utf-8"))[0]
+    return {str(p[1]): (float(find(p, "at")[1]), float(find(p, "at")[2])) for p in find_all(root, "pad")}
+
+
+def switch_positions(pads, pin_net):
+    """position -> set of nets joined by the slider, using the physical pad rows of a footprint."""
+    rows = {}
+    for num, (x, y) in pads.items():
+        rows.setdefault(round(y, 3), []).append((x, num))
+    out = {}
+    for k, name in enumerate(("BENCH", "OFF", "BATT")):
+        joined = set()
+        for row in rows.values():
+            row.sort()
+            a, b = row[k][1], row[k + 1][1]
+            joined |= {pin_net[a], pin_net[b]}
+        out[name] = joined
+    return out
+
+
+def _s1_pin_net():
+    import netlist_spec as spec
+    return {n.split(".")[1]: net for net, nodes in spec.NETS.items() for n in nodes if n.startswith("S1.")}
+
+
+def test_s1_footprint_switch_positions():
+    import netlist_spec as spec
+    assert spec.PARTS["S1"]["footprint"] == "cw_tx:SS-23-832C"
+    pads = _kicad_mod_pads(HERE / "cw_tx.pretty" / "SS-23-832C.kicad_mod")
+    assert len(pads) == 8
+    got = switch_positions(pads, _s1_pin_net())
+    assert got == EXPECTED_POSITIONS, got
+    assert not any({"VIN_BENCH_P", "VBAT_PROT"} <= v for v in got.values())   # sources never bridged
+    xs = sorted({round(x, 3) for x, _ in pads.values()})
+    ys = sorted({round(y, 3) for _, y in pads.values()})
+    assert [round(b - a, 3) for a, b in zip(xs, xs[1:])] == [6.5, 6.5, 6.5]      # DS-16 pitch
+    assert round(ys[1] - ys[0], 3) == 8.2                                        # DS-16 row spacing
+
+
+@need_libs
+def test_placeholder_footprint_would_fail():
+    """The old PinHeader_2x04 placeholder (S1-F1) must be caught by the position check."""
+    pads = _kicad_mod_pads(SHARE / "footprints" / "Connector_PinHeader_2.54mm.pretty"
+                           / "PinHeader_2x04_P2.54mm_Vertical.kicad_mod")
+    # the header's physical rows run along y; transpose so a "row" is a column of the header
+    got = switch_positions({k: (y, x) for k, (x, y) in pads.items()}, _s1_pin_net())
+    assert got != EXPECTED_POSITIONS
+    assert "VIN_BENCH_P" in got["OFF"] or any({"VIN_BENCH_P", "VBAT_PROT"} <= v for v in got.values())

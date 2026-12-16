@@ -161,7 +161,7 @@ add(["Y_REF1"], "X1G005421030514 (TG2520SMN)", "2.5 x 2.0 mm SMD", "DS-06 ver.2.
 s1 = ("1", "drawing: CIRCUIT view (2 x 4 contacts, no numbers); side views pitch 6.5 / rows 8.2 mm")
 add(["S1"], "SS-23-832C", "2P3T vertical slide, THT", "DS-16 (ES-hosted drawing)",
     {str(i): (f"contact {i} (project numbering)", "bridging slider, adjacent contacts", *s1, BLOCKED, PINOUT,
-              "contact order read from drawing; pin NUMBERS project-defined; break-before-make not stated; S1-F1: placeholder 2x04 footprint pad order wrong (zig-zag across rows) -> custom footprint before layout (review/pin_evidence/SS-23-832C_chain.png)")
+              "contact order read from drawing; pin NUMBERS project-defined; break-before-make not stated; S1-F1 FIXED: project footprint cw_tx:SS-23-832C + test_s1_footprint_switch_positions; contact sequence still needs a continuity test of a sample (review/pin_evidence/SS-23-832C_chain.png)")
      for i in range(1, 9)})
 add(["J_ANT1"], "7087-SJ7501", "SMA end-launch PCB", "DS-17 rev D", {
     "1": ("centre contact", "50 Ohm signal", "1", "drawing views", COND, LAYOUT,

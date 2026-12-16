@@ -45,6 +45,12 @@ def footprint_pads(lib: str, name: str):
     return pads
 
 
+def footprint_pads_file(path: Path):
+    root = parse(path.read_text(encoding="utf-8"))[0]
+    return {str(p[1]): (float(find(p, "at")[1]), float(find(p, "at")[2]), float(find(p, "size")[1]),
+                        float(find(p, "size")[2])) for p in find_all(root, "pad")}
+
+
 def symbol_pins(lib: str, name: str):
     root = parse((KICAD / "symbols" / f"{lib}.kicad_sym").read_text(encoding="utf-8"))[0]
     syms = {str(s[1]): s for s in find_all(root, "symbol")}
@@ -359,42 +365,42 @@ def ss23(lines):
         ax.text(x, -y + 0.2, num, ha="center", fontsize=11, weight="bold")
         ax.text(x, -y - 0.5, inst[1].get(num, ("?",))[0], ha="center", fontsize=6.5)
     ax.set_xlim(-2.5, 5), ax.set_ylim(-9.5, 1.8), ax.set_aspect("equal"), ax.axis("off")
-    ax.set_title("CURRENT placeholder PinHeader_2x04 (2.54 mm):\npads zig-zag across rows -> WRONG contact order", fontsize=8, color="darkred")
+    ax.set_title("OLD placeholder PinHeader_2x04 (removed):\nevery position would tie BENCH, BATT and VIN_SYS together", fontsize=8, color="darkred")
     ax = axs[1]
-    for i in range(4):                                   # drawing: 4 contacts per row at 6.5 mm, rows 8.2 mm apart
-        for row, base in ((0, 1), (1, 5)):
-            num = str(base + i)
-            x, y = i * 6.5, -row * 8.2
-            ax.add_patch(Rectangle((x - 1.5, y - 0.6), 3.0, 1.2, color="tab:green", alpha=0.45))
-            ax.text(x, y + 0.9, num, ha="center", fontsize=11, weight="bold")
-            ax.text(x, y - 1.6, inst[1].get(num, ("?",))[0], ha="center", fontsize=6.5)
-    ax.set_xlim(-3, 22.5), ax.set_ylim(-11, 3), ax.set_aspect("equal"), ax.axis("off")
-    ax.set_title("REQUIRED custom footprint (DS-16): one pole per row, pitch 6.5 mm,\nrows 8.2 mm; slider bridges adjacent contacts in a row", fontsize=8, color="darkgreen")
+    new = footprint_pads_file(HERE.parent / "cw_tx.pretty" / "SS-23-832C.kicad_mod")
+    for num, (x, y, sx, sy) in new.items():
+        ax.add_patch(Rectangle((x - sx / 2, -y - sy / 2), sx, sy, color="tab:green", alpha=0.45))
+        ax.text(x, -y + 1.6, num, ha="center", fontsize=11, weight="bold")
+        ax.text(x, -y - 2.0, inst[1].get(num, ("?",))[0], ha="center", fontsize=6.5)
+    ax.add_patch(Rectangle((-15.1, -7.0), 30.2, 14.0, fill=False, ls="--", ec="gray"))
+    ax.set_xlim(-16.5, 16.5), ax.set_ylim(-9, 8.5), ax.set_aspect("equal"), ax.axis("off")
+    ax.set_title("NEW cw_tx:SS-23-832C (S1-F1 fixed), DS-16 pitch 6.5 / rows 8.2 mm\n"
+                 "BENCH = {VIN_BENCH_P, VIN_SYS}; OFF = {VIN_SYS}; BATT = {VIN_SYS, VBAT_PROT}", fontsize=8,
+                 color="darkgreen")
     fp_img = fig_png(fig)
     panels = []
     if (DS / "SS-23-832C.PDF").exists():
         panels.append(("DS-16 CIRCUIT view\n(2 x 4 contacts, no numbers)", pdf_crop(DS / "SS-23-832C.PDF", 1, (0.57, 0.08, 0.72, 0.35))))
         panels.append(("DS-16 side views: pitch 6.5 mm,\nrow 8.2 mm, tab 3 x 0.5 mm, hole 1.6", pdf_crop(DS / "SS-23-832C.PDF", 1, (0.19, 0.42, 0.80, 0.72))))
     panels.append(("project symbol cw_tx:SS-23-832C", svg_png(OUT / "SS-23-832C_unit1.svg", zoom=5)))
-    panels.append(("footprint: placeholder vs required\n+ nets (cw_tx.net)", fp_img))
-    compose(panels, "SS-23-832C (S1) chain: drawing -> symbol -> footprint -> net  (BLOCKED: S1-F1 footprint order; "
-            "break-before-make not stated)", OUT / "SS-23-832C_chain.png", height=520)
+    panels.append(("footprint: old placeholder vs new project footprint\n+ nets (cw_tx.net)", fp_img))
+    compose(panels, "SS-23-832C (S1) chain: drawing -> symbol -> footprint -> net  (S1-F1 fixed; still BLOCKED: "
+            "contact sequence needs a continuity test, break-before-make not stated)", OUT / "SS-23-832C_chain.png", height=520)
     lines.append("## SS-23-832C (S1)\n")
     lines.append(f"- Project symbol pins: {pins}")
     lines.append("- Nets (cw_tx.net): " + ", ".join(f"{k} -> {v[0]}" for k, v in sorted(inst[1].items(), key=lambda kv: int(kv[0]))))
     lines.append("- DS-16 (JIALONG 11-SS-23-832C drawing, rev A0) gives a 2 x 4 contact layout in the CIRCUIT view, contact pitch "
                  "6.5 +/-0.2 mm, row spacing 8.2 +/-0.2 mm, tabs 3 mm wide x 0.5 mm thick with 1.6 mm holes, 6 mm travel. It "
                  "gives no contact numbers and does not state break-before-make.")
-    lines.append("- **Finding S1-F1 (BLOCKED, layout/footprint):** the placeholder footprint "
-                 "`Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical` numbers pads across the rows (1|2, 3|4, 5|6, "
-                 "7|8), while the project numbering puts contacts 1-4 on one pole row and 5-8 on the other. On a real "
-                 "switch, row 1 would read BENCH, SYS, BENCH, SYS and row 2 SYS, BATT, SYS, BATT: the OFF position would "
-                 "connect BENCH to VIN_SYS and the BENCH position would also connect the battery (back-feed). Required fix "
-                 "(G7, before any layout): a custom footprint from DS-16 with pads 1-4 along one row and 5-8 along the "
-                 "other in contact order, pitch 6.5 mm, rows 8.2 mm, slotted pads for 3 x 0.5 mm tabs. The earlier netlist "
-                 "note '3.0 mm pitch class' was wrong (3 mm is the tab width).")
-    lines.append("- Status: **BLOCKED** (project numbering, S1-F1, break-before-make not stated). Under DR-005 the battery "
-                 "path is DNP, which removes the battery back-feed but not the BENCH-in-OFF error of the placeholder.\n")
+    lines.append("- **Finding S1-F1, FIXED:** the old placeholder `Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical` "
+                 "numbered its pads across the rows. Modelled with the DS-16 bridging rule, **every** position (BENCH, OFF, "
+                 "BATT) would have tied VIN_BENCH_P, VBAT_PROT and VIN_SYS together. Replaced by the project footprint "
+                 "`cw_tx:SS-23-832C` (`hardware/cw_tx/footprints.py`, from DS-16: pitch 6.5 mm, rows 8.2 mm, terminals "
+                 "3 x 0.5 mm, oval slots 3.5 x 1.0 mm, pads 1-4 row A, 5-8 row B). Regression test "
+                 "`test_s1_footprint_switch_positions`: BENCH = {VIN_BENCH_P, VIN_SYS}, OFF = {VIN_SYS}, BATT = "
+                 "{VIN_SYS, VBAT_PROT}; `test_placeholder_footprint_would_fail` proves the check catches the old one.")
+    lines.append("- Status: **BLOCKED** (contact numbering is project-defined: the bridging sequence must be confirmed by a "
+                 "continuity test of a sample; break-before-make not stated). Land pattern: G7 condition.\n")
 
 
 def main():

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\CW\\hardware\\cw_tx\\cw_tx.kicad_sch")
-		(date "2026-12-16T17:22:43")
+		(date "2026-12-16T17:36:28")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -2618,8 +2618,8 @@
 		(comp
 			(ref "S1")
 			(value "BENCH/OFF/BATT")
-			(footprint "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical")
-			(description "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint is a PLACEHOLDER with the WRONG pad order (2x04 header zig-zags across rows; S1-F1): custom footprint needed before layout (DS-16: pitch 6.5 mm, rows 8.2 mm, tabs 3 x 0.5 mm, pads 1-4 one row, 5-8 the other); verify the bridging sequence with a continuity check before fitting")
+			(footprint "cw_tx:SS-23-832C")
+			(description "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint cw_tx:SS-23-832C from DS-16 (pitch 6.5 mm, rows 8.2 mm, pads 1-4 one row, 5-8 the other; S1-F1 fixed); verify the bridging sequence with a continuity check before fitting")
 			(fields
 				(field
 					(name "MPN") "SS-23-832C")
@@ -2630,14 +2630,14 @@
 				(field
 					(name "Status") "PROPOSED")
 				(field
-					(name "Note") "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint is a PLACEHOLDER with the WRONG pad order (2x04 header zig-zags across rows; S1-F1): custom footprint needed before layout (DS-16: pitch 6.5 mm, rows 8.2 mm, tabs 3 x 0.5 mm, pads 1-4 one row, 5-8 the other); verify the bridging sequence with a continuity check before fitting")
+					(name "Note") "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint cw_tx:SS-23-832C from DS-16 (pitch 6.5 mm, rows 8.2 mm, pads 1-4 one row, 5-8 the other; S1-F1 fixed); verify the bridging sequence with a continuity check before fitting")
 				(field
-					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical")
+					(name "Footprint") "cw_tx:SS-23-832C")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint is a PLACEHOLDER with the WRONG pad order (2x04 header zig-zags across rows; S1-F1): custom footprint needed before layout (DS-16: pitch 6.5 mm, rows 8.2 mm, tabs 3 x 0.5 mm, pads 1-4 one row, 5-8 the other); verify the bridging sequence with a continuity check before fitting")
+					(name "Description") "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint cw_tx:SS-23-832C from DS-16 (pitch 6.5 mm, rows 8.2 mm, pads 1-4 one row, 5-8 the other; S1-F1 fixed); verify the bridging sequence with a continuity check before fitting")
 			)
 			(libsource
 				(lib "cw_tx")
@@ -2662,7 +2662,7 @@
 			)
 			(property
 				(name "Note")
-				(value "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint is a PLACEHOLDER with the WRONG pad order (2x04 header zig-zags across rows; S1-F1): custom footprint needed before layout (DS-16: pitch 6.5 mm, rows 8.2 mm, tabs 3 x 0.5 mm, pads 1-4 one row, 5-8 the other); verify the bridging sequence with a continuity check before fitting")
+				(value "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint cw_tx:SS-23-832C from DS-16 (pitch 6.5 mm, rows 8.2 mm, pads 1-4 one row, 5-8 the other; S1-F1 fixed); verify the bridging sequence with a continuity check before fitting")
 			)
 			(property
 				(name "Sheetname")

@@ -21,6 +21,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import netlist_spec as spec  # noqa: E402
+import footprints  # noqa: E402
 from kicad_sexpr import Sym, dump, find, find_all, parse  # noqa: E402
 
 PROJECT = "cw_tx"
@@ -486,6 +487,7 @@ def build(share: Path, outdir: Path):
         lines.append(f'  (lib (name "{l}")(type "KiCad")(uri "{uri}")(options "")(descr ""))')
     lines.append(")")
     (outdir / "sym-lib-table").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    footprints.write(outdir)   # project-local footprints + fp-lib-table (S1-F1)
     return {"flags": flags, "pages": pages}
 
 
