@@ -15,11 +15,14 @@ Updated 2026-12-16 at each checkpoint. Branch `wip/design-freeze`.
 
 ## In progress
 Checkpoints this session: `47c2547` (DR-005/DR-006 recorded), `2a81ede` (AO3401 + 1N4148W chain), `1e48341` (Nano + SS-23-832C chain), then this checkpoint (G6 review S0.3).
+Later checkpoints: `a82b2b9` DR-005 DNP; `bb05ff2` diode-OR evaluation; `30ee2a1` ECR-010 NANO-F1 (pull-ups, SS evidence, pin-init host test); `c2b7d6c` S1-F1 fixed (project footprint + switch-position test); `aa29406` .gitattributes LF for generated KiCad files (fresh worktree passes); `15586e2` TP-IN incoming inspection + NANO-N1; `af74921` NANO-N2; `e093192` DR-007 diode-OR deferred.
+
+**Next (exact):** (1) ADI ADF435x v4.5.0 zip: download retry running; then report the Authenticode signer and SHA-256 of the installer and wait for the owner before UAC (Message 11 item 6). (2) After the owner fills the visual check (AO3401 / 1N4148W / Nano): set those rows to PASS WITH CONDITIONS (TP-IN condition; Nano also RK-34). (3) Critical-nets report, WO-B6/B9–B17, BOM TBD closure, Configuration A G6 status, clean-checkout regression, Phase B report (Thai) → STOP.
 
 | Item | State | Exact next step |
 |---|---|---|
 | Pin-matrix chain check (Messages 7, 8, 10) | **Done as self-check.** 162 rows = 80 PASS / 22 COND / 60 BLOCKED. 52 BLOCKED rows are "self-checked, pending owner visual confirmation" (AO3401 6, 1N4148W 16, Nano 30); 8 S1 rows BLOCKED (S1-F1). Evidence: `hardware/cw_tx/review/pin_evidence/*_chain.png` + `chain_check.md` (`py hardware/cw_tx/review/make_pin_evidence.py`). G6 review S0.3 §7.4–7.6 updated | Owner looks at the 4 PNGs. Then set the confirmed rows (PASS / PASS WITH CONDITIONS as noted per row) |
-| Findings to act on | S1-F1 (SS-23-832C placeholder footprint pad order wrong: custom footprint before layout); NANO-F1 (floating unused inputs, firmware pull-ups proposed, not applied); NANO-N1 (USB + board 5V) | NANO-F1 fix is firmware only: ask owner whether to apply now (rebuilds the hex) |
+| Findings | S1-F1 **fixed** (`c2b7d6c`); NANO-F1 **fixed** (ECR-010); NANO-N1/N2 in TP-0; incoming inspection TP-IN | S1 contact sequence: continuity test of a sample (TP-IN IN-3) |
 | DR-005 Configuration A | **Done** (`a82b2b9`): BH1, F1, F2, Q_REV2, R_QREV2 DNP; netlist check enforces the set; bom.csv annotated | — |
 | SS-23-832C back-feed (diode-OR / ideal diode) | **Evaluated, not applied**: `reports/backfeed_diode_or_evaluation.md` (SS14-E3/5AT ES 0135-0285-5, DS-22; VF ≤ 0.50 V; cell cutoff rises to ≈ 3.6 V; **makes G6-B2 motorboating worse**; B1 unchanged; no ideal-diode IC at ES) | **Deferred by the owner (DR-007)**; rule: fix G6-B2 before any diode-OR if the battery returns |
 | DR-006 ADI ADF435x software | Approved; not installed yet | After the items above: download from the analog.com URL only, report before UAC, cross-check R0–R5 |
