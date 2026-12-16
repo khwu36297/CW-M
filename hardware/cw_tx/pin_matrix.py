@@ -1,0 +1,234 @@
+"""Pin-to-pin verification matrix (G6) for every active part, connector and diode in the schematic.
+
+Evidence is entered by hand from the datasheets listed in research/datasheets/MANIFEST.md (DS-xx IDs).
+The *net* column is read from netlist_spec.py, which the KiCad-exported netlist is proven equal to
+(check_netlist.py).  The rule (owner correction 3, 2026-12-16): a row whose pin number or pin function is
+not confirmed from the exact manufacturer document of the exact MPN *and* package is BLOCKED.
+
+Usage:  py hardware/cw_tx/pin_matrix.py   -> review/pin_matrix.csv and review/pin_matrix.md
+"""
+from __future__ import annotations
+
+import csv
+import sys
+from collections import Counter, OrderedDict
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import netlist_spec as spec  # noqa: E402
+
+PASS, COND, BLOCKED = "PASS", "PASS WITH CONDITIONS", "BLOCKED"
+# condition categories (owner correction 3)
+LAYOUT = "layout-dependent"
+MEAS = "measurement-dependent"
+BOMTBD = "BOM TBD"
+AMBIG = "datasheet ambiguity / value not stated"
+DESIGN = "design choice beyond datasheet"
+PINOUT = "pinout not confirmed from exact MPN/package document"
+
+# part evidence: ref -> (MPN, package, doc, {pin: (ds_name, required, page, tabfig, status, category, note)})
+P = OrderedDict()
+
+
+def add(refs, mpn, pkg, doc, pins):
+    for r in refs:
+        P[r] = (mpn, pkg, doc, pins)
+
+
+T5 = ("7-8", "Table 5")
+dec_note = "decoupling required close to pin; value not stated in DS-01 -> 100 nF + 10 pF PROPOSED"
+add(["U_PLL1"], "ADF4351BCPZ", "LFCSP-32 CP-32-7", "DS-01 Rev. B", {
+    "1": ("CLK", "CMOS input, VINH >= 1.5 V", *T5, PASS, "", "driven by 74LVC245 at 3.3 V (Table 1 p.3: VINH 1.5 V)"),
+    "2": ("DATA", "CMOS input", *T5, PASS, "", ""),
+    "3": ("LE", "CMOS input", *T5, PASS, "", "pull-downs both sides of translator"),
+    "4": ("CE", "low = power-down, CP three-state", *T5, PASS, "", ""),
+    "5": ("SW", "connect to loop filter only in fast-lock mode", *T5, COND, AMBIG,
+          "fast-lock unused -> no-connect; DS-01 gives no explicit NC rule"),
+    "6": ("VP", "= AVDD, decouple at pin", *T5, COND, AMBIG, dec_note),
+    "7": ("CPOUT", "to external loop filter; filter output to VTUNE", *T5, PASS, "", "ES-B loop filter"),
+    "8": ("CPGND", "ground", *T5, PASS, "", ""),
+    "9": ("AGND", "ground", *T5, PASS, "", ""),
+    "10": ("AVDD", "3.0-3.6 V, decouple at pin", *T5, COND, AMBIG, dec_note),
+    "11": ("AGNDVCO", "VCO ground", *T5, PASS, "", ""),
+    "12": ("RFOUTA+", "pull-up to VVCO (50 Ohm or shunt L) + AC coupling", "14, 28", "Fig. 22, Fig. 37", COND, MEAS,
+           "51 Ohm + 1 nF (Fig. 37 shows 100 pF for GHz); output level at 146.85 MHz to be measured"),
+    "13": ("RFOUTA-", "unused complementary output terminated like the used one", "14", "Output Stage text", PASS, "",
+           "51 Ohm pull-up + 1 nF + 51 Ohm to GND"),
+    "14": ("RFOUTB+", "aux output; may be powered down if unused", "14", "Output Stage text", COND, DESIGN,
+           "aux disabled (R4 DB8 = 0); terminated identically anyway (design choice)"),
+    "15": ("RFOUTB-", "aux complementary output", "14", "Output Stage text", COND, DESIGN, "as pin 14"),
+    "16": ("VVCO", "3.0-3.6 V, decouple at pin", *T5, COND, AMBIG, dec_note),
+    "17": ("VVCO", "3.0-3.6 V, decouple at pin", *T5, COND, AMBIG, dec_note),
+    "18": ("AGNDVCO", "VCO ground", *T5, PASS, "", ""),
+    "19": ("TEMP", "decouple at pin", *T5, COND, AMBIG, "value not stated -> 100 nF PROPOSED"),
+    "20": ("VTUNE", "from loop-filter output", *T5, PASS, "", ""),
+    "21": ("AGNDVCO", "VCO ground", *T5, PASS, "", ""),
+    "22": ("RSET", "resistor to GND; ICP = 25.5/RSET; range 3.9-10 kOhm", "3, 7", "Table 1, Table 5", PASS, "",
+           "5.1 kOhm (part TBD: BOM, not pin)"),
+    "23": ("VCOM", "decouple at pin", *T5, COND, AMBIG, "value not stated -> 100 nF PROPOSED"),
+    "24": ("VREF", "decouple at pin", *T5, COND, AMBIG, "value not stated -> 100 nF PROPOSED"),
+    "25": ("LD", "lock-detect output", *T5, PASS, "", "to SN74LVC1T45 A input"),
+    "26": ("PDBRF", "logic low mutes RF outputs", *T5, PASS, "", "10 kOhm pull-up to 3V3_RF (mute pin not used)"),
+    "27": ("DGND", "ground", *T5, PASS, "", ""),
+    "28": ("DVDD", "= AVDD, decouple at pin", *T5, COND, AMBIG, dec_note),
+    "29": ("REFIN", "AC-coupled reference, 0.7 V p-p min, 100 kOhm, 10 pF", "3, 8", "Table 1, Table 5", COND, MEAS,
+           "10 nF + 10 kOhm + 10 nF network PROPOSED, NOT electrically verified; measure level"),
+    "30": ("MUXOUT", "multiplexer output", *T5, PASS, "", "to SN74LVC1T45 A input"),
+    "31": ("SDGND", "ground", *T5, PASS, "", ""),
+    "32": ("SDVDD", "= AVDD, decouple at pin", *T5, COND, AMBIG, dec_note),
+    "33": ("EP", "must be connected to GND; thermal pad + vias", "8, 28", "Table 5; PCB guidelines", COND, LAYOUT,
+           "via grid 1.2 mm, 0.3-0.33 mm (p.28) - layout"),
+})
+T31 = ("11", "Table 3-1 (MSOP, fixed)")
+add(["U_BOOST1"], "MCP1642B-50I/MS", "MSOP-8", "DS-02 DS20005253A", {
+    "1": ("EN", "logic high > 75 % VIN enables; < 20 % VIN disables; do not float", *T31, PASS, "",
+          "LP3470 open-drain + 10 kOhm to VIN_SYS (p.5 VIH/VIL)"),
+    "2": ("NC", "not connected (fixed version)", *T31, PASS, "", ""),
+    "3": ("PG", "open-drain power good", *T31, PASS, "", "unused -> NC"),
+    "4": ("VOUT", "output", *T31, PASS, "", ""),
+    "5": ("SW", "inductor from VIN", *T31, PASS, "", "4.7 uH (part TBD: BOM, not pin)"),
+    "6": ("PGND", "power ground, tie to SGND", *T31, PASS, "", "s.3.6 p.11"),
+    "7": ("SGND", "signal ground", *T31, PASS, "", ""),
+    "8": ("VIN", "input, >= 4.7 uF bypass", *T31, PASS, "", "10 uF + 100 nF"),
+})
+add(["U_LDO_RF1"], "LDL1117S33R", "SOT-223", "DS-03 DS12022 Rev 7", {
+    "1": ("GND", "ground", "3", "Table 1", PASS, "", ""),
+    "2": ("VOUT", "output; TAB = VOUT", "3", "Table 1 + note", COND, LAYOUT, "tab copper must be on 3V3_RF, not GND"),
+    "3": ("VIN", "input", "3", "Table 1", PASS, "", ""),
+})
+add(["U_LDO_LOGIC1", "U_LDO_PA1"], "MCP1702T-3302E/MB", "SOT-89-3", "DS-08 DS22008E", {
+    "1": ("GND", "ground", "11", "Table 3-1 (SOT-89 column)", PASS, "", ""),
+    "2": ("VIN (and tab)", "input", "11", "Table 3-1", COND, LAYOUT, "tab = VIN: tab copper on 5V0"),
+    "3": ("VOUT", "output, 1-22 uF", "11", "Table 3-1", PASS, "", "1 uF"),
+})
+add(["U_UVLO1"], "LP3470M5-3.08/NOPB", "SOT-23-5 (DBV)", "DS-07 SNVS003G", {
+    "1": ("SRT", "cap to GND, tRP = 2000 x C1", "3", "Pin Functions", PASS, "", "100 nF -> 200 ms"),
+    "2": ("GND", "ground", "3", "Pin Functions", PASS, "", ""),
+    "3": ("VCC1", "always connect to VCC (pin 4)", "3", "Pin Functions", PASS, "", ""),
+    "4": ("VCC", "supply and threshold monitor", "3", "Pin Functions", PASS, "", "VIN_SYS"),
+    "5": ("Reset", "open-drain, active low, pull-up 0.68-68 kOhm", "3, 4, 6", "Pin Functions; 6.5; 7.3.3", PASS, "",
+          "10 kOhm to VIN_SYS"),
+})
+P245 = ("3", "Pin Functions (PW)")
+pins245 = {"1": ("DIR", "high = A to B", *P245, PASS, "", "tied to 3V3_LOGIC"),
+           "10": ("GND", "ground", *P245, PASS, "", ""), "20": ("VCC", "1.65-3.6 V", *P245, PASS, "", "3V3_LOGIC"),
+           "19": ("OE (active low)", "OE pull-up to VCC recommended for Hi-Z at power-up", "3, 9", "Pin Functions; 9.3",
+                  COND, DESIGN, "tied to GND: safe because inputs and CE/LE outputs are pulled down and Ioff holds "
+                                "outputs off at VCC = 0 (p.9)")}
+for i in range(1, 9):
+    pins245[str(i + 1)] = (f"A{i}", "A port I/O" if i <= 4 else "unused input: hold at VCC or GND (p.5 note 1)",
+                           *P245, PASS, "", "")
+    pins245[str(19 - i)] = (f"B{i}", "B port I/O" if i <= 4 else "unused output", *P245, PASS, "", "")
+add(["U_LVL1"], "SN74LVC245APWR", "TSSOP-20 (PW)", "DS-09 SCAS218X", pins245)
+P1T = ("2", "Table 4-1 (DBV)")
+add(["U_LD1", "U_MUX1"], "SN74LVC1T45DBVR", "SOT-23-6 (DBV)", "DS-10 SCES515N", {
+    "1": ("VCCA", "1.65-5.5 V", *P1T, PASS, "", "3V3_LOGIC"),
+    "2": ("GND", "ground", *P1T, PASS, "", ""),
+    "3": ("A", "I/O referenced to VCCA", *P1T, PASS, "", "VIH 2 V at VCCI 3-3.6 V (5.3 pp.4-5)"),
+    "4": ("B", "I/O referenced to VCCB", *P1T, PASS, "", "5 V side"),
+    "5": ("DIR", "referenced to VCCA; low = B to A", *P1T, PASS, "", "tied to VCCA -> A to B"),
+    "6": ("VCCB", "1.65-5.5 V", *P1T, PASS, "", "5V0"),
+})
+ao = ("1", "SOT23 top/bottom view (no pin numbers printed)")
+add(["Q_REV1", "Q_REV2"], "AO3401", "SOT-23", "DS-11 Rev 6.1", {
+    "1": ("G (position only)", "gate", *ao, BLOCKED, PINOUT,
+          "DS-11 labels G/S/D on a 3D view without pin numbers; pin 1 = G is the SOT-23 convention, not stated"),
+    "2": ("S (position only)", "source", *ao, BLOCKED, PINOUT, "as pin 1"),
+    "3": ("D (position only)", "drain", *ao, BLOCKED, PINOUT, "as pin 1"),
+})
+mm = ("1", "SOT-23 CASE 318 STYLE 6 pinout")
+add(["Q_SW1", "Q_SW2"], "MMBT2222ALT1G", "SOT-23", "DS-13 Rev. 13", {
+    "1": ("BASE", "base", *mm, PASS, "", ""), "2": ("EMITTER", "emitter", *mm, PASS, "", ""),
+    "3": ("COLLECTOR", "collector", *mm, PASS, "", ""),
+})
+add(["Q_PA1"], "2SC3355G-AL3-R", "SOT-323 (AL3)", "DS-04 QW-R201-036.H", {
+    "1": ("B", "base", "1", "Ordering table pin assignment", PASS, "", ""),
+    "2": ("E", "emitter", "1", "Ordering table pin assignment", PASS, "", ""),
+    "3": ("C", "collector", "1", "Ordering table pin assignment", PASS, "", ""),
+})
+add(["Y_REF1"], "X1G005421030514 (TG2520SMN)", "2.5 x 2.0 mm SMD", "DS-06 ver.2.0", {
+    "1": ("N.C. (TCXO)", "keep open or GND; not a ground pin", "1, 13", "Pin information", PASS, "", "no-connect"),
+    "2": ("GND", "ground", "1, 13", "Pin information", PASS, "", ""),
+    "3": ("OUT", "clipped sine; DC-cut >= 0.01 uF; load 10 kOhm // 10 pF", "1, 3-4, 13", "Pin information; [3]/[5]",
+          COND, MEAS, "REFIN network PROPOSED, NOT electrically verified"),
+    "4": ("Vcc", "3.3 V +/-5 %, 0.01-0.1 uF bypass", "1, 13", "Pin information", PASS, "", ""),
+})
+s1 = ("1", "drawing: CIRCUIT view (2 x 4 contacts, no numbers)")
+add(["S1"], "SS-23-832C", "2P3T vertical slide, THT", "DS-16 (ES-hosted drawing)",
+    {str(i): (f"contact {i} (project numbering)", "bridging slider, adjacent contacts", *s1, BLOCKED, PINOUT,
+              "contact order read from drawing; pin NUMBERS project-defined; break-before-make not stated")
+     for i in range(1, 9)})
+add(["J_ANT1"], "7087-SJ7501", "SMA end-launch PCB", "DS-17 rev D", {
+    "1": ("centre contact", "50 Ohm signal", "1", "drawing views", COND, LAYOUT,
+          "footprint per drawing 'Recommended P.C.B Layout' (G7)"),
+    "2": ("body / ground legs", "ground", "1", "drawing views + recommended layout", COND, LAYOUT, "as pin 1"),
+})
+NANO = {"1": "D1/TX", "2": "D0/RX", "3": "RESET", "4": "GND", "5": "D2", "6": "D3", "7": "D4", "8": "D5", "9": "D6",
+        "10": "D7", "11": "D8", "12": "D9", "13": "D10", "14": "D11", "15": "D12", "16": "D13", "17": "+3V3",
+        "18": "AREF", "19": "A0", "20": "A1", "21": "A2", "22": "A3", "23": "A4", "24": "A5", "25": "A6", "26": "A7",
+        "27": "+5V", "28": "RESET", "29": "GND", "30": "VIN"}
+nano_pins = {}
+for k, nm in NANO.items():
+    if k in ("27", "30"):
+        nano_pins[k] = (nm, "power", "2", "Power supply text ('pin 27' / 'pin 30')", PASS, "", "")
+    else:
+        nano_pins[k] = (nm, "per firmware pin map" if nm[0] in "DA" else "-", "10", "5.1/5.2 connector tables",
+                        BLOCKED, PINOUT, "header NUMBER from KiCad symbol; DS-14 connector tables are internally "
+                                         "inconsistent; DS-15 graphic not machine-readable; ES 328PB board (RK-34)")
+add(["A_MCU1"], "Arduino Nano A000005 (ES B0003 clone OPEN)", "2 x 15 header, 15.24 mm row", "DS-14 / DS-15", nano_pins)
+diode = {"1": ("K (cathode)", "cathode", "1", "SOD-123F outline (graphic)", BLOCKED, PINOUT,
+               "cathode band vs footprint pad 1 not confirmed: DS-05 outline is graphic-only and was not rendered"),
+         "2": ("A (anode)", "anode", "1", "SOD-123F outline (graphic)", BLOCKED, PINOUT, "as pin 1")}
+add(["D_SW1", "D_SW2", "D_SW3", "D_SW4", "D_SW5", "D_SH1", "D_SH2", "D_KG1"], "1N4148W", "SOD-123F",
+    "DS-05 v2026-06-12", diode)
+
+COLUMNS = ["refdes", "MPN", "package", "pin", "datasheet pin name", "net", "required connection", "doc ID+rev",
+           "page", "table/figure", "status", "category", "note"]
+
+
+def rows():
+    pinnet = {}
+    for net, nodes in spec.NETS.items():
+        for n in nodes:
+            r, p = n.split(".")
+            pinnet[(r, p)] = net
+    nc = set(spec.NO_CONNECT)
+    out = []
+    for ref, (mpn, pkg, doc, pins) in P.items():
+        assert ref in spec.PARTS, ref
+        for pin in sorted(pins, key=lambda x: (len(x), x)):
+            ds, req, page, tf, st, cat, note = pins[pin]
+            net = pinnet.get((ref, pin), "no-connect" if f"{ref}.{pin}" in nc else "?")
+            assert net != "?", (ref, pin)
+            out.append([ref, mpn, pkg, pin, ds, net, req, doc, page, tf, st, cat, note])
+    return out
+
+
+def main():
+    rs = rows()
+    rev = HERE / "review"
+    rev.mkdir(exist_ok=True)
+    with open(rev / "pin_matrix.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(COLUMNS)
+        w.writerows(rs)
+    cnt = Counter(r[10] for r in rs)
+    cat = Counter((r[10], r[11]) for r in rs if r[10] != PASS)
+    lines = [f"Totals: {cnt[PASS]} PASS, {cnt[COND]} PASS WITH CONDITIONS, {cnt[BLOCKED]} BLOCKED ({len(rs)} rows)", "",
+             "| Status | Category | Rows |", "|---|---|---|"]
+    for (st, c), n in sorted(cat.items()):
+        lines.append(f"| {st} | {c} | {n} |")
+    lines += ["", "| " + " | ".join(COLUMNS) + " |", "|" + "---|" * len(COLUMNS)]
+    for r in rs:
+        lines.append("| " + " | ".join(str(x).replace("|", "/") for x in r) + " |")
+    (rev / "pin_matrix.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(lines[0])
+    for line in lines[4:4 + len(cat)]:
+        print(line)
+    return rs
+
+
+if __name__ == "__main__":
+    main()

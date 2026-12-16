@@ -41,7 +41,7 @@ def test_r4_divider_power_mtld(regs):
     r4 = regs["R4"]
     assert ar.decode_field(r4, 23, 1) == 1            # fundamental feedback
     assert ar.decode_field(r4, 20, 3) == 4            # /16
-    assert ar.decode_field(r4, 12, 8) == 128          # band select divider (16 MHz / 125 kHz)
+    assert ar.decode_field(r4, 12, 8) == 130          # band select divider (DR-003: 16 MHz / 130 = 123.08 kHz)
     assert ar.decode_field(r4, 10, 1) == 1            # mute till lock detect
     assert ar.decode_field(r4, 5, 1) == 1             # RF out enabled
     assert ar.decode_field(r4, 8, 1) == 0             # AUX disabled
@@ -89,3 +89,17 @@ def test_eval_default_image_reconstruction():
     assert r["R3"] == 0x000004B3
     assert r["R4"] == 0x00EC803C
     assert r["R5"] == 0x00580005
+
+
+def test_band_select_limits_dr003(regs):
+    assert ar.decode_field(regs["R3"], 23, 1) == 0                 # normal band-select clock mode
+    assert 16e6 / ar.decode_field(regs["R4"], 12, 8) <= ar.BS_LIMIT_NORMAL_HZ
+    assert regs["R4"] == 0x00C8243C                                # owner-expected value, confirmed by generator
+
+
+def test_band_select_divider_rejected_when_too_fast(monkeypatch):
+    import adf4351_registers as m
+    real = m.P
+    monkeypatch.setattr(m, "P", lambda s, k: 120 if k == "band_select_divider" else real(s, k))
+    with pytest.raises(ValueError):
+        m.checked_band_select_divider(16e6)                        # 133.3 kHz > 125 kHz

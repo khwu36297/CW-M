@@ -26,6 +26,9 @@
 9. **Power amplifier:** จำเป็นต้องติดตั้ง PA จริงหรือไม่ ระบบเราไม่ต้องใช้ PA ก็ส่งได้ (ประมาณ −0.5 dBm ที่ขาสายอากาศ) แต่เราออกแบบ PA ไว้แล้ว (gain ≈ 6.9 dB, ตั้งกำลังที่ +3 dBm, กรณีแย่สุดไม่เกิน +10 dBm) ถ้าไม่ติดตั้ง จะได้คะแนนส่วน PA จากการออกแบบ + simulate หรือไม่
 10. **"One other designed block":** เราใช้ **RF switch** ที่ออกแบบเองจากไดโอด (double-π + วงจรขับ envelope) นับเป็นบล็อกนี้ได้ใช่หรือไม่
 
+### ค2. การจ่ายไฟ
+10a. **การสาธิต (Stage 1/2) บังคับให้เครื่องส่งใช้แบตเตอรี่ของตัวเองหรือไม่** หรือใช้ bench power supply (DC) ได้ — R-12 ระบุ "own power supply" เราออกแบบรองรับทั้ง bench supply และ 18650 แต่ ES ไม่มีเซลล์ 18650 แบบมีวงจรป้องกัน/IC ป้องกัน Li-ion จึงอยากทราบว่าโหมด bench supply อย่างเดียวผ่านเกณฑ์หรือไม่
+
 ### ง. อื่น ๆ
 11. **เลขกลุ่ม** ของเรา (ใช้ตั้งชื่อไฟล์ `Group<no>_DesignDocument.pdf`)
 12. INSTED มี **attenuator และ 50 Ω dummy load** ให้ยืมตามข้อ 7/10.3 รุ่น/พิกัดกำลังเท่าใด และมี **VNA** ให้ใช้วัด filter และสายอากาศหรือไม่ (ต้องจองล่วงหน้าอย่างไร)
@@ -55,6 +58,9 @@ Our group chose **CW** (`DE INSTED HELLO K`, 146.850 MHz, 20 WPM). All blocks ar
 6. The OBW-99 % measurement method (RBW, span, detector, repeated message?).
 7. Is there a Morse timing tolerance? We propose ±1 % per element.
 8. Is there a key-off carrier leakage limit? We designed for ≤ −50 dBc.
+
+**C2. Power**
+10a. Must the demonstration (Stage 1/2) run from the transmitter's own battery, or is a DC bench supply acceptable as "own power supply" (R-12)? Our design supports both, but ES stocks no protected 18650 cell or Li-ion protection IC.
 
 **C. Rubric**
 9. Must the PA be physically installed? Our chain meets the requirements without it; the PA is designed and simulated (≈ 6.9 dB gain, +3 dBm setpoint, ≤ +10 dBm worst case).

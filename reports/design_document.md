@@ -81,7 +81,7 @@ Detail: [`calculations/frequency_plan.py`](../calculations/frequency_plan.py), [
 | N | 146 + 17/20 = 146.85; 4/5 prescaler |
 | VCO / output | VCO 2349.600000 MHz, ÷ 16 → **146.850000 MHz, 0 Hz arithmetic error** |
 | USB tone check | 146.850000 − 146.849300 MHz = **700 Hz** ✓ |
-| Registers | R5 0x00580005, R4 0x00C8043C, R3 0x000004B3, R2 0x19004E42, R1 0x000080A1, R0 0x00490088 |
+| Registers | R5 0x00580005, R4 0x00C8243C, R3 0x000004B3, R2 0x19004E42, R1 0x000080A1, R0 0x00490088 |
 | Write order / RF output | R5 → R0. RF is enabled only after lock; mute-till-lock (MTLD) is set |
 
 **Spurs:**

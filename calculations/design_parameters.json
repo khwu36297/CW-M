@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for design parameters. Every value carries a status label per Master Brief V2.0.1. Scripts must read from here; do not hard-code these numbers elsewhere.",
-  "_revision": "P0.8 (2026-12-16) - ECR-008 BPF-ES and switch/PA from ES-stocked parts; nothing approved for fabrication",
+  "_revision": "P0.9 (2026-12-16) - ECR-009 band-select divider 130 (DR-003); nothing approved for fabrication",
   "carrier": {
     "f_carrier_Hz": {
       "value": 146850000.0,
@@ -143,6 +143,16 @@
       "value": 125000.0,
       "status": "PROPOSED",
       "source": "Datasheet limit to be confirmed (low band-select clock mode)"
+    },
+    "band_select_divider": {
+      "value": 130,
+      "status": "SPECIFIED",
+      "source": "Owner DR-003 (2026-12-16): 16 MHz/130 = 123.08 kHz, margin below 125 kHz limit for R3 DB23=0 (DS-01 ADF4351 Rev. B p.13 'Band Select', p.21 'Band Select Clock Mode' / 'Band Select Clock Divider Value')"
+    },
+    "band_select_clock_mode_high": {
+      "value": 0,
+      "status": "SPECIFIED",
+      "source": "R3 DB23=0 (normal mode, limit 125 kHz); DS-01 p.21"
     }
   },
   "tcxo_budget_assumptions": {

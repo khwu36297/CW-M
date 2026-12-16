@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass
 
-from frequency_plan import band_select_divider, plan_from_parameters
+from frequency_plan import plan_from_parameters
 from params import P, ensure_output_dir, revision
 
 OUTPUT_POWER_CODES = {-4: 0b00, -1: 0b01, 2: 0b10, 5: 0b11}
@@ -121,6 +121,23 @@ def write_sequence(regs: dict[str, int]) -> list[tuple[str, int]]:
     return [(k, regs[k]) for k in ("R5", "R4", "R3", "R2", "R1", "R0")]
 
 
+BS_LIMIT_NORMAL_HZ = 125e3   # R3 DB23 = 0 (DS-01 ADF4351 Rev. B p.13, p.21)
+BS_LIMIT_FAST_HZ = 500e3     # R3 DB23 = 1, divider <= 254 (DS-01 p.13, p.21)
+
+
+def checked_band_select_divider(f_pfd_Hz: float) -> int:
+    """Band-select divider from design_parameters (DR-003), with datasheet limits asserted."""
+    div = int(P("synthesizer", "band_select_divider"))
+    fast = int(P("synthesizer", "band_select_clock_mode_high"))
+    if not 1 <= div <= (254 if fast else 255):
+        raise ValueError(f"band-select divider {div} out of range for mode {'fast' if fast else 'normal'}")
+    f_bs = f_pfd_Hz / div
+    limit = BS_LIMIT_FAST_HZ if fast else BS_LIMIT_NORMAL_HZ
+    if f_bs > limit:
+        raise ValueError(f"band-select clock {f_bs/1e3:.2f} kHz exceeds {limit/1e3:.0f} kHz for R3 DB23={fast}")
+    return div
+
+
 def config_from_parameters(rf_enable: int = 1) -> RegisterConfig:
     fp = plan_from_parameters()
     cp_code, _ = cp_current_code(P("synthesizer", "charge_pump_current_mA"), P("synthesizer", "rset_ohm"))
@@ -130,7 +147,8 @@ def config_from_parameters(rf_enable: int = 1) -> RegisterConfig:
         ref_doubler=fp.doubler, rdiv2=fp.div2, r_counter=fp.r_counter, cp_code=cp_code,
         ldf_int_n=1 if fp.mode == "integer-N" else 0, abp_3ns=1 if fp.mode == "integer-N" else 0,
         feedback_fundamental=P("synthesizer", "feedback_fundamental"), rf_divider=fp.output_divider,
-        band_select_div=band_select_divider(fp.f_pfd_Hz, P("synthesizer", "band_select_clock_max_Hz")),
+        band_select_clk_mode_high=P("synthesizer", "band_select_clock_mode_high"),
+        band_select_div=checked_band_select_divider(fp.f_pfd_Hz),
         output_power_dBm=int(P("synthesizer", "rf_output_power_setting_dBm")), rf_enable=rf_enable)
 
 

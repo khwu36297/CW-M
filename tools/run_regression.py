@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CALC = ROOT / "calculations"
 SCRIPTS = ["frequency_plan", "adf4351_registers", "morse_timing", "link_budget",
            "harmonic_rejection", "rf_level_plan", "keying_spectrum", "pll_loop_filter",
-           "filter_synthesis", "power_budget", "rf_switch", "pa_study", "dipole"]
+           "filter_synthesis", "power_budget", "rf_switch", "pa_study", "dipole", "register_audit"]
 PACKAGES = ["numpy", "scipy", "pandas", "matplotlib", "pytest", "scikit-rf"]
 
 

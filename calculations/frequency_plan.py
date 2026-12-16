@@ -225,7 +225,10 @@ def main() -> dict:
         "status": "CALCULATED (arithmetic). Datasheet limits to be re-confirmed; PLL not simulated.",
         "parameter_revision": revision(),
         "plan": asdict(fp),
-        "band_select_divider": band_select_divider(fp.f_pfd_Hz, P("synthesizer", "band_select_clock_max_Hz")),
+        "band_select_divider_minimum": band_select_divider(fp.f_pfd_Hz, P("synthesizer", "band_select_clock_max_Hz")),
+        "band_select_divider_used": P("synthesizer", "band_select_divider"),
+        "band_select_clock_Hz": fp.f_pfd_Hz / P("synthesizer", "band_select_divider"),
+        "band_select_time_us": 10 * P("synthesizer", "band_select_divider") / fp.f_pfd_Hz * 1e6,
         "integer_boundary_spur": integer_boundary_spur(fp),
         "usb_check": {
             "dial_Hz": P("carrier", "usb_dial_Hz"),

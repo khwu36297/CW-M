@@ -36,8 +36,8 @@
 | Warnings | **0 in sketch sources**. The 4 warnings are all `-Wunused-parameter` inside the Arduino core's `new.cpp`, which is not project code |
 | Flash | **3290 B** of 30720 B (10 %): .text 3264 + .data 26 |
 | RAM (static) | **84 B** of 2048 B (4 %): .data 26 + .bss 58 |
-| `cw_tx.ino.hex` SHA-256 | `e9cb43376ae3c1cdfbd8c076c3669e19d2ee874d290f9418646b2761ecbc288f` (9271 B), parameters P0.5 / ECR-005, 2026-12-16. Previous: `8774823e…0121b9` (P0.2–P0.4) |
-| `cw_tx.ino.elf` SHA-256 | `31d4e00e34792ac13b97955fb23a496b00dfd26883e2039e35ee8131a1a348a9` (P0.5) |
+| `cw_tx.ino.hex` SHA-256 | `ced1ffd126c87b10dd52f5d88edd5868fe5ec0e61c8a5d961526fad2261d27c0`, parameters P0.9 / ECR-009 (band-select 130), 2026-12-16. Previous: `e9cb4337…` (P0.5–P0.8). Previous: `8774823e…0121b9` (P0.2–P0.4) |
+| `cw_tx.ino.elf` SHA-256 | `85910ad9b2335fbbabeb685cb77282b6a41e96b836fc97b18a3e2db59d03f54a` (P0.9) |
 | Early safe init | `cw_early_safe_init` is linked in `.init3` (checked with avr-objdump: DDRD = 0xB8, PORTB = 0x01) |
 | Timer1 ISR (`__vector_11`) | 326 B of code |
 
