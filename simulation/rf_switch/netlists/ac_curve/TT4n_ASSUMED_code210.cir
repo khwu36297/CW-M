@@ -1,43 +1,51 @@
 * double-pi 1N4148W switch, large signal: TT4n_ASSUMED_code210
-* Pavail -1.5 dBm at switch input, series sink 21.55 mA, shunt sinks 0.7279 mA each
+* Pavail -1.5 dBm at switch input, series sink 21.42 mA, shunt sinks 0.614 mA each
+* bias network P02
 VA va 0 DC 5
+DV1 va vs1 DMOD
+DV2 vs1 vsh DMOD
+Rbleed vsh 0 1000
+Cvsh1 vsh 0 1n
+Cvsh2 vsh 0 10n
 Vs src 0 DC 0 AC 1 SIN(0 0.532145012 146850000)
 Rs src p1 50
 XCin p1 a CBLK
-XRFA va a RFC
+XRFA vsh a RFC
 XD2 a k2 DIO
 XCb2 k2 0 CBLK
 Rbal2 k2 s2 22
 VamS2 s2 s2x DC 0
-Ish2 s2x 0 DC 0.000727931135
-Rpu2 va k2 4.7k
+Ish2 s2x 0 DC 0.000613966664
+Rpu2 va k2 4700
 XD3 m k3 DIO
 XCb3 k3 0 CBLK
 Rbal3 k3 s3 22
 VamS3 s3 s3x DC 0
-Ish3 s3x 0 DC 0.000727931135
-Rpu3 va k3 4.7k
+Ish3 s3x 0 DC 0.000613966664
+Rpu3 va k3 4700
 XD5 b k5 DIO
 XCb5 k5 0 CBLK
 Rbal5 k5 s5 22
 VamS5 s5 s5x DC 0
-Ish5 s5x 0 DC 0.000727931135
-Rpu5 va k5 4.7k
-VamD1 a a1 DC 0
-XD1 a1 mp DIO
+Ish5 s5x 0 DC 0.000613966664
+Rpu5 va k5 4700
+XCa a a1 CBLK
+XRFA2 va a1 RFC
+VamD1 a1 a1d DC 0
+XD1 a1d mp DIO
 RpuI va mp 4.7k
 XCm1 mp m CBLK
 XRFST mp mpp RFC
-XRFM va m RFC
+XRFM vsh m RFC
 XCm2 m mpp CBLK
 VamD4 mpp mpp1 DC 0
 XD4 mpp1 bp DIO
 RpuB va bp 4.7k
 XCb bp b CBLK
 XRFQ bp q1 RFC
-Iser q1 0 DC 0.0215456103
+Iser q1 0 DC 0.0214180032
 Rrefq q1 0 10Meg
-XRFB va b RFC
+XRFB vsh b RFC
 XCout b p2 CBLK
 RL p2 0 50
 .subckt CBLK 1 2
@@ -46,10 +54,10 @@ RLd 1 x 1k
 C1 x 2 1e-09
 .ends CBLK
 .subckt RFC 1 2
-L1 1 x 4.7e-07
-R1 x 2 2
-Rp 1 2 13009.9
-C1 1 2 1.49706e-13
+L1 1 x 5.6e-07
+R1 x 2 1.9
+Rp 1 2 12917.6
+C1 1 2 6.20476e-13
 .ends RFC
 .model DMOD D(IS=2.7e-09 N=1.8 RS=1 CJO=2e-12 VJ=0.75 M=0.33 FC=0.5 TT=4e-09 BV=75 IBV=5u)
 .subckt DIO a k

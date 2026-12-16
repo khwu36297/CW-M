@@ -1,5 +1,7 @@
 # BPF-T3W and LPF-C7: circuit simulation in Qucs-S (qucsator_rf), compared with the Python calculation
 
+> **Superseded 2026-12-16 (ECR-008):** the BPF is now BPF-ES; current results are in [bpf_es_redesign.md](bpf_es_redesign.md). The numbers below describe BPF-T3W and are kept for history. Re-run the old design with `CW_BPF=BPF-T3W`.
+
 **Document status: SIMULATED (qucsator_rf, Qucs-S 26.2.0) using ASSUMED component models.** The layout-aware variant also uses an **ASSUMED** FR-4 substrate and **ASSUMED** trace and via geometry. The requirement inputs (R_n) are ILLUSTRATIVE, taken from `harmonic_rejection.py`. Nothing in this report is MEASURED, and **R-08 stays OPEN**.
 
 This report covers the "simulation" column of Design Instruction s5.2 (calculation, then simulation, then measurement). The calculation column is `reports/filter_design.md` with `calculations/filter_synthesis.py`. The measurement column is still to do (plan in filter_design.md §8).

@@ -1,0 +1,27 @@
+* BPF-ES ideal (3-pole top-C, 33 nH resonators) - independent ngspice check
+* C01 - R1(L||C) - C12 - R2(L||C) - C23 - R3(L||C) - C34 ; S21 = 2*V(out)
+V1 src 0 AC 1
+RS src in 50
+C01 in n1 18p
+L1 n1 0 33n
+C1 n1 0 18p
+C12 n1 n2 6.8p
+L2 n2 0 33n
+C2 n2 0 22p
+C23 n2 n3 6.8p
+L3 n3 0 33n
+C3 n3 0 18p
+C34 n3 out 18p
+RL out 0 50
+.control
+ac lin 1 146.85meg 146.85meg
+print db(2*v(out))
+ac dec 400 50meg 800meg
+meas ac lo3 when vdb(out)=-9.0309 rise=1
+meas ac hi3 when vdb(out)=-9.0309 fall=1
+meas ac pk max vdb(out)
+ac lin 4 293.7meg 734.25meg
+print db(2*v(out))
+quit
+.endc
+.end

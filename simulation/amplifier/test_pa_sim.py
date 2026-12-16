@@ -68,7 +68,8 @@ def test_results_file_consistent():
     assert "SIMULATED" in d["status"] and "CONCEPTUAL" in d["status"]
     s = d["summary"]
     for k in ("K_gt_1_all_corners", "mu_gt_1_10MHz_3GHz_all_corners", "harmonics_after_LPF_le_-46dBc_worst",
-              "J_ANT_worst_plus_U_le_10dBm"):
+              "J_ANT_worst_plus_U_le_10dBm", "J_ANT_worst_plus_corner_gain_plus_U_le_10dBm", "GP_K_mu_gt_1"):
         assert s["pass"][k], k
+    assert "LQW2BASR56J00L" in d["model_provenance"]["passives"]["RFC_large_signal"]
     c = d["a_smallsignal_hybrid_pi"]["corners_feedback"]
     assert abs(c["ngspice"]["K_min"] - c["python"]["K_min"]) < 1e-3

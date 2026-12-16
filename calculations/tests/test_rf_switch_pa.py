@@ -100,14 +100,58 @@ def test_filter_dc_and_pwm_attenuation():
     v = np.linalg.solve(G, [5.0 * g1, 5.0 * gb])
     assert off + 5.0 * k == pytest.approx(v[1], rel=1e-9)
     m = sw.filter_metrics()
-    assert m["atten_at_pwm_dB"] < -60
-    assert m["V_ctl_range_V"][0] < 1.9 and m["V_ctl_range_V"][1] > 3.1
+    assert m["atten_at_pwm_dB"] <= -70                      # >= 70 dB PWM attenuation kept after re-scaling
+    assert abs(m["f0_Hz"] / 1080 - 1) < 0.10                # ~1.08 kHz corner kept (within 10 %)
+    vref, _ = sw.vref_thevenin()
+    assert m["V_ctl_range_V"][0] < vref - 0.45 and m["V_ctl_range_V"][1] > vref + 0.4
+
+
+def test_driver_values_are_es_stocked():
+    d = sw.DRIVER
+    stocked_R = {10.0, 22.0, 49.9, 330.0, 680.0, 1000.0, 1200.0, 2200.0, 4700.0}   # ES-verified 0603 1 % values
+    for k in ("R1", "Ra", "Rb", "Rc", "Rr1", "Rr2", "Re", "RT", "R_pu", "R_bleed"):
+        assert d[k] in stocked_R, k
+    assert d["C1"] in (470e-9,) and d["C2"] in (330e-9,)
+    assert sw.PASSIVE["L_rfc"] == 560e-9 and sw.PASSIVE["rfc_srf"] == 270e6
+    mpns = " ".join(p[4] for p in sw.ES_PARTS_SWITCH)
+    for mpn in ("MMBT2222ALT1G", "LQW2BASR56J00L", "0805B474K500CT", "0805B334K500CT", "1N4148W"):
+        assert mpn in mpns
+
+
+def test_driver_headroom_and_currents():
+    on, off = sw.driver_static(255), sw.driver_static(0)
+    assert on["Vce_Q1_V"] >= 1.5                            # was 0.86 V (SIMULATED) in P0.1
+    assert off["Vce_Q2_V"] >= 1.2
+    assert 22 < on["I_series_mA"] < 27 and off["I_shunt_total_mA"] > 15
+    assert 1.0 <= on["shunt_reverse_bias_V"] <= 2.0
+    p01 = sw.driver_static(255, sw.DRIVER_P01)
+    assert p01["Vce_Q1_V"] < 1.0                            # the P0.1 problem is reproduced by the same model
+
+
+def test_vsh_and_shunt_state():
+    assert sw.v_sh(0.0) == pytest.approx(5.0 - 2 * 0.665, abs=0.08)
+    assert sw.v_sh(18.0) < sw.v_sh(0.0)
+    assert float(sw.v_sh(0.0, sw.DRIVER_P01)) == 5.0
+    # pull-up takes the residual Q2 current: reverse-biased, zero diode current, reduced Cj
+    i_d, cj = sw.shunt_state(0.01, DN, 1.3, 4700.0)
+    assert float(i_d) == pytest.approx(0.0, abs=1e-9) and float(cj) < DN["Cj"] * 0.75
+    i_d, cj = sw.shunt_state(6.0, DN, 1.3, 4700.0)
+    assert 5.4 < float(i_d) < 5.8 and float(cj) == pytest.approx(DN["Cj"])
+
+
+def test_rfc_560nH_srf_and_current():
+    c = sw.rfc_check()
+    assert c["f0_over_SRF"] < 0.6 and c["current_margin_x"] > 5
+    assert c["|Z|_ohm"]["1f0"] > 500                          # still a good choke at f0
+    il = sw.chain_s(sw.element_abcds("PI2", *sw.steering(np.array([sw.v_ctl_of_code(255)])), DN, F0))["S21"]
+    assert -20 * np.log10(abs(il[0])) <= 1.1
 
 
 def test_predistortion_and_edges():
     cur = sw.transfer_vs_vctl("PI2", DN)
     lut = sw.predistortion_table(cur)
-    assert lut[-1] == 255 and np.all(np.diff(lut) >= 0)
+    assert lut[-1] >= 200 and np.all(np.diff(lut) >= 0)
+    assert lut[0] < 100                                      # P0.2 swing uses most of the PWM range
     on, tt = sw.key_edges(None, 60, single_dot=True)
     fs = 100_000.0
     t, a = sw.envelope_chain(on, tt, None, None, fs)
@@ -208,6 +252,23 @@ def test_feedback_gain_and_match_at_f0():
     # ideal shunt-series feedback: |S21| = Rf/Z0 - 1 for RE*Rf = Z0^2 (finite gm lowers it)
     assert g < 20 * np.log10(pa.DESIGN["Rf_ohm"] / 50 - 1) + 0.5
     assert 20 * np.log10(abs(s[0, 0])) < -15 and 20 * np.log10(abs(s[1, 1])) < -15
+
+
+def test_pa_es_choke_560nH():
+    d = pa.DESIGN
+    assert d["L_rfc_H"] == 560e-9 and d["rfc_srf_Hz"] == 270e6
+    bs = pa.bias_spread()
+    c = pa.rfc_check(d, bs["Ic_max_A"])
+    assert c["f0_over_SRF"] < 0.6                       # SRF 270 MHz is 1.84 x f0
+    assert c["current_margin_x"] > 5                    # 230 mA rating vs <= 36 mA
+    assert c["Z_vs_RL_eff_ratio_f0"] > 10               # choke |Z| >> 34 ohm collector load
+    s = pa.amp_sparams(np.array([F0]), bs["nominal"]["Ic_A"])[0]
+    assert abs(20 * np.log10(abs(s[1, 0])) - 6.9) < 0.2
+    assert 20 * np.log10(abs(s[0, 0])) < -15 and 20 * np.log10(abs(s[1, 1])) < -15
+    assert not bs["nominal"]["saturated"] and bs["nominal"]["Vce_V"] > 1.7
+    mpns = " ".join(p[4] for p in pa.ES_PARTS_PA)
+    for mpn in ("LQW2BASR56J00L", "2SC3355G-AL3-R", "0603WAF1500T5E", "0603WAF100JT5E", "0603WAF120JT5E"):
+        assert mpn in mpns
 
 
 def test_class_a_limits_and_harmonics():

@@ -1,5 +1,7 @@
 # PA (2SC3355 shunt-series feedback stage): circuit simulation
 
+> **Update 2026-12-16 (ECR-008):** the PA uses a 560 nH choke and Rf = 150 + 10 Ω. Gain 6.89 dB, K_min 1.27, worst J_ANT +7.48 dBm. See [switch_pa_es_retune.md](switch_pa_es_retune.md).
+
 Revision S0.1, 2026-12-16.
 
 **Status: SIMULATED (ngspice-47) with a CONCEPTUAL device model.** The model is the ASSUMED hybrid-π, plus an ASSUMED Gummel-Poon card fitted to it. No 2SC3355 vendor SPICE or S2P model was available, so none of the figures below is a device result. Nothing is MEASURED.

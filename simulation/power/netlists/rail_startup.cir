@@ -1,0 +1,35 @@
+* CW transmitter RF power rail - BEHAVIORAL model (startup); all parameters ASSUMED (see run_power_sim.py)
+VB bsrc 0 PWL(0 0 100u 0 0.0011 5.0 10m 5.0)
+RB bsrc v5 0.1
+CB v5 cb_esr 2.2e-05
+RBE cb_esr 0 0.01
+
+* ferrite bead BLM18PG121SN1D (behavioral): L || R, plus DCR
+RFD v5 fb1 0.05
+LFB fb1 vin 1e-06
+RFB fb1 vin 120.0
+CIN vin cin_esr 1e-05
+RCE cin_esr 0 0.01
+CIN2 vin 0 100n
+* LDO LDL1117S33R behavioral: regulated core (dropout-limited) + PSRR feed-through (DC + high-pass path)
+BCORE core 0 V = min(3.3, max(0, V(vin) - 0.35))
+CHP vin hp 1e-08
+RHP hp 0 318.31
+EFT1 ft1 core vin 0 0.000562341
+EFT2 ldo_int ft1 hp 0 0.0177828
+VOFS ldo_int2 ldo_int DC -0.00281171
+RLDO ldo_int2 v33 0.03
+COUT v33 cout_esr 1e-05
+RCO cout_esr 0 0.01
+* local decoupling and ADF4351 VCO supply node (short trace)
+RTR v33 vco 0.02
+CLOC vco 0 4e-07
+ILOAD vco 0 DC 0.1135
+.control
+tran 1u 4m 0 1u
+meas tran v33_max max v(vco) from=0 to=4m
+meas tran v33_end avg v(vco) from=3.5m to=4m
+wrdata C:/CW/simulation/power/results/startup_waveform.txt v(vco) v(v5)
+quit
+.endc
+.end

@@ -1,5 +1,7 @@
 # RF keying switch (double π, 5 × 1N4148W): circuit simulation
 
+> **Update 2026-12-16 (ECR-008):** the switch is retuned for ES parts and the OFF shunts are reverse-biased. See [switch_pa_es_retune.md](switch_pa_es_retune.md). **Correction:** the "worst ramp −21.9 dBc" below was sampled too sparsely. The ramp H2 peak is about −12 dBc before the LPF (−49.5 dBc after it).
+
 Revision S0.1, 2026-12-16.
 
 **Status: SIMULATED.** Tools: qucsator_rf (Qucs-S 26.2.0) and ngspice-47. All diode and transistor models are ASSUMED or third-party generic cards, not 1N4148W vendor models. Nothing here is MEASURED.

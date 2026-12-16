@@ -1,4 +1,5 @@
-"""BPF-T3W / LPF-C7 circuit simulation in Qucs-S's RF engine (qucsator_rf) and comparison with
+"""Proposed BPF / LPF-C7 circuit simulation (BPF = filter_synthesis.PROPOSED_BPF, i.e. the ES-stocked
+BPF-ES since 2026-12-16; the superseded BPF-T3W can be re-run with env CW_BPF=BPF-T3W) in Qucs-S's RF engine (qucsator_rf) and comparison with
 the CALCULATED Python lumped model (calculations/filter_synthesis.py).
 
 Status of every simulator number produced here: SIMULATED (qucsator_rf, bundled with Qucs-S 26.2.0)
@@ -472,9 +473,14 @@ def design() -> tuple[list[dict], list[dict]]:
     """Snapped PROPOSED element lists, regenerated with filter_synthesis (deterministic)."""
     real = fs.realistic_model(F0)
     lpfs, bpfs = fs.candidates(F0)
-    B = next(c for c in bpfs if c.name == fs.PROPOSED_BPF)
+    B = next(c for c in bpfs if c.name == bpf_name())
     L = next(c for c in lpfs if c.name == fs.PROPOSED_LPF)
-    return fs.snap(B.ideal_els, F0, real), fs.snap(L.ideal_els, F0, real)
+    return fs.snap_candidate(B, F0, real), fs.snap_candidate(L, F0, real)
+
+
+def bpf_name() -> str:
+    """BPF under test: filter_synthesis.PROPOSED_BPF unless overridden by env CW_BPF (e.g. BPF-T3W)."""
+    return os.environ.get("CW_BPF", fs.PROPOSED_BPF)
 
 
 def calc_s(which: str, B, L, f, model: fs.Model, ov=None):
@@ -609,23 +615,32 @@ def run_ov(ov: dict, i: int) -> dict:
 
 
 def monte_carlo(B, L, exe: Path, work: Path, req: dict, req_lim: dict, variant: str = "same",
-                n_runs: int = MC_RUNS, seed: int = MC_SEED, workers: int = 8) -> tuple[dict, list[dict]]:
+                n_runs: int = MC_RUNS, seed: int = MC_SEED, workers: int = 8,
+                which: str = "cascade") -> tuple[dict, list[dict]]:
+    """which = 'cascade' (default) or 'bpf': the BPF alone evaluated on the BPF part of the SAME cascade
+    draws (so its samples are those of filter_synthesis.monte_carlo() on the cascade); budget = bpf_il_dB."""
+    if which not in ("cascade", "bpf"):
+        raise ValueError("which must be 'cascade' or 'bpf'")
     real = fs.realistic_model(F0)
     budget = P("rf_chain_assumptions", "bpf_il_dB") + P("rf_chain_assumptions", "lpf_il_dB")
+    if which == "bpf":
+        budget = P("rf_chain_assumptions", "bpf_il_dB")
     ov = mc_overrides(B, L, n_runs, seed)
+    nets_c = [(B, real), (L, real)] if which == "cascade" else [(B, real)]
     fpts = np.array([n * F0 for n in range(1, NH + 1)])
     # Python on the identical samples (vectorised) and consistency with fs.monte_carlo()
-    pc = fs.il_and_rejection([(B, real), (L, real)], F0, req, ov)
+    pc = fs.il_and_rejection(nets_c, F0, req, ov)
     il_c = np.ravel(pc["il"])
     ref = fs.monte_carlo([(B, real), (L, real)], F0, req, n_runs=n_runs, seed=seed, il_limit_dB=budget)
-    if abs(ref["il_dB"]["mean"] - float(np.mean(il_c))) > 1e-9:
+    il_casc = np.ravel(fs.il_and_rejection([(B, real), (L, real)], F0, req, ov)["il"])
+    if abs(ref["il_dB"]["mean"] - float(np.mean(il_casc))) > 1e-9:
         raise RuntimeError("Monte Carlo sample replication does not match filter_synthesis.monte_carlo()")
 
     def one(i):
-        net = build(variant, "cascade", B, L, fpts, ov=run_ov(ov, i), title_extra=f"MC run {i} seed {seed}")
+        net = build(variant, which, B, L, fpts, ov=run_ov(ov, i), title_extra=f"MC run {i} seed {seed}")
         if i == 0:
-            (NETDIR / f"cascade_{variant}_mc_run0.net").write_text(net, encoding="ascii")
-        f, s = sim_sparams(net, exe, work, f"mc_{variant}_{i:04d}")
+            (NETDIR / f"{which}_{variant}_mc_run0.net").write_text(net, encoding="ascii")
+        f, s = sim_sparams(net, exe, work, f"mc_{which}_{variant}_{i:04d}")
         loss = -db(s[1])
         return {"run": i, "IL_sim": float(loss[0]), "rej_sim": {n: float(loss[n - 1] - loss[0]) for n in req}}
 
@@ -653,7 +668,7 @@ def monte_carlo(B, L, exe: Path, work: Path, req: dict, req_lim: dict, variant: 
                 "min_margin_limit_dB": {n: float(marg_l[:, i].min()) for i, n in enumerate(sorted(req))}}
 
     dil = il_s - il_c
-    summary = {"variant": variant, "runs": n_runs, "seed": seed, "IL_budget_dB": budget,
+    summary = {"variant": variant, "network": which, "runs": n_runs, "seed": seed, "IL_budget_dB": budget,
                "sim": stats(il_s, rej_s), "calc_same_samples": stats(il_c, rej_c),
                "per_run_IL_diff_dB": {"max_abs": float(np.max(np.abs(dil))), "mean": float(np.mean(dil))},
                "per_run_rej_diff_max_abs_dB_where_calc_lt_60": {
@@ -806,6 +821,10 @@ def main() -> int:
         print(f"BLOCKED: qucsator_rf not found at {exe}. Install Qucs-S 26.2.0 or set CW_QUCSATOR. "
               "No SIMULATED filter results produced.")
         return 2
+    global NETDIR, RAWDIR, RESDIR
+    if bpf_name() != fs.PROPOSED_BPF:   # keep the proposed design's evidence intact
+        sfx = "_" + bpf_name()
+        NETDIR, RAWDIR, RESDIR = (HERE / f"netlists{sfx}", HERE / f"raw{sfx}", HERE / f"results{sfx}")
     for d in (NETDIR, RAWDIR, RESDIR):
         d.mkdir(parents=True, exist_ok=True)
     version = qucsator_version(exe)
@@ -904,6 +923,10 @@ def main() -> int:
         # Monte Carlo (same-model cascade, and layout-aware nominal geometry)
         mc_same, mc_rows = monte_carlo(B, L, exe, work, req, req_lim, "same")
         mc_lay, mc_rows_lay = monte_carlo(B, L, exe, work, req, req_lim, "layout")
+        # BPF alone on the BPF part of the same draws: checks the BPF IL budget (rejection fields are
+        # BPF-alone values vs the cascade R_n and are informative only).
+        mc_bpf_same, _ = monte_carlo(B, L, exe, work, req, req_lim, "same", which="bpf")
+        mc_bpf_lay, _ = monte_carlo(B, L, exe, work, req, req_lim, "layout", which="bpf")
 
     with (RESDIR / "montecarlo_runs.csv").open("w", newline="") as fh:
         w = csv.writer(fh)
@@ -946,6 +969,7 @@ def main() -> int:
         "layout_geometry_checks": geo_checks,
         "frequency_grid": {"points": int(len(f)), "description": "1-3000 MHz @ 1 MHz + 100-260 MHz @ 50 kHz + "
                                                                   "n*146.85 MHz, n = 1..20"},
+        "designs": {"BPF": bpf_name(), "LPF": fs.PROPOSED_LPF, "superseded_BPF": fs.SUPERSEDED_BPF},
         "elements": {"BPF": fs.describe(B), "LPF": fs.describe(L)},
         "harmonic_requirements_target_dB": req, "harmonic_requirements_limit_dB": req_lim,
         "results": results,
@@ -955,7 +979,8 @@ def main() -> int:
         "passivity_reciprocity": passv,
         "requirement_assessment_cascade": assess,
         "layout_sensitivity": sens,
-        "monte_carlo": {"same_model": mc_same, "layout_aware": mc_lay},
+        "monte_carlo": {"same_model": mc_same, "layout_aware": mc_lay,
+                        "bpf_alone_same_model": mc_bpf_same, "bpf_alone_layout_aware": mc_bpf_lay},
         "netlists": sorted(p.name for p in NETDIR.glob("*.net")),
         "accepted_simulator_warnings": {"pattern": KNOWN_WARNING.pattern,
                                         "max_count_per_netlist": dict(sorted(WARNINGS_SEEN.items()))},
@@ -964,7 +989,7 @@ def main() -> int:
     plots(f, curves, req, RESDIR, mc_rows)
 
     # Console summary
-    print(f"{version} at {exe}")
+    print(f"{version} at {exe}; BPF {bpf_name()} + {fs.PROPOSED_LPF}")
     for which in ("bpf", "lpf", "cascade"):
         c, s, k, lo = (results[which][v] for v in ("calc", "same", "constR", "layout"))
         print(f"{which.upper():8s} IL f0 calc {c['IL_f0_dB']:.3f} | same {s['IL_f0_dB']:.3f} | constR "
@@ -975,6 +1000,10 @@ def main() -> int:
         print(f"H{n:<2} need {req[n]:5.2f}  calc {r['calc']['rejection_dB'][n]:7.1f}  same "
               f"{r['same']['rejection_dB'][n]:7.1f}  constR {r['constR']['rejection_dB'][n]:7.1f}  layout "
               f"{r['layout']['rejection_dB'][n]:7.1f}")
+    for nm, mc in (("bpf same", mc_bpf_same), ("bpf layout", mc_bpf_lay)):
+        print(f"MC {nm}: IL yield (<= {mc['IL_budget_dB']} dB) {mc['sim']['IL_yield_le_budget'] * 100:.1f} %, "
+              f"IL mean/p99/max {mc['sim']['IL_dB']['mean']:.3f}/{mc['sim']['IL_dB']['p99']:.3f}/"
+              f"{mc['sim']['IL_dB']['max']:.3f} dB")
     for nm, mc in (("same", mc_same), ("layout", mc_lay)):
         print(f"MC {nm}: IL yield {mc['sim']['IL_yield_le_budget'] * 100:.1f} %, overall yield "
               f"{mc['sim']['yield_IL_and_all_Rn_target'] * 100:.1f} %, IL max {mc['sim']['IL_dB']['max']:.3f} dB, "

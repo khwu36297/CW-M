@@ -1,8 +1,11 @@
 """Source-cleanup BPF and final harmonic LPF synthesis - CALCULATED lumped models.
 
 Status of every result produced here: CALCULATED (analytical ABCD / scikit-rf network
-algebra on lumped-element models). NOT SIMULATED (no circuit/EM simulator is installed),
-NOT MEASURED. Realistic models use ASSUMED inductor Q/SRF, capacitor ESR/ESL and pad/via
+algebra on lumped-element models). The circuit-simulator cross-check (qucsator_rf) lives in
+simulation/filters/run_filter_sims.py. NOT MEASURED.
+
+Proposed BPF: BPF-ES (2026-12-16) - every part ES-stocked (ES_LQW18AN / ES_C0G_0603 tables);
+BPF-T3W (27 nH / 24 pF, not stocked at ES) is kept as a SUPERSEDED comparison candidate. Realistic models use ASSUMED inductor Q/SRF, capacitor ESR/ESL and pad/via
 parasitics (see ASSUMPTIONS); exact values must come from the Murata LQW18AN datasheet /
 S2P and Samsung CL10C data for the chosen part numbers, and from the real layout.
 
@@ -79,6 +82,49 @@ CL10C_PF = tuple(sorted({round(v * d, 2) for d in (1, 10, 100) for v in E24 if 0
 
 ES_NOTE = ("ES value availability not checked (bom/es_availability.md only records that the Murata "
            "LQW18AN series and Samsung CL10C series are listed with 'several values'; no per-value check)")
+
+# --------------------------------------------------------------------------------------
+# Electronic Source Thailand (ES) stocked values - the ONLY permitted supplier.
+# Evidence: bom/es_stock_check_2026-12-16.md (D = detail page, L = listing row) and the
+# ES listings/detail pages re-fetched 2026-12-16 for the BPF-ES redesign
+# (reports/bpf_es_redesign.md s2): af.asp?keyword=LQW18AN&catc=020004001,
+# af.asp?keyword=CL10C|0603N|C0603C|GRM188&catc=020001001, detail.asp?Prod=015108403/016010653/016011205.
+# Stock is total real-time stock on the check date and WILL go stale - re-check before ordering.
+# Only parts with stock >= 1000 are offered to the snapper (values with stock 0/2/18/200 excluded).
+# --------------------------------------------------------------------------------------
+ES_CHECK_DATE = "2026-12-16"
+ES_LQW18AN = {  # nH -> part (Murata LQW18AN 0603 wire-wound, non-magnetic core)
+    2.2: {"mpn": "LQW18AN2N2D10D", "es_pn": "0160-1063-9", "tol": "+/-0.5 nH", "stock": 10051, "src": "L"},
+    10.0: {"mpn": "LQW18AN10NJ00D", "es_pn": "0160-1064-1", "tol": "+/-5 %", "stock": 16754, "src": "L"},
+    11.0: {"mpn": "LQW18AN11NG00D", "es_pn": "0160-1066-5", "tol": "+/-2 %", "stock": 11210, "src": "L"},
+    33.0: {"mpn": "LQW18AN33NJ10D", "es_pn": "0160-1065-3", "tol": "+/-5 %", "stock": 13071, "src": "D",
+           "note": "550 mA, DCR 0.132 ohm max, SRF 2.5 GHz (ES page); Q not listed"},
+    47.0: {"mpn": "LQW18AN47NG00D", "es_pn": "0160-1120-5", "tol": "+/-2 %", "stock": 6676, "src": "D",
+           "note": "380 mA, DCR 0.29 ohm max, SRF 2.6 GHz (ES page)"},
+    56.0: {"mpn": "LQW18AN56NG00D", "es_pn": "0160-1354-1", "tol": "+/-2 %", "stock": 2670, "src": "D",
+           "note": "360 mA, DCR 0.35 ohm max, SRF 2.4 GHz (ES page)"},
+}
+ES_C0G_0603 = {  # pF -> part (C0G/NP0, 0603, >= 50 V)
+    2.7: {"mpn": "CL10C2R7CB8NNNC", "mfr": "Samsung", "es_pn": "0082-0271-9", "tol": "+/-0.25 pF", "stock": 13575, "src": "L"},
+    3.3: {"mpn": "CL10C3R3BB8NNNC", "mfr": "Samsung", "es_pn": "0082-0256-3", "tol": "+/-0.1 pF", "stock": 15036, "src": "L"},
+    3.9: {"mpn": "CL10C3R9BB8NNNC", "mfr": "Samsung", "es_pn": "0082-0270-7", "tol": "+/-0.1 pF", "stock": 10203, "src": "L"},
+    4.7: {"mpn": "CL10C4R7BB8NNNC", "mfr": "Samsung", "es_pn": "0082-0261-6", "tol": "+/-0.1 pF", "stock": 9620, "src": "L"},
+    5.0: {"mpn": "GRM1885C1H5R0CA01D", "mfr": "Murata", "es_pn": "0160-0272-3", "tol": "+/-0.25 pF", "stock": 28800, "src": "L"},
+    6.8: {"mpn": "CC0603CRNPO0BN6R8", "mfr": "Yageo", "es_pn": "0151-0840-3", "tol": "+/-0.25 pF", "stock": 25916, "src": "D",
+          "note": "100 V; MOQ 100, multiples of 100"},
+    9.0: {"mpn": "CC0603CRNPO9BN9R0", "mfr": "Yageo", "es_pn": "0151-0855-6", "tol": "+/-0.25 pF", "stock": 6407, "src": "L"},
+    10.0: {"mpn": "CL10C100JB8NNNC", "mfr": "Samsung", "es_pn": "0082-0168-1", "tol": "+/-5 %", "stock": 19701, "src": "D"},
+    12.0: {"mpn": "C0603C120J5GACTU", "mfr": "KEMET", "es_pn": "0306-0172-8", "tol": "+/-5 %", "stock": 11593, "src": "L"},
+    16.0: {"mpn": "0603N160J500CT", "mfr": "Walsin", "es_pn": "0328-0243-2", "tol": "+/-5 %", "stock": 2700, "src": "L"},
+    18.0: {"mpn": "C0603C180J5GACTU", "mfr": "KEMET", "es_pn": "0306-0077-8", "tol": "+/-5 %", "stock": 7812, "src": "D"},
+    20.0: {"mpn": "CL10C200JB8NNNC", "mfr": "Samsung", "es_pn": "0082-0155-8", "tol": "+/-5 %", "stock": 28822, "src": "L"},
+    22.0: {"mpn": "CL10C220JB8NNNC", "mfr": "Samsung", "es_pn": "0082-0200-6", "tol": "+/-5 %", "stock": 27909, "src": "D"},
+    27.0: {"mpn": "0603N270J500CT", "mfr": "Walsin", "es_pn": "0328-0173-7", "tol": "+/-5 %", "stock": 12814, "src": "D"},
+    30.0: {"mpn": "0603N300J500CT", "mfr": "Walsin", "es_pn": "0328-0204-2", "tol": "+/-5 %", "stock": 31796, "src": "L"},
+    33.0: {"mpn": "0603N330J500CT", "mfr": "Walsin", "es_pn": "0328-0211-9", "tol": "+/-5 %", "stock": 22827, "src": "D"},
+}
+ES_LQW18AN_NH = tuple(sorted(ES_LQW18AN))
+ES_C0G_PF = tuple(sorted(ES_C0G_0603))
 
 
 # --------------------------------------------------------------------------------------
@@ -405,6 +451,78 @@ def snap(elements: list[dict], f0_Hz: float, model: Model, band_frac: float = 0.
     return best
 
 
+# Selection rule for the ES-value snapper (BPF-ES redesign, reports/bpf_es_redesign.md s3):
+# keep at least the superseded BPF-T3W realistic stop-band at H2/H3 (22.7 / 30.9 dB) minus 0.5 dB,
+# a good match at the carrier, and minimise the worst loss over f0 +/- 3 %.
+ES_SNAP_MIN_REJ_dB = {2: 22.2, 3: 30.4}
+ES_SNAP_S11_MAX_dB = -20.0
+ES_SNAP_BAND_FRAC = 0.03
+ES_SNAP_NEIGHBOURS = 2
+
+
+def es_neighbours(x: float, series: tuple, k: int = ES_SNAP_NEIGHBOURS) -> list[float]:
+    """Up to k stocked values below and k at/above x (x in the series' unit)."""
+    if x <= 0:
+        raise ValueError("value must be > 0")
+    if k < 1:
+        raise ValueError("k must be >= 1")
+    arr = list(series)
+    i = int(np.searchsorted(np.asarray(arr), x))
+    return arr[max(0, i - k):i + k]
+
+
+def snap_es_top_c(elements: list[dict], f0_Hz: float, model: Model,
+                  min_rej_dB: dict | None = None, s11_max_dB: float = ES_SNAP_S11_MAX_dB,
+                  band_frac: float = ES_SNAP_BAND_FRAC) -> tuple[list[dict], dict]:
+    """Snap a symmetric 3-resonator top-C BPF (bpf_top_c output) to ES-stocked parts only.
+
+    Inductors: nearest ES_LQW18AN value (must equal the design L).  Capacitors: exhaustive search over
+    the ES_SNAP_NEIGHBOURS stocked C0G values each side of the ideal value, keeping the network
+    symmetric (C01=C34, R1.C=R3.C, C12=C23) - 4^4 = 256 combinations.  Feasible = S11(f0) <= s11_max_dB and
+    relative rejection >= min_rej_dB at the listed harmonics (realistic model).  Among feasible combos the
+    worst loss over f0*(1 +/- band_frac) is minimised; if none is feasible, the combo with the best
+    S11-feasible (else overall) cost is returned and info['constraints_met'] is False.
+    """
+    if len(elements) != 7 or [e["ref"] for e in elements] != ["C01", "R1", "C12", "R2", "C23", "R3", "C34"]:
+        raise ValueError("snap_es_top_c supports the 3-resonator top-C topology only")
+    min_rej_dB = ES_SNAP_MIN_REJ_dB if min_rej_dB is None else min_rej_dB
+    L_nh = elements[1]["L"] * 1e9
+    if not any(abs(L_nh - v) < 1e-6 for v in ES_LQW18AN_NH):
+        raise ValueError(f"L_res {L_nh:g} nH is not an ES-stocked LQW18AN value")
+    pos = {"Ce": (0, 6), "C1": (1, 5), "Cm": (2, 4), "C2": (3,)}
+    choices = {k: es_neighbours(elements[v[0]]["C"] * 1e12, ES_C0G_PF) for k, v in pos.items()}
+    ns = sorted(min_rej_dB)
+    f = np.array([f0_Hz * (1 - band_frac), f0_Hz, f0_Hz * (1 + band_frac)] + [n * f0_Hz for n in ns])
+    rows = []
+    for combo in itertools.product(*choices.values()):
+        els = [dict(e) for e in elements]
+        for (k, idx), v in zip(pos.items(), combo):
+            for i in idx:
+                els[i]["C"] = v * 1e-12
+        s11, s21, _, _ = sparams(els, f, model)
+        loss = -db(s21)
+        rej = {n: float(loss[3 + j] - loss[1]) for j, n in enumerate(ns)}
+        rl_ok = float(db(s11)[1]) <= s11_max_dB
+        ok = rl_ok and all(rej[n] >= min_rej_dB[n] for n in ns)
+        rows.append((not ok, not rl_ok, float(np.max(loss[:3])), combo, els, rej, float(db(s11)[1])))
+    rows.sort(key=lambda r: (r[0], r[1], r[2]))
+    best = rows[0]
+    info = {"choices_pF": choices, "combinations": len(rows), "constraints_met": not best[0],
+            "selected_pF": dict(zip(pos, best[3])), "worst_loss_band_dB": round(best[2], 3),
+            "S11_f0_dB": round(best[6], 1), "rejection_dB": {n: round(v, 1) for n, v in best[5].items()},
+            "rule": {"min_rej_dB": min_rej_dB, "s11_max_dB": s11_max_dB, "band_frac": band_frac}}
+    return best[4], info
+
+
+def es_part(kind: str, value: float) -> dict | None:
+    """ES stock record for an L (nH) or C (pF) value, or None if not an ES-stocked value."""
+    table = ES_LQW18AN if kind == "L" else ES_C0G_0603
+    for v, rec in table.items():
+        if abs(v - value) < 1e-6:
+            return rec
+    return None
+
+
 # --------------------------------------------------------------------------------------
 # Analysis helpers
 # --------------------------------------------------------------------------------------
@@ -533,6 +651,18 @@ def describe(els: list[dict]) -> list[dict]:
 def bom_lines(els: list[dict]) -> list[str]:
     out = []
     for e in els:
+        for key, unit, scale in (("L", "nH", 1e9), ("C", "pF", 1e12)):
+            if key not in e:
+                continue
+            rec = es_part(key, e[key] * scale)
+            if rec is None:
+                break
+            out.append(f"{e['ref']}-{key}: {e[key] * scale:g} {unit}, {rec.get('mfr', 'Murata')} {rec['mpn']} "
+                       f"({rec['tol']}; 0603) - ES P/N {rec['es_pn']}, stock {rec['stock']} on {ES_CHECK_DATE} "
+                       f"({'detail page' if rec['src'] == 'D' else 'listing'})")
+        else:
+            continue
+        out = [x for x in out if not x.startswith(f"{e['ref']}-")]
         if "L" in e:
             v = e["L"] * 1e9
             if v < 10:
@@ -561,6 +691,19 @@ class Candidate:
     snapped: bool = True
     note: str = ""
     els: list[dict] = field(default_factory=list)
+    snapper: str = "e24"          # "e24" = snap() to LQW18AN E12 / CL10C E24; "es" = snap_es_top_c()
+    snap_info: dict = field(default_factory=dict)
+    superseded: str = ""
+
+
+def snap_candidate(c: Candidate, f0: float, model: Model) -> list[dict]:
+    """Snapped element list of a candidate (also stores snap_info for ES-snapped candidates)."""
+    if not c.snapped:
+        return [dict(e) for e in c.ideal_els]
+    if c.snapper == "es":
+        els, c.snap_info = snap_es_top_c(c.ideal_els, f0, model)
+        return els
+    return snap(c.ideal_els, f0, model)
 
 
 def candidates(f0: float) -> tuple[list[Candidate], list[Candidate]]:
@@ -585,7 +728,18 @@ def candidates(f0: float) -> tuple[list[Candidate], list[Candidate]]:
         Candidate("BPF-T3", "BPF", "3-pole Chebyshev 0.1 dB top-C coupled, FBW 15 % (22 MHz), L_res 27 nH",
                   bpf_top_c(chebyshev_g(3, 0.1), f0, 0.15, 27e-9)),
         Candidate("BPF-T3W", "BPF", "3-pole Chebyshev 0.1 dB top-C coupled, FBW 25 % (37 MHz), L_res 27 nH",
-                  bpf_top_c(chebyshev_g(3, 0.1), f0, 0.25, 27e-9)),
+                  bpf_top_c(chebyshev_g(3, 0.1), f0, 0.25, 27e-9),
+                  superseded="SUPERSEDED by BPF-ES (2026-12-16): 27 nH and 24 pF are not stocked at ES "
+                             "(bom/es_stock_check_2026-12-16.md); kept for comparison only."),
+        Candidate("BPF-ES", "BPF", "3-pole Chebyshev 0.1 dB top-C coupled, seed FBW 22 %, L_res 33 nH "
+                                   "(LQW18AN33NJ10D), capacitors snapped to ES-stocked C0G 0603 values",
+                  bpf_top_c(chebyshev_g(3, 0.1), f0, 0.22, 33e-9), snapper="es"),
+        Candidate("BPF-ES47", "BPF", "3-pole Chebyshev 0.1 dB top-C coupled, seed FBW 22 %, L_res 47 nH "
+                                     "(LQW18AN47NG00D), ES-snapped",
+                  bpf_top_c(chebyshev_g(3, 0.1), f0, 0.22, 47e-9), snapper="es"),
+        Candidate("BPF-ES56", "BPF", "3-pole Chebyshev 0.1 dB top-C coupled, seed FBW 22 %, L_res 56 nH "
+                                     "(LQW18AN56NG00D), ES-snapped",
+                  bpf_top_c(chebyshev_g(3, 0.1), f0, 0.22, 56e-9), snapper="es"),
         Candidate("BPF-LB3", "BPF", "3-pole Butterworth LP->BP ladder (shunt-LC / series-LC / shunt-LC), FBW 25 %",
                   bpf_lp_to_bp(butterworth_g(3), f0, 0.25), snapped=False,
                   note="Not snapped: series-arm L is far above sensible LQW18AN values (SRF inside harmonic band); "
@@ -595,7 +749,9 @@ def candidates(f0: float) -> tuple[list[Candidate], list[Candidate]]:
 
 
 PROPOSED_LPF = "LPF-C7"
-PROPOSED_BPF = "BPF-T3W"
+PROPOSED_BPF = "BPF-ES"          # was BPF-T3W (superseded 2026-12-16, not ES-stockable)
+SUPERSEDED_BPF = "BPF-T3W"
+BPF_CREDIT_MAX_HARMONIC = 5      # BPF rejection above H5 is layout-sensitive (filter_simulation.md s5)
 
 
 # --------------------------------------------------------------------------------------
@@ -621,7 +777,7 @@ def main(n_runs: int = MC_DEFAULT_RUNS, seed: int = MC_DEFAULT_SEED, make_plots:
 
     lpfs, bpfs = candidates(f0)
     for c in lpfs + bpfs:
-        c.els = snap(c.ideal_els, f0, real) if c.snapped else [dict(e) for e in c.ideal_els]
+        c.els = snap_candidate(c, f0, real)
 
     def summary(c: Candidate) -> dict:
         ri = il_and_rejection([(c.ideal_els, IDEAL)], f0, req)
@@ -634,7 +790,11 @@ def main(n_runs: int = MC_DEFAULT_RUNS, seed: int = MC_DEFAULT_SEED, make_plots:
         mc_req = monte_carlo([(c.els, real)], f0, req, n_runs=min(n_runs, 500), seed=seed,
                              il_limit_dB=il_budget[c.family])
         return {
-            "name": c.name, "description": c.description, "note": c.note,
+            "name": c.name, "description": c.description, "note": c.note, "superseded": c.superseded,
+            "snapper": c.snapper, "es_snap_info": c.snap_info,
+            "all_parts_ES_stocked": all((("L" not in e) or es_part("L", e["L"] * 1e9) is not None) and
+                                        (("C" not in e) or es_part("C", e["C"] * 1e12) is not None)
+                                        for e in c.els) if c.snapped else False,
             "elements_ideal": describe(c.ideal_els), "elements_snapped": describe(c.els),
             "parts": {"inductors": n_l, "capacitors": n_c},
             "ideal": {"IL_f0_dB": round(float(ri["il"]), 3),
@@ -694,6 +854,14 @@ def main(n_runs: int = MC_DEFAULT_RUNS, seed: int = MC_DEFAULT_SEED, make_plots:
                       "margin_nominal_dB": round(min(float(nom["rej"][n]), CEIL) - req[n], 1),
                       "combined_MC_worst_dB": round(mc["min_rejection_per_harmonic_dB"][n], 1),
                       "margin_MC_worst_dB": round(mc["min_margin_per_harmonic_dB"][n], 1)})
+        # Crediting policy: BPF rejection not credited above H5 -> LPF alone carries H6..H10.
+        if n <= BPF_CREDIT_MAX_HARMONIC:
+            pol_nom, pol_mc = float(nom["rej"][n]), mc["min_rejection_per_harmonic_dB"][n]
+        else:
+            pol_nom, pol_mc = float(nom_l["rej"][n]), mc_l["min_rejection_per_harmonic_dB"][n]
+        table[-1].update({"credited_policy_dB": round(min(pol_nom, CEIL), 1),
+                          "margin_policy_nominal_dB": round(min(pol_nom, CEIL) - req[n], 1),
+                          "margin_policy_MC_worst_dB": round(min(pol_mc, CEIL) - req[n], 1)})
 
     # Wideband sweeps and stop-band limit inspection
     sb = sparams(B.els, f, real); sbi = sparams(B.els, f, IDEAL)
@@ -749,7 +917,8 @@ def main(n_runs: int = MC_DEFAULT_RUNS, seed: int = MC_DEFAULT_SEED, make_plots:
     xcheck = float(np.max(np.abs(db(skrf_casc.s[:, 1, 0]) - db(sc[1]))))
 
     result = {
-        "status": "CALCULATED (lumped ABCD models; realistic parasitics ASSUMED). NOT SIMULATED, NOT MEASURED. "
+        "status": "CALCULATED (lumped ABCD models; realistic parasitics ASSUMED). NOT MEASURED (circuit simulation: "
+                  "simulation/filters/run_filter_sims.py). "
                   "Requirement inputs ILLUSTRATIVE (harmonic_rejection.py).",
         "parameter_revision": revision(),
         "spurious_design_target_dBc": meta("carrier", "spurious_design_target_dBc"),
@@ -777,6 +946,15 @@ def main(n_runs: int = MC_DEFAULT_RUNS, seed: int = MC_DEFAULT_SEED, make_plots:
             "harmonic_table": table,
             "all_harmonics_met_nominal": all(r["margin_nominal_dB"] >= 0 for r in table),
             "all_harmonics_met_MC_worst": all(r["margin_MC_worst_dB"] >= 0 for r in table),
+            "credit_policy": f"BPF rejection credited at H2..H{BPF_CREDIT_MAX_HARMONIC} only; H{BPF_CREDIT_MAX_HARMONIC + 1}.."
+                             f"H{max(req)} use the LPF alone (MC: LPF-alone worst case)",
+            "all_harmonics_met_policy_nominal": all(r["margin_policy_nominal_dB"] >= 0 for r in table),
+            "all_harmonics_met_policy_MC_worst": all(r["margin_policy_MC_worst_dB"] >= 0 for r in table),
+            "BPF_superseded": SUPERSEDED_BPF,
+            "BPF_MC_alone": {"il_max_dB": round(mc_b["il_dB"]["max"], 3), "il_p99_dB": round(mc_b["il_dB"]["p99"], 3),
+                             "il_mean_dB": round(mc_b["il_dB"]["mean"], 3),
+                             "yield_IL_within_budget": mc_b["yield"]},
+            "BPF_es_snap_info": B.snap_info,
             "stopband_limits": lim,
             "close_in_relative_attenuation_dB": close_in,
             "skrf_cascade_crosscheck_max_dev_dB": xcheck,
@@ -799,6 +977,9 @@ def main(n_runs: int = MC_DEFAULT_RUNS, seed: int = MC_DEFAULT_SEED, make_plots:
         print(f"H{r['n']:>2} {r['f_MHz']:>8} MHz need {r['required_dB']:>5} dB  calc {r['combined_realistic_dB']:>6} "
               f"credited {r['combined_credited_dB']:>5} "
               f"(margin {r['margin_nominal_dB']:>5})  MC worst {r['combined_MC_worst_dB']:>6} (margin {r['margin_MC_worst_dB']:>5})")
+    print(f"Crediting policy (no BPF credit above H{BPF_CREDIT_MAX_HARMONIC}): nominal "
+          f"{result['proposed']['all_harmonics_met_policy_nominal']}, MC worst "
+          f"{result['proposed']['all_harmonics_met_policy_MC_worst']}")
     print(f"MC (seed {seed}, {n_runs} runs): yield {mc['yield'] * 100:.1f} %, IL max {mc['il_dB']['max']:.2f} dB")
     print(f"skrf cross-check max deviation {xcheck:.2e} dB")
     print(f"Wrote {out / 'filter_synthesis.json'}")

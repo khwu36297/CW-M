@@ -66,3 +66,22 @@ Revision P0.1, 2026-12-15. Scores: S = severity, L = likelihood (1–5). RPN = S
 | RK-03 | ADIsimPLL design done (run 2) and independently verified. Remaining: ES MPNs for the loop-filter parts and the TCXO phase noise. RPN lowered to 8 |
 | RK-04 | ADIsimPLL worst-case fractional spurs −114 dBc (400 kHz) and −131 dBc (800 kHz), far below the limit. The integer-boundary spur at 150 kHz is not reported separately; measure close-in |
 | RK-29 | Reference spurs are not modelled (charge-pump leakage set to 0 A). Must be measured (TP-1A close-in sweep) |
+
+## Power-rail simulation update (2026-12-16)
+
+| ID | Update |
+|---|---|
+| RK-19 | Conducted 1 MHz ripple path SIMULATED (behavioral): −112 dB to the VCO, spur ≤ −148 dBc even at 10 MHz/V pushing, so conducted ripple is not a concern. Radiated and layout coupling remain OPEN |
+| RK-30 | **New:** ferrite-bead / LDO-Cin resonance at about 52 kHz (5 V → VCO only −32 dB there). Mitigation: a parallel 47 µF + 0.15 Ω damping branch (−45 dB). ES part check OPEN |
+
+## ECR-008 updates (2026-12-16)
+
+| ID | Risk | S | L | RPN | Mitigation | Status |
+|---|---|---|---|---|---|---|
+| RK-21 | (update) Varactor H2 from OFF shunts | — | — | — | Reverse bias −1.25 V: ON-state H2 −48 dBc before the LPF, −81 dBc after it | MITIGATED (simulated) |
+| RK-23 | (update) Envelope LUT | 3 | 4 | 12 | The firmware table (0–255) **does not match** the new driver range (codes ~67–221); placeholder `67…221` in switch_pa_es_retune.md. Must be calibrated on hardware before RF tests | OPEN |
+| RK-31 | H2 during the envelope ramp ≈ −12 dBc before the LPF → −49.5 dBc after it: only **3.5 dB** margin to −46 dBc (transient) | 3 | 3 | 9 | Measure the close-in and 2f0 spectrum while keying; consider slower ramp segments or a 9th-order LPF if needed | OPEN |
+| RK-32 | 560 nH chokes: SRF 270 MHz is near 2f0 (293.7 MHz); Q ASSUMED 25 | 2 | 3 | 6 | VNA check of choke |Z| at f0 and 2f0 | OPEN |
+| RK-33 | BPF loss is sensitive to inductor Q (Q 20 → 3.31 dB, over budget) | 3 | 2 | 6 | Murata S-parameter Q extraction in progress | OPEN |
+
+| RK-16 / RK-33 | Closed 2026-12-16: Murata Q is 45.5 (33 nH) and 35.8 (56 nH). BPF IL 1.69 dB and LPF IL 0.74 dB at design Q |

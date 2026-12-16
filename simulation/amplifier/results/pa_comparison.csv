@@ -1,14 +1,14 @@
 block,quantity,condition,calculated,simulated,abs_diff,pct_diff,tool
-pa,S21_dB,f0 hybrid-pi nominal,6.8731,6.8731,-0.0000,0.00,ngspice-47
-pa,S11_dB,f0 hybrid-pi nominal,-18.3225,-18.3225,-0.0000,0.00,ngspice-47
-pa,S22_dB,f0 hybrid-pi nominal,-21.3771,-21.3771,-0.0000,0.00,ngspice-47
-pa,S12_dB,f0 hybrid-pi nominal,-13.5908,-13.5908,0.0000,0.00,ngspice-47
-pa,K,f0 hybrid-pi nominal,1.2956,1.2956,0.0000,0.00,ngspice-47
-pa,mu,f0 hybrid-pi nominal,1.8377,1.8377,0.0000,0.00,ngspice-47
-pa,K_min,64 corners 100kHz-3GHz,1.2705,1.2705,0.0000,0.00,ngspice-47
-pa,mu_min_10MHz_3GHz,64 corners,1.4583,1.4583,0.0000,0.00,ngspice-47
-pa,Ic_mA,DC nominal GP,32.2465,32.1135,-0.1330,0.41,ngspice-47
-pa,Vce_V,DC nominal GP,1.8720,1.8461,-0.0259,1.38,ngspice-47
-pa,P_transistor_mW,DC nominal GP,60.3660,59.2849,-1.0811,1.79,ngspice-47
-pa,S21_dB,f0 GP linearised .sp,6.8700,6.8894,0.0194,0.28,ngspice-47
-pa,gain_dB,tran -25 dBm GP,6.8700,6.8874,0.0174,0.25,ngspice-47
+pa,S21_dB,f0 hybrid-pi nominal,6.8919,6.8919,-0.0000,0.00,ngspice-47
+pa,S11_dB,f0 hybrid-pi nominal,-18.4932,-18.4932,-0.0000,0.00,ngspice-47
+pa,S22_dB,f0 hybrid-pi nominal,-23.6422,-23.6422,-0.0000,0.00,ngspice-47
+pa,S12_dB,f0 hybrid-pi nominal,-13.5719,-13.5719,0.0000,0.00,ngspice-47
+pa,K,f0 hybrid-pi nominal,1.2944,1.2944,-0.0000,0.00,ngspice-47
+pa,mu,f0 hybrid-pi nominal,1.8742,1.8742,-0.0000,0.00,ngspice-47
+pa,K_min,64 corners 100kHz-3GHz,1.2697,1.2697,0.0000,0.00,ngspice-47
+pa,mu_min_10MHz_3GHz,64 corners,1.5151,1.5151,0.0000,0.00,ngspice-47
+pa,Ic_mA,DC nominal GP,32.2465,32.1114,-0.1351,0.42,ngspice-47
+pa,Vce_V,DC nominal GP,1.8107,1.8173,0.0065,0.36,ngspice-47
+pa,P_transistor_mW,DC nominal GP,58.3903,58.3560,-0.0343,0.06,ngspice-47
+pa,S21_dB,f0 GP linearised .sp,6.8700,6.9026,0.0326,0.47,ngspice-47
+pa,gain_dB,tran -25 dBm GP,6.8700,6.9005,0.0305,0.44,ngspice-47

@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for design parameters. Every value carries a status label per Master Brief V2.0.1. Scripts must read from here; do not hard-code these numbers elsewhere.",
-  "_revision": "P0.7 (2026-12-16) - ECR-007 loop filter from ES-stocked parts (ES-B); nothing approved for fabrication",
+  "_revision": "P0.8 (2026-12-16) - ECR-008 BPF-ES and switch/PA from ES-stocked parts; nothing approved for fabrication",
   "carrier": {
     "f_carrier_Hz": {
       "value": 146850000.0,
@@ -183,12 +183,12 @@
     "bpf_il_dB": {
       "value": 3.0,
       "status": "ASSUMED",
-      "source": "Allowance kept; CALCULATED 1.78 dB nominal / 2.57 dB MC max (reports/filter_design.md)"
+      "source": "Allowance kept; BPF-ES CALCULATED 1.99 dB nominal / 2.71 dB MC max; SIMULATED qucsator 2.70 / 2.81 dB MC max (reports/bpf_es_redesign.md)"
     },
     "switch_il_dB": {
       "value": 1.0,
       "status": "ASSUMED",
-      "source": "Allowance kept; CALCULATED double-pi 1N4148W 0.82 / 1.09 dB worst (reports/rf_switch_design.md); SIMULATED 0.75/1.00 dB with driver pull-ups, 0.88/1.18 dB ideal steering (simulation/rf_switch)"
+      "source": "Allowance kept; ES retune P0.2: 0.685 nominal / 0.98 dB worst (calc = qucsator) (reports/switch_pa_es_retune.md)"
     },
     "lpf_il_dB": {
       "value": 1.0,
@@ -285,6 +285,67 @@
       "value": 61.1,
       "status": "CALCULATED",
       "source": "independent loop_metrics"
+    }
+  },
+  "filters": {
+    "_comment": "ECR-008. Values PROPOSED, all ES-verified 2026-12-16.",
+    "bpf": {
+      "value": {
+        "design": "BPF-ES",
+        "type": "3-pole Chebyshev 0.1 dB top-C",
+        "L_res_nH": 33,
+        "C_end_coupling_pF": 18,
+        "C_end_resonator_pF": 18,
+        "C_mid_resonator_pF": 22,
+        "C_internal_coupling_pF": 6.8,
+        "passband_3dB_MHz": [
+          129.0,
+          170.9
+        ]
+      },
+      "status": "PROPOSED",
+      "source": "reports/bpf_es_redesign.md; superseded BPF-T3W (27 nH / 24 pF not at ES)"
+    },
+    "lpf": {
+      "value": {
+        "design": "LPF-C7",
+        "L_nH": 56,
+        "C_pF": [
+          18,
+          33,
+          33,
+          18
+        ]
+      },
+      "status": "PROPOSED",
+      "source": "reports/filter_design.md"
+    },
+    "bpf_credit_max_harmonic": {
+      "value": 5,
+      "status": "PROPOSED",
+      "source": "BPF stop-band above H5 is layout-sensitive (filter_simulation.md)"
+    },
+    "inductor_Q_146MHz": {
+      "value": {
+        "LQW18AN33NJ10D": {
+          "typ": 45.5,
+          "design": 42
+        },
+        "LQW18AN56NG00D": {
+          "typ": 35.8,
+          "design": 36
+        }
+      },
+      "status": "SPECIFIED (manufacturer S-parameters)",
+      "source": "Murata .s2p (series mode) extracted twice (agent + main agent); Q min spec 42 @250 MHz / 38 @200 MHz (JELF243A_0026U-01, _0024AC-01); research/murata_lqw18an_q_notes.md"
+    },
+    "il_with_murata_Q_dB": {
+      "value": {
+        "BPF-ES": 1.689,
+        "LPF-C7": 0.744
+      },
+      "status": "CALCULATED",
+      "source": "filter_synthesis realistic model with Q0 = design Q (2026-12-16)"
     }
   }
 }

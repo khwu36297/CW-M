@@ -34,8 +34,9 @@ def test_qucsator_same_model_matches_python():
                 assert d[st][k]["max_abs_diff_dB_10MHz_1p5GHz"] < 1e-4, (corner, st, k)
             assert d[st]["reciprocity_max_|S21-S12|"] < 1e-9
             assert d[st]["passivity_min_1-|S11|^2-|S21|^2"] >= -1e-12
-    # design numbers (nominal ASSUMED diodes, PWM code 255 / 0 steering currents)
-    assert 0.80 < -a["corners"]["nominal"]["on"]["S21"]["qucsator_dB"] < 0.95
+    # design numbers (nominal ASSUMED diodes, PWM code 255 / 0 steering currents, P0.2 driver)
+    assert 0.60 < -a["corners"]["nominal"]["on"]["S21"]["qucsator_dB"] < 0.80
+    assert -a["corners"]["worst"]["on"]["S21"]["qucsator_dB"] <= 1.1
     assert -a["corners"]["worst"]["off"]["S21"]["qucsator_dB"] > 56.0
 
 
@@ -60,6 +61,38 @@ def test_ngspice_double_pi_on_off_ti_card():
     assert on["H2_dBc"] - 37.1 <= -46.0
 
 
+@need_ng
+def test_reverse_biased_shunts_suppress_on_state_h2():
+    i_on, i_sh_on = r.rs.steering(np.array([r.rs.v_ctl_of_code(255)]))
+    card = r.DIODE_CARDS["TI_1N4148_TLC555LIB"]
+    p01 = r.run_pi2("pytest_TI_on_P01", card, float(i_on[0]), float(i_sh_on[0]), r.P_SW_NOM_dBm, bias="P01")
+    p02 = r.run_pi2("pytest_TI_on_P02", card, float(i_on[0]), float(i_sh_on[0]), r.P_SW_NOM_dBm, bias="P02")
+    assert abs(p01["shunt_D2_bias_V_k2_minus_a"]) < 0.05            # P0.1: shunts at ~0 V
+    assert 1.0 <= p02["shunt_D2_bias_V_k2_minus_a"] <= 2.0          # P0.2: 1-2 V reverse bias
+    assert p02["H2_dBc"] < p01["H2_dBc"] - 10.0                     # >= 10 dB H2 improvement
+    assert -p02["S21_fund_large_signal_dB"] < 1.1
+
+
+@need_ng
+def test_driver_q1_headroom_all_npn_cards():
+    for npn in (r.NPN_MAIN, "MMBT3904_DiodesInc_QucsLib", "PN2222_Fairchild"):
+        on = r.driver_op(npn, 255)
+        off = r.driver_op(npn, 0)
+        assert on["Vce_Q1_V"] >= 1.5, npn
+        assert 22.0 < on["I_D1_mA"] < 27.0 and on["I_shunt_diodes_total_mA"] < 0.01
+        assert off["I_D1_mA"] < 1e-3 and off["I_shunt_diodes_total_mA"] > 15.0      # fail-safe key-off
+        assert 1.0 <= on["shunt_D2_bias_V"] <= 2.0
+
+
+def test_qucs_library_card_transcription():
+    if not r.QUCS_LIB.exists():
+        pytest.skip("Qucs-S Transistors.lib missing")
+    c = r.qucs_lib_card("2N3904")["params"]          # the well-known card: IS 1.4e-14, BF 300, VAF 100
+    assert c["IS"] == "1.4e-14" and c["BF"] == "300" and c["VAF"] == "100" and c["TF"] == "4e-10"
+    m = r.qucs_lib_card("MMBT2222A")
+    assert "BF=274" in m["card"] and "Diodes" in m["description"]
+
+
 def test_results_file_consistent():
     p = r.RES_DIR / "rf_switch_sim.json"
     if not p.exists():
@@ -73,3 +106,7 @@ def test_results_file_consistent():
         assert abs(row["dIL_dB"]) < 0.05 and abs(row["dH2_dB"]) < 0.5
     prov = d["model_provenance"]
     assert prov["TI_1N4148_TLC555LIB"]["found"] and prov["PN2222_Fairchild"]["found"]
+    assert prov["MMBT2222A_DiodesInc_QucsLib"]["found"]
+    for k in ("key_off_le_-50dBc", "H2_after_LPF_le_-46dBc_on_and_ramp", "H2_on_improved_by_reverse_bias",
+              "Vce_Q1_ge_1p5V_all_cards", "IL_le_1p1dB_qucsator_worst", "pwm_sideband_le_-46dBc"):
+        assert s["pass"][k], k

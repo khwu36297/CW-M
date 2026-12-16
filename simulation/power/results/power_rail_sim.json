@@ -1,0 +1,162 @@
+{
+  "status": "SIMULATED (ngspice 47) - BEHAVIORAL model, all regulator/bead/pushing parameters ASSUMED",
+  "parameters": {
+    "boost_v": {
+      "value": 5.0,
+      "basis": "ASSUMED nominal (MCP1642B-50 fixed 5 V, ES listing)"
+    },
+    "boost_fsw_Hz": {
+      "value": 1000000.0,
+      "basis": "ES listing '1MHz Fixed Frequency'; PFM at light load OPEN"
+    },
+    "boost_ripple_pp_V": {
+      "value": 0.05,
+      "basis": "ASSUMED typical output ripple 50 mV p-p (datasheet not read)"
+    },
+    "boost_ripple_pp_worst_V": {
+      "value": 0.15,
+      "basis": "ASSUMED worst-case 150 mV p-p"
+    },
+    "boost_rout_ohm": {
+      "value": 0.1,
+      "basis": "ASSUMED closed-loop output resistance"
+    },
+    "boost_cout_F": {
+      "value": 2.2e-05,
+      "basis": "ASSUMED output capacitor"
+    },
+    "keying_load_A": {
+      "value": 0.06,
+      "basis": "RF switch bias ~25 mA + PA LDO ~35 mA (switch/PA studies)"
+    },
+    "keying_edge_s": {
+      "value": 1e-05,
+      "basis": "ASSUMED worst-case fast PA-bias edge (switch current itself ramps over ~5 ms)"
+    },
+    "fb_L_H": {
+      "value": 1e-06,
+      "basis": "ASSUMED low-frequency inductance of BLM18PG121SN1D ferrite bead"
+    },
+    "fb_R_ohm": {
+      "value": 120.0,
+      "basis": "ASSUMED loss resistance (bead rated 120 ohm at 100 MHz)"
+    },
+    "fb_dcr_ohm": {
+      "value": 0.05,
+      "basis": "ASSUMED DCR"
+    },
+    "ldo_cin_F": {
+      "value": 1e-05,
+      "basis": "PROPOSED LDO input capacitor"
+    },
+    "ldo_dropout_V": {
+      "value": 0.35,
+      "basis": "ES listing typical dropout (LDL1117)"
+    },
+    "ldo_psrr_dc_dB": {
+      "value": 65.0,
+      "basis": "ASSUMED low-frequency PSRR ('High PSRR' on ES listing)"
+    },
+    "ldo_psrr_hf_dB": {
+      "value": 35.0,
+      "basis": "ASSUMED PSRR above ~50 kHz (typical LDO roll-off)"
+    },
+    "ldo_psrr_corner_Hz": {
+      "value": 50000.0,
+      "basis": "ASSUMED PSRR corner"
+    },
+    "ldo_rout_ohm": {
+      "value": 0.03,
+      "basis": "ASSUMED closed-loop output resistance"
+    },
+    "ldo_cout_F": {
+      "value": 1e-05,
+      "basis": "PROPOSED LDO output capacitor"
+    },
+    "local_decoupling_F": {
+      "value": 4e-07,
+      "basis": "PROPOSED 4 x 100 nF at ADF4351 supply pins"
+    },
+    "load_3v3_A": {
+      "value": 0.1135,
+      "basis": "CALCULATED ADF4351 112 mA + TCXO 1.5 mA (power_budget)"
+    },
+    "softstart_s": {
+      "value": 0.001,
+      "basis": "ASSUMED boost soft-start ramp"
+    },
+    "vco_pushing_Hz_per_V": {
+      "value": [
+        1000000.0,
+        10000000.0
+      ],
+      "basis": "ASSUMED range 1-10 MHz/V (ADF4351 VCO pushing not in datasheet excerpts)"
+    },
+    "loop_bw_Hz": {
+      "value": 18710.0,
+      "basis": "CALCULATED ES-B loop filter (ECR-007)"
+    }
+  },
+  "ac_transfer_boost_to_vco_dB": {
+    "100kHz": -49.9894,
+    "1MHz": -111.68,
+    "2MHz": -125.271,
+    "3MHz": -131.135
+  },
+  "bead_cin_resonance": {
+    "f_Hz": 52530.6,
+    "peak_transfer_dB": -32.2023,
+    "note": "Ferrite-bead L with LDO Cin resonates near 50 kHz; 5V noise there is attenuated only by the LDO PSRR (FINDING - add damping)"
+  },
+  "ripple_transient": {
+    "typical_50mVpp": {
+      "vco_pp": 0.000104689,
+      "vin_pp": 0.013740100000000002,
+      "v5_pp": 4.715
+    },
+    "worst_150mVpp": {
+      "vco_pp": 0.00031406699999999996,
+      "vin_pp": 0.041220200000000005,
+      "v5_pp": 14.145
+    },
+    "unit": "mV"
+  },
+  "supply_pushing_spurs": {
+    "typical": {
+      "vco_ripple_pp_uV": 0.104689,
+      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -177.54977361961895,
+      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -157.54977361961895
+    },
+    "worst_ripple": {
+      "vco_ripple_pp_uV": 0.314067,
+      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -168.0073485252257,
+      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -148.0073485252257
+    }
+  },
+  "keying_step": {
+    "v5_dip_mV": 6.219999999999892,
+    "v33_vco_dip_mV": 0.03999999999981796,
+    "freq_transient_output": {
+      "Kpush_1MHzV_Hz": 2.4999999999886224,
+      "Kpush_10MHzV_Hz": 24.999999999886224,
+      "loop_time_constant_us": 8.50641064093508
+    }
+  },
+  "startup": {
+    "v33_max_V": 3.2946,
+    "v33_final_V": 3.29432,
+    "samples": 4022,
+    "largest_drop_during_rise_V": 0.0,
+    "monotonic_within_1mV": true
+  },
+  "checks": {
+    "spur_typical_le_-46dBc": true,
+    "spur_worst_le_-40dBc": true,
+    "keying_transient_lt_1kHz": true,
+    "startup_monotonic": true,
+    "startup_no_overshoot_gt_3p6V": true,
+    "startup_settles_3p3V": true,
+    "ac_and_transient_agree_within_6dB": true
+  },
+  "all_pass": true
+}

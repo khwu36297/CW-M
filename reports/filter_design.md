@@ -1,5 +1,7 @@
 # Source-cleanup BPF and final harmonic LPF: design report (M1)
 
+> **Superseded BPF 2026-12-16 (ECR-008):** the BPF is now **BPF-ES** (33 nH; 18/22/6.8 pF), because ES has no 27 nH or 24 pF parts. See [bpf_es_redesign.md](bpf_es_redesign.md). The LPF-C7 below is unchanged and ES-verified.
+
 > **Update 2026-12-16:** the designs are now also **SIMULATED** in qucsator (Qucs-S 26.2.0). See [filter_simulation.md](filter_simulation.md). The same-model results agree to < 1e-11 dB. The BPF's H7 notch and its 1.45 GHz parasitic pass-band are **layout-sensitive**, so do not credit BPF rejection above about H5: the LPF must carry H6–H10. The header statement below that "no simulator is installed" is superseded.
 
 **Document status: PROPOSED design with CALCULATED evidence only.** No circuit or EM simulator is installed, so no result in this report is SIMULATED. No hardware exists, so nothing is MEASURED. R-08 stays **OPEN**: compliance can only be shown by the Appendix B measurement.

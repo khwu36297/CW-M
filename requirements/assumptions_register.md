@@ -69,7 +69,7 @@ Status key: **OPEN** = work outstanding · **BLOCKED** = an external input is ne
 
 | ID | Item | Value used / gap | Source | Status |
 |---|---|---|---|---|
-| E-01 | Inductor Q at 147 MHz (Murata LQW18AN) | Q = 35, SRF from 0.15 pF self-capacitance | filter_synthesis.py | ASSUMED. LPF IL exceeds 1 dB if Q < ~25 |
+| E-01 | Inductor Q at 147 MHz (Murata LQW18AN) | **Murata S2P: 33 nH Q 45.5, 56 nH Q 35.8** (models still use the conservative Q 35) | research/murata_lqw18an_q_notes.md | SPECIFIED (typical) — closed |
 | E-02 | Capacitor ESR / ESL, ground return, pad capacitance | 0.2 Ω, 0.6 nH, 0.5 nH per shunt, 0.15 pF per node | filter_synthesis.py | ASSUMED |
 | E-03 | Stop-band credibility ceiling | 60 dB maximum credited rejection | filter_design.md | ASSUMED |
 | E-04 | 1N4148W carrier lifetime / RF resistance | τ 2–20 ns; Rs = K/I^x ranges | rf_switch.py | ASSUMED. Measure on VNA |
@@ -94,3 +94,12 @@ Status key: **OPEN** = work outstanding · **BLOCKED** = an external input is ne
 | F-04 | Steering-pair NPN | PN2222 (Fairchild card from the ngspice examples) as a stand-in | Generic |
 | F-05 | 2SC3355 large-signal model | No citable SPICE model found (2026-12-16). Conceptual Gummel-Poon card fitted to the pa_study assumptions | CONCEPTUAL |
 | F-06 | RF choke DCR | 2 Ω (switch), 1 Ω (PA) | ASSUMED |
+
+## G. Power-rail behavioral model (2026-12-16)
+
+| ID | Item | Value | Status |
+|---|---|---|---|
+| G-01 | MCP1642B ripple / Rout / Cout / soft-start | 50 mV p-p typical, 150 mV p-p worst / 0.1 Ω / 22 µF / 1 ms | ASSUMED |
+| G-02 | BLM18PG121SN1D low-frequency model | 1 µH ∥ 120 Ω, 50 mΩ DCR | ASSUMED |
+| G-03 | LDL1117 PSRR | 65 dB DC, 35 dB above 50 kHz; Rout 30 mΩ | ASSUMED (datasheet not read) |
+| G-04 | ADF4351 VCO supply pushing | 1–10 MHz/V | ASSUMED |

@@ -22,9 +22,9 @@ Lce ce_m 0 6e-10
 Rf c fx 160
 Cf fx f_m 1e-09
 Lf f_m bx 6e-10
-Lrfc c r1 4.7e-07
-Rq r1 r2 14.4554103
-Cp c r2 1.49706241e-13
+Lrfc c r1 5.6e-07
+Rq r1 r2 20.6681611
+Cp c r2 6.204756e-13
 Rdamp r2 0 10
 Cout c out_m 1e-09
 Lout out_m out 6e-10

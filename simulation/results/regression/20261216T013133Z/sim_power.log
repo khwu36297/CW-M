@@ -1,0 +1,6 @@
+Boost->VCO transfer: 1 MHz -111.7 dB, 100 kHz -50.0 dB; bead/Cin resonance 52.5 kHz at -32.2 dB
+3V3 ripple at VCO: 0.10 uVpp (50 mVpp boost), 0.31 uVpp (150 mVpp)
+Spur at +-1 MHz (Kpush 10 MHz/V): typ -157.5 dBc, worst -148.0 dBc
+Keying step: 5V dip 6.2 mV, 3V3 dip 0.040 mV -> <= 25.0 Hz at output
+Start-up: max 3.295 V, final 3.294 V, monotonic True
+CHECKS {'spur_typical_le_-46dBc': True, 'spur_worst_le_-40dBc': True, 'keying_transient_lt_1kHz': True, 'startup_monotonic': True, 'startup_no_overshoot_gt_3p6V': True, 'startup_settles_3p3V': True, 'ac_and_transient_agree_within_6dB': True}

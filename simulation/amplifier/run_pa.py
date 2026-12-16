@@ -46,7 +46,9 @@ D = pa.DESIGN
 LPF = {"IL_dB": 0.759, "rej_2f0_dB": 37.1, "rej_3f0_dB": 72.9, "credible_ceiling_dB": 60.0,
        "source": "calculations/output/filter_synthesis.json, LPF-C7 realistic_snapped (CALCULATED)"}
 SPUR_TARGET_dBc = -46.0
-RFC_DCR_ASSUMED = 1.0
+G_NOM_dB = float(20 * np.log10(abs(pa.amp_sparams(np.array([F0]), pa.bias_spread()["nominal"]["Ic_A"])[0, 1, 0])))
+SW_IL_dB = 0.82       # switch IL used by the level scheme (P0.1 report value; P0.2 code-255 IL 0.68 nom / 0.98 worst)
+RFC_DCR_ASSUMED = D.get("rfc_dcr_ohm", 1.0)     # S0.2: LQW2BASR56J00L DCR 1.9 ohm (ES listing)
 
 
 class Blocked(RuntimeError):
@@ -350,15 +352,16 @@ def _at_pout(sweep, pout, key):
 
 
 def level_inputs() -> dict:
-    sc = pa.level_scheme(0.82, 6.87, 3.0)
+    sc = pa.level_scheme(SW_IL_dB, G_NOM_dB, 3.0)
     pa_out_nom = sc["level_at_pa_output_dBm"]
     up = sc["upper_tolerances_dB"]
-    pa_in_nom = pa_out_nom - 6.87
+    pa_in_nom = pa_out_nom - G_NOM_dB
     pa_in_worst = pa_in_nom + up["adf4351"] + up["passive_losses"] + up["pad"]
     return {"pa_out_nominal_dBm": pa_out_nom, "pa_in_nominal_dBm": pa_in_nom, "pa_in_worst_dBm": pa_in_worst,
             "J_ANT_worst_max_level_scheme_dBm": sc["worst_case_max_dBm_arithmetic"],
             "lpf_IL_level_scheme_dB": pa.LEVEL_ASSUMED["lpf_il_dB"],
-            "note": "PA input = setpoint + LPF IL (1.0 dB ASSUMED in level scheme) - 6.87 dB; worst = + ADF 3 + passive 1 + pad 0.3 dB"}
+            "pa_gain_nominal_dB": G_NOM_dB, "switch_IL_dB": SW_IL_dB,
+            "note": "PA input = setpoint + LPF IL (1.0 dB ASSUMED in level scheme) - nominal gain; worst = + ADF 3 + passive 1 + pad 0.3 dB"}
 
 
 # =========================================================================== output
@@ -456,6 +459,9 @@ def main() -> int:
         "J_ANT_at_worst_drive_dBm (LPF 0.759 dB)": worst_pa_out - LPF["IL_dB"],
         "J_ANT_at_worst_drive_dBm (LPF 1.0 dB level scheme)": worst_pa_out - 1.0,
         "Psat_PA_out_dBm (+12 dBm in)": psat, "J_ANT_absolute_cap_dBm": psat - LPF["IL_dB"],
+        # stricter: add the excess gain of the highest-gain hybrid-pi corner over nominal (small-signal, conservative)
+        "J_ANT_worst_incl_max_corner_gain_dBm": worst_pa_out - LPF["IL_dB"]
+                                                 + max(0.0, a["corners_feedback"]["ngspice"]["S21_f0_range_dB"][1] - G_NOM_dB),
         "level_scheme": level,
         "matched_output_comparison_vs_python_quasistatic": {
             "nominal @ PA out 4.0 dBm": {"H2_sim": _at_pout(n["sweep"], 4.0, "H2_dBc"), "H3_sim": _at_pout(n["sweep"], 4.0, "H3_dBc"),
@@ -472,6 +478,7 @@ def main() -> int:
         "harmonics_after_LPF_le_-46dBc_worst": max(summary["H2_after_LPF_dBc_worst"], summary["H3_after_LPF_dBc_worst"]) <= SPUR_TARGET_dBc,
         "J_ANT_worst_le_8p3dBm_level_scheme": summary["J_ANT_at_worst_drive_dBm (LPF 0.759 dB)"] <= 8.3 + 1e-9,
         "J_ANT_worst_plus_U_le_10dBm": summary["J_ANT_at_worst_drive_dBm (LPF 0.759 dB)"] + 1.0 <= 10.0,
+        "J_ANT_worst_plus_corner_gain_plus_U_le_10dBm": summary["J_ANT_worst_incl_max_corner_gain_dBm"] + 1.0 <= 10.0,
     }
     summary["pass"] = {k: bool(v) for k, v in summary["pass"].items()}
     a.pop("_curves")
@@ -485,7 +492,8 @@ def main() -> int:
                               "no IKF/ISE/ITF/XTF (high-injection, low-current beta and fT roll-off not modelled)",
                "search": "No 2SC3355 model in ngspice-47 examples (grep); web search 2026-12-16 found no citable vendor "
                          "SPICE card (NEC/Renesas/CEL NE856 datasheet pages could not be fetched)",
-               "passives": {"RFC_large_signal": f"470 nH, DCR {RFC_DCR_ASSUMED} ohm ASSUMED, Rp for Q=30 @ f0, SRF 600 MHz",
+               "passives": {"RFC_large_signal": (f"Murata LQW2BASR56J00L (ES 0160-0958-7): {D['L_rfc_H'] * 1e9:.0f} nH, DCR {RFC_DCR_ASSUMED} ohm "
+                                                   f"(ES listing), SRF {D['rfc_srf_Hz'] / 1e6:.0f} MHz (ES listing), Rp for Q={D['rfc_Q']:g} @ f0 (ASSUMED)"),
                             "decoupling": "100 nF + 100 pF at the RFC cold end (10 uF omitted: only affects < 100 kHz, keeps tran short)"},
                "LPF": LPF},
            "summary": summary, "a_smallsignal_hybrid_pi": a, "b_large_signal_gummel_poon": b,

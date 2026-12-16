@@ -17,7 +17,7 @@ Evidence levels: CALCULATED → SIMULATED → MEASURED. A requirement becomes VE
 | R-09 | Margin > 0 dB at 500 m; Stage 2 | −68.1 dBm at GS terminals before GS gain | — | — | **BLOCKED** (App. C) |
 | R-10 | One MCU, no prohibited modules | BOM and design inspection pass | — | Physical inspection pending | OPEN |
 | R-11 | SWR ≤ 2.0 | SWR 1.30 (Carter model) | EM BLOCKED | NOT RUN | OPEN |
-| R-12 | Own supply; idle/TX current reported | 225 / 291 mA at 3.6 V | SPICE BLOCKED | NOT RUN | OPEN |
+| R-12 | Own supply; idle/TX current reported | 225 / 291 mA at 3.6 V | ngspice behavioral rail: monotonic start-up, ripple −112 dB to the VCO, bead/Cin resonance at 52 kHz (damping proposed) | NOT RUN | OPEN |
 
 ## Software evidence (latest regression)
 

@@ -1,0 +1,144 @@
+{
+  "status": "CALCULATED with ILLUSTRATIVE source spectrum - replace with ADF4351 data",
+  "parameter_revision": "P0.8 (2026-12-16) - ECR-008 BPF-ES and switch/PA from ES-stocked parts; nothing approved for fabrication",
+  "rows": [
+    {
+      "n": 2,
+      "f_MHz": 293.7,
+      "source_dBc": -20.0,
+      "source_basis": "ASSUMED placeholder",
+      "req_rejection_for_-46dBc_dB": 26.0,
+      "req_rejection_for_-40dBc_dB": 20.0
+    },
+    {
+      "n": 3,
+      "f_MHz": 440.55,
+      "source_dBc": -9.54,
+      "source_basis": "ideal square wave (App. B.3)",
+      "req_rejection_for_-46dBc_dB": 36.46,
+      "req_rejection_for_-40dBc_dB": 30.46
+    },
+    {
+      "n": 4,
+      "f_MHz": 587.4,
+      "source_dBc": -20.0,
+      "source_basis": "ASSUMED placeholder",
+      "req_rejection_for_-46dBc_dB": 26.0,
+      "req_rejection_for_-40dBc_dB": 20.0
+    },
+    {
+      "n": 5,
+      "f_MHz": 734.25,
+      "source_dBc": -13.98,
+      "source_basis": "ideal square wave (App. B.3)",
+      "req_rejection_for_-46dBc_dB": 32.02,
+      "req_rejection_for_-40dBc_dB": 26.02
+    },
+    {
+      "n": 6,
+      "f_MHz": 881.1,
+      "source_dBc": -20.0,
+      "source_basis": "ASSUMED placeholder",
+      "req_rejection_for_-46dBc_dB": 26.0,
+      "req_rejection_for_-40dBc_dB": 20.0
+    },
+    {
+      "n": 7,
+      "f_MHz": 1027.95,
+      "source_dBc": -16.9,
+      "source_basis": "ideal square wave (App. B.3)",
+      "req_rejection_for_-46dBc_dB": 29.1,
+      "req_rejection_for_-40dBc_dB": 23.1
+    },
+    {
+      "n": 8,
+      "f_MHz": 1174.8,
+      "source_dBc": -20.0,
+      "source_basis": "ASSUMED placeholder",
+      "req_rejection_for_-46dBc_dB": 26.0,
+      "req_rejection_for_-40dBc_dB": 20.0
+    },
+    {
+      "n": 9,
+      "f_MHz": 1321.65,
+      "source_dBc": -19.08,
+      "source_basis": "ideal square wave (App. B.3)",
+      "req_rejection_for_-46dBc_dB": 26.92,
+      "req_rejection_for_-40dBc_dB": 20.92
+    },
+    {
+      "n": 10,
+      "f_MHz": 1468.5,
+      "source_dBc": -20.0,
+      "source_basis": "ASSUMED placeholder",
+      "req_rejection_for_-46dBc_dB": 26.0,
+      "req_rejection_for_-40dBc_dB": 20.0
+    }
+  ],
+  "ideal_butterworth_lpf_screening": [
+    {
+      "fc_MHz": 180,
+      "order": 3,
+      "loss_at_f0_dB": 1.122,
+      "meets_target_all_harmonics_IDEAL": false,
+      "worst_excess_dB": -14.24
+    },
+    {
+      "fc_MHz": 180,
+      "order": 5,
+      "loss_at_f0_dB": 0.533,
+      "meets_target_all_harmonics_IDEAL": false,
+      "worst_excess_dB": -5.24
+    },
+    {
+      "fc_MHz": 180,
+      "order": 7,
+      "loss_at_f0_dB": 0.244,
+      "meets_target_all_harmonics_IDEAL": true,
+      "worst_excess_dB": 3.53
+    },
+    {
+      "fc_MHz": 200,
+      "order": 3,
+      "loss_at_f0_dB": 0.632,
+      "meets_target_all_harmonics_IDEAL": false,
+      "worst_excess_dB": -16.47
+    },
+    {
+      "fc_MHz": 200,
+      "order": 5,
+      "loss_at_f0_dB": 0.193,
+      "meets_target_all_harmonics_IDEAL": false,
+      "worst_excess_dB": -9.41
+    },
+    {
+      "fc_MHz": 200,
+      "order": 7,
+      "loss_at_f0_dB": 0.057,
+      "meets_target_all_harmonics_IDEAL": false,
+      "worst_excess_dB": -2.67
+    },
+    {
+      "fc_MHz": 220,
+      "order": 3,
+      "loss_at_f0_dB": 0.368,
+      "meets_target_all_harmonics_IDEAL": false,
+      "worst_excess_dB": -18.66
+    },
+    {
+      "fc_MHz": 220,
+      "order": 5,
+      "loss_at_f0_dB": 0.076,
+      "meets_target_all_harmonics_IDEAL": false,
+      "worst_excess_dB": -13.29
+    },
+    {
+      "fc_MHz": 220,
+      "order": 7,
+      "loss_at_f0_dB": 0.015,
+      "meets_target_all_harmonics_IDEAL": false,
+      "worst_excess_dB": -8.37
+    }
+  ],
+  "note": "Ideal screening ignores component Q, SRF, parasitics and layout coupling, which typically limit stop-band rejection at upper harmonics. BPF contribution not yet included."
+}

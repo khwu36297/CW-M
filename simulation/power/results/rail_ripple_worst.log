@@ -1,0 +1,52 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * cw transmitter rf power rail - behavioral model (ripple); all parameters assumed (see run_power_sim.py)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+bsrc                                         5
+bsrc_r                                   4.925
+v5                                       4.925
+cb_esr                                       0
+fb1                                      4.925
+vin                                      4.925
+cin_esr                                      0
+core                                       3.3
+hp                                           0
+ft1                                    3.30277
+ldo_int                                3.30277
+ldo_int2                               3.29996
+v33                                    3.29655
+cout_esr                                     0
+vco                                    3.29428
+bcore#branch                           -0.1135
+lfb#branch                                   0
+eft2#branch                            -0.1135
+eft1#branch                            -0.1135
+vofs#branch                            -0.1135
+vr#branch                         -1.42109e-14
+vb#branch                         -1.42109e-14
+
+ Reference value :  2.17009e-04
+ Reference value :  5.23684e-04
+ Reference value :  9.44939e-04
+ Reference value :  1.37072e-03
+ Reference value :  1.78682e-03
+ Reference value :  2.17584e-03
+ Reference value :  2.54584e-03
+ Reference value :  2.96556e-03
+
+No. of Data Rows : 719992
+vco_pp              =  3.14067e-07 from=  2.98000e-03 to=  3.00000e-03
+vin_pp              =  4.12202e-05 from=  2.98000e-03 to=  3.00000e-03
+v5_pp               =  1.41450e-02 from=  2.98000e-03 to=  3.00000e-03
+ngspice-47 done

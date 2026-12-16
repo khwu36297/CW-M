@@ -150,9 +150,9 @@ A hypothetical sensitivity grid is in `calculations/output/link_budget_sensitivi
 
 | Block | Proposed design | Key CALCULATED results | Report |
 |---|---|---|---|
-| **BPF** | 3-pole Chebyshev 0.1 dB, top-C coupled: 3 × (27 nH ∥ 24 pF), coupling capacitors 22 / 10 / 10 / 22 pF | IL 1.78 dB (Monte Carlo max 2.57 dB); 3 dB band 124.7–177.2 MHz | [filter_design.md](filter_design.md) |
+| **BPF** | BPF-ES (ECR-008), 3-pole Chebyshev 0.1 dB, top-C coupled: 3 × 33 nH, resonator caps 18/22/18 pF, end coupling 18 pF, internal coupling 6.8 pF; all ES-stocked | IL 1.99 dB (Monte Carlo max 2.71 dB); S11 −39 dB; 3 dB band 129.0–170.9 MHz; checked against qucsator and an ngspice ideal model | [bpf_es_redesign.md](bpf_es_redesign.md) |
 | **LPF** | 7th-order Chebyshev 0.1 dB, 200 MHz: 18 pF – 56 nH – 33 pF – 56 nH – 33 pF – 56 nH – 18 pF | IL 0.76 dB; rejection at 2f₀ 37 dB on its own. BPF + LPF meet −46 dBc at H2–H10 with ≥ 23.5 dB margin (illustrative source spectrum) | same |
-| **RF switch** | Double π with 5 × 1N4148W; D3 PWM → RC-RC → NPN steering pair (18–25 mA) | IL 0.82 dB; isolation 86 dB nominal (58.6 dB with the layout floor); key-off −60 dBc; rise 2.92 ms with a pre-distorted table | [rf_switch_design.md](rf_switch_design.md) |
+| **RF switch** | Double π with 5 × 1N4148W, OFF shunts reverse-biased −1.25 V; D3 PWM → 470 nF/330 nF RC-RC → MMBT2222A steering pair (≈ 25 mA) | IL 0.685 dB (0.98 worst); isolation 82.5 dB nominal (58.3 dB with the layout floor); key-off −60 dBc; H2 after LPF −81 dBc ON, −49.5 dBc during the ramp | [switch_pa_es_retune.md](switch_pa_es_retune.md) |
 | **PA** | 2SC3355 common emitter with shunt-series feedback, 32 mA, own 3.3 V LDO | Gain 6.9 dB; K ≥ 1.27, μ ≥ 1.46 (conceptual model); harmonics after the LPF ≤ −67 dBc | [pa_design_study.md](pa_design_study.md) |
 | **Antenna** | Ø 2 mm dipole: start cut 2 × 50.0 cm, trim to ≈ 2 × 48.5 cm, 5-turn RG-316 choke | Z ≈ 65 Ω, SWR 1.30, 2:1 bandwidth 10.4 MHz, −1.49 MHz per cm | [antenna_design.md](antenna_design.md) |
 | **Power** | 18650 → protection → MCP1642B 5 V → LDL1117 3.3 V RF + logic and PA LDOs | 225 mA idle / 291 mA key-down at 3.6 V; ≈ 10 h on messages | [power_tree_trade_study.md](power_tree_trade_study.md) |

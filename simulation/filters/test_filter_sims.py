@@ -140,3 +140,47 @@ def test_mc_draws_replicate_filter_synthesis(design):
     pc = rs.fs.il_and_rejection([(B, real), (L, real)], rs.F0, req, ov)
     ref = rs.fs.monte_carlo([(B, real), (L, real)], rs.F0, req, n_runs=50, seed=rs.MC_SEED)
     assert float(np.max(np.ravel(pc["il"]))) == pytest.approx(ref["il_dB"]["max"], abs=1e-12)
+
+
+# ---------------------------------------------------------------- BPF-ES (ES-stocked redesign)
+def test_design_is_es_stocked_bpf(design):
+    B, L = design
+    assert rs.bpf_name() == rs.fs.PROPOSED_BPF == "BPF-ES"
+    for e in B + L:
+        if "L" in e:
+            assert rs.fs.es_part("L", e["L"] * 1e9) is not None, e["ref"]
+        if "C" in e:
+            assert rs.fs.es_part("C", e["C"] * 1e12) is not None, e["ref"]
+
+
+def test_monte_carlo_rejects_bad_network(design, tmp_path):
+    B, L = design
+    with pytest.raises(ValueError):
+        rs.monte_carlo(B, L, EXE, tmp_path, {2: 1.0}, {2: 1.0}, n_runs=1, which="lpf")
+
+
+@needs_sim
+@pytest.mark.parametrize("variant", ["same", "layout"])
+def test_bpf_es_simulated_il_and_match(variant, design, tmp_path):
+    """Simulated BPF-ES alone: IL <= 3 dB (BPF budget) and S11 <= -15 dB at f0, f0 inside the 3 dB band."""
+    B, L = design
+    f = np.unique(np.concatenate([np.arange(100e6, 260e6, 0.25e6), [rs.F0]]))
+    fq, s = rs.sim_sparams(rs.build(variant, "bpf", B, L, f), EXE, tmp_path, f"bpf_{variant}")
+    loss, s11 = -rs.db(s[1]), rs.db(s[0])
+    i0 = int(np.argmin(np.abs(fq - rs.F0)))
+    assert loss[i0] <= 3.0
+    assert s11[i0] <= -15.0
+    inband = fq[loss <= loss.min() + 3.0]
+    assert inband.min() < rs.F0 - 10e6 and inband.max() > rs.F0 + 10e6
+
+
+@needs_sim
+def test_bpf_alone_mc_small(design, tmp_path, monkeypatch):
+    """Short simulator MC (10 runs) of the BPF alone reproduces the Python IL run by run."""
+    B, L = design
+    req, req_lim = rs.requirements()
+    monkeypatch.setattr(rs, "NETDIR", tmp_path)   # do not overwrite the archived run-0 netlist
+    summ, rows = rs.monte_carlo(B, L, EXE, tmp_path, req, req_lim, "same", n_runs=10, which="bpf", workers=4)
+    assert summ["network"] == "bpf" and summ["IL_budget_dB"] == 3.0
+    assert summ["per_run_IL_diff_dB"]["max_abs"] < 1e-6
+    assert summ["sim"]["IL_dB"]["max"] <= 3.0

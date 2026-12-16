@@ -247,3 +247,5 @@ The procedure is [TP-0 power bring-up](../test/procedures/TP-0_power_bringup.md)
 - `calculations/design_parameters.json`, via an ECR: add a `power` section (UVLO, bench voltage, capacity derating) once approved.
 - `test/procedures/TP-0_power_bringup.md`: add the §8 steps and the 0.49 A full-load current limit.
 - `requirements/risk_fmea_register.md`: add PWR-1 to PWR-8.
+
+> **Update 2026-12-16:** ripple, load-step and start-up are now **SIMULATED** with a behavioral ngspice model; see [power_rail_simulation.md](power_rail_simulation.md). The new finding is a bead/Cin resonance at 52 kHz, and a damping branch (47 µF + 0.15 Ω) is proposed.

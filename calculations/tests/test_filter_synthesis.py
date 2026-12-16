@@ -113,11 +113,18 @@ def test_proposed_design_meets_budget_and_requirements(tmp_path, monkeypatch):
     assert 0.5 < p["IL_f0_dB"]["cascade_realistic"] < 4.0
     assert p["all_harmonics_met_nominal"] and p["all_harmonics_met_MC_worst"]
     assert p["skrf_cascade_crosscheck_max_dev_dB"] < 1e-6
+    assert p["BPF"] == "BPF-ES" and p["BPF_superseded"] == "BPF-T3W"
+    assert p["all_harmonics_met_policy_nominal"] and p["all_harmonics_met_policy_MC_worst"]
+    # every proposed part (BPF and LPF) must be an ES-stocked value
     for e in p["BPF_elements"] + p["LPF_elements"]:
         if "L_nH" in e:
-            assert e["L_nH"] in fs.LQW18AN_NH
+            assert e["L_nH"] in fs.ES_LQW18AN_NH
         if "C_pF" in e:
-            assert e["C_pF"] in fs.CL10C_PF
+            assert e["C_pF"] in fs.ES_C0G_PF
+    assert all("ES P/N" in line for line in p["bom_lines"])
+    assert res["candidates"]["BPF-ES"]["all_parts_ES_stocked"]
+    assert not res["candidates"]["BPF-T3W"]["all_parts_ES_stocked"]
+    assert res["candidates"]["BPF-T3W"]["superseded"].startswith("SUPERSEDED")
 
 
 def test_rejection_increases_with_q_and_il_decreases():
@@ -156,6 +163,12 @@ def test_neighbours_and_nearest():
     lambda: fs.elliptic_type_lpf((150e6, 400e6), 175e6),
     lambda: fs.Model(ideal=False, Q0=0.0),
     lambda: fs.monte_carlo([(fs.lpf_ladder(fs.butterworth_g(3), 200e6), fs.IDEAL)], F0, {2: 10.0}, n_runs=0),
+    lambda: fs.es_neighbours(-1.0, fs.ES_C0G_PF),
+    lambda: fs.es_neighbours(10.0, fs.ES_C0G_PF, k=0),
+    lambda: fs.snap_es_top_c(fs.bpf_top_c(fs.chebyshev_g(3, 0.1), F0, 0.25, 27e-9), F0,
+                             fs.realistic_model(F0)),                       # 27 nH not stocked at ES
+    lambda: fs.snap_es_top_c(fs.bpf_top_c(fs.butterworth_g(2), F0, 0.2, 33e-9), F0,
+                             fs.realistic_model(F0)),                       # not a 3-resonator network
 ])
 def test_invalid_inputs(call):
     with pytest.raises(ValueError):
@@ -176,3 +189,58 @@ def test_monte_carlo_deterministic_with_seed():
     assert not np.array_equal(a["_il_samples"], c["_il_samples"])
     # tolerances actually perturb the result
     assert a["il_dB"]["max"] > a["il_dB"]["min"]
+
+
+# ---- BPF-ES (ES-stocked redesign, reports/bpf_es_redesign.md) ----
+def _bpf_es():
+    real = fs.realistic_model(F0)
+    _, bpfs = fs.candidates(F0)
+    c = next(x for x in bpfs if x.name == "BPF-ES")
+    return fs.snap_candidate(c, F0, real), c, real
+
+
+def test_es_tables_and_lookup():
+    assert fs.ES_LQW18AN_NH == (2.2, 10.0, 11.0, 33.0, 47.0, 56.0)
+    assert 27.0 not in fs.ES_LQW18AN_NH and 24.0 not in fs.ES_C0G_PF
+    for tbl in (fs.ES_LQW18AN, fs.ES_C0G_0603):
+        for rec in tbl.values():
+            assert rec["stock"] >= 1000 and rec["src"] in ("D", "L") and rec["es_pn"].count("-") == 2
+    assert fs.es_part("L", 33.0)["mpn"] == "LQW18AN33NJ10D"
+    assert fs.es_part("C", 6.8)["es_pn"] == "0151-0840-3"
+    assert fs.es_part("C", 24.0) is None
+    assert fs.es_neighbours(19.0, fs.ES_C0G_PF) == [16.0, 18.0, 20.0, 22.0]
+
+
+def test_bpf_es_values_and_symmetry():
+    els, c, _ = _bpf_es()
+    assert c.snap_info["constraints_met"]
+    vals = [(e["ref"], round(e.get("L", 0) * 1e9, 3), round(e["C"] * 1e12, 3)) for e in els]
+    assert vals == [("C01", 0, 18.0), ("R1", 33.0, 18.0), ("C12", 0, 6.8), ("R2", 33.0, 22.0),
+                    ("C23", 0, 6.8), ("R3", 33.0, 18.0), ("C34", 0, 18.0)]
+
+
+def test_bpf_es_performance_calculated():
+    els, _, real = _bpf_es()
+    req = fs.harmonic_requirements()
+    r = fs.il_and_rejection([(els, real)], F0, req)
+    assert float(r["il"]) == pytest.approx(1.986, abs=0.005)
+    assert float(r["rl"]) >= 30.0                       # S11(f0) <= -30 dB nominal
+    assert float(r["rej"][2]) >= 22.2 and float(r["rej"][3]) >= 30.4
+    lo, hi = fs.band_edges_3dB(els, real, F0)
+    assert lo < F0 / 1e6 - 15 and hi > F0 / 1e6 + 20
+    mc = fs.monte_carlo([(els, real)], F0, {n: 0.0 for n in req}, il_limit_dB=3.0)
+    assert mc["il_dB"]["max"] <= 3.0 and mc["yield"] == 1.0
+    # ideal snapped network still has its reflection zero near f0 (no gross mistuning)
+    assert -float(fs.il_and_rejection([(els, fs.IDEAL)], F0, req)["il"]) > -0.05
+
+
+def test_bpf_es_cascade_meets_target_without_bpf_credit_above_h5():
+    els, _, real = _bpf_es()
+    req = fs.harmonic_requirements()
+    lpfs, _ = fs.candidates(F0)
+    lpf = fs.snap_candidate(next(c for c in lpfs if c.name == "LPF-C7"), F0, real)
+    casc = fs.il_and_rejection([(els, real), (lpf, real)], F0, req)
+    alone = fs.il_and_rejection([(lpf, real)], F0, req)
+    for n in req:
+        rej = float(casc["rej"][n]) if n <= fs.BPF_CREDIT_MAX_HARMONIC else float(alone["rej"][n])
+        assert min(rej, fs.CEIL) - req[n] >= 0, f"H{n}"

@@ -4,10 +4,10 @@ VCC vcc 0 DC 3.3
 Rrfcs vcc xs 10.0
 Cdec1 xs 0 100n
 Cdec2 xs 0 100p
-Lrfc xs r1 4.7e-07
-Rdcr r1 c 1.0
-Rp xs c 13009.9
-Cp xs c 1.49706e-13
+Lrfc xs r1 5.6e-07
+Rdcr r1 c 1.9
+Rp xs c 12917.6
+Cp xs c 6.20476e-13
 R1 vcc b 680.0
 R2 b 0 1000.0
 Vs src 0 dc 0 SIN(0 1.00237447 146850000)
@@ -28,7 +28,7 @@ Cf fx f_m 1e-09
 Lf f_m bx 6e-10
 Cout c out_m 1e-09
 Lout out_m out 6e-10
-.model QCONC NPN(IS=7.81791e-15 BF=120 NF=1 VAF=30 BR=1 RB=10 RE=0.2 RC=1 CJE=1.5e-12 VJE=0.8 MJE=0.4 CJC=8.11415e-13 VJC=0.75 MJC=0.33 FC=0.5 TF=2.92078e-11 TR=1e-09)
+.model QCONC NPN(IS=7.83333e-15 BF=120 NF=1 VAF=30 BR=1 RB=10 RE=0.2 RC=1 CJE=1.5e-12 VJE=0.8 MJE=0.4 CJC=8.02554e-13 VJC=0.75 MJC=0.33 FC=0.5 TF=2.92078e-11 TR=1e-09)
 .options temp=26.8500 tnom=26.8500 reltol=1e-5 vntol=1e-9
 .control
 set wr_singlescale

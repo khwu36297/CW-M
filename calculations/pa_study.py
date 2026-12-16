@@ -76,17 +76,57 @@ DESIGN = {
     "RE1_ohm": 12.0,       # unbypassed (RF degeneration, sets gain with Rf)
     "RE2_ohm": 22.0,       # bypassed by CE
     "CE_F": 10e-9,
-    "Rf_ohm": 160.0,       # shunt feedback collector->base (DC-blocked by Cf)
+    "Rf_ohm": 160.0,       # shunt feedback collector->base (DC-blocked by Cf); 150 + 10 ohm in series (no 160 at ES)
     "Cf_F": 1e-9,
     "Rstab_ohm": 10.0,     # series base stabilising resistor
     "Cin_F": 1e-9,
     "Cout_F": 1e-9,
     "C_esl_H": 0.6e-9,
-    "L_rfc_H": 470e-9,     # collector RF choke (Murata LQW18AN class); Q and SRF ASSUMED
-    "rfc_Q": 30.0,
-    "rfc_srf_Hz": 600e6,
+    # collector RF choke, P0.2: Murata LQW2BASR56J00L (ES 0160-0958-7) 560 nH +/-5 %, SRF 270 MHz, 230 mA,
+    # DCR 1.9 ohm (ES listing); Q at f0 ASSUMED 25. The 470 nH LQW18AN-class part assumed in P0.1 is not at ES.
+    "L_rfc_H": 560e-9,
+    "rfc_Q": 25.0,
+    "rfc_srf_Hz": 270e6,
+    "rfc_dcr_ohm": 1.9,
+    "rfc_rating_A": 0.230,
     "R_rfc_series_ohm": 10.0,   # series damping resistor at the RFC cold end (LF stability)
 }
+DESIGN_P01 = dict(DESIGN, L_rfc_H=470e-9, rfc_Q=30.0, rfc_srf_Hz=600e6, rfc_dcr_ohm=0.0)   # superseded choke
+
+# ES-stocked parts of the PA stage (bom/es_stock_check_2026-12-16.md (S) / listing pages fetched 2026-12-16 (F))
+ES_PARTS_PA = [
+    # refdes, qty, function, value, MPN (Mfr), ES P/N, stock, evidence
+    ("Q_PA", 1, "RF NPN", "2SC3355", "2SC3355G-AL3-R (UTC)", "0282-0120-4", 12558, "es_availability"),
+    ("L_PA", 1, "collector RFC", "560 nH", "LQW2BASR56J00L (Murata)", "0160-0958-7", 3601, "S"),
+    ("R_PA1", 1, "base divider top", "680 ohm 1 % 0603", "0603WAF6800T5E (Royalohm)", "0150-3281-2", 32465, "F"),
+    ("R_PA2", 1, "base divider bottom", "1.0 k 1 % 0603", "0603WAF1001T5E (Royalohm)", "0150-2454-3", 238100, "S"),
+    ("R_PAE1", 1, "unbypassed emitter", "12 ohm 1 % 0603", "0603WAF120JT5E (Royalohm)", "0150-3869-6", 5070, "F"),
+    ("R_PAE2", 1, "bypassed emitter", "22 ohm 1 % 0603", "0603WAF220JT5E (Royalohm)", "0150-3053-6", 15412, "S"),
+    ("R_PAF1", 1, "feedback part 1 (Rf = 150 + 10)", "150 ohm 1 % 0603", "0603WAF1500T5E (Royalohm)", "0150-3209-4", 13999, "S"),
+    ("R_PAF2, R_PASTAB, R_PADAMP", 3, "feedback part 2; base stabiliser; RFC damping", "10 ohm 1 % 0603",
+     "0603WAF100JT5E (Royalohm)", "0150-2826-7", 28739, "F"),
+    ("C_PAIN, C_PAOUT, C_PAF", 3, "DC blocks / feedback C", "1 nF C0G 0805", "0805N102J500CT (Walsin)", "0328-0182-8", 34963, "S"),
+    ("C_PAE", 1, "emitter bypass", "10 nF X7R 0603", "CL10B103KB8NNNC (Samsung)", "0082-0223-8", 142262, "S"),
+    ("C_PAD1", 1, "RF decoupling", "100 pF C0G 0603", "0603N101J500CT (Walsin)", "0328-0164-6", 16401, "F"),
+    ("C_PAD2", 1, "decoupling", "100 nF X7R 0603", "0603B104K500CT (Walsin)", "0328-0024-9", 28444, "F"),
+    ("C_PAD3", 1, "bulk decoupling (10 uF not in stock: CL21A106KAYNNNE 0 pcs)", "1 uF X7R 0805",
+     "CL21B105KBFNNNE (Samsung)", "0082-0165-2", 39782, "S"),
+]
+
+
+def rfc_check(d: dict | None = None, ic_A: float | None = None) -> dict:
+    """Collector choke: SRF margin, impedance at f0 / harmonics, current margin."""
+    d = DESIGN if d is None else d
+    lr = d["L_rfc_H"]
+    cp = 1 / ((2 * np.pi * d["rfc_srf_Hz"]) ** 2 * lr)
+    rq = 2 * np.pi * F0 * lr / d["rfc_Q"]
+    z = {f"{k}f0": complex(1 / (1 / (rq + 2j * np.pi * k * F0 * lr) + 2j * np.pi * k * F0 * cp)) for k in (1, 2, 3)}
+    out = {"L_H": lr, "SRF_Hz": d["rfc_srf_Hz"], "f0_over_SRF": F0 / d["rfc_srf_Hz"],
+           "|Z|_ohm": {k: abs(v) for k, v in z.items()}, "R_par_equiv_ohm_f0": 1 / (1 / z["1f0"]).real,
+           "Z_vs_RL_eff_ratio_f0": abs(z["1f0"]) / 34.0}
+    if ic_A is not None and "rfc_rating_A" in d:
+        out.update({"I_dc_A": ic_A, "rating_A": d["rfc_rating_A"], "current_margin_x": d["rfc_rating_A"] / ic_A})
+    return out
 
 # Level-plan inputs. Losses are the ASSUMED allowances of design_parameters.json except the
 # switch loss, which comes from rf_switch.py (CALCULATED, nominal 1N4148W model) when available.
@@ -192,7 +232,7 @@ def bias_point(beta: float, vbe: float, d: dict = DESIGN) -> dict:
         raise ValueError("transistor cut off")
     ic = beta * ib
     ve = (beta + 1) * ib * re
-    vce = d["Vcc_V"] - d["R_rfc_series_ohm"] * ic - ve
+    vce = d["Vcc_V"] - (d["R_rfc_series_ohm"] + d.get("rfc_dcr_ohm", 0.0)) * ic - ve
     return {"Ic_A": ic, "Ib_A": ib, "VE_V": ve, "VB_V": ve + vbe, "Vce_V": vce,
             "P_transistor_W": vce * ic, "I_divider_A": d["Vcc_V"] / (d["R1_ohm"] + d["R2_ohm"]),
             "saturated": vce < 0.5}
@@ -436,6 +476,13 @@ def main(make_plot: bool = True) -> dict:
                         "backoff_worst_dB": lim["Ic_min"]["P_clip_onset_dBm"] - p_pa_max},
         "harmonics_quasi_static_CONCEPTUAL": harm,
         "lpf_rejection_needed_for_-46dBc_dB": harm_req,
+        "rfc_check": rfc_check(DESIGN, bs["Ic_max_A"]),
+        "P01_470nH_comparison": {
+            "S21_dB": float(20 * np.log10(abs(amp_sparams(np.array([F0]), ic_nom, d=DESIGN_P01)[0, 1, 0]))),
+            "S11_dB": float(20 * np.log10(abs(amp_sparams(np.array([F0]), ic_nom, d=DESIGN_P01)[0, 0, 0]))),
+            "S22_dB": float(20 * np.log10(abs(amp_sparams(np.array([F0]), ic_nom, d=DESIGN_P01)[0, 1, 1]))),
+            "stability": stability_study(f, ics, {"feedback": ("feedback", DESIGN_P01)})["feedback"]},
+        "es_parts": ES_PARTS_PA,
     }
     (out_dir / "pa_study.json").write_text(json.dumps(result, indent=2, default=float), encoding="utf-8")
 
@@ -472,6 +519,10 @@ def main(make_plot: bool = True) -> dict:
           f"after trim {scheme['max_allowed_setpoint_after_select_on_test_dBm']:.2f}")
     print(f"Back-off nominal {result['compression']['backoff_nominal_dB']:.1f} dB, worst {result['compression']['backoff_worst_dB']:.1f} dB")
     print("Harmonics:", {k: {h: round(x, 1) for h, x in v.items() if h.startswith('H')} for k, v in harm.items()})
+    rc = result["rfc_check"]
+    print(f"RFC 560 nH: f0/SRF {rc['f0_over_SRF']:.2f}, |Z| f0/2f0/3f0 "
+          f"{rc['|Z|_ohm']['1f0']:.0f}/{rc['|Z|_ohm']['2f0']:.0f}/{rc['|Z|_ohm']['3f0']:.0f} ohm, current margin "
+          f"{rc['current_margin_x']:.1f}x; P0.1 470 nH S21 {result['P01_470nH_comparison']['S21_dB']:.2f} dB")
     return result
 
 
