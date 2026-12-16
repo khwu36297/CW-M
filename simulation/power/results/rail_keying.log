@@ -21,8 +21,8 @@ vin                                          5
 cin_esr                                      0
 core                                       3.3
 hp                                           0
-ft1                                    3.30281
-ldo_int                                3.30281
+ft1                                     3.3005
+ldo_int                                 3.3005
 ldo_int2                                   3.3
 v33                                    3.29659
 cout_esr                                     0
@@ -37,7 +37,7 @@ vb#branch                                    0
 
 No. of Data Rows : 6018
 v5_pre              =  5.00000e+00 from=  8.00000e-04 to=  9.90140e-04
-v5_min              =  4.99378e+00 at=  1.02375e-03
-vco_pre             =  3.29432e+00 from=  8.00000e-04 to=  9.90140e-04
-vco_min             =  3.29428e+00 at=  1.01375e-03
+v5_min              =  4.99376e+00 at=  1.02375e-03
+vco_pre             =  3.29433e+00 from=  8.00000e-04 to=  9.90140e-04
+vco_min             =  3.29429e+00 at=  1.01575e-03
 ngspice-47 done

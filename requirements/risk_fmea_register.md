@@ -85,3 +85,10 @@ Revision P0.1, 2026-12-15. Scores: S = severity, L = likelihood (1–5). RPN = S
 | RK-33 | BPF loss is sensitive to inductor Q (Q 20 → 3.31 dB, over budget) | 3 | 2 | 6 | Murata S-parameter Q extraction in progress | OPEN |
 
 | RK-16 / RK-33 | Closed 2026-12-16: Murata Q is 45.5 (33 nH) and 35.8 (56 nH). BPF IL 1.69 dB and LPF IL 0.74 dB at design Q |
+
+## Owner review 2026-12-16
+
+| ID | Update |
+|---|---|
+| RK-20 | **BLOCKED.** UVLO/PTC/fuse does not replace cell protection. A protected 18650, or a verified protection IC (overcharge, overdischarge, overcurrent, short circuit), is required before use. Needs a sourcing decision (no protection IC and no protected cell at ES) |
+| RK-34 | Arduino board substitution: the ES item is "ATmega328PB-based". It must **not** be assumed equivalent to ATmega328P/Nano until bootloader, clock, pin mapping, timers (Timer1 tick, Timer2 OC2B on D3) and a firmware build/run are verified |

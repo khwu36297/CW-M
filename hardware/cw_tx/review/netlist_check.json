@@ -1,0 +1,11 @@
+{
+ "netlist": "C:\\CW\\hardware\\cw_tx\\review\\cw_tx.net",
+ "spec_nets": 95,
+ "netlist_nets": 95,
+ "components": 216,
+ "spec_components": 216,
+ "nodes": 487,
+ "no_connect_pins": 24,
+ "errors": [],
+ "result": "PASS"
+}

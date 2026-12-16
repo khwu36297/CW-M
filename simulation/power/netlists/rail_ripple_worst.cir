@@ -2,7 +2,7 @@
 VB bsrc 0 DC 5.0
 VR bsrc_r bsrc PULSE(-0.075 0.075 0 4.99999e-07 4.99999e-07 1e-12 1e-06)
 RB bsrc_r v5 0.1
-CB v5 cb_esr 2.2e-05
+CB v5 cb_esr 2e-05
 RBE cb_esr 0 0.01
 
 * ferrite bead BLM18PG121SN1D (behavioral): L || R, plus DCR
@@ -15,10 +15,10 @@ CIN2 vin 0 100n
 * LDO LDL1117S33R behavioral: regulated core (dropout-limited) + PSRR feed-through (DC + high-pass path)
 BCORE core 0 V = min(3.3, max(0, V(vin) - 0.35))
 CHP vin hp 1e-08
-RHP hp 0 318.31
-EFT1 ft1 core vin 0 0.000562341
-EFT2 ldo_int ft1 hp 0 0.0177828
-VOFS ldo_int2 ldo_int DC -0.00281171
+RHP hp 0 1591.55
+EFT1 ft1 core vin 0 0.0001
+EFT2 ldo_int ft1 hp 0 0.00630957
+VOFS ldo_int2 ldo_int DC -0.0005
 RLDO ldo_int2 v33 0.03
 COUT v33 cout_esr 1e-05
 RCO cout_esr 0 0.01

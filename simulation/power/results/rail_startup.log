@@ -23,10 +23,10 @@ core                                         0
 hp                                           0
 ft1                                          0
 ldo_int                                      0
-ldo_int2                           -0.00281171
-v33                                -0.00621671
+ldo_int2                               -0.0005
+v33                                  -0.003905
 cout_esr                                     0
-vco                                -0.00848671
+vco                                  -0.006175
 bcore#branch                           -0.1135
 lfb#branch                                   0
 eft2#branch                            -0.1135
@@ -36,6 +36,6 @@ vb#branch                                    0
 
 
 No. of Data Rows : 4022
-v33_max             =  3.29460e+00 at=  1.10150e-03
-v33_end             =  3.29432e+00 from=  3.50000e-03 to=  4.00000e-03
+v33_max             =  3.29524e+00 at=  6.51500e-04
+v33_end             =  3.29433e+00 from=  3.50000e-03 to=  4.00000e-03
 ngspice-47 done

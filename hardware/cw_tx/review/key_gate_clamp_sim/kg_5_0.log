@@ -1,0 +1,34 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * envelope driver p0.2: pwm -> rc-rc -> level shift -> npn steering pair (mmbt2222a_diodesinc_qucslib) -> 1n4148 strings (op_mmbt2222a_diodesinc_qucslib_code255)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+v(vctl) = 6.592457533e-01
+v(vref) = 1.770267051e+00
+v(q1c) = 4.999999956e+00
+v(e1) = 8.805833166e-01
+v(q2c) = 2.658048442e+00
+v(e2) = 1.057052919e+00
+v(tail) = 8.805833167e-01
+v(vsh) = 3.483910283e+00
+v(a) = 3.473684371e+00
+v(k2) = 2.786813343e+00
+v(k3) = 2.786813343e+00
+v(m) = 3.473684371e+00
+i(v5) = -2.57072746e-02
+i(vpwm) = -1.71571314e-03
+@q1[ic] = 4.347161256e-12
+@q2[ic] = 1.755885004e-02
+@q1[ib] = -1.86231344e-11
+@d.xd1.d1[id] = 8.900201772e-18
+@d.xd2.d1[id] = 5.382059237e-03
+@d.xd3.d1[id] = 5.382059237e-03
+@d.xd4.d1[id] = 9.906929022e-16
+@d.xd5.d1[id] = 5.382059237e-03
+ngspice-47 done

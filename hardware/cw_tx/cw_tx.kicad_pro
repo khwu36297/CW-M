@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "filename": "cw_tx.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "515d0754-2d98-500c-aec1-ae1a894360e1",
+      "Root"
+    ],
+    [
+      "c7bae38a-ca6d-5abe-8470-5519b0972386",
+      "power"
+    ],
+    [
+      "842a9167-8fec-53e2-b8a6-9e42b7b13777",
+      "mcu_interface"
+    ],
+    [
+      "c4ea8661-8e04-54f0-8b65-45b8cc621ca5",
+      "pll"
+    ],
+    [
+      "6bdcd30a-1592-5689-bda5-72d046c23f08",
+      "rf_chain"
+    ]
+  ],
+  "text_variables": {},
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  }
+}

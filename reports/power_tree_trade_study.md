@@ -249,3 +249,5 @@ The procedure is [TP-0 power bring-up](../test/procedures/TP-0_power_bringup.md)
 - `requirements/risk_fmea_register.md`: add PWR-1 to PWR-8.
 
 > **Update 2026-12-16:** ripple, load-step and start-up are now **SIMULATED** with a behavioral ngspice model; see [power_rail_simulation.md](power_rail_simulation.md). The new finding is a bead/Cin resonance at 52 kHz, and a damping branch (47 µF + 0.15 Ω) is proposed.
+
+> **Owner review 2026-12-16 (binding):** UVLO + PTC + fuse is **not** acceptable as complete Li-ion protection. Use either a **protected 18650** or a protection circuit whose datasheet confirms overcharge, overdischarge, overcurrent and short-circuit protection. The ES-only route (UVLO + PTC + fuse + reverse-polarity FET) stays as additional system protection only. RK-20 is **BLOCKED** until the owner decides on sourcing.

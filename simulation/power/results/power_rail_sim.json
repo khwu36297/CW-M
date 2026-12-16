@@ -7,11 +7,11 @@
     },
     "boost_fsw_Hz": {
       "value": 1000000.0,
-      "basis": "ES listing '1MHz Fixed Frequency'; PFM at light load OPEN"
+      "basis": "MCP1642B DS20005253A: 0.85/1.0/1.15 MHz, PWM-only (pulse-skip < ~25 mA, not at our 140-225 mA load)"
     },
     "boost_ripple_pp_V": {
       "value": 0.05,
-      "basis": "ASSUMED typical output ripple 50 mV p-p (datasheet not read)"
+      "basis": "ASSUMED: datasheet gives no number; Eq.5-2 dV=Iout*dt/Cout with 20 uF, 0.2 A, ~0.25 us -> ~2.5 mV + ESR spikes; 50 mV kept conservative"
     },
     "boost_ripple_pp_worst_V": {
       "value": 0.15,
@@ -22,8 +22,8 @@
       "basis": "ASSUMED closed-loop output resistance"
     },
     "boost_cout_F": {
-      "value": 2.2e-05,
-      "basis": "ASSUMED output capacitor"
+      "value": 2e-05,
+      "basis": "MCP1642B datasheet: 2 x 10 uF suggested (10-100 uF X5R/X7R)"
     },
     "keying_load_A": {
       "value": 0.06,
@@ -54,16 +54,16 @@
       "basis": "ES listing typical dropout (LDL1117)"
     },
     "ldo_psrr_dc_dB": {
-      "value": 65.0,
-      "basis": "ASSUMED low-frequency PSRR ('High PSRR' on ES listing)"
+      "value": 80.0,
+      "basis": "LDL1117 DS12022 Rev7: 87 dB @120 Hz, 80 dB @1 kHz (table); 80 used"
     },
     "ldo_psrr_hf_dB": {
-      "value": 35.0,
-      "basis": "ASSUMED PSRR above ~50 kHz (typical LDO roll-off)"
+      "value": 44.0,
+      "basis": "LDL1117 Fig.18 (5 V curve) ~44 dB @100 kHz (table says 65 dB); conservative 44 dB used above corner; 1 MHz NOT given"
     },
     "ldo_psrr_corner_Hz": {
-      "value": 50000.0,
-      "basis": "ASSUMED PSRR corner"
+      "value": 10000.0,
+      "basis": "fitted to LDL1117 Fig.18 (80 dB @1 kHz -> 64 dB @10 kHz -> 44 dB @100 kHz)"
     },
     "ldo_rout_ohm": {
       "value": 0.03,
@@ -71,7 +71,7 @@
     },
     "ldo_cout_F": {
       "value": 1e-05,
-      "basis": "PROPOSED LDO output capacitor"
+      "basis": "PROPOSED; LDL1117 datasheet suggests 4.7 uF, stable 1-22 uF for ESR ~0.01-10 ohm (5 V plot)"
     },
     "local_decoupling_F": {
       "value": 4e-07,
@@ -82,8 +82,8 @@
       "basis": "CALCULATED ADF4351 112 mA + TCXO 1.5 mA (power_budget)"
     },
     "softstart_s": {
-      "value": 0.001,
-      "basis": "ASSUMED boost soft-start ramp"
+      "value": 0.00055,
+      "basis": "MCP1642B datasheet: soft-start 550 us typ"
     },
     "vco_pushing_Hz_per_V": {
       "value": [
@@ -98,43 +98,43 @@
     }
   },
   "ac_transfer_boost_to_vco_dB": {
-    "100kHz": -49.9894,
-    "1MHz": -111.68,
-    "2MHz": -125.271,
-    "3MHz": -131.135
+    "100kHz": -57.6385,
+    "1MHz": -120.504,
+    "2MHz": -134.298,
+    "3MHz": -140.218
   },
   "bead_cin_resonance": {
-    "f_Hz": 52530.6,
-    "peak_transfer_dB": -32.2023,
+    "f_Hz": 50165.7,
+    "peak_transfer_dB": -38.6127,
     "note": "Ferrite-bead L with LDO Cin resonates near 50 kHz; 5V noise there is attenuated only by the LDO PSRR (FINDING - add damping)"
   },
   "ripple_transient": {
     "typical_50mVpp": {
-      "vco_pp": 0.000104689,
-      "vin_pp": 0.013740100000000002,
-      "v5_pp": 4.715
+      "vco_pp": 3.78773e-05,
+      "vin_pp": 0.0141849,
+      "v5_pp": 4.77827
     },
     "worst_150mVpp": {
-      "vco_pp": 0.00031406699999999996,
-      "vin_pp": 0.041220200000000005,
-      "v5_pp": 14.145
+      "vco_pp": 0.000113632,
+      "vin_pp": 0.0425546,
+      "v5_pp": 14.3348
     },
     "unit": "mV"
   },
   "supply_pushing_spurs": {
     "typical": {
-      "vco_ripple_pp_uV": 0.104689,
-      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -177.54977361961895,
-      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -157.54977361961895
+      "vco_ripple_pp_uV": 0.037877299999999996,
+      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -186.3802143734468,
+      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -166.38021437344685
     },
     "worst_ripple": {
-      "vco_ripple_pp_uV": 0.314067,
-      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -168.0073485252257,
-      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -148.0073485252257
+      "vco_ripple_pp_uV": 0.113632,
+      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -176.83778163517383,
+      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -156.8377816351738
     }
   },
   "keying_step": {
-    "v5_dip_mV": 6.219999999999892,
+    "v5_dip_mV": 6.240000000000023,
     "v33_vco_dip_mV": 0.03999999999981796,
     "freq_transient_output": {
       "Kpush_1MHzV_Hz": 2.4999999999886224,
@@ -143,8 +143,8 @@
     }
   },
   "startup": {
-    "v33_max_V": 3.2946,
-    "v33_final_V": 3.29432,
+    "v33_max_V": 3.29524,
+    "v33_final_V": 3.29433,
     "samples": 4022,
     "largest_drop_during_rise_V": 0.0,
     "monotonic_within_1mV": true

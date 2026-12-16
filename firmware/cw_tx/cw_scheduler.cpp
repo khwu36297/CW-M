@@ -3,6 +3,9 @@
 
 #include "config.h"
 #include "envelope_table.h"
+#if !ENV_TABLE_CALIBRATED
+#warning "Envelope table UNCALIBRATED for the ECR-008 switch driver (RK-23): measure firmware/calibration/switch_attenuation.csv before RF tests"
+#endif
 #include "morse_table.h"
 
 #if defined(__AVR__)

@@ -1,0 +1,496 @@
+{
+  "status": "CALCULATED - conceptual hybrid-pi model with ASSUMED 2SC3355 parameters; NOT SIMULATED, NOT MEASURED; no vendor S2P/nonlinear model available",
+  "parameter_revision": "P0.8 (2026-12-16) - ECR-008 BPF-ES and switch/PA from ES-stocked parts; nothing approved for fabrication",
+  "device": "2SC3355G-AL3-R (UTC), ES 028201204 - datasheet downloaded but NOT read (no PDF tool)",
+  "device_assumptions": {
+    "beta": {
+      "nominal": 120.0,
+      "range": [
+        50.0,
+        250.0
+      ],
+      "status": "ASSUMED - read hFE class from UTC datasheet"
+    },
+    "fT_Hz": {
+      "nominal": 5000000000.0,
+      "range": [
+        3000000000.0,
+        7000000000.0
+      ],
+      "status": "ASSUMED - ES listing quotes ~7 GHz; bias conditions unknown"
+    },
+    "Cmu_F": {
+      "nominal": 6e-13,
+      "range": [
+        4e-13,
+        1e-12
+      ],
+      "status": "ASSUMED (Cre) - read datasheet"
+    },
+    "rb_ohm": {
+      "nominal": 10.0,
+      "range": [
+        5.0,
+        20.0
+      ],
+      "status": "ASSUMED"
+    },
+    "Le_H": {
+      "nominal": 1e-09,
+      "range": [
+        5e-10,
+        1.5e-09
+      ],
+      "status": "ASSUMED package + ground via"
+    },
+    "Lb_H": {
+      "nominal": 8e-10,
+      "range": [
+        8e-10,
+        8e-10
+      ],
+      "status": "ASSUMED package lead"
+    },
+    "VA_V": {
+      "nominal": 30.0,
+      "range": [
+        30.0,
+        30.0
+      ],
+      "status": "ASSUMED Early voltage"
+    },
+    "VBE_V": {
+      "nominal": 0.75,
+      "range": [
+        0.7,
+        0.8
+      ],
+      "status": "ASSUMED at ~30 mA, 25 C"
+    },
+    "Vce_sat_rf_V": {
+      "nominal": 0.4,
+      "range": [
+        0.2,
+        0.6
+      ],
+      "status": "ASSUMED RF knee voltage"
+    },
+    "theta_JA_C_per_W": {
+      "nominal": 625.0,
+      "range": [
+        400.0,
+        833.0
+      ],
+      "status": "ASSUMED small SMD package (AL3 code believed SOT-323 - CONFIRM)"
+    },
+    "Tj_max_C": {
+      "nominal": 150.0,
+      "range": [
+        150.0,
+        150.0
+      ],
+      "status": "ASSUMED - read datasheet"
+    },
+    "PC_max_W": {
+      "nominal": 0.15,
+      "range": [
+        0.1,
+        0.2
+      ],
+      "status": "ASSUMED - read datasheet (package dependent)"
+    }
+  },
+  "design_PROPOSED": {
+    "Vcc_V": 3.3,
+    "R1_ohm": 680.0,
+    "R2_ohm": 1000.0,
+    "RE1_ohm": 12.0,
+    "RE2_ohm": 22.0,
+    "CE_F": 1e-08,
+    "Rf_ohm": 160.0,
+    "Cf_F": 1e-09,
+    "Rstab_ohm": 10.0,
+    "Cin_F": 1e-09,
+    "Cout_F": 1e-09,
+    "C_esl_H": 6e-10,
+    "L_rfc_H": 5.6e-07,
+    "rfc_Q": 25.0,
+    "rfc_srf_Hz": 270000000.0,
+    "rfc_dcr_ohm": 1.9,
+    "rfc_rating_A": 0.23,
+    "R_rfc_series_ohm": 10.0
+  },
+  "necessity": {
+    "target +3 dBm, ADF4351 +5 dBm": {
+      "net_gain_needed_dB": 3.5,
+      "no_PA_nominal_dBm": -0.5,
+      "no_PA_worst_max_dBm": 3.5,
+      "worst_case_within_limit": true
+    }
+  },
+  "bias": {
+    "nominal": {
+      "Ic_A": 0.032246506628448586,
+      "Ib_A": 0.0002687208885704049,
+      "VE_V": 1.1055177355786456,
+      "VB_V": 1.8555177355786456,
+      "Vce_V": 1.8107488355428158,
+      "P_transistor_W": 0.05839032432778697,
+      "I_divider_A": 0.001964285714285714,
+      "saturated": false
+    },
+    "Ic_min_A": 0.02721868459723026,
+    "Ic_max_A": 0.03535964286094804,
+    "P_transistor_max_W": 0.059127810695096886,
+    "Ta_max_C_ASSUMED": 50.0,
+    "Tj_worst_C": 99.2534663090157,
+    "Tj_nominal_25C": 61.49395270486686,
+    "PC_margin_vs_lowest_assumed_rating": 0.04087218930490312
+  },
+  "small_signal_at_f0_nominal": {
+    "S21_dB": 6.891928904801077,
+    "S11_dB": -18.493191911748518,
+    "S22_dB": -23.642163120617884,
+    "S12_dB": -13.57190659490779,
+    "K": 1.2944741421981525,
+    "mu": 1.873892831653162
+  },
+  "stability_1MHz_3GHz": {
+    "bare": {
+      "K_min": -0.2393546286183765,
+      "mu_min": -0.10640715368948307,
+      "mu_min_10MHz_3GHz": -0.10640715368948307,
+      "worst_corner": {
+        "f_Hz": 20108245.864423428,
+        "Ic_A": 0.03535964286094804,
+        "beta": 250.0,
+        "fT_Hz": 3000000000.0,
+        "Cmu_F": 1e-12,
+        "Le_H": 5e-10,
+        "rb_ohm": 5.0
+      },
+      "unconditionally_stable_all_corners": false,
+      "S21_at_f0_dB_range": [
+        20.397221429369516,
+        29.0265023369197
+      ]
+    },
+    "feedback, no Rstab, no RFC damping R": {
+      "K_min": 1.1839578805310267,
+      "mu_min": 1.0007543501796712,
+      "mu_min_10MHz_3GHz": 1.225910425839772,
+      "worst_corner": {
+        "f_Hz": 100000.0,
+        "Ic_A": 0.03535964286094804,
+        "beta": 250.0,
+        "fT_Hz": 3000000000.0,
+        "Cmu_F": 1e-12,
+        "Le_H": 1.5e-09,
+        "rb_ohm": 5.0
+      },
+      "unconditionally_stable_all_corners": true,
+      "S21_at_f0_dB_range": [
+        6.421358119648093,
+        7.3222503980826446
+      ]
+    },
+    "feedback, no Rstab": {
+      "K_min": 1.2345906480977173,
+      "mu_min": 1.0010714373239853,
+      "mu_min_10MHz_3GHz": 1.2677525814301074,
+      "worst_corner": {
+        "f_Hz": 100000.0,
+        "Ic_A": 0.03535964286094804,
+        "beta": 250.0,
+        "fT_Hz": 3000000000.0,
+        "Cmu_F": 1e-12,
+        "Le_H": 1.5e-09,
+        "rb_ohm": 5.0
+      },
+      "unconditionally_stable_all_corners": true,
+      "S21_at_f0_dB_range": [
+        6.417368781500926,
+        7.31843483996386
+      ]
+    },
+    "feedback": {
+      "K_min": 1.2696977465545116,
+      "mu_min": 1.0010714516494845,
+      "mu_min_10MHz_3GHz": 1.515108545869422,
+      "worst_corner": {
+        "f_Hz": 100000.0,
+        "Ic_A": 0.03535964286094804,
+        "beta": 250.0,
+        "fT_Hz": 3000000000.0,
+        "Cmu_F": 1e-12,
+        "Le_H": 1.5e-09,
+        "rb_ohm": 5.0
+      },
+      "unconditionally_stable_all_corners": true,
+      "S21_at_f0_dB_range": [
+        6.112477322191286,
+        7.149871220213155
+      ]
+    }
+  },
+  "K_crosscheck_skrf_max_abs_diff": 1.7763568394002505e-15,
+  "gain_tolerance_computed_dB": 0.7794515826097905,
+  "switch_il_used_dB": 0.7640932043340098,
+  "switch_il_source": "rf_switch.py CALCULATED (nominal 1N4148W model)",
+  "level_scheme": {
+    "chain": "ADF4351 -> BPF -> interconnect -> select-on-test pi pad -> RF switch -> PA -> LPF -> J_ANT",
+    "adf4351_setting_dBm": 5.0,
+    "why_max_setting": "+5 dBm is the highest programmable ADF4351 level, so no firmware/register fault can raise the source above the value the stack-up already assumes.",
+    "setpoint_dBm": 3.0,
+    "fixed_losses_dB": 5.26409320433401,
+    "pa_gain_nominal_dB": 6.891928904801077,
+    "pad_nominal_dB": 3.6278357004670667,
+    "pad_pi_values_ohm": {
+      "R_shunt": 242.89396237354708,
+      "R_series": 21.49600083523801
+    },
+    "level_at_switch_input_dBm": -2.1278357004670667,
+    "level_at_pa_output_dBm": 4.0,
+    "upper_tolerances_dB": {
+      "adf4351": 3.0,
+      "passive_losses": 1.0,
+      "pa_gain": 1.0,
+      "pad": 0.3
+    },
+    "worst_case_max_dBm_arithmetic": 8.3,
+    "worst_case_max_plus_U_dBm": 9.3,
+    "worst_case_min_dBm": -2.3,
+    "within_limit": true,
+    "max_allowed_setpoint_uncalibrated_dBm": 3.7,
+    "max_allowed_setpoint_after_select_on_test_dBm": 5.0,
+    "no_PA_alternative": {
+      "nominal_dBm": -0.26409320433401007,
+      "worst_max_dBm": 3.73590679566599
+    }
+  },
+  "compression": {
+    "class_A_limits": {
+      "nominal": {
+        "RL_eff_ohm": 34.391768580052826,
+        "Vpk_current_limit_V": 1.1090143934807433,
+        "Vpk_voltage_limit_V": 1.210748835542816,
+        "P_clip_onset_dBm": 10.898743654609843,
+        "limited_by": "current"
+      },
+      "Ic_min": {
+        "RL_eff_ohm": 34.391768580052826,
+        "Vpk_current_limit_V": 0.9360987017213915,
+        "Vpk_voltage_limit_V": 1.432153671461014,
+        "P_clip_onset_dBm": 9.426432858373477,
+        "limited_by": "current"
+      }
+    },
+    "pa_output_nominal_dBm": 4.0,
+    "pa_output_worst_dBm": 9.3,
+    "backoff_nominal_dB": 6.898743654609843,
+    "backoff_worst_dB": 0.12643285837347662
+  },
+  "harmonics_quasi_static_CONCEPTUAL": {
+    "nominal": {
+      "H2_dBc": -42.52096908965504,
+      "H3_dBc": -59.428031584433526,
+      "H4_dBc": -75.53776345813094,
+      "H5_dBc": -91.27419977156066,
+      "drive_Vpk": 0.19443976578691313,
+      "Ic_avg_A": 0.032353153031713267
+    },
+    "worst (Ic_min, PA out +max tol)": {
+      "H2_dBc": -29.996071465455806,
+      "H3_dBc": -38.64786851019091,
+      "H4_dBc": -46.80792856534638,
+      "H5_dBc": -54.90138706231458,
+      "drive_Vpk": 0.37076452269687654,
+      "Ic_avg_A": 0.0279612993311596
+    }
+  },
+  "lpf_rejection_needed_for_-46dBc_dB": {
+    "nominal": {
+      "H2_dBc": 3.47903091034496,
+      "H3_dBc": 0.0,
+      "H4_dBc": 0.0,
+      "H5_dBc": 0.0
+    },
+    "worst (Ic_min, PA out +max tol)": {
+      "H2_dBc": 16.003928534544194,
+      "H3_dBc": 7.352131489809089,
+      "H4_dBc": 0.0,
+      "H5_dBc": 0.0
+    }
+  },
+  "rfc_check": {
+    "L_H": 5.6e-07,
+    "SRF_Hz": 270000000.0,
+    "f0_over_SRF": 0.5438888888888889,
+    "|Z|_ohm": {
+      "1f0": 734.2450166993139,
+      "2f0": 5593.692879775421,
+      "3f0": 932.3604987614706
+    },
+    "R_par_equiv_ohm_f0": 12938.268834107364,
+    "Z_vs_RL_eff_ratio_f0": 21.59544166762688,
+    "I_dc_A": 0.03535964286094804,
+    "rating_A": 0.23,
+    "current_margin_x": 6.504590583804143
+  },
+  "P01_470nH_comparison": {
+    "S21_dB": 6.8730810654760095,
+    "S11_dB": -18.322492300169383,
+    "S22_dB": -21.377115128798355,
+    "stability": {
+      "K_min": 1.2704754332132404,
+      "mu_min": 1.000877792441488,
+      "mu_min_10MHz_3GHz": 1.4583153056200209,
+      "worst_corner": {
+        "f_Hz": 100000.0,
+        "Ic_A": 0.03535964286094804,
+        "beta": 250.0,
+        "fT_Hz": 3000000000.0,
+        "Cmu_F": 1e-12,
+        "Le_H": 1.5e-09,
+        "rb_ohm": 5.0
+      },
+      "unconditionally_stable_all_corners": true,
+      "S21_at_f0_dB_range": [
+        6.093836498912011,
+        7.132541836186973
+      ]
+    }
+  },
+  "es_parts": [
+    [
+      "Q_PA",
+      1,
+      "RF NPN",
+      "2SC3355",
+      "2SC3355G-AL3-R (UTC)",
+      "0282-0120-4",
+      12558,
+      "es_availability"
+    ],
+    [
+      "L_PA",
+      1,
+      "collector RFC",
+      "560 nH",
+      "LQW2BASR56J00L (Murata)",
+      "0160-0958-7",
+      3601,
+      "S"
+    ],
+    [
+      "R_PA1",
+      1,
+      "base divider top",
+      "680 ohm 1 % 0603",
+      "0603WAF6800T5E (Royalohm)",
+      "0150-3281-2",
+      32465,
+      "F"
+    ],
+    [
+      "R_PA2",
+      1,
+      "base divider bottom",
+      "1.0 k 1 % 0603",
+      "0603WAF1001T5E (Royalohm)",
+      "0150-2454-3",
+      238100,
+      "S"
+    ],
+    [
+      "R_PAE1",
+      1,
+      "unbypassed emitter",
+      "12 ohm 1 % 0603",
+      "0603WAF120JT5E (Royalohm)",
+      "0150-3869-6",
+      5070,
+      "F"
+    ],
+    [
+      "R_PAE2",
+      1,
+      "bypassed emitter",
+      "22 ohm 1 % 0603",
+      "0603WAF220JT5E (Royalohm)",
+      "0150-3053-6",
+      15412,
+      "S"
+    ],
+    [
+      "R_PAF1",
+      1,
+      "feedback part 1 (Rf = 150 + 10)",
+      "150 ohm 1 % 0603",
+      "0603WAF1500T5E (Royalohm)",
+      "0150-3209-4",
+      13999,
+      "S"
+    ],
+    [
+      "R_PAF2, R_PASTAB, R_PADAMP",
+      3,
+      "feedback part 2; base stabiliser; RFC damping",
+      "10 ohm 1 % 0603",
+      "0603WAF100JT5E (Royalohm)",
+      "0150-2826-7",
+      28739,
+      "F"
+    ],
+    [
+      "C_PAIN, C_PAOUT, C_PAF",
+      3,
+      "DC blocks / feedback C",
+      "1 nF C0G 0805",
+      "0805N102J500CT (Walsin)",
+      "0328-0182-8",
+      34963,
+      "S"
+    ],
+    [
+      "C_PAE",
+      1,
+      "emitter bypass",
+      "10 nF X7R 0603",
+      "CL10B103KB8NNNC (Samsung)",
+      "0082-0223-8",
+      142262,
+      "S"
+    ],
+    [
+      "C_PAD1",
+      1,
+      "RF decoupling",
+      "100 pF C0G 0603",
+      "0603N101J500CT (Walsin)",
+      "0328-0164-6",
+      16401,
+      "F"
+    ],
+    [
+      "C_PAD2",
+      1,
+      "decoupling",
+      "100 nF X7R 0603",
+      "0603B104K500CT (Walsin)",
+      "0328-0024-9",
+      28444,
+      "F"
+    ],
+    [
+      "C_PAD3",
+      1,
+      "bulk decoupling (10 uF not in stock: CL21A106KAYNNNE 0 pcs)",
+      "1 uF X7R 0805",
+      "CL21B105KBFNNNE (Samsung)",
+      "0082-0165-2",
+      39782,
+      "S"
+    ]
+  ]
+}

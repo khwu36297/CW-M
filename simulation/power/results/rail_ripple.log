@@ -22,12 +22,12 @@ vin                                      4.975
 cin_esr                                      0
 core                                       3.3
 hp                                           0
-ft1                                     3.3028
-ldo_int                                 3.3028
-ldo_int2                               3.29999
-v33                                    3.29658
+ft1                                     3.3005
+ldo_int                                 3.3005
+ldo_int2                                   3.3
+v33                                    3.29659
 cout_esr                                     0
-vco                                    3.29431
+vco                                    3.29432
 bcore#branch                           -0.1135
 lfb#branch                         7.40149e-18
 eft2#branch                            -0.1135
@@ -36,16 +36,23 @@ vofs#branch                            -0.1135
 vr#branch                         -1.42109e-14
 vb#branch                         -1.42109e-14
 
- Reference value :  3.47500e-04
- Reference value :  7.61909e-04
- Reference value :  1.13950e-03
- Reference value :  1.54339e-03
- Reference value :  1.97092e-03
- Reference value :  2.39427e-03
- Reference value :  2.78163e-03
+ Reference value :  1.57924e-04
+ Reference value :  2.68064e-04
+ Reference value :  3.65164e-04
+ Reference value :  4.96500e-04
+ Reference value :  6.26759e-04
+ Reference value :  7.55189e-04
+ Reference value :  8.56000e-04
+ Reference value :  9.56497e-04
+ Reference value :  1.12909e-03
+ Reference value :  1.51091e-03
+ Reference value :  1.88550e-03
+ Reference value :  2.27151e-03
+ Reference value :  2.59271e-03
+ Reference value :  2.90426e-03
 
 No. of Data Rows : 719992
-vco_pp              =  1.04689e-07 from=  2.98000e-03 to=  3.00000e-03
-vin_pp              =  1.37401e-05 from=  2.98000e-03 to=  3.00000e-03
-v5_pp               =  4.71500e-03 from=  2.98000e-03 to=  3.00000e-03
+vco_pp              =  3.78773e-08 from=  2.98000e-03 to=  3.00000e-03
+vin_pp              =  1.41849e-05 from=  2.98000e-03 to=  3.00000e-03
+v5_pp               =  4.77827e-03 from=  2.98000e-03 to=  3.00000e-03
 ngspice-47 done

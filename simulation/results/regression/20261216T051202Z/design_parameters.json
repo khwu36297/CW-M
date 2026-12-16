@@ -1,0 +1,351 @@
+{
+  "_comment": "Single source of truth for design parameters. Every value carries a status label per Master Brief V2.0.1. Scripts must read from here; do not hard-code these numbers elsewhere.",
+  "_revision": "P0.8 (2026-12-16) - ECR-008 BPF-ES and switch/PA from ES-stocked parts; nothing approved for fabrication",
+  "carrier": {
+    "f_carrier_Hz": {
+      "value": 146850000.0,
+      "status": "SPECIFIED",
+      "source": "Design Instruction v1.0 s3.1, p2"
+    },
+    "f_tolerance_Hz": {
+      "value": 1000.0,
+      "status": "SPECIFIED",
+      "source": "R-02, s4, p3"
+    },
+    "usb_dial_Hz": {
+      "value": 146849300.0,
+      "status": "SPECIFIED",
+      "source": "s3.2 CW column, p2"
+    },
+    "audio_tone_Hz": {
+      "value": 700.0,
+      "status": "SPECIFIED",
+      "source": "s3.2 CW column, p2"
+    },
+    "max_occupied_bw_Hz": {
+      "value": 5000.0,
+      "status": "SPECIFIED",
+      "source": "R-07, p3"
+    },
+    "spurious_limit_dBc": {
+      "value": -40.0,
+      "status": "SPECIFIED",
+      "source": "R-08, p3; App. B.4 p12"
+    },
+    "spurious_design_target_dBc": {
+      "value": -46.0,
+      "status": "PROPOSED",
+      "source": "App. B.6 worked example margin (6 dB); internal target, not a course requirement"
+    },
+    "max_antenna_port_power_dBm": {
+      "value": 10.0,
+      "status": "SPECIFIED",
+      "source": "R-06, p3"
+    },
+    "harmonics_to_check": {
+      "value": 10,
+      "status": "SPECIFIED",
+      "source": "App. B.5 step 4 / B.6, p13"
+    }
+  },
+  "cw": {
+    "message": {
+      "value": "DE INSTED HELLO K",
+      "status": "SPECIFIED",
+      "source": "s3.4, p3"
+    },
+    "wpm_default": {
+      "value": 20,
+      "status": "SPECIFIED",
+      "source": "s3.2 (20 wpm recommended), p2"
+    },
+    "wpm_max": {
+      "value": 60,
+      "status": "SPECIFIED",
+      "source": "R-03, p3"
+    },
+    "rise_fall_time_ms": {
+      "value": 5.0,
+      "status": "SPECIFIED",
+      "source": "s3.2 'shaped rise and fall (~5 ms)', p2; exact definition (10-90 %?) OPEN"
+    }
+  },
+  "synthesizer": {
+    "device": {
+      "value": "ADF4351",
+      "status": "SPECIFIED",
+      "source": "Project owner choice; allowed by s5.1 p4"
+    },
+    "f_ref_Hz": {
+      "value": 32000000.0,
+      "status": "SPECIFIED",
+      "source": "Owner decision 2026-12-15 (ECR-003): Epson TG2520SMN 32 MHz +/-0.5 ppm, ES P/N 005701398; datasheet not yet read"
+    },
+    "ref_doubler": {
+      "value": 0,
+      "status": "PROPOSED"
+    },
+    "ref_div2": {
+      "value": 1,
+      "status": "PROPOSED",
+      "source": "ECR-005 (owner approved 2026-12-16): matches the ADIsimPLL setup; 50 % duty reference to the PFD, CSR becomes usable"
+    },
+    "r_counter": {
+      "value": 1,
+      "status": "PROPOSED",
+      "source": "ECR-005: 32 MHz / 2 (RDIV2) / 1 = 16 MHz PFD"
+    },
+    "output_divider": {
+      "value": 16,
+      "status": "PROPOSED"
+    },
+    "mod": {
+      "value": 20,
+      "status": "PROPOSED",
+      "source": "ECR-003: N = 146 + 17/20"
+    },
+    "feedback_fundamental": {
+      "value": 1,
+      "status": "PROPOSED",
+      "source": "N counts VCO directly (R4 DB23=1); verify against datasheet"
+    },
+    "charge_pump_current_mA": {
+      "value": 2.5,
+      "status": "SPECIFIED",
+      "source": "Owner target, reconfirmed 2026-12-16 (ADIsimPLL redesign at 2.5 mA)"
+    },
+    "rset_ohm": {
+      "value": 5100.0,
+      "status": "PROPOSED",
+      "source": "I_CP,max = 25.5/RSET confirmed from datasheet excerpt (5.1k -> 5.0 mA); code-7 = 2.50 mA step not confirmed in ADI text"
+    },
+    "rf_output_power_setting_dBm": {
+      "value": 5,
+      "status": "PROPOSED",
+      "source": "ECR-004: fixed at maximum +5 dBm so no register fault can raise the source; level set by select-on-test pad"
+    },
+    "loop_bandwidth_Hz": {
+      "value": 20000.0,
+      "status": "PROPOSED",
+      "source": "Owner target; NOT simulated"
+    },
+    "phase_margin_deg": {
+      "value": 60.0,
+      "status": "PROPOSED",
+      "source": "Owner target; NOT simulated"
+    },
+    "kvco_MHz_per_V": {
+      "value": 30.46,
+      "status": "SIMULATED",
+      "source": "ADIsimPLL V5.90 ADF4351 model at VCO 2349.6 MHz (report 2026-12-16). Replaces the unverified 40 MHz/V excerpt value"
+    },
+    "band_select_clock_max_Hz": {
+      "value": 125000.0,
+      "status": "PROPOSED",
+      "source": "Datasheet limit to be confirmed (low band-select clock mode)"
+    }
+  },
+  "tcxo_budget_assumptions": {
+    "_comment": "Epson TG2520SMN 32 MHz (X1G005421030527 family; ES 005701398). Datasheet values replace the earlier placeholders (2026-12-16). Initial tolerance after reflow already includes the reflow shift.",
+    "initial_tolerance_ppm": {
+      "value": 1.5,
+      "status": "SPECIFIED",
+      "source": "Epson TG2016SMN/TG2520SMN datasheet ver.2.0 (2025), table 4-1 p.3; research/tcxo_tg2520smn_datasheet_notes.md - after reflow (24 h)"
+    },
+    "temperature_stability_ppm": {
+      "value": 0.5,
+      "status": "SPECIFIED",
+      "source": "Epson TG2016SMN/TG2520SMN datasheet ver.2.0 (2025), table 4-1 p.3; research/tcxo_tg2520smn_datasheet_notes.md - -40..+85 C ref 25 C"
+    },
+    "supply_load_ppm": {
+      "value": 0.2,
+      "status": "SPECIFIED",
+      "source": "Epson TG2016SMN/TG2520SMN datasheet ver.2.0 (2025), table 4-1 p.3; research/tcxo_tg2520smn_datasheet_notes.md - load +/-10 % (0.1) + Vcc +/-5 % (0.1)"
+    },
+    "ageing_first_year_ppm": {
+      "value": 0.5,
+      "status": "SPECIFIED",
+      "source": "Epson TG2016SMN/TG2520SMN datasheet ver.2.0 (2025), table 4-1 p.3; research/tcxo_tg2520smn_datasheet_notes.md - 24-40 MHz band, estimated (not guaranteed)"
+    },
+    "reflow_shift_ppm": {
+      "value": 0.0,
+      "status": "SPECIFIED",
+      "source": "included in after-reflow initial tolerance"
+    },
+    "instrument_uncertainty_Hz": {
+      "value": 50.0,
+      "status": "ASSUMED-UNVERIFIED",
+      "source": "INSTED analyser reference accuracy unknown"
+    }
+  },
+  "rf_chain_assumptions": {
+    "_comment": "Preliminary insertion-loss allowances for level planning only. Replace with simulated then measured values.",
+    "bpf_il_dB": {
+      "value": 3.0,
+      "status": "ASSUMED",
+      "source": "Allowance kept; BPF-ES CALCULATED 1.99 dB nominal / 2.71 dB MC max; SIMULATED qucsator 2.70 / 2.81 dB MC max (reports/bpf_es_redesign.md)"
+    },
+    "switch_il_dB": {
+      "value": 1.0,
+      "status": "ASSUMED",
+      "source": "Allowance kept; ES retune P0.2: 0.685 nominal / 0.98 dB worst (calc = qucsator) (reports/switch_pa_es_retune.md)"
+    },
+    "lpf_il_dB": {
+      "value": 1.0,
+      "status": "ASSUMED",
+      "source": "Allowance kept; CALCULATED 0.76 dB nominal / 0.96 dB MC max; exceeds 1 dB if inductor Q < ~25"
+    },
+    "interconnect_il_dB": {
+      "value": 0.5,
+      "status": "ASSUMED"
+    },
+    "adf4351_output_tolerance_dB": {
+      "value": 3.0,
+      "status": "ASSUMED",
+      "source": "Output-power tolerance over temperature/units to be confirmed from datasheet"
+    },
+    "antenna_port_target_dBm": {
+      "value": 3.0,
+      "status": "PROPOSED",
+      "source": "ECR-004: level scheme in reports/pa_design_study.md - worst case +8.3 dBm (+9.3 with 1 dB measurement uncertainty); +6 dBm could not be guaranteed <= +10 dBm"
+    }
+  },
+  "link_budget_tx": {
+    "distance_m": {
+      "value": 500.0,
+      "status": "SPECIFIED",
+      "source": "R-09, p3"
+    },
+    "tx_feeder_loss_dB": {
+      "value": 0.5,
+      "status": "ASSUMED"
+    },
+    "tx_antenna_gain_dBi": {
+      "value": 2.15,
+      "status": "CALCULATED",
+      "source": "Ideal half-wave dipole theory; real value depends on environment"
+    },
+    "polarization_loss_dB": {
+      "value": 3.0,
+      "status": "ASSUMED",
+      "source": "Allowance for unknown relative orientation of linear antennas"
+    }
+  },
+  "link_budget_gs_TBS": {
+    "_comment": "Appendix C [TBS]. MUST remain null until INSTED/TA supplies official values. Do not fill with guesses.",
+    "gs_antenna_gain_dBi": {
+      "value": null,
+      "status": "OPEN-TBS",
+      "source": "Appendix C, p14"
+    },
+    "gs_feedline_loss_dB": {
+      "value": null,
+      "status": "OPEN-TBS",
+      "source": "Appendix C, p14"
+    },
+    "gs_rx_sensitivity_dBm": {
+      "value": null,
+      "status": "OPEN-TBS",
+      "source": "Appendix C, p14"
+    }
+  },
+  "loop_filter": {
+    "_comment": "ES-B: ADIsimPLL V5.90 run-2 design realised with ES-stocked parts (ECR-007). Project names: ADIsimPLL R1 -> R2, ADIsimPLL R2 -> R3. Independent check: 18.71 kHz / 61.1 deg; Monte Carlo PM minimum 59.0 deg.",
+    "C1_F": {
+      "value": 4.4e-09,
+      "status": "PROPOSED",
+      "source": "2 x Walsin 0805N222J500CT 2.2 nF NP0 0805 50 V in parallel (ES 0328-0180-4). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
+    },
+    "C2_F": {
+      "value": 1.47e-07,
+      "status": "PROPOSED",
+      "source": "KEMET LDEDB3100JA0N00 100 nF PEN film 1210 63 V (ES 0306-0198-7) || Murata GRM31M5C1H473JA01L 47 nF C0G 1206 50 V (ES 0160-1359-1). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
+    },
+    "C3_F": {
+      "value": 6.8e-10,
+      "status": "PROPOSED",
+      "source": "Murata GRM31B5C2J681JW01L 680 pF C0G 1206 630 V (ES 0160-0373-9). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
+    },
+    "R2_ohm": {
+      "value": 232.0,
+      "status": "PROPOSED",
+      "source": "ROHM MCR03EZPFX2320 232 ohm 1 % 0603 (ES 0176-1835-9). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
+    },
+    "R3_ohm": {
+      "value": 1620.0,
+      "status": "PROPOSED",
+      "source": "ROHM MCR03EZPFX1621 1.62 kohm 1 % 0603 (ES 0176-1829-4). ES check 2026-12-16 (bom/es_stock_check_2026-12-16.md); ECR-007 owner-approved"
+    },
+    "bw_Hz_expected": {
+      "value": 18710,
+      "status": "CALCULATED",
+      "source": "independent loop_metrics, Kvco 30.46 MHz/V, Icp 2.5 mA"
+    },
+    "pm_deg_expected": {
+      "value": 61.1,
+      "status": "CALCULATED",
+      "source": "independent loop_metrics"
+    }
+  },
+  "filters": {
+    "_comment": "ECR-008. Values PROPOSED, all ES-verified 2026-12-16.",
+    "bpf": {
+      "value": {
+        "design": "BPF-ES",
+        "type": "3-pole Chebyshev 0.1 dB top-C",
+        "L_res_nH": 33,
+        "C_end_coupling_pF": 18,
+        "C_end_resonator_pF": 18,
+        "C_mid_resonator_pF": 22,
+        "C_internal_coupling_pF": 6.8,
+        "passband_3dB_MHz": [
+          129.0,
+          170.9
+        ]
+      },
+      "status": "PROPOSED",
+      "source": "reports/bpf_es_redesign.md; superseded BPF-T3W (27 nH / 24 pF not at ES)"
+    },
+    "lpf": {
+      "value": {
+        "design": "LPF-C7",
+        "L_nH": 56,
+        "C_pF": [
+          18,
+          33,
+          33,
+          18
+        ]
+      },
+      "status": "PROPOSED",
+      "source": "reports/filter_design.md"
+    },
+    "bpf_credit_max_harmonic": {
+      "value": 5,
+      "status": "PROPOSED",
+      "source": "BPF stop-band above H5 is layout-sensitive (filter_simulation.md)"
+    },
+    "inductor_Q_146MHz": {
+      "value": {
+        "LQW18AN33NJ10D": {
+          "typ": 45.5,
+          "design": 42
+        },
+        "LQW18AN56NG00D": {
+          "typ": 35.8,
+          "design": 36
+        }
+      },
+      "status": "SPECIFIED (manufacturer S-parameters)",
+      "source": "Murata .s2p (series mode) extracted twice (agent + main agent); Q min spec 42 @250 MHz / 38 @200 MHz (JELF243A_0026U-01, _0024AC-01); research/murata_lqw18an_q_notes.md"
+    },
+    "il_with_murata_Q_dB": {
+      "value": {
+        "BPF-ES": 1.689,
+        "LPF-C7": 0.744
+      },
+      "status": "CALCULATED",
+      "source": "filter_synthesis realistic model with Q0 = design Q (2026-12-16)"
+    }
+  }
+}

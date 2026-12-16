@@ -182,15 +182,33 @@ def ramp_table(ramp_ms: float, tick_hz: int = TICK_HZ, full: int = ENV_FULL_SCAL
     return [round(full * 0.5 * (1 - math.cos(math.pi * (k + 0.5) / n))) for k in range(n)]
 
 
+CAL_FILE = ROOT / "firmware" / "calibration" / "switch_attenuation.csv"
+
+
+def envelope_table() -> tuple[list[int], str]:
+    """Raised-cosine ramp. If a MEASURED switch curve exists, the table is pre-distorted so the RF
+    AMPLITUDE follows the raised cosine; otherwise the uncalibrated code ramp is used (RK-23)."""
+    ramp_ms = float(P("cw", "rise_fall_time_ms"))
+    n = round(ramp_ms * TICK_HZ / 1000)
+    if CAL_FILE.exists():
+        import envelope_calibration as ec
+        rows = ec.load_curve(CAL_FILE)
+        sha = hashlib.sha256(CAL_FILE.read_bytes()).hexdigest()
+        return ec.predistorted_table(n, rows), f"CALIBRATED from {CAL_FILE.name} (sha256 {sha[:16]})"
+    return ramp_table(ramp_ms), ("UNCALIBRATED code ramp - does NOT match the ECR-008 switch driver; "
+                                 "measure firmware/calibration/switch_attenuation.csv first (RK-23)")
+
+
 def render_envelope() -> str:
     ramp_ms = float(P("cw", "rise_fall_time_ms"))
-    tab = ramp_table(ramp_ms)
+    tab, cal_note = envelope_table()
     L = [_banner(),
          "// Raised-cosine keying-envelope ramp (rising direction; falling = reversed).",
          f"// Total ramp 0->100 % = {ramp_ms} ms = {len(tab)} ticks @ {TICK_HZ} Hz, centred on the nominal",
          "// Morse boundary (half before, half after) so the 50 % point is AT the golden edge and element",
          "// durations measured 50 %-to-50 % are unchanged. 10-90 % of this shape = 0.59 x total.",
          "// Convention (total vs 10-90 %) is OPEN (assumption A-14); regenerate if it changes.",
+         f"// Envelope table status: {cal_note}",
          "#ifndef ENVELOPE_TABLE_H",
          "#define ENVELOPE_TABLE_H",
          "",
@@ -204,6 +222,7 @@ def render_envelope() -> str:
          f"#define ENV_TABLE_TICK_HZ {TICK_HZ}",
          f"#define ENV_RAMP_TICKS {len(tab)}",
          f"#define ENV_FULL_SCALE {ENV_FULL_SCALE}",
+         f"#define ENV_TABLE_CALIBRATED {1 if CAL_FILE.exists() else 0}",
          "",
          "static const uint8_t ENV_RAMP_UP[ENV_RAMP_TICKS] PROGMEM = {",
          "    " + ", ".join(str(v) for v in tab),

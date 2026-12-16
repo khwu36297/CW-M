@@ -7,6 +7,7 @@
 // Morse boundary (half before, half after) so the 50 % point is AT the golden edge and element
 // durations measured 50 %-to-50 % are unchanged. 10-90 % of this shape = 0.59 x total.
 // Convention (total vs 10-90 %) is OPEN (assumption A-14); regenerate if it changes.
+// Envelope table status: UNCALIBRATED code ramp - does NOT match the ECR-008 switch driver; measure firmware/calibration/switch_attenuation.csv first (RK-23)
 #ifndef ENVELOPE_TABLE_H
 #define ENVELOPE_TABLE_H
 
@@ -20,6 +21,7 @@
 #define ENV_TABLE_TICK_HZ 4000
 #define ENV_RAMP_TICKS 20
 #define ENV_FULL_SCALE 255
+#define ENV_TABLE_CALIBRATED 0
 
 static const uint8_t ENV_RAMP_UP[ENV_RAMP_TICKS] PROGMEM = {
     0, 4, 10, 19, 31, 45, 61, 79, 98, 117, 138, 157, 176, 194, 210, 224, 236, 245, 251, 255

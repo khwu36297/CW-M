@@ -24,7 +24,7 @@ Status key: **OPEN** = work outstanding · **BLOCKED** = an external input is ne
 
 | ID | Item | Assumption / gap | Impact | Validation | Owner | Status |
 |---|---|---|---|---|---|---|
-| B-01 | Arduino Nano variant | ES lists only a Nano-compatible stating ATmega328PB, 0 stock (E-6) | Supply, logic levels, footprint | Identify ES-listed board, inspect | Owner | OPEN |
+| B-01 | Arduino Nano variant | ES lists only a Nano-compatible stating ATmega328PB, 0 stock (E-6). **328PB is NOT assumed compatible** (owner review 2026-12-16): verify bootloader, clock, pin map, Timer1/Timer2-OC2B and the FW build before use (RK-34) | Supply, logic levels, footprint | Identify ES-listed board, inspect | Owner | OPEN |
 | B-02 | ADF4351 orderable part | Bare IC ADF4351BCPZ (LFCSP-32). **ES 2026-12-15: NOT stocked in any form.** Owner approved buying the bare IC outside ES (ECR-002); module still prohibited | Fabrication blocked without part; module would violate R-10 | ES search + datasheet | Team | OPEN |
 | B-03 | Reference TCXO | **Owner selected Epson TG2520SMN 32 MHz ±0.5 ppm (ES 005701398), ECR-003.** Output type/level, supply current, which tolerance the ±0.5 ppm denotes, ageing: not yet read from the datasheet | Reference interface, footprint, error budget | Read Epson datasheet | Team | OPEN (part chosen) |
 | B-04 | TCXO error-budget terms | ASSUMED: initial ±2 ppm, temp ±0.5, supply/load ±0.2, ageing ±1, reflow ±1 ppm, instrument ±50 Hz → 740 Hz worst case (CALCULATED) | R-02 margin only 260 Hz on these assumptions | Replace with datasheet values | Team | ASSUMED |

@@ -1,0 +1,150 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-16T12:06:56",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/515d0754-2d98-500c-aec1-ae1a894360e1",
+            "violations": []
+        },
+        {
+            "path": "/power/",
+            "uuid_path": "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386",
+            "violations": []
+        },
+        {
+            "path": "/mcu_interface/",
+            "uuid_path": "/515d0754-2d98-500c-aec1-ae1a894360e1/842a9167-8fec-53e2-b8a6-9e42b7b13777",
+            "violations": [
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U_LVL1 Pin 6 [A5, Bidirectional, Line]",
+                            "pos": {
+                                "x": 142.24,
+                                "y": 83.82
+                            },
+                            "uuid": "306cce21-ce14-5de1-956b-5b0ca8c5cba0"
+                        },
+                        {
+                            "description": "Symbol #FLG01 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 78.74,
+                                "y": 162.56
+                            },
+                            "uuid": "1e3a59f6-e4a0-575b-8d71-3cb3f4d34259"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U_LVL1 Pin 7 [A6, Bidirectional, Line]",
+                            "pos": {
+                                "x": 142.24,
+                                "y": 86.36
+                            },
+                            "uuid": "642b82cb-5897-52f6-b338-90f7c41872e0"
+                        },
+                        {
+                            "description": "Symbol #FLG01 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 78.74,
+                                "y": 162.56
+                            },
+                            "uuid": "1e3a59f6-e4a0-575b-8d71-3cb3f4d34259"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U_LVL1 Pin 8 [A7, Bidirectional, Line]",
+                            "pos": {
+                                "x": 142.24,
+                                "y": 88.9
+                            },
+                            "uuid": "a00fea66-936e-549b-9ea9-6a0694fae669"
+                        },
+                        {
+                            "description": "Symbol #FLG01 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 78.74,
+                                "y": 162.56
+                            },
+                            "uuid": "1e3a59f6-e4a0-575b-8d71-3cb3f4d34259"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                },
+                {
+                    "description": "Pins of type Bidirectional and Power output are connected",
+                    "items": [
+                        {
+                            "description": "Symbol U_LVL1 Pin 9 [A8, Bidirectional, Line]",
+                            "pos": {
+                                "x": 142.24,
+                                "y": 91.44
+                            },
+                            "uuid": "8093e1a4-ac6a-5ced-93e9-6656bddd52f2"
+                        },
+                        {
+                            "description": "Symbol #FLG01 Pin 1 [Power output, Line]",
+                            "pos": {
+                                "x": 78.74,
+                                "y": 162.56
+                            },
+                            "uuid": "1e3a59f6-e4a0-575b-8d71-3cb3f4d34259"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "pin_to_pin"
+                }
+            ]
+        },
+        {
+            "path": "/pll/",
+            "uuid_path": "/515d0754-2d98-500c-aec1-ae1a894360e1/c4ea8661-8e04-54f0-8b65-45b8cc621ca5",
+            "violations": []
+        },
+        {
+            "path": "/rf_chain/",
+            "uuid_path": "/515d0754-2d98-500c-aec1-ae1a894360e1/6bdcd30a-1592-5689-bda5-72d046c23f08",
+            "violations": []
+        }
+    ],
+    "source": "cw_tx.kicad_sch"
+}

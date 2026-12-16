@@ -1,8 +1,8 @@
-# Group<no> — Design Document (draft D0.3)
+# Group<no> — Design Document (draft D0.4)
 
 **CubeSat RF Downlink Prototype: CW transmitter to the KNACKSAT-2 INSTED Ground Station**
 
-Course: Space Environment / Space Communication, KMUTNB. Structure follows Design Instruction v1.0, s6.1. Draft dated 2026-12-15, parameters revision P0.3.
+Course: Space Environment / Space Communication, KMUTNB. Structure follows Design Instruction v1.0, s6.1. Draft dated 2026-12-16, parameters revision P0.8.
 
 Submit as `Group<no>_DesignDocument.pdf`. The group number is OPEN (A-06).
 
@@ -151,11 +151,11 @@ A hypothetical sensitivity grid is in `calculations/output/link_budget_sensitivi
 | Block | Proposed design | Key CALCULATED results | Report |
 |---|---|---|---|
 | **BPF** | BPF-ES (ECR-008), 3-pole Chebyshev 0.1 dB, top-C coupled: 3 × 33 nH, resonator caps 18/22/18 pF, end coupling 18 pF, internal coupling 6.8 pF; all ES-stocked | IL 1.99 dB (Monte Carlo max 2.71 dB); S11 −39 dB; 3 dB band 129.0–170.9 MHz; checked against qucsator and an ngspice ideal model | [bpf_es_redesign.md](bpf_es_redesign.md) |
-| **LPF** | 7th-order Chebyshev 0.1 dB, 200 MHz: 18 pF – 56 nH – 33 pF – 56 nH – 33 pF – 56 nH – 18 pF | IL 0.76 dB; rejection at 2f₀ 37 dB on its own. BPF + LPF meet −46 dBc at H2–H10 with ≥ 23.5 dB margin (illustrative source spectrum) | same |
+| **LPF** | 7th-order Chebyshev 0.1 dB, 200 MHz: 18 pF – 56 nH – 33 pF – 56 nH – 33 pF – 56 nH – 18 pF (all ES-stocked; Murata Q 35.8 → IL 0.74 dB) | IL 0.76 dB; rejection at 2f₀ 37 dB on its own. BPF + LPF meet −46 dBc at H2–H10 with ≥ 23.5 dB margin (illustrative source spectrum) | same |
 | **RF switch** | Double π with 5 × 1N4148W, OFF shunts reverse-biased −1.25 V; D3 PWM → 470 nF/330 nF RC-RC → MMBT2222A steering pair (≈ 25 mA) | IL 0.685 dB (0.98 worst); isolation 82.5 dB nominal (58.3 dB with the layout floor); key-off −60 dBc; H2 after LPF −81 dBc ON, −49.5 dBc during the ramp | [switch_pa_es_retune.md](switch_pa_es_retune.md) |
-| **PA** | 2SC3355 common emitter with shunt-series feedback, 32 mA, own 3.3 V LDO | Gain 6.9 dB; K ≥ 1.27, μ ≥ 1.46 (conceptual model); harmonics after the LPF ≤ −67 dBc | [pa_design_study.md](pa_design_study.md) |
+| **PA** | 2SC3355 common emitter with shunt-series feedback (Rf 150 + 10 Ω), 32 mA, 560 nH choke (ES), own 3.3 V LDO | Gain 6.89 dB; K_min 1.27, μ_min 1.52 (64 corners, conceptual model); harmonics after the LPF ≤ −73.7 dBc; worst-case J_ANT +7.5 dBm | [switch_pa_es_retune.md](switch_pa_es_retune.md) |
 | **Antenna** | Ø 2 mm dipole: start cut 2 × 50.0 cm, trim to ≈ 2 × 48.5 cm, 5-turn RG-316 choke | Z ≈ 65 Ω, SWR 1.30, 2:1 bandwidth 10.4 MHz, −1.49 MHz per cm | [antenna_design.md](antenna_design.md) |
-| **Power** | 18650 → protection → MCP1642B 5 V → LDL1117 3.3 V RF + logic and PA LDOs | 225 mA idle / 291 mA key-down at 3.6 V; ≈ 10 h on messages | [power_tree_trade_study.md](power_tree_trade_study.md) |
+| **Power** | 18650 → protection → MCP1642B 5 V → LDL1117 3.3 V RF + logic and PA LDOs; damping branch 47 µF + 0.15 Ω at the RF-LDO input | 225 mA idle / 291 mA key-down at 3.6 V; ≈ 10 h on messages. Behavioral ngspice: 1 MHz ripple −112 dB to the VCO, monotonic start-up | [power_tree_trade_study.md](power_tree_trade_study.md), [power_rail_simulation.md](power_rail_simulation.md) |
 
 **Simulations (S-parameters) required by s5.2.** As of 2026-12-16 the BPF, LPF, RF switch and PA are **SIMULATED** with qucsator 1.0.8 (Qucs-S 26.2.0) and ngspice 47:
 - **Filters** ([filter_simulation.md](filter_simulation.md)): identical models agree with the calculation to < 1e-11 dB. A layout-aware variant with 200-run Monte Carlo gives +23.5 dB credited margin to −46 dBc and 100 % yield.
@@ -166,21 +166,24 @@ Device models are ASSUMED, generic or conceptual (see assumptions register F). M
 
 ## 8. Bill of materials and cost
 
-Full list: [`bom/bom.csv`](../bom/bom.csv), with the ES evidence in [`bom/es_availability.md`](../bom/es_availability.md). All parts come from Electronic Source Thailand except the ADF4351 (ECR-002).
+The full list is [`bom/bom.csv`](../bom/bom.csv): 47 rows, each with an ES P/N, MPN and stock as checked on 2026-12-15/16. Evidence is in [`bom/es_availability.md`](../bom/es_availability.md) and [`bom/es_stock_check_2026-12-16.md`](../bom/es_stock_check_2026-12-16.md).
 
-The partial cost of the items with confirmed ES prices is ≈ **805 THB, excluding VAT**:
-- Nano compatible 235.80
-- 18650 cell 306.00
-- 18650 holder 38.08
-- 2 × SMA 108.68
-- MCP1642B 42.72
-- TCXO 28.56
-- logic LDO 22.06
-- RF LDO 11.60
-- translator 7.88
-- 5 × 1N4148W 3.50
+Every purchased part comes from Electronic Source Thailand, with one approved exception: the **ADF4351** (ECR-002).
 
-**Not yet priced:** the ADF4351 (non-ES), RF L/C values, loop-filter parts, protection parts, coax and antenna material. The total cost is OPEN.
+**Estimated cost (ES prices, excluding 7 % VAT):** about **880 THB** for the 37 priced rows, plus about 9 THB for the BPF set. The following are not priced yet:
+- ADF4351 (bought outside ES)
+- LPF parts and the remaining RF passives
+- AO3401, PTC, UVLO and the damping parts
+- PCB material
+- antenna materials (not available at ES)
+
+The total cost therefore remains OPEN.
+
+**Gaps that need owner decisions:**
+- antenna coax, SMA plugs, ferrite and wire (none at ES)
+- Li-ion protection IC
+- Nano availability
+- copper-clad board and etchant
 
 ## 9. Test plan mapped to the requirements
 
@@ -221,7 +224,7 @@ The course dates are [TBD] (s9), so this plan is PROPOSED. Names are to be fille
    - cell protection (RK-20);
    - Nano 328PB / out of stock (E-6);
    - copper-clad board and etchant (E-5).
-5. Datasheets to read: ADF4351 Rev. B (full PDF), Epson TG2520SMN, 2SC3355, 1N4148W, Murata LQW18AN Q data.
+5. Datasheets: Epson TG2520SMN and Murata LQW18AN are done. ADF4351 Rev. B (full), MCP1642B, LDL1117, 2SC3355 and 1N4148W are being read (`research/datasheet_notes_batch2.md`).
 
 ## AI tool declaration (course s10.6)
 

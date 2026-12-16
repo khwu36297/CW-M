@@ -58,3 +58,22 @@ Fact status: **confirmed (excerpt)** = text seen in an excerpt of an official AD
 ## Standards (from the course reference list)
 
 ITU-R SM.329-13 (2024) and SM.1539-2 (2024); NBTC NTC TS 1018-2550. Cited by the course; not yet read.
+
+## Update 2026-12-16: full datasheets obtained (`research/datasheet_notes_batch2.md`; PDFs in `research/datasheets/`)
+
+ADF4351 **Rev. B** (12/2026; the change was the PFD parameter in Table 1), 30 pp, read in full. Every register field previously marked **not confirmed** is now **CONFIRMED** in the register-map figures:
+- **R1:** phase adjust DB28; phase DB26:15.
+- **R2:** doubler DB25; RDIV2 DB24; R counter DB23:14; double buffer DB13; LDF DB8; LDP DB7; PD polarity DB6; power-down DB5.
+- **R4:** VCO power-down DB11; MTLD DB10; AUX select/enable DB9/DB8; RF divider ÷16 = 100.
+- **R5:** DB20:19 = 11; LD mode DB23:22.
+
+Other datasheet facts:
+- **Charge pump:** code 0111 = **2.50 mA** at RSET 5.1 kΩ (confirmed).
+- **PFD:** 32 MHz maximum in frac-N.
+- **REFIN:** 100 kΩ dc, 10 pF, 0.7 V p-p up to AVDD.
+- **SPI timing:** t1 20, t2 10, t3 10, t4 25, t5 25, t6 10, t7 20 ns (minimums).
+- **Pin table:** Table 5, pp. 7–8 (32 pins + EP).
+- **Writes with CE low:** not stated. The firmware rewrites R5→R0 after CE goes high, which is safe.
+- **Decoupling:** no capacitor values are given, so the schematic values are PROPOSED.
+
+Also read: Microchip MCP1642B/D DS20005253A; ST LDL1117 DS12022 Rev 7; UTC 2SC3355 QW-R201-036.H; Diotec 1N4148W (2026-06-12).

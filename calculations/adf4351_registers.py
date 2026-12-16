@@ -1,7 +1,7 @@
 """ADF4351 register image generator (R0-R5) for the 146.850 MHz CW plan.
 
-Status: CALCULATED from the register map in the ADF4351 datasheet (bit positions
-documented per field below; source revision recorded in research/source_register.md).
+Status: CALCULATED; field positions CONFIRMED against ADF4351 Rev. B (2026-12-16,
+research/datasheet_notes_batch2.md).
 The image must be re-checked against the official datasheet tables and, when
 hardware exists, against measured lock/frequency. Loop-filter-dependent settings
 (charge-pump current) are PROVISIONAL until the PLL design gate passes.
@@ -140,8 +140,9 @@ def main() -> dict:
     cfg_safe = config_from_parameters(rf_enable=0)
     regs_safe = build_registers(cfg_safe)
     result = {
-        "status": "CALCULATED register image - PROVISIONAL (charge pump/loop filter not design-verified; "
-                  "bit map to be re-checked against official datasheet revision).",
+        "status": "CALCULATED register image; every field position CONFIRMED against ADF4351 Rev. B register "
+                  "maps and the CP code table (research/datasheet_notes_batch2.md, 2026-12-16). Loop filter per "
+                  "ADIsimPLL (ECR-006/007). Hardware lock/frequency NOT yet measured.",
         "parameter_revision": revision(),
         "config": asdict(cfg),
         "registers_hex": {k: f"0x{v:08X}" for k, v in regs.items()},

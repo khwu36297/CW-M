@@ -17,3 +17,6 @@
 - **Fault injection:** build with `-DCW_SAFE_REQUIRE_LOCK=1` and leave LD low. Expected: FAULT within 100 ms, and CE, KEY_GATE and ENV_PWM all low.
 - **Lock loss during TX:** pull LD low. Expected: CE and key outputs low within 1.25 ms.
 - Record the firmware version and the `.hex` SHA-256 from `firmware/BUILD_INFO.md`.
+
+## Step 7: envelope calibration (closes RK-23; required before any RF test)
+Measure the switch S21 against the PWM code and save it as `firmware/calibration/switch_attenuation.csv`. The full method is in `firmware/calibration/README.md`. Then regenerate the headers, rebuild, and check that the build no longer prints the "UNCALIBRATED" warning.
