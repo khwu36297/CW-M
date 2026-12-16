@@ -32,10 +32,14 @@ URL status:
 | DS-20 | A000005-schematics.pdf | Arduino | Nano A000005 official schematic | **NanoV3.3**, sheet 1/1, 23/01/19 (graphic only, no text layer) | https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf (recorded 2026-12-16) | e90b0a893ee464169b59638bdfa7d102db5c5360d8589d8f8d62b3a953f9c1aa |
 | DS-21 | ATmega328P_DS40002061B.pdf | Microchip | ATmega48A/PA/88A/PA/168A/PA/328/P | **DS40002061B** (2020), 653 pp | https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf (recorded 2026-12-16) | b9b9d83cda56a95d999ea8d54fe5a540748ae9020e5e7ae19b913d384ba9320e |
 | DS-22 | vishay_ss12-ss16_88746.pdf | Vishay | SS12–SS16 (SS14-E3/5AT, ES 0135-0285-5) | **Document 88746, rev. 23-Apr-2020**, 5 pp | https://www.vishay.com/docs/88746/ss12.pdf (recorded 2026-12-16) | b32a2d93d2d2cf9f48d6cf678ab03713956b7501029c0424c6a554425df562da |
+| DS-23 | vishay_ss1p3l_88915.pdf | Vishay | SS1P3L (Arduino Nano D1, DS-20) | **Document 88915, rev. 08-Mar-2022** | https://www.vishay.com/docs/88915/ss1p3l.pdf (recorded 2026-12-16) | 1a381fec8a8616c4cc31c2d90280d8a3181f8c481d88388d3489e39e73872514 |
+| DS-24 | bourns_mf-fsmf_revK.pdf | Bourns | MF-FSMF050X (Arduino Nano F1, DS-20 label "MFFSMF050") | **REV. K, 09/26**, 7 pp | https://www.bourns.com/docs/Product-Datasheets/mf-fsmf.pdf (recorded 2026-12-16) | 1eea8b7793e05ea6b02c2df7b58120bf5823d74c01671ddc08259389fc006603 |
 
 Vendor models (`research/models/murata/`, committed):
 - `LQW18AN33NJ10.s2p`, `LQW18AN56NG00.s2p` and `LQW18AN33NJ00.s2p` — Murata PIM API (recorded in `research/murata_lqw18an_q_notes.md`, with SHA-256 there).
 - **The Murata LQW18AN datasheet PDFs (JELF243A-0026 and JELF243A-0024) were read online but are not stored locally**; see the coverage gaps below.
+
+Not obtained: FTDI DS_FT232R (FT232RL on the genuine Nano): ftdichip.com returns HTTP 403 to automated downloads; download manually if needed.
 
 ## Coverage against the parts Phase B must verify (work-order note 4)
 

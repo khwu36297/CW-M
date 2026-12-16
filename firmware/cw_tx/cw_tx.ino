@@ -24,6 +24,9 @@ static State g_state = ST_SAFE_OFF;
 static uint32_t g_state_ms;
 static uint8_t g_fault = FAULT_NONE;
 static bool g_safe_mode = true;      // SAFE TEST: ADF4351 RF output never enabled
+// RF safe-start (ECR-011): RF may be armed only after the RF_ARM jumper has been seen OPEN and then
+// FITTED since this boot. A reset, upload or brown-out with the jumper already fitted boots in SAFE TEST.
+static bool g_arm_seen_open = false;
 static bool g_require_lock = true;
 static bool g_lock_seen = false;
 static uint32_t g_last_tick;
@@ -100,6 +103,14 @@ static bool __attribute__((unused)) read_arm_jumper_stable() {
   return true;
 }
 
+static bool __attribute__((unused)) read_arm_open_stable() {
+  for (uint8_t i = 0; i < 5; ++i) {  // must read "open" 5 times over ~5 ms
+    if (hal_rf_arm_jumper()) return false;
+    delay(1);
+  }
+  return true;
+}
+
 static void led_update() {
   bool on;
   if (g_state == ST_FAULT) {
@@ -147,6 +158,21 @@ void loop() {
   if (!g_safe_mode && g_state != ST_FAULT && g_state != ST_SAFE_OFF && !hal_rf_arm_jumper()) {
     fault(FAULT_ARM_REMOVED);
   }
+#if !CW_FORCE_SAFE_TEST
+  // Safe-start (ECR-011): in SAFE TEST, the explicit start is the jumper going open -> fitted.
+  if (g_safe_mode && g_state != ST_FAULT && g_state != ST_SAFE_OFF) {
+    if (!g_arm_seen_open) {
+      if (read_arm_open_stable()) g_arm_seen_open = true;
+    } else if (read_arm_jumper_stable()) {
+      hal_tx_stop();               // abandon the safe-test run (RF was never enabled in it)
+      hal_lock_monitor(false);
+      adf_power_down();
+      LOGLN(F("ARM: jumper open -> fitted, restarting in NORMAL"));
+      go(ST_SAFE_OFF);
+      return;
+    }
+  }
+#endif
   led_update();
 
   uint32_t dt = now - g_state_ms;
@@ -156,7 +182,8 @@ void loop() {
 #if CW_FORCE_SAFE_TEST
       g_safe_mode = true;
 #else
-      g_safe_mode = !read_arm_jumper_stable();
+      if (read_arm_open_stable()) g_arm_seen_open = true;
+      g_safe_mode = !(g_arm_seen_open && read_arm_jumper_stable());  // safe-start (ECR-011)
 #endif
       g_require_lock = !g_safe_mode || CW_SAFE_REQUIRE_LOCK;
       LOG(F("MODE "));

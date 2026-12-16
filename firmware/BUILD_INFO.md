@@ -33,24 +33,24 @@
 | Item | Value |
 |---|---|
 | Compile | **PASS**, exit code 0 |
-| Warnings | **0 in sketch sources**. The 4 warnings are all `-Wunused-parameter` inside the Arduino core's `new.cpp`, which is not project code |
-| Flash | **3294 B** of 30720 B (10 %): .text 3268 + .data 26 (ECR-010) |
-| RAM (static) | **84 B** of 2048 B (4 %): .data 26 + .bss 58 |
-| `cw_tx.ino.hex` SHA-256 | `ef6685f292bc9863ab3203e19a4213fdce3f940f32140826c999db4bea0e77cb`, ECR-010 (NANO-F1: pull-ups on unused inputs PD6, PB4, PC1–PC5), parameters P0.9, 2026-12-16. Previous: `ced1ffd1…` (P0.9 / ECR-009, band-select 130). Previous: `e9cb4337…` (P0.5–P0.8). Previous: `8774823e…0121b9` (P0.2–P0.4) |
-| `cw_tx.ino.elf` SHA-256 | `0e97677804e8891cc86d51037273e79cb8d43096dea77f2ebb8ca3bafe6f6c7b` (P0.9, ECR-010) |
+| Warnings | **1 intentional `#warning` in sketch sources** (cw_scheduler.cpp: envelope table uncalibrated for the ECR-008 driver, RK-23); otherwise none. The 4 warnings are all `-Wunused-parameter` inside the Arduino core's `new.cpp`, which is not project code |
+| Flash | **3448 B** of 30720 B (11 %) (ECR-011 safe-start) |
+| RAM (static) | **85 B** of 2048 B (4 %) (ECR-011) |
+| `cw_tx.ino.hex` SHA-256 | `482d1b756ef557408b903ef351db64240347771a4f83c41092fc20a73de34944`, ECR-011 (RF safe-start), parameters P0.9, 2026-12-16. Previous: `ef6685f2…` (ECR-010, pull-ups on unused inputs). Previous: `ced1ffd1…` (P0.9 / ECR-009, band-select 130). Previous: `e9cb4337…` (P0.5–P0.8). Previous: `8774823e…0121b9` (P0.2–P0.4) |
+| `cw_tx.ino.elf` SHA-256 | `7efb7af372ecfff6ec5ee0429983079cd9e525ffc2739d2e571e1aeca3bac68e` (P0.9, ECR-011) |
 | Early safe init | `cw_early_safe_init` is linked in `.init3` (checked with avr-objdump: DDRD = 0xB8, PORTB = 0x01) |
 | Timer1 ISR (`__vector_11`) | 326 B of code |
 
-## Variant builds (verification only, not released; all re-run 2026-12-16 for ECR-010)
+## Variant builds (verification only, not released; all re-run 2026-12-16 for ECR-011)
 
 | Flags | Result |
 |---|---|
-| `-DCW_SERIAL_STATUS=1` | PASS, 5044 B flash / 351 B RAM |
+| `-DCW_SERIAL_STATUS=1` | PASS, 5246 B flash / 352 B RAM |
 | `-DCW_FORCE_SAFE_TEST=1` | PASS, 3252 B / 84 B (the RF-on word is not referenced) |
-| `-DCW_WPM=60` | PASS, 3294 B / 84 B |
-| `-DCW_WPM=5 -DCW_REPEAT=0 -DCW_USE_MUXOUT_LD=1` | PASS, 3304 B / 84 B |
+| `-DCW_WPM=60` | PASS, 3448 B / 85 B |
+| `-DCW_WPM=5 -DCW_REPEAT=0 -DCW_USE_MUXOUT_LD=1` | PASS, 3450 B / 85 B |
 | `-DCW_WPM=61` | **REFUSED as intended**: `static assertion failed: CW_WPM above 60 WPM is refused (R-03)` |
-| FQBN `arduino:avr:nano:cpu=atmega328old` | PASS, 3294 B / 84 B |
+| FQBN `arduino:avr:nano:cpu=atmega328old` | PASS, 3448 B / 85 B |
 
 ## Tests at this build
 

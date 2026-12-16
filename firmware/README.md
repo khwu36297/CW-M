@@ -51,7 +51,7 @@ None of the register words or Morse data are typed by hand. A test fails if any 
 | KEY_GATE (RF switch / PA gate) | D4 | PD4 | out | low | **pull-down** | high while the envelope is ramping or on |
 | KEY_REF (timing test point) | D5 | PD5 | out | low | — | nominal key command = golden edges. Probe it with the logic analyser for TP-FW |
 | STATUS LED | D7 | PD7 | out | low | LED + resistor | off = init or complete; slow blink = safe test running; steady = RF armed and running; 4 Hz = FAULT |
-| RF_ARM jumper | D8 | PB0 | in, pull-up | pull-up | jumper to GND | **fitted = normal (RF armed); open = SAFE TEST**. Sampled at boot. Opening it while armed → FAULT |
+| RF_ARM jumper | D8 | PB0 | in, pull-up | pull-up | jumper to GND | **Safe-start (ECR-011): RF is armed only after the jumper is seen open and then fitted since boot.** Fitted at boot (reset, upload, brown-out) = SAFE TEST. Opening it while armed → FAULT |
 | Serial (optional) | D0/D1 | — | — | input | — | only with `CW_SERIAL_STATUS=1` (default off) |
 
 Timer usage:
@@ -66,7 +66,7 @@ D5/D6 (Timer0 PWM), as the ICD proposed, are not used for the envelope. Retuning
 ```
             reset / power-up (.init3: CE, LE, SPI, KEY_GATE, ENV, KEY_REF driven LOW)
                  │
-            ┌────▼─────┐ read RF_ARM jumper (5 samples) → NORMAL or SAFE_TEST
+            ┌────▼─────┐ RF_ARM: seen open since boot AND now fitted (5 samples each) → NORMAL, else SAFE_TEST
             │ SAFE_OFF │
             └────┬─────┘
             ┌────▼────────┐ wait 200 ms (rails/TCXO); VCC (bandgap) 4.2–5.8 V; Morse table self-test
@@ -157,7 +157,9 @@ Current words (parameter revision P0.2, CALCULATED / PROVISIONAL; see `adf4351_r
 
 **Fixed output power.** The power code is part of the generated words. No runtime path changes it. The only runtime R4 change is DB5 (RF enable), enforced at compile time.
 
-**Safe test mode** (RF_ARM jumper open, or `-DCW_FORCE_SAFE_TEST=1`):
+**RF safe-start (ECR-011, owner Messages 13–14).** The firmware never arms RF straight after a reset, an upload or a brown-out. To transmit: power up (or reset) with the RF_ARM jumper **open**, wait for the slow blink (SAFE TEST), then **fit** the jumper. The firmware stops the safe-test run, powers the PLL down and restarts in NORMAL. If the jumper is already fitted at boot, the board runs SAFE TEST until the jumper is removed and fitted again. Host checks: `firmware/tests/test_firmware_safe_start.py` (model + source structure); bench check: TP-0 step 5.
+
+**Safe test mode** (RF_ARM jumper open or not yet armed, or `-DCW_FORCE_SAFE_TEST=1`):
 - The PLL is programmed with the safe R4, and the RF-on word is never written. In a `CW_FORCE_SAFE_TEST=1` build, that word is not even referenced.
 - Lock is observed but not required, unless `CW_SAFE_REQUIRE_LOCK=1`, which is the bench fault-injection build for lock timeout and lock loss without RF.
 - KEY_REF, KEY_GATE and ENV_PWM run the normal Morse timing.
