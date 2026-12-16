@@ -444,4 +444,8 @@ Received: 2026-12-16 (chat, button answer to "What is your visual check result f
 
 All three OK
 
+Follow-up message, same session (verbatim):
+
+Owner visual check: AO3401 OK, 1N4148W OK, Nano OK
+
 (Interpretation recorded by the agent: AO3401_chain.png, 1N4148W_chain.png and Nano_chain.png confirmed by the owner. Per Message 11 item 2 these rows become PASS WITH CONDITIONS: AO3401 and 1N4148W conditional on incoming inspection TP-IN IN-1/IN-2 (and the SOD-123F land pattern at G7); Nano conditional on RK-34. SS-23-832C is not covered by this confirmation.)
