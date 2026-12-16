@@ -23,8 +23,10 @@ def load(path: Path):
     for c in find_all(find(root, "components"), "comp"):
         ref = find(c, "ref")[1]
         fields = {find(f, "name")[1]: (f[2] if len(f) > 2 else "") for f in find_all(find(c, "fields") or [], "field")}
+        props = {str(find(x, "name")[1]) for x in find_all(c, "property")}
         comps[ref] = {"value": find(c, "value")[1],
-                      "footprint": (find(c, "footprint") or [None, ""])[1], "fields": fields}
+                      "footprint": (find(c, "footprint") or [None, ""])[1], "fields": fields,
+                      "dnp": "dnp" in props}
     nets = {}
     for n in find_all(find(root, "nets"), "net"):
         name = find(n, "name")[1]
@@ -58,6 +60,10 @@ def compare(net_path: Path) -> dict:
     if parts != set(spec.PARTS):
         errors.append(f"component sets differ: netlist-only {sorted(parts - set(spec.PARTS))}, "
                       f"spec-only {sorted(set(spec.PARTS) - parts)}")
+    dnp_net = sorted(r for r in parts if comps[r]["dnp"])
+    dnp_spec = sorted(r for r, p in spec.PARTS.items() if p.get("dnp"))
+    if dnp_net != dnp_spec:
+        errors.append(f"DNP sets differ: netlist {dnp_net} != spec {dnp_spec}")
     for ref in parts & set(spec.PARTS):
         p = spec.PARTS[ref]
         if comps[ref]["value"] != p["value"]:
@@ -70,6 +76,7 @@ def compare(net_path: Path) -> dict:
     return {"netlist": str(net_path), "spec_nets": len(spec_nets), "netlist_nets": len(real),
             "components": len(parts), "spec_components": len(spec.PARTS),
             "nodes": sum(len(v) for v in spec_nets.values()), "no_connect_pins": len(nc_found),
+            "dnp": dnp_net,
             "errors": errors, "result": "PASS" if not errors else "FAIL"}
 
 

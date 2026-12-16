@@ -270,7 +270,8 @@ def symbol_instance(it: Item, sheet_path: str, part: dict | None):
     s = [S("symbol"), [S("lib_id"), it.lib_id], at, [S("unit"), num(1)],
          [S("exclude_from_sim"), S("no")],
          [S("in_bom"), S("yes" if (part is None or part["in_bom"]) and not it.is_flag else "no")],
-         [S("on_board"), S("no" if it.is_flag else "yes")], [S("dnp"), S("no")],
+         [S("on_board"), S("no" if it.is_flag else "yes")],
+         [S("dnp"), S("yes" if part is not None and part.get("dnp") else "no")],
          [S("uuid"), uid("sym", ref)]]
 
     def prop(k, v, dx, dy, hide):

@@ -6,6 +6,13 @@
  "spec_components": 216,
  "nodes": 487,
  "no_connect_pins": 24,
+ "dnp": [
+  "BH1",
+  "F1",
+  "F2",
+  "Q_REV2",
+  "R_QREV2"
+ ],
  "errors": [],
  "result": "PASS"
 }

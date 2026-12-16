@@ -127,14 +127,14 @@ def _add_node(net: str, node: str) -> None:
 
 
 def part(ref, sheet, lib_id, value, footprint, mfr="TBD", mpn="TBD", es="TBD", status="PROPOSED",
-         note="", in_bom=True, pins=None, nc=()):
-    """Add a component; ``pins`` maps pin number -> net name."""
+         note="", in_bom=True, pins=None, nc=(), dnp=False):
+    """Add a component; ``pins`` maps pin number -> net name. ``dnp``: placed, not fitted."""
     if ref in PARTS:
         raise ValueError(f"duplicate ref {ref}")
     assert sheet in SHEETS, sheet
     PARTS[ref] = OrderedDict(ref=ref, sheet=sheet, lib_id=lib_id, value=value, footprint=footprint,
                              Manufacturer=mfr, MPN=mpn, ES_PN=es, Status=status, Note=note,
-                             in_bom=in_bom)
+                             in_bom=in_bom, dnp=dnp)
     for pin, net in (pins or {}).items():
         _add_node(net, f"{ref}.{pin}")
     for pin in nc:
@@ -254,6 +254,12 @@ for net in ("VBAT", "VIN_BENCH", "VIN_SYS", "BOOST_EN", "5V0", "3V3_RF", "3V3_LO
     tp(f"TP_{net}", S, net)
 tp("TP_GND1", S, "GND")
 tp("TP_GND2", S, "GND")
+
+# DR-005 (owner, 2026-12-16): Configuration A (bench supply only) adopted PROVISIONALLY for G6.
+# The battery path stays drawn; its parts are DNP. Battery operation BLOCKED by RK-20 / G6-B1 / G6-B2.
+DR005_DNP = ("BH1", "F1", "F2", "Q_REV2", "R_QREV2")
+for _r in DR005_DNP:
+    PARTS[_r]["dnp"] = True
 
 # ===========================================================================
 # Sheet: mcu_interface

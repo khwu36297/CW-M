@@ -204,3 +204,14 @@ def test_key_gate_clamp_and_uvlo_pinout():
     assert spec.PARTS["R_EN1"]["value"] == "10k"
     for k in range(1, 5):
         assert spec.PARTS[f"C_OUT{k}"]["MPN"] == "0805N102J500CT"
+
+
+def test_dr005_battery_path_dnp():
+    """DR-005 (owner, 2026-12-16): Configuration A provisional; battery-path parts are DNP, still drawn."""
+    import netlist_spec as spec
+    dnp = sorted(r for r, p in spec.PARTS.items() if p.get("dnp"))
+    assert dnp == sorted(spec.DR005_DNP) == ["BH1", "F1", "F2", "Q_REV2", "R_QREV2"]
+    for r in dnp:   # drawn and connected, only not fitted
+        assert any(n.startswith(r + ".") for nodes in spec.NETS.values() for n in nodes), r
+    sch = (HERE / "power.kicad_sch").read_text(encoding="utf-8")
+    assert sch.count("(dnp yes)") == len(dnp)

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\CW\\hardware\\cw_tx\\cw_tx.kicad_sch")
-		(date "2026-12-16T17:17:38")
+		(date "2026-12-16T17:22:43")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -302,6 +302,9 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
+			)
+			(property
+				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")
@@ -1728,6 +1731,9 @@
 				(value "power.kicad_sch")
 			)
 			(property
+				(name "dnp")
+			)
+			(property
 				(name "ki_keywords")
 				(value "fuse")
 			)
@@ -1810,6 +1816,9 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
+			)
+			(property
+				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")
@@ -2235,6 +2244,9 @@
 				(value "power.kicad_sch")
 			)
 			(property
+				(name "dnp")
+			)
+			(property
 				(name "ki_keywords")
 				(value "P-Channel MOSFET")
 			)
@@ -2572,6 +2584,9 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
+			)
+			(property
+				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")

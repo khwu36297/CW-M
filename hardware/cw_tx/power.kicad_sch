@@ -5247,7 +5247,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "fc13d77e-2401-5dc2-9f32-3840bb95c5eb")
 		(property "Reference" "BH1"
 			(at 63.46 80.01 0)
@@ -5369,7 +5369,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "55a008ec-ea2b-5b58-814b-babfed0d2497")
 		(property "Reference" "F1"
 			(at 81.24 82.55 0)
@@ -5491,7 +5491,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6b64c04b-97d5-5990-9073-902918a7abc2")
 		(property "Reference" "F2"
 			(at 99.02 82.55 0)
@@ -5860,7 +5860,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "44b493ab-2ff6-5bec-b762-b24f23058eda")
 		(property "Reference" "Q_REV2"
 			(at 189.46 82.32 0)
@@ -5985,7 +5985,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6d2758ea-15fa-5291-b26b-ddc853d976e2")
 		(property "Reference" "R_QREV2"
 			(at 208.24 80.01 0)
