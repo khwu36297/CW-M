@@ -647,3 +647,9 @@ If the re-run passes: G6-B4 conditions 1–3 are met → record G6-B4 APPROVED (
 G6 approval (DR-015) acknowledged. Addition for TP-0 (to do after compaction): the key-down voltage criterion (drop ≤ 0.07 V) needs a steady carrier long enough for a DMM reading. Confirm the firmware has a continuous-carrier test mode (into a 50 Ω dummy load, requires RF_ARM). If it does not, add one under DR-008 item 3 (with host tests) and reference it in TP-0.
 
 Lesson carried forward: for every simulation with fast events (C8 key-off edges, C9 envelope, C10), show time-step convergence before reporting PASS.
+
+## Message 26 (2026-12-17) — Requirements for the continuous-carrier test mode
+
+1. Auto-timeout: carrier stops automatically after a fixed time (e.g. 60 s) and returns to the safe state. Restarting requires RF_ARM again. Add a host test.
+2. Build guard: a build with this mode enabled must emit a build-time warning (same mechanism as the uncalibrated-envelope warning), and BUILD_INFO must record the mode. The default/demo build must have it disabled. Add a test that the default build excludes it.
+3. Thermal: include the 100%-duty continuous-carrier case (for the timeout duration) in WO-C11 for the PA (2SC3355), LDO and boost, in addition to the normal Morse duty cycle.
