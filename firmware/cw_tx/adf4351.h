@@ -13,5 +13,8 @@ void adf_program_safe();
 bool adf_rf_enable(bool safe_mode);
 void adf_rf_disable();  // write the safe R4 word (RF output disabled)
 void adf_power_down();  // CE low
+// ECR-022 keying-synchronous mute (tick ISR only, and only after adf_rf_enable() returned true):
+// on = RF-on R4 word, off = safe R4 word. Compiled out in CW_FORCE_SAFE_TEST builds.
+void adf_rf_mute_isr(bool rf_on);
 
 #endif  // CW_ADF4351_H

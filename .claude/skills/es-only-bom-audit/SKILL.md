@@ -1,6 +1,6 @@
 ---
 name: es-only-bom-audit
-description: Audits bom/bom.csv and bom/es_availability.md against the Electronic Source Thailand (ES) only procurement rule - exact MPN, package, datasheet, dated listing evidence, prohibited-module and single-MCU checks, and substitution control. Invoke when adding or changing any purchased part, before G3/G8, or when a part's ES availability is questioned.
+description: Audits bom/bom.csv (generated from the schematic, ECR-023) and bom/es_availability.md against the Electronic Source Thailand (ES) only procurement rule - exact MPN, package, datasheet, dated listing evidence, prohibited-module and single-MCU checks, and substitution control. Invoke when adding or changing any purchased part, before G3/G8, or when a part's ES availability is questioned.
 ---
 
 # ES-only BOM audit
@@ -11,7 +11,7 @@ description: Audits bom/bom.csv and bom/es_availability.md against the Electroni
 - Checking R-10 (one MCU, no prohibited modules) at BOM level.
 
 ## Required inputs and authoritative sources
-- `bom/bom.csv`, `bom/es_availability.md`, `research/datasheet_register.csv`, `research/source_register.md`.
+- `bom/bom.csv` (generated from the schematic by `tools/gen_bom.py`, ECR-023), `bom/es_availability.md`, `research/datasheet_register.csv`, `research/source_register.md`.
 - ES product pages (only source for availability); manufacturer datasheets (only source for electrical truth).
 
 ## Procedure
@@ -31,9 +31,9 @@ description: Audits bom/bom.csv and bom/es_availability.md against the Electroni
 - Price/stock copied without date.
 
 ## Tools / outputs
-- pandas script check of `bom/bom.csv` (allowed status values: Verified / unavailable / unclear / not checked; design status Proposed / approved / fitted).
+- pandas script check of `bom/bom.csv` (generated from the schematic by `tools/gen_bom.py`, ECR-023) (allowed status values: Verified / unavailable / unclear / not checked; design status Proposed / approved / fitted).
 - Browsing ES requires network access; if unavailable, all statuses stay `not checked` / unverified.
-- Outputs: `bom/bom.csv`, `bom/es_availability.md` (evidence table with dates).
+- Outputs: `bom/bom.csv` (generated from the schematic by `tools/gen_bom.py`, ECR-023), `bom/es_availability.md` (evidence table with dates).
 
 ## Acceptance criteria / OPEN-BLOCKED
 - Approved procurement BOM includes only lines with ES status Verified on a stated date, exact MPN, datasheet.

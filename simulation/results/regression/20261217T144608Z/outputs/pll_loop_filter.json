@@ -1,0 +1,61 @@
+{
+  "status": "CALCULATED CROSS-CHECK ONLY - NOT A FABRICATION BASIS (ADIsimPLL required; Kvco/Icp code unconfirmed)",
+  "parameter_revision": "P0.11 (2026-12-17) - ECR-018 envelope ramp 8.5 ms total (10-90 % amplitude 5 ms, DR-014), LUT pre-distorted from the SIMULATED switch curve; nothing approved for fabrication",
+  "inputs": {
+    "f_pfd_Hz": 16000000.0,
+    "N": 146.85,
+    "Icp_A": 0.0025,
+    "Kvco_Hz_per_V": 30460000.0,
+    "target_fc_Hz": 20000.0,
+    "target_pm_deg": 60.0,
+    "T31": 0.4,
+    "gamma": 1.0
+  },
+  "ideal_values": {
+    "C1": "3.99 nF",
+    "C2": "120.27 nF",
+    "C3": "882.6 pF",
+    "R2": "249 ohm",
+    "R3": "1087 ohm"
+  },
+  "ideal_metrics": {
+    "crossover_Hz": 20000.000005721646,
+    "phase_margin_deg": 59.99999800556719,
+    "closed_loop_3dB_Hz": 32118.13635375136,
+    "peaking_dB": 1.7007352351212444
+  },
+  "snapped_E12_E24_values": {
+    "C1": "3.90 nF",
+    "C2": "120.00 nF",
+    "C3": "820.0 pF",
+    "R2": "240 ohm",
+    "R3": "1100 ohm"
+  },
+  "snapped_metrics": {
+    "crossover_Hz": 19473.64431721185,
+    "phase_margin_deg": 60.33728521321473,
+    "closed_loop_3dB_Hz": 30764.46751088083,
+    "peaking_dB": 1.7649857522741028
+  },
+  "open_loop_gain_at_offsets_dB": {
+    "fractional_channel_800kHz_at_VCO": -59.28024767407323,
+    "integer_boundary_2.4MHz_at_VCO": -87.39969435320121,
+    "reference_16MHz": -136.769004643803
+  },
+  "monte_carlo": {
+    "runs": 2000,
+    "seed": 20261215,
+    "tolerances": {
+      "C": 0.05,
+      "R": 0.01,
+      "Icp_ASSUMED": 0.1,
+      "Kvco_ASSUMED": 0.25
+    },
+    "pm_min_deg": 57.321306314683696,
+    "pm_p1_deg": 58.401460427703405,
+    "pm_mean_deg": 60.06281245163348,
+    "fc_min_Hz": 13949.873692696621,
+    "fc_max_Hz": 25852.633489843603,
+    "yield_pm_ge_50deg": 1.0
+  }
+}

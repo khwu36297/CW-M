@@ -8,12 +8,12 @@ description: Reviews schematics before freeze - symbol pin-to-datasheet mapping,
 ## Purpose / when to invoke
 - Schematic capture complete for a board, before layout (G6).
 - After any symbol/footprint/part substitution.
-- Reconciling schematic, `bom/bom.csv` and `requirements/interface_control_document.md`.
+- Reconciling schematic, `bom/bom.csv` (generated from the schematic by `tools/gen_bom.py`, ECR-023) and `requirements/interface_control_document.md`.
 
 ## Required inputs and authoritative sources
 - Native KiCad project under `hardware/<board>/`.
 - Exact datasheets (pinout, package drawing) from `research/datasheet_register.csv`.
-- `bom/bom.csv` (MPN or explicit TBD), ICD connector pinouts, `reports/engineering_review_M1.md`.
+- `bom/bom.csv` (generated from the schematic by `tools/gen_bom.py`, ECR-023) (MPN or explicit TBD), ICD connector pinouts, `reports/engineering_review_M1.md`.
 
 ## Procedure (explicit checks; V2.1.8 "Before schematic freeze")
 1. Every component has exact MPN or is explicitly TBD; TBD parts block freeze for that block.

@@ -1,0 +1,37 @@
+{
+ "status": "CALCULATED (linear PLL model, snapped loop filter); disturbance ASSUMED from datasheet open-loop pulling/pushing; NOT MEASURED -> TP-1A step 7.10 close-in check",
+ "disturbance": {
+  "pulling_Hz_vco": 90000.0,
+  "pushing_Hz_per_V": 1000000.0,
+  "supply_dip_V_ASSUMED": 0.01,
+  "total_step_Hz_vco": 100000.0,
+  "initial_error_Hz_out": 6250.0,
+  "source": "ADF4351 Data Sheet Rev. B, Table 1 p. 3 (Frequency Pulling 90 kHz into 2:1 VSWR; Frequency Pushing 1 MHz/V), both open-loop"
+ },
+ "loop": {
+  "Icp_A": 0.0025,
+  "Kvco_Hz_per_V": 30460000.0,
+  "N": 146.85,
+  "f_pfd_Hz": 16000000.0
+ },
+ "settle_to_10Hz_us": 116.5,
+ "settle_to_1Hz_us": 150.6,
+ "settle_available_us": 1750.0,
+ "settle_margin_x": 11.620185922974768,
+ "peak_pfd_time_error_ns": 0.28751619974636733,
+ "ld_window_ns": 10.0,
+ "lock_detect_unaffected": true,
+ "mtld_note": "MTLD (R4 DB10) stays 1 in both R4 words (static_assert in adf4351.cpp): if LD ever drops, the output is muted by the part and the firmware lock monitor (4 ticks) faults - fail-safe.",
+ "convergence_rel": 3.552713678800501e-15,
+ "converged": true,
+ "budget_20wpm": {
+  "gap_ms": 60.0,
+  "fall_ramp_tail_ms": 5.0,
+  "mute_delay_ms": 1.25,
+  "spi_write_ms": 0.09000000000000001,
+  "unmute_settle_ms": 1.75,
+  "rise_ramp_head_ms": 5.0,
+  "muted_ms": 46.91,
+  "fits": true
+ }
+}

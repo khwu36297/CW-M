@@ -1,0 +1,8 @@
+driver tmax: 9.4 s, 507084 points
+driver tmax_half: 18.0 s, 984326 points
+convergence: dV_CTL 0.076 mV, converged=True
+PY    rise 3.84 fall 3.79 ms (power 3.24/3.24), timing +5.596 %, OBW99 worst 267 Hz (per 83, mh 267), off->-50dBc 4.25 ms, pass {'rise_fall': False, 'obw99': True, 'timing': False, 'settled': True}
+TT4n  rise 4.95 fall 4.92 ms (power 3.92/3.94), timing -0.514 %, OBW99 worst 267 Hz (per 83, mh 267), off->-50dBc 4.25 ms, pass {'rise_fall': True, 'obw99': True, 'timing': True, 'settled': True}
+TI    rise 2.99 fall 2.96 ms (power 1.87/1.74), timing -6.992 %, OBW99 worst 267 Hz (per 100, mh 267), off->-50dBc 4.25 ms, pass {'rise_fall': False, 'obw99': True, 'timing': False, 'settled': True}
+C8 key-off worst -60.1 dBc, pass True; bypass C max 0.0172 pF
+wrote simulation\keying\results\c8_c9_envelope.json

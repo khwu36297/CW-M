@@ -11,6 +11,8 @@ commit:
   5. the pin matrix regenerates byte-identical                  (hardware/cw_tx/pin_matrix.py; files compared before/after)
   6. the schematic regenerates byte-identical                   (hardware/cw_tx/gen_schematic.py; *.kicad_sch compared)
   7. all unit tests pass                                        (pytest; they read the committed simulation results)
+  8. test hygiene (ECR-019): the pytest step wrote nothing to the git working tree (tools/tracked_guard.py
+     snapshot before/after; the repo conftest.py makes pytest itself fail on the same condition)
 The full regression (tools/run_regression.py) stays the gate for phase ends and major ECRs: it re-runs every
 simulation. Exit code 0 = all pass, 1 = something failed (details printed).
 """
@@ -26,6 +28,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HW = ROOT / "hardware" / "cw_tx"
 ENV = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+ENV.pop("CW_ALLOW_TREE_WRITES", None)   # the hygiene check is never disabled here
+
+sys.path.insert(0, str(ROOT / "tools"))
+import tracked_guard  # noqa: E402
 
 
 def digest(paths):
@@ -54,6 +60,16 @@ def regenerates_identical(name, cmd, files):
     return ok and not changed
 
 
+def no_tree_writes(name, step):
+    before = tracked_guard.snapshot()
+    ok = step()
+    diff = tracked_guard.changed(before, tracked_guard.snapshot())
+    print(f"{'PASS' if not diff else 'FAIL'}  {name:32s}")
+    for d in diff:
+        print("       wrote:", d)
+    return ok and not diff
+
+
 def main() -> int:
     py = sys.executable
     results = [
@@ -65,10 +81,10 @@ def main() -> int:
                               lambda: sorted((HW / "review").glob("pin_matrix*"))),
         regenerates_identical("schematic regenerate", [py, "hardware/cw_tx/gen_schematic.py"],
                               lambda: sorted(HW.glob("*.kicad_sch"))),
-        run("pytest (unit tests)", [py, "-m", "pytest", "-q", "-p", "no:anyio", "calculations/tests", "firmware/tests",
+        no_tree_writes("tests wrote nothing to the tree", lambda: run("pytest (unit tests)", [py, "-m", "pytest", "-q", "-p", "no:anyio", "calculations/tests", "firmware/tests",
                                     "simulation/filters", "simulation/rf_switch", "simulation/amplifier",
                                     "simulation/pll", "simulation/power", "simulation/rf_chain", "simulation/keying",
-                                    "hardware/cw_tx"]),
+                                    "hardware/cw_tx"])),
     ]
     ok = all(results)
     print("PRE-COMMIT", "PASS" if ok else "FAIL")

@@ -6,6 +6,7 @@
 #include <avr/wdt.h>
 #include <util/atomic.h>
 
+#include "adf4351.h"
 #include "config.h"
 #include "cw_scheduler.h"
 
@@ -40,6 +41,8 @@ static volatile uint8_t g_tx;        // scheduler running in ISR
 static volatile uint8_t g_fault;     // fault raised in ISR
 static volatile uint8_t g_key_ref;
 static CwOut g_next;                 // outputs for the coming tick interval (ISR only)
+static volatile uint8_t g_rf_keyed;  // ECR-022: RF-on was written by adf_rf_enable(); cleared by every stop path
+static uint8_t g_rf_state;           // ECR-022: last R4 word written by the ISR (1 = RF-on)
 
 static inline void env_apply(uint8_t v) {
   if (v == 0) {
@@ -92,6 +95,7 @@ ISR(TIMER1_COMPA_vect) {
     outputs_off_isr();
     cw_sched_stop();
     g_tx = 0;
+    g_rf_keyed = 0;
     g_monitor = 0;
     if (!g_fault) g_fault = FAULT_LOCK_LOST;
   }
@@ -104,6 +108,13 @@ ISR(TIMER1_COMPA_vect) {
       g_tx = 0;
       outputs_off_isr();
     }
+#if CW_KEYOFF_RF_MUTE && !CW_FORCE_SAFE_TEST
+    // 4) ECR-022 second key-off mechanism: one R4 write (~45 us) on each change of the mute request
+    else if (g_rf_keyed && g_next.rf != g_rf_state) {
+      adf_rf_mute_isr(g_next.rf != 0);
+      g_rf_state = g_next.rf;
+    }
+#endif
   }
 }
 
@@ -111,6 +122,7 @@ void hal_outputs_safe() {
   uint8_t sreg = SREG;
   cli();
   g_tx = 0;
+  g_rf_keyed = 0;
   cw_sched_stop();
   GATE_PORT &= (uint8_t)~_BV(GATE_BIT);
   KEYREF_PORT &= (uint8_t)~_BV(KEYREF_BIT);
@@ -179,6 +191,7 @@ bool hal_tx_active() { return g_tx != 0; }
 void hal_tx_stop() {
   ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
     g_tx = 0;
+    g_rf_keyed = 0;
     cw_sched_stop();
     outputs_off_isr();
   }
@@ -194,3 +207,10 @@ void hal_emergency_off() {
 bool hal_rf_arm_jumper() { return (ARM_PINR & _BV(ARM_BIT)) == 0; }
 
 uint8_t hal_key_ref_now() { return g_key_ref; }
+
+void hal_rf_keyed(bool keyed) {
+  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+    g_rf_keyed = keyed ? 1 : 0;
+    g_rf_state = 1;  // adf_rf_enable() has just written the RF-on word
+  }
+}

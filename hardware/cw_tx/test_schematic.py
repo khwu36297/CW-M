@@ -321,3 +321,17 @@ def test_bom_generated_and_es_only():
     gb = importlib.util.module_from_spec(spec_)
     spec_.loader.exec_module(gb)
     assert gb.main(["--check"]) == 0
+
+
+def test_bom_single_source_cannot_diverge():
+    """ECR-023 (owner Message 28 item 1): bom/bom.csv is generated and byte-identical to bom_from_schematic.csv; the
+    hand-written list is frozen as DEPRECATED and its shared MPNs carry the same ES P/N; open items are generated."""
+    import importlib.util
+    root = HERE.parents[1]
+    spec_ = importlib.util.spec_from_file_location("gen_bom", root / "tools" / "gen_bom.py")
+    gb = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(gb)
+    assert (root / "bom/bom.csv").read_bytes() == (root / "bom/bom_from_schematic.csv").read_bytes()
+    assert gb.legacy_check(gb.lines()) == []
+    assert (root / "bom/legacy/bom_manual_M2_DEPRECATED.csv").read_text(encoding="utf-8").startswith("# DEPRECATED")
+    assert "OPEN:" in (root / "bom/bom_open_items.md").read_text(encoding="utf-8")

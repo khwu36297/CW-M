@@ -27,7 +27,10 @@ def test_netlist_contains_all_blocks():
 
 
 @NEEDS_NGSPICE
-def test_full_run_passes_and_is_self_consistent():
+def test_full_run_passes_and_is_self_consistent(tmp_path, monkeypatch):
+    # ECR-019 test hygiene: run into tmp_path; never overwrite the committed results/netlists
+    monkeypatch.setattr(ps, "RES", tmp_path / "results")
+    monkeypatch.setattr(ps, "NETS", tmp_path / "netlists")
     assert ps.main() == 0
     out = json.loads((ps.RES / "power_rail_sim.json").read_text(encoding="utf-8"))
     assert out["checks"]["ac_and_transient_agree_within_6dB"]

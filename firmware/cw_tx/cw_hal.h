@@ -35,5 +35,6 @@ uint8_t hal_isr_fault();          // fault raised by the ISR (FAULT_NONE if none
 void hal_emergency_off();         // stop TX, outputs off, CE low (main-loop helper)
 bool hal_rf_arm_jumper();         // true = RF_ARM jumper fitted (pin low)
 uint8_t hal_key_ref_now();        // current applied key_ref (status/LED)
+void hal_rf_keyed(bool keyed);    // ECR-022: RF-on R4 was written (adf_rf_enable true) -> ISR may mute/unmute
 
 #endif  // CW_HAL_H

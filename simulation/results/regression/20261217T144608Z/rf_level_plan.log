@@ -1,0 +1,5 @@
+ADF4351 setting -4 dBm: no-PA nominal -10.0 dBm (min -14.0, max -6.0), PA net gain 13.0 dB, worst-case 9.0 dBm
+ADF4351 setting -1 dBm: no-PA nominal -7.0 dBm (min -11.0, max -3.0), PA net gain 10.0 dB, worst-case 9.0 dBm
+ADF4351 setting +2 dBm: no-PA nominal -4.0 dBm (min -8.0, max 0.0), PA net gain 7.0 dB, worst-case 9.0 dBm
+ADF4351 setting +5 dBm: no-PA nominal -1.0 dBm (min -5.0, max 3.0), PA net gain 4.0 dB, worst-case 9.0 dBm
+Wrote C:\CW_reg\calculations\output\rf_level_plan.json

@@ -3,12 +3,13 @@
 // Parameter revision: P0.11 (2026-12-17) - ECR-018 envelope ramp 8.5 ms total (10-90 % amplitude 5 ms, DR-014), LUT pre-distorted from the SIMULATED switch curve; nothing approved for fabrication
 
 // Keying-envelope ramp (rising direction; falling = reversed). Target: RF AMPLITUDE follows a raised
-// cosine; the codes are pre-distorted for the switch curve named below (code-domain shape differs).
-// Total ramp 0->100 % = 8.5 ms = 34 ticks @ 4000 Hz, centred on the nominal
+// cosine; the codes are pre-distorted for the switch curve named below (code-domain shape differs), or,
+// while no measured curve exists, chosen minimax over the simulated switch models (ECR-020).
+// Total ramp 0->100 % = 10.0 ms = 40 ticks @ 4000 Hz, centred on the nominal
 // Morse boundary (half before, half after) so the 50 % point is AT the golden edge and element
 // durations measured 50 %-to-50 % are unchanged. 10-90 % of the amplitude = 0.59 x total (DR-014:
 // 10-90 % amplitude 4.5-5.5 ms; C9 simulation/keying/run_c8_c9_envelope.py).
-// Envelope table status: UNCALIBRATED - pre-distorted from the SIMULATED switch curve switch_attenuation_SIMULATED.csv (sha256 fb5fe95410afe0b7, TT 4 ns ASSUMED card, ECR-018); NOT measured: calibrate on hardware (RK-23)
+// Envelope table status: UNCALIBRATED - minimax LUT over the SIMULATED switch models TT4n/TI/PY (envelope_lut_minimax_SIMULATED.json, sha256 843876842d5af279, ECR-020); NOT measured: calibrate on hardware (RK-23, TP-1A section 7) before the demo
 #ifndef ENVELOPE_TABLE_H
 #define ENVELOPE_TABLE_H
 
@@ -20,13 +21,14 @@
 #endif
 
 #define ENV_TABLE_TICK_HZ 4000
-#define ENV_RAMP_TICKS 34
+#define ENV_RAMP_TICKS 40
 #define ENV_FULL_SCALE 255
 #define ENV_TABLE_CALIBRATED 0
-#define ENV_TABLE_PREDISTORTED 1
+#define ENV_TABLE_PREDISTORTED 0
+#define ENV_TABLE_MINIMAX 1
 
 static const uint8_t ENV_RAMP_UP[ENV_RAMP_TICKS] PROGMEM = {
-    67, 83, 105, 129, 151, 168, 178, 187, 193, 199, 203, 206, 208, 210, 212, 214, 216, 217, 219, 220, 221, 222, 223, 224, 225, 227, 229, 230, 231, 233, 234, 234, 235, 243
+    133, 135, 137, 138, 139, 139, 139, 140, 140, 140, 140, 140, 140, 140, 140, 140, 144, 169, 200, 218, 228, 228, 228, 228, 228, 228, 228, 228, 228, 228, 228, 228, 228, 228, 228, 228, 228, 232, 235, 238
 };
 
 #endif  // ENVELOPE_TABLE_H

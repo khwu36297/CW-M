@@ -23,6 +23,7 @@ struct CwOut {
   uint8_t key_ref;  // nominal key command (1 = key down)
   uint8_t gate;     // RF switch / PA gate (1 = path enabled)
   uint8_t env;      // envelope PWM level 0..ENV_FULL_SCALE
+  uint8_t rf;       // ADF4351 RF output wanted (0 = steady key-off window: mute, ECR-022)
 };
 
 // Start a new transmission (lead-in gap first). Not ISR-safe by itself: call with the tick ISR

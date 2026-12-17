@@ -62,12 +62,19 @@ def _sim_curve():
 
 
 PREDISTORTED = "ENV_TABLE_PREDISTORTED 1" in (sm.SKETCH / "envelope_table.h").read_text(encoding="utf-8")
+MINIMAX = "ENV_TABLE_MINIMAX 1" in (sm.SKETCH / "envelope_table.h").read_text(encoding="utf-8")   # ECR-020
 
 
 def test_ramp_table_shape():
     r = ENV["ramp"]
-    assert len(r) * TICK_MS == pytest.approx(8.5)          # ECR-018: 10-90 % amplitude 5.0 ms (DR-014)
     assert all(b >= a for a, b in zip(r, r[1:]))           # monotonic
+    if MINIMAX:                                            # ECR-020: the committed minimax LUT, verified by C9 (ngspice)
+        import json
+        mm = json.loads((sm.ROOT / "firmware/calibration/envelope_lut_minimax_SIMULATED.json").read_text(encoding="utf-8"))
+        assert r == mm["lut"] and len(r) == mm["chosen_ramp_ticks"] and len(r) % 2 == 0
+        assert r[0] >= 1 and r[-1] <= FULL
+        return
+    assert len(r) * TICK_MS == pytest.approx(8.5)          # ECR-018: 10-90 % amplitude 5.0 ms (DR-014)
     if PREDISTORTED:                                       # symmetric about 50 % in RF AMPLITUDE (curve)
         ec, rows = _sim_curve()
         a = ec.predicted_amplitudes(r, rows)
@@ -90,7 +97,7 @@ def test_envelope_centred_on_boundaries_and_gate(wpm):
         # ramp spans [t-H, t+H): symmetric about the nominal boundary -> 50 % point at t
         seg = envl[t - H:t + H]
         assert seg == (ENV["ramp"] if v else ENV["ramp"][::-1])
-        if not PREDISTORTED:
+        if not PREDISTORTED and not MINIMAX:
             assert envl[t - 1] + envl[t] == FULL
         assert all(gate[t - H:t + H])
         if t + H < len(trace):
@@ -108,14 +115,16 @@ def test_envelope_centred_on_boundaries_and_gate(wpm):
             assert e == (FULL if k else 0) and g == k
     # 50 %-to-50 % envelope durations equal nominal key durations (no symbol lengthening); for a pre-distorted
     # table the 50 % point is in RF amplitude (through the curve), not in code
-    if PREDISTORTED:
-        ec, rows = _sim_curve()
-        amp = dict(zip(range(256), ec.predicted_amplitudes(list(range(256)), rows)))
-        lv = [amp[e] for e in envl]
-    else:
-        lv = [e / FULL for e in envl]
-    cross = [i for i in range(1, len(lv)) if (lv[i - 1] < 0.5) != (lv[i] < 0.5)]
-    assert cross == [t for t, _ in ke]
+    # (minimax table: the 50 % point depends on the switch model -> timing is checked per model by C9 in ngspice)
+    if not MINIMAX:
+        if PREDISTORTED:
+            ec, rows = _sim_curve()
+            amp = dict(zip(range(256), ec.predicted_amplitudes(list(range(256)), rows)))
+            lv = [amp[e] for e in envl]
+        else:
+            lv = [e / FULL for e in envl]
+        cross = [i for i in range(1, len(lv)) if (lv[i - 1] < 0.5) != (lv[i] < 0.5)]
+        assert cross == [t for t, _ in ke]
     # starts and ends silent
     assert trace[0] == (0, 0, 0) and trace[-1] == (0, 0, 0)
 

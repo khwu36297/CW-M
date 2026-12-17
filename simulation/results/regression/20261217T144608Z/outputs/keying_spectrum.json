@@ -1,0 +1,49 @@
+{
+  "status": "CALCULATED (idealised envelope-only model; excludes phase noise, spurs, nonlinearity)",
+  "parameter_revision": "P0.11 (2026-12-17) - ECR-018 envelope ramp 8.5 ms total (10-90 % amplitude 5 ms, DR-014), LUT pre-distorted from the SIMULATED switch curve; nothing approved for fabrication",
+  "fs_Hz": 20000.0,
+  "cases": {
+    "hard keying @ 20 WPM": {
+      "edge_total_ms": 0.0,
+      "rise_10_90_ms": 0.0,
+      "obw99_Hz": 214.95098039215685,
+      "power_fraction_outside_+-2.5kHz_dB": -34.05362280934112,
+      "meets_5kHz_IDEAL_MODEL": true
+    },
+    "hard keying @ 60 WPM": {
+      "edge_total_ms": 0.0,
+      "rise_10_90_ms": 0.0,
+      "obw99_Hz": 644.1176470588234,
+      "power_fraction_outside_+-2.5kHz_dB": -29.282448126490785,
+      "meets_5kHz_IDEAL_MODEL": true
+    },
+    "raised-cosine, total edge 5 ms @ 20 WPM": {
+      "edge_total_ms": 5.0,
+      "rise_10_90_ms": 2.951672353008666,
+      "obw99_Hz": 107.35294117647058,
+      "power_fraction_outside_+-2.5kHz_dB": -61.61397280540265,
+      "meets_5kHz_IDEAL_MODEL": true
+    },
+    "raised-cosine, total edge 5 ms @ 60 WPM": {
+      "edge_total_ms": 5.0,
+      "rise_10_90_ms": 2.951672353008666,
+      "obw99_Hz": 152.94117647058823,
+      "power_fraction_outside_+-2.5kHz_dB": -56.728658858399356,
+      "meets_5kHz_IDEAL_MODEL": true
+    },
+    "raised-cosine, 10-90 % = 5 ms (T=8.47 ms) @ 20 WPM": {
+      "edge_total_ms": 8.469774761591434,
+      "rise_10_90_ms": 5.000000000000001,
+      "obw99_Hz": 83.33333333333333,
+      "power_fraction_outside_+-2.5kHz_dB": -61.439704283101264,
+      "meets_5kHz_IDEAL_MODEL": true
+    },
+    "raised-cosine, 10-90 % = 5 ms (T=8.47 ms) @ 60 WPM": {
+      "edge_total_ms": 8.469774761591434,
+      "rise_10_90_ms": 5.000000000000001,
+      "obw99_Hz": 150.0,
+      "power_fraction_outside_+-2.5kHz_dB": -56.47197961842515,
+      "meets_5kHz_IDEAL_MODEL": true
+    }
+  }
+}

@@ -166,7 +166,7 @@ Device models are ASSUMED, generic or conceptual (see assumptions register F). M
 
 ## 8. Bill of materials and cost
 
-The full list is [`bom/bom.csv`](../bom/bom.csv): 47 rows, each with an ES P/N, MPN and stock as checked on 2026-12-15/16. Evidence is in [`bom/es_availability.md`](../bom/es_availability.md) and [`bom/es_stock_check_2026-12-16.md`](../bom/es_stock_check_2026-12-16.md).
+The full list is [`bom/bom.csv`](../bom/bom.csv), generated from the schematic by `tools/gen_bom.py` (ECR-023; open datasheet items in [`bom/bom_open_items.md`](../bom/bom_open_items.md); the earlier hand-written list is deprecated in `bom/legacy/`). ES P/N, MPN and stock were checked on 2026-12-15/16. Evidence is in [`bom/es_availability.md`](../bom/es_availability.md) and [`bom/es_stock_check_2026-12-16.md`](../bom/es_stock_check_2026-12-16.md).
 
 Every purchased part comes from Electronic Source Thailand, with one approved exception: the **ADF4351** (ECR-002).
 

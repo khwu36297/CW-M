@@ -41,6 +41,15 @@ static uint32_t s_cycles;
 #if CW_TEST_CARRIER
 static uint32_t s_carrier;   // 0 = Morse; else key-down ticks of the single carrier element
 #endif
+#if CW_TEST_CARRIER
+#if CW_TEST_ENV_STEPS
+// ECR-021 calibration staircase (mirrored by envelope_calibration.CAL_STEP_CODES; host test compares them)
+static const uint8_t ENV_CAL_STEPS[] PROGMEM = {
+    255, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130, 135, 140, 145, 150, 155, 160, 165, 170, 175, 180, 185, 190, 195, 200, 205, 210, 215, 220, 225, 230, 235, 240, 245, 250, 254, 255};
+static uint16_t s_step_n;    // ticks in the current step
+static uint8_t  s_step_i;    // index into ENV_CAL_STEPS
+#endif
+#endif
 
 uint32_t cw_ticks_of_units(uint32_t u) { return (u * K_TICKS + CW_WPM / 2) / CW_WPM; }
 
@@ -92,6 +101,10 @@ void cw_sched_start_carrier(uint8_t gap_units, uint32_t hold_ticks) {
   s_cum = 0;
   s_cycles = 0;
   s_carrier = hold_ticks > (uint32_t)ENV_RAMP_TICKS ? hold_ticks : (uint32_t)ENV_RAMP_TICKS + 1;
+#if CW_TEST_ENV_STEPS
+  s_step_n = 0;
+  s_step_i = 0;
+#endif
   enter(0, 0);
   s_running = true;
 }
@@ -103,7 +116,7 @@ uint32_t cw_sched_cycles() { return s_cycles; }
 
 bool cw_sched_step(CwOut* o) {
   if (!s_running) {
-    o->key_ref = 0; o->gate = 0; o->env = 0;
+    o->key_ref = 0; o->gate = 0; o->env = 0; o->rf = 0;
     return false;
   }
   uint8_t level;
@@ -118,10 +131,25 @@ bool cw_sched_step(CwOut* o) {
     ramp = true;
   } else {
     level = s_state ? ENV_FULL_SCALE : 0;
+#if CW_TEST_CARRIER
+#if CW_TEST_ENV_STEPS
+    if (s_carrier && s_state) {                            // steady part of the test carrier: code staircase
+      level = RD8(&ENV_CAL_STEPS[s_step_i]);
+      if (++s_step_n >= CW_ENV_STEP_TICKS) {
+        s_step_n = 0;
+        if (++s_step_i >= sizeof(ENV_CAL_STEPS)) s_step_i = 0;
+      }
+    }
+#endif
+#endif
   }
   o->key_ref = s_state;
   o->gate = (s_state || ramp) ? 1 : 0;
   o->env = level;
+  // ECR-022: RF output muted only inside the steady key-off window of a space/gap: >= CW_MUTE_DELAY_TICKS after
+  // the fall ramp, and >= CW_UNMUTE_LEAD_TICKS before the next rise ramp starts.
+  o->rf = (s_state || ramp || s_n < (uint32_t)HALF + CW_MUTE_DELAY_TICKS ||
+           (s_next && s_n + HALF + CW_UNMUTE_LEAD_TICKS >= s_len)) ? 1 : 0;
 
   // advance one tick
   if (++s_n >= s_len) {

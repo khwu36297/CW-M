@@ -27,7 +27,8 @@ SHEETS = OrderedDict([
 ])
 
 # ---------------------------------------------------------------------------
-# Part catalogue: key -> procurement data (MPN / ES P/N from bom/bom.csv or reports)
+# Part catalogue: key -> procurement data (MPN / ES P/N). SINGLE SOURCE of the BOM (ECR-023): tools/gen_bom.py
+# generates bom/bom.csv from it; the old hand-written list is bom/legacy/bom_manual_M2_DEPRECATED.csv
 # ---------------------------------------------------------------------------
 R0603 = "Resistor_SMD:R_0603_1608Metric"
 C0603 = "Capacitor_SMD:C_0603_1608Metric"

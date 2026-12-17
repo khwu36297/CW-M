@@ -1,0 +1,4 @@
+VCO 2349.600000 MHz  N=146.85  INT=146 FRAC=17 MOD=20 PFD=16.0 MHz  D=16  RF=146.850000 MHz  error=0.0 Hz  prescaler 4/5
+Integer-boundary: -2400.0 kHz at VCO -> -150.00 kHz at RF output
+Error budget (Epson TG2520SMN datasheet terms): worst 396.5 Hz, RSS 245.3 Hz, +instr 446.5 Hz vs +/-1000 Hz -> PASS (analysis only)
+Wrote C:\CW_reg\calculations\output\frequency_plan.json

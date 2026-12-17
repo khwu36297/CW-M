@@ -77,7 +77,11 @@ def main() -> int:
                          # WO-C8/C9 (ECR-018), after sim_rf_switch (reads its .ac curves): firmware LUT = SIMULATED curve?
                          ("sim_switch_curve_check", "simulation/keying/derive_sim_switch_curve.py --check"),
                          ("sim_c8_c9_envelope", "simulation/keying/run_c8_c9_envelope.py"),        # ~3 min
-                         ("sim_c9_calibration_loop", "simulation/keying/run_c9_calibration_loop.py")):   # ~10 min
+                         ("sim_c9_calibration_loop", "simulation/keying/run_c9_calibration_loop.py"),   # ~10 min
+                         # ECR-020: default LUT = minimax over the three switch models (surrogate search, ~5 min)
+                         ("sim_minimax_lut_check", "simulation/keying/design_minimax_lut.py --check"),
+                         ("sim_lr06_stray_sweep", "simulation/keying/run_lr06_stray_sweep.py"),   # LR-06 (~20 s)
+                         ("sim_mute_settle", "simulation/keying/run_mute_settle.py")):   # ECR-022 settle / LD / budget
         r = subprocess.run([sys.executable, *script.split()], cwd=ROOT, capture_output=True, text=True)
         (out / f"{name}.log").write_text(r.stdout + r.stderr, encoding="utf-8")
         steps.append({"step": name, "returncode": r.returncode, "passed": r.returncode == 0})

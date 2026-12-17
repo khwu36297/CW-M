@@ -75,8 +75,8 @@ def test_coupling_floor_power_sum():
 
 
 def test_firmware_table_matches_header():
-    """ECR-018: the header is the 34-tick table pre-distorted from the SIMULATED curve; sw.firmware_table() is the
-    legacy 20-tick code ramp, identical to gen_headers.ramp_table(5.0) (history for the study in rf_switch.py)."""
+    """ECR-020: with no MEASURED curve the header is the minimax LUT (envelope_lut_minimax_SIMULATED.json);
+    sw.firmware_table() is the legacy 20-tick code ramp, identical to gen_headers.ramp_table(5.0) (history)."""
     root = Path(__file__).resolve().parents[2]
     import sys
     sys.path.insert(0, str(root / "firmware" / "tools"))
@@ -84,8 +84,12 @@ def test_firmware_table_matches_header():
     import gen_headers as gh
     h = (root / "firmware" / "cw_tx" / "envelope_table.h").read_text()
     vals = [int(v) for v in re.search(r"ENV_RAMP_UP\[[^\]]*\][^{]*\{([^}]*)\}", h).group(1).split(",") if v.strip()]
-    rows = ec.load_curve(root / "firmware" / "calibration" / "switch_attenuation_SIMULATED.csv")
-    assert vals == ec.predistorted_table(34, rows)
+    import json
+    if (root / "firmware" / "calibration" / "switch_attenuation.csv").exists():
+        assert vals == ec.predistorted_table(len(vals), ec.load_curve(root / "firmware/calibration/switch_attenuation.csv"))
+    else:
+        mm = json.loads((root / "firmware/calibration/envelope_lut_minimax_SIMULATED.json").read_text(encoding="utf-8"))
+        assert vals == mm["lut"]
     assert sw.firmware_table().tolist() == gh.ramp_table(5.0)
 
 

@@ -1,0 +1,153 @@
+{
+ "status": "SIMULATED (ngspice-47 .ac + own 2-D electrostatic FD); ASSUMED substrate and layout exposure; NOT MEASURED",
+ "f0_Hz": 146850000.0,
+ "bias_from": "simulation/keying/results/c8_c9_envelope.json",
+ "c_sweep_pF": [
+  0.01,
+  0.015,
+  0.02,
+  0.03,
+  0.05,
+  0.07,
+  0.1,
+  0.15,
+  0.2,
+  0.3
+ ],
+ "sweep": {
+  "TT4n_ASSUMED": [
+   -106.0210770405629,
+   -103.69221594838272,
+   -101.8231770186244,
+   -98.94764801646099,
+   -95.03424985890325,
+   -92.33642276947243,
+   -89.4068845479761,
+   -86.01653470058213,
+   -83.58420104955741,
+   -80.13053717617301
+  ],
+  "TI_1N4148_TLC555LIB": [
+   -129.64465288220697,
+   -127.72708716640462,
+   -124.62679452415922,
+   -119.81697870056796,
+   -114.17153410891586,
+   -110.72636275736289,
+   -107.24090671039178,
+   -103.42191638374388,
+   -100.77628314908343,
+   -97.10911187074578
+  ],
+  "qucsator_worst_bound": [
+   -53.8724057391408,
+   -51.899204726568406,
+   -50.29232689121762,
+   -47.76458238518155,
+   -44.21392094950132,
+   -41.70081964463007,
+   -38.92317280240284,
+   -35.65927439262635,
+   -33.2927900083553,
+   -29.906464709000527
+  ]
+ },
+ "crossing_pF": {
+  "TT4n_ASSUMED": {
+   "-50.0": Infinity,
+   "-56.0": Infinity
+  },
+  "TI_1N4148_TLC555LIB": {
+   "-50.0": Infinity,
+   "-56.0": Infinity
+  },
+  "qucsator_worst_bound": {
+   "-50.0": 0.021013404189529326,
+   "-56.0": 0.005740872346118023
+  }
+ },
+ "C_s_at_-50dBc_worst_pF": 0.021013404189529326,
+ "C_s_at_-56dBc_worst_pF": 0.005740872346118023,
+ "field_estimate": {
+  "substrate": {
+   "er": 4.5,
+   "h_mm": 1.6
+  },
+  "w_50ohm_mm": 2.9,
+  "solver_check": {
+   "w_mm": 2.9,
+   "Z0_fd_ohm": 50.85122757267513,
+   "Z0_hammerstad_ohm": 51.163197648979896,
+   "agree_within_3pct": true
+  },
+  "mutual": {
+   "gap2mm": {
+    "no_guard_pF_per_mm": 0.0074546964445487245
+   },
+   "gap5mm": {
+    "no_guard_pF_per_mm": 0.0012800642166475899,
+    "guard1mm_pF_per_mm": 0.0007703971200843447
+   },
+   "gap10mm": {
+    "no_guard_pF_per_mm": 0.00018829070583463838,
+    "guard1mm_pF_per_mm": 0.0001648493156921054
+   },
+   "grid_convergence_gap5_guard": {
+    "d0.1mm": 0.0007703971200843447,
+    "d0.05mm": 0.0007619414061415844,
+    "rel_change": -0.010975786022973
+   }
+  },
+  "layout_assumption": "<= 5.0 mm exposure at >= 5 mm spacing with a grounded, via-fenced 1 mm guard strip (LR-06); 2-layer FR-4, solid bottom ground",
+  "C_s_realistic_pF": 0.0038519856004217237,
+  "C_s_without_guard_pF": 0.006400321083237949,
+  "note": "2-D per-unit-length x exposure length: end effects, component bodies and through-air coupling of RFC chokes are not included (order-of-magnitude)."
+ },
+ "margin_realistic_dB": 14.736235184366679,
+ "second_mechanism": {
+  "method": "ADF4351 R4 DB5 = 0 (existing safe R4 word 0x00C8241C) during key-off; DB5 = 1 (0x00C8243C) before the next rise ramp",
+  "mute_attenuation_dB_ASSUMED_typ": 45.0,
+  "source": "ADF4351 Data Sheet Rev. B, Table 1 p. 4 'Level of Signal with RF Mute Enabled' -40 dBm typ; R4 DB5 description p. 21",
+  "key_off_with_mute_dBc": {
+   "TT4n_ASSUMED": [
+    -151.0210770405629,
+    -148.69221594838274,
+    -146.8231770186244,
+    -143.947648016461,
+    -140.03424985890325,
+    -137.33642276947245,
+    -134.40688454797612,
+    -131.01653470058213,
+    -128.5842010495574,
+    -125.13053717617301
+   ],
+   "TI_1N4148_TLC555LIB": [
+    -174.64465288220697,
+    -172.7270871664046,
+    -169.6267945241592,
+    -164.81697870056797,
+    -159.17153410891586,
+    -155.7263627573629,
+    -152.24090671039178,
+    -148.42191638374388,
+    -145.77628314908344,
+    -142.10911187074578
+   ],
+   "qucsator_worst_bound": [
+    -98.8724057391408,
+    -96.8992047265684,
+    -95.29232689121761,
+    -92.76458238518154,
+    -89.21392094950133,
+    -86.70081964463007,
+    -83.92317280240283,
+    -80.65927439262634,
+    -78.2927900083553,
+    -74.90646470900053
+   ]
+  },
+  "C_s_at_-50dBc_with_mute_pF": 6.281940169569858
+ },
+ "pass_limit_at_realistic_C": true,
+ "pass_6dB_margin_at_realistic_C": true
+}

@@ -1,0 +1,3 @@
+FSPL formula 69.757 dB | physics 69.765 dB | diff -0.0078 dB
+EIRP 4.65 dBm; level at GS antenna (before GS gain/feed) -68.11 dBm -> OPEN - Appendix C [TBS] inputs missing
+Wrote C:\CW_reg\calculations\output\link_budget.json and sensitivity CSV (HYPOTHETICAL)

@@ -1,0 +1,10 @@
+H 2     293.7 MHz src   -20.0 dBc -> need  26.0 dB (-46 target)  [ASSUMED placeholder]
+H 3    440.55 MHz src   -9.54 dBc -> need 36.46 dB (-46 target)  [ideal square wave (App. B.3)]
+H 4     587.4 MHz src   -20.0 dBc -> need  26.0 dB (-46 target)  [ASSUMED placeholder]
+H 5    734.25 MHz src  -13.98 dBc -> need 32.02 dB (-46 target)  [ideal square wave (App. B.3)]
+H 6     881.1 MHz src   -20.0 dBc -> need  26.0 dB (-46 target)  [ASSUMED placeholder]
+H 7   1027.95 MHz src   -16.9 dBc -> need  29.1 dB (-46 target)  [ideal square wave (App. B.3)]
+H 8    1174.8 MHz src   -20.0 dBc -> need  26.0 dB (-46 target)  [ASSUMED placeholder]
+H 9   1321.65 MHz src  -19.08 dBc -> need 26.92 dB (-46 target)  [ideal square wave (App. B.3)]
+H10    1468.5 MHz src   -20.0 dBc -> need  26.0 dB (-46 target)  [ASSUMED placeholder]
+Wrote C:\CW_reg\calculations\output\harmonic_rejection.json

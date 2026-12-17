@@ -226,7 +226,10 @@ void loop() {
       if (hal_ld_high_ticks() >= CW_LOCK_STABLE_TICKS) {
         g_lock_seen = true;
         LOGLN(F("LOCK"));
-        if (adf_rf_enable(g_safe_mode)) LOGLN(F("RF_EN"));  // normal mode only
+        if (adf_rf_enable(g_safe_mode)) {  // normal mode only
+          hal_rf_keyed(true);              // ECR-022: the ISR may now mute/unmute R4 DB5 in key-off windows
+          LOGLN(F("RF_EN"));
+        }
         hal_lock_monitor(g_require_lock);
         go(ST_READY);
       } else if (dt > CW_LOCK_TIMEOUT_MS) {

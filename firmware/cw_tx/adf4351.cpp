@@ -2,6 +2,7 @@
 #include "adf4351.h"
 
 #include <Arduino.h>
+#include <util/atomic.h>
 
 #include "adf4351_regs.h"
 #include "config.h"
@@ -40,6 +41,8 @@ static void spi_xfer(uint8_t b) {
 }
 
 void adf_write(uint32_t w) {
+  // Atomic (ECR-022): the tick ISR may also write R4, so a main-loop word is never interleaved (<= 45 us).
+  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
   LE_LOW();
   spi_xfer((uint8_t)(w >> 24));
   spi_xfer((uint8_t)(w >> 16));
@@ -50,6 +53,7 @@ void adf_write(uint32_t w) {
   delayMicroseconds(2);  // t7 LE pulse width (>= 20 ns)
   LE_LOW();
   delayMicroseconds(2);  // gap before next word
+  }
 }
 
 void adf_program_safe() {
@@ -74,5 +78,11 @@ bool adf_rf_enable(bool safe_mode) {
 }
 
 void adf_rf_disable() { adf_write(ADF4351_R4_RF_OFF); }
+
+#if !CW_FORCE_SAFE_TEST
+void adf_rf_mute_isr(bool rf_on) { adf_write(rf_on ? ADF4351_R4_RF_ON : ADF4351_R4_RF_OFF); }
+#else
+void adf_rf_mute_isr(bool) {}  // safe-only build: the RF-on word is never referenced
+#endif
 
 void adf_power_down() { CE_LOW(); }

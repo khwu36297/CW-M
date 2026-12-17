@@ -1,0 +1,17 @@
+driver tmax: 9.6 s, 507084 points
+driver tmax_half: 18.6 s, 984326 points
+LUT from TT4n on PY  : rise 3.84 fall 3.79 ms, timing +5.60 %, OBW99 267 Hz, pass False
+LUT from TT4n on TT4n: rise 4.95 fall 4.92 ms, timing -0.51 %, OBW99 267 Hz, pass True
+LUT from TT4n on TI  : rise 2.99 fall 2.96 ms, timing -6.99 %, OBW99 267 Hz, pass False
+driver tmax: 9.5 s, 507152 points
+driver tmax_half: 18.4 s, 984332 points
+LUT from TI   on PY  : rise 1.80 fall 1.72 ms, timing +10.90 %, OBW99 400 Hz, pass False
+LUT from TI   on TT4n: rise 4.41 fall 4.42 ms, timing +7.69 %, OBW99 267 Hz, pass False
+LUT from TI   on TI  : rise 4.58 fall 4.53 ms, timing -0.20 %, OBW99 267 Hz, pass True
+driver tmax: 9.2 s, 507087 points
+driver tmax_half: 18.8 s, 984110 points
+LUT from PY   on PY  : rise 4.95 fall 4.92 ms, timing -0.09 %, OBW99 267 Hz, pass True
+LUT from PY   on TT4n: rise 4.87 fall 4.89 ms, timing -6.90 %, OBW99 267 Hz, pass False
+LUT from PY   on TI  : rise 1.77 fall 1.80 ms, timing -12.48 %, OBW99 667 Hz, pass False
+diagonal (calibrated) all pass: True; converged: True
+wrote simulation\keying\results\c9_calibration_loop.json

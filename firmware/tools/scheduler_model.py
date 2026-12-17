@@ -115,6 +115,11 @@ class Scheduler:
         self.running = False
         self.cycles = 0
         self.carrier = 0          # CW_TEST_CARRIER build only (ECR-017): key-down ticks of the single element
+        self.env_steps = None     # CW_TEST_ENV_STEPS build only (ECR-021): (codes, ticks per step)
+        cfg = parse_defines(SKETCH / "config.h")
+        self.mute_delay = c_int(cfg["CW_MUTE_DELAY_TICKS"])       # ECR-022
+        self.unmute_lead = c_int(cfg["CW_UNMUTE_LEAD_TICKS"])
+        self.rf = 0
 
     def ticks_of_units(self, u: int) -> int:
         return (u * self.K + self.wpm // 2) // self.wpm
@@ -145,6 +150,7 @@ class Scheduler:
         self.gap_units, self.repeat, self.finishing = gap_units, False, False
         self.cum, self.cycles = 0, 0
         self.carrier = hold_ticks if hold_ticks > len(self.ramp) else len(self.ramp) + 1
+        self.step_n, self.step_i = 0, 0
         self._enter(0, 0)
         self.running = True
 
@@ -164,6 +170,16 @@ class Scheduler:
             ramp = True
         else:
             level = self.full if self.state else 0
+            if self.env_steps and self.carrier and self.state:     # ECR-021 calibration staircase
+                codes, per = self.env_steps
+                level = codes[self.step_i]
+                self.step_n += 1
+                if self.step_n >= per:
+                    self.step_n = 0
+                    self.step_i = (self.step_i + 1) % len(codes)
+        # ECR-022 mute request (CwOut.rf): 0 only in the steady key-off window of a space/gap
+        self.rf = 1 if (self.state or ramp or self.n < H + self.mute_delay or
+                        (self.next and self.n + H + self.unmute_lead >= self.len)) else 0
         out = (self.state, 1 if (self.state or ramp) else 0, level)
         self.n += 1
         if self.n >= self.len:

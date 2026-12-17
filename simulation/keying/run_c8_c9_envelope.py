@@ -62,6 +62,11 @@ T1 = 0.030                          # rise boundary (golden edge) in the dot sim
 T2 = T1 + UNIT                      # fall boundary
 T_STOP = T2 + 0.030
 W = 0.026                           # template half-window around an edge (< UNIT/2 = 30 ms)
+# ECR-022 second key-off mechanism (firmware CW_KEYOFF_RF_MUTE): ADF4351 R4 DB5 = 0 in the steady key-off window.
+_CFG = sm.parse_defines(sm.SKETCH / "config.h")
+MUTE_ON = sm.c_int(_CFG["CW_KEYOFF_RF_MUTE"]) == 1
+MUTE_DELAY, UNMUTE_LEAD = sm.c_int(_CFG["CW_MUTE_DELAY_TICKS"]), sm.c_int(_CFG["CW_UNMUTE_LEAD_TICKS"])
+ADF_MUTE_dB = 45.0     # ADF4351 Rev. B Table 1 p. 4: "Level of Signal with RF Mute Enabled" -40 dBm typ vs +5 dBm
 CRIT = {"rise_fall_10_90_ms": [4.5, 5.5], "obw99_Hz_max": 5000.0, "timing_rel_max": 0.01,
         "key_off_dBc_max": -50.0, "conv_dvctl_mV_max": 5.0, "conv_damp_max": 0.005}
 
@@ -208,8 +213,26 @@ def time_to_dbc(tu, an, level_dBc=-50.0) -> float:
     return float((tu[idx[-1]] - T2) * 1e3) if len(idx) else float("nan")
 
 
-def message_envelope(tu, an, a_off) -> tuple[np.ndarray, dict]:
-    """One period of the repeating message (7-unit gap + MORSE_SEQ) at FS, edges = simulated templates."""
+def mute_mask(lut, total: int) -> np.ndarray:
+    """Per-sample True where the firmware has the ADF4351 output disabled (scheduler port, one message period)."""
+    env = sm.load_envelope()
+    sc = sm.Scheduler(sm.load_morse()["seq"], list(lut), env["full"], WPM, TICK_HZ)
+    sc.start(7, True)
+    rf = []
+    while sc.cycles < 1:
+        sc.step()
+        rf.append(sc.rf)
+    spt = int(round(TICK * FS))
+    m = np.repeat(np.array(rf) == 0, spt)
+    m = np.roll(m, spt)                                   # ISR applies/writes one tick after computing
+    if len(m) != total:
+        raise ValueError(f"mute mask length {len(m)} != message {total}")
+    return m
+
+
+def message_envelope(tu, an, a_off, lut=None) -> tuple[np.ndarray, dict]:
+    """One period of the repeating message (7-unit gap + MORSE_SEQ) at FS, edges = simulated templates;
+    with the ECR-022 mute (lut given and CW_KEYOFF_RF_MUTE = 1) the muted samples are scaled by -ADF_MUTE_dB."""
     morse = sm.load_morse()
     units = [(0, 7)] + list(morse["seq"])
     n_unit = int(round(UNIT * FS))
@@ -231,6 +254,8 @@ def message_envelope(tu, an, a_off) -> tuple[np.ndarray, dict]:
         tpl = rise if s else fall
         idx = (np.arange(-w, w) + p) % total
         x[idx] = tpl
+    if lut is not None and MUTE_ON:
+        x[mute_mask(lut, total)] *= 10 ** (-ADF_MUTE_dB / 20)
     settle = {"rise_end_dev": float(abs(rise[-1] - 1.0)), "rise_start_dev": float(abs(rise[0] - a_off)),
               "fall_end_dev": float(abs(fall[-1] - a_off)), "fall_start_dev": float(abs(fall[0] - 1.0)),
               "edges_per_period": len(edges), "period_s": total / FS}
@@ -347,9 +372,9 @@ def evaluate(lut, tag: str, plot: bool = True) -> dict:
         conv[m] = {"max_d_amplitude": float(np.max(np.abs(np.abs(a1) - np.abs(a2)))),
                    "d_rise_10_90_ms": e2["rise_10_90_ms"] - e1["rise_10_90_ms"],
                    "d_fall_90_10_ms": e2["fall_90_10_ms"] - e1["fall_90_10_ms"]}
-        x, settle = message_envelope(tu, a2, res["tmax_half"][m]["a_off"])
+        x, settle = message_envelope(tu, a2, res["tmax_half"][m]["a_off"], lut)
         sp = spectra(x)
-        x1, _ = message_envelope(tu, a1, res["tmax"][m]["a_off"])
+        x1, _ = message_envelope(tu, a1, res["tmax"][m]["a_off"], lut)
         sp1 = spectra(x1)
         conv[m]["d_obw99_worst_Hz"] = sp["obw99_worst_Hz"] - sp1["obw99_worst_Hz"]
         mh, per = sp.pop("_mh"), sp.pop("_per")
@@ -369,7 +394,27 @@ def evaluate(lut, tag: str, plot: bool = True) -> dict:
     out["convergence"] = conv
     out["c8_key_off"] = key_off_static(runs["tmax_half"])
     out["c8_key_off"]["pass"] = bool(out["c8_key_off"]["worst_key_off_dBc"] <= CRIT["key_off_dBc_max"])
+    # ECR-022 sequence: switch state at the R4 write instants (must be fully off: never toggle DB5 while conducting)
+    half = len(lut) // 2
+    t_mute = T2 + (half + MUTE_DELAY + 1) * TICK           # +1 tick: ISR writes one tick after computing
+    t_unmute = T1 - (half + UNMUTE_LEAD - 1) * TICK
+    seq = {"enabled": MUTE_ON, "mute_delay_ticks": MUTE_DELAY, "unmute_lead_ticks": UNMUTE_LEAD,
+           "mute_after_fall_boundary_ms": (t_mute - T2) * 1e3, "unmute_before_rise_ramp_start_ms":
+           (T1 - half * TICK - t_unmute) * 1e3, "adf_mute_dB_ASSUMED_typ": ADF_MUTE_dB}
+    for m in models:
+        a = np.abs(models[m]["_an"])
+        seq[m] = {"switch_dBc_at_mute": float(20 * np.log10(np.interp(t_mute, tu, a) + 1e-30)),
+                  "switch_dBc_at_unmute": float(20 * np.log10(np.interp(t_unmute, tu, a) + 1e-30))}
+    seq["never_toggles_while_conducting"] = bool(all(max(seq[m]["switch_dBc_at_mute"], seq[m]["switch_dBc_at_unmute"])
+                                                     <= CRIT["key_off_dBc_max"] for m in models))
+    out["mute_sequence"] = seq
+    out["c8_key_off_with_mute_dBc"] = out["c8_key_off"]["worst_key_off_dBc"] - (ADF_MUTE_dB if MUTE_ON else 0.0)
     out["models"] = {m: {k: v for k, v in d.items() if not k.startswith("_")} for m, d in models.items()}
+    # ECR-020 minimax figure of merit: worst normalised deviation over the models (<= 1 = all meet DR-014)
+    out["minimax_J_ngspice"] = max(max(abs(d["edges"]["rise_10_90_ms"] - 5.0) / 0.5,
+                                       abs(d["edges"]["fall_90_10_ms"] - 5.0) / 0.5,
+                                       abs(d["edges"]["timing_error_rel_dot"]) / CRIT["timing_rel_max"])
+                                   for d in models.values())
     out["driver_runs"] = {k: {"netlist": r["netlist"], "tmax_s": r["tmax"], "points": len(r["t"]), "run_s": r["run_s"]}
                           for k, r in runs.items()}
     out["notes"] = [

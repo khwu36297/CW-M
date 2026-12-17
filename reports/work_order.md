@@ -656,3 +656,13 @@ Lesson carried forward: for every simulation with fast events (C8 key-off edges,
 
 ## Message 27 (2026-12-17) — Process note
 DR-013 says run precommit_check before every commit. Either run it for documentation-only commits too (35 s), or record an explicit exception rule in DR-013 and follow it consistently. → Decision recorded: no exceptions (DR-013 clarified).
+
+## Message 28 (2026-12-17) — Notes while continuing (pasted mid-task)
+
+1. BOM single source of truth: bom/bom.csv still has 45 "TBD" fields, while bom/bom_from_schematic.md (gen_bom.py) passes ES-only. Make ONE file authoritative, generated from the schematic. Either regenerate bom.csv from the same source, or mark it DEPRECATED (header line + README) and remove it from any procurement reference. The remaining TBD datasheet-detail fields must be listed in the open-items report, not hidden in a legacy file. Add a regression check that the two cannot diverge.
+
+2. Key-off RF disable via R4 DB5 (second isolation mechanism):
+   - Sequence: write R4 with RF out OFF only after the envelope ramp-down has fully completed (switch fully off). Write RF out ON, then wait a settle time, then start the ramp-up. Never toggle DB5 while the switch is conducting.
+   - Measure/simulate or bound the VCO frequency transient (load pulling) when the output stage turns on. Choose a settle time so the carrier is within tolerance before ramp-up. Cite datasheet data if available; otherwise mark it ASSUMED and add a hardware check (TP: close-in spectrum at element start).
+   - Timing budget at 20 WPM: shortest key-off gap (60 ms) ≥ SPI write time + settle + ramp-down/up. Report the budget.
+   - Confirm MTLD/lock-detect is not affected, and re-run C8/C9 (key-off and OBW) with this sequence, showing time-step convergence.

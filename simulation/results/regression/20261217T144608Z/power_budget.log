@@ -1,0 +1,9 @@
+Morse key-down duty 0.442
+ADF4351 112/133 mA typ/max
+Option A: I_bat typ @3.6 V {'safe_off': 44.45, 'idle_locked_muted': 225.27, 'key_down': 291.24, 'message_avg': 254.42}  worst KD {'3.00V': 485.3, '3.60V': 390.6, '4.20V': 328.4}  runtime {'idle': 11.72, 'message_continuous': 10.38, 'key_down_continuous': 9.06}  flags []
+Option B1: I_bat typ @3.6 V {'safe_off': 29.79, 'idle_locked_muted': 152.43, 'key_down': 196.86, 'message_avg': 172.06}  worst KD {'3.00V': 328.2, '3.60V': 267.4, '4.20V': 226.3}  runtime {'idle': 17.32, 'message_continuous': 15.34, 'key_down_continuous': 13.41}  flags []
+Option B2: I_bat typ @3.6 V {'safe_off': 43.68, 'idle_locked_muted': 181.69, 'key_down': 247.16, 'message_avg': 210.62}  worst KD {'3.00V': 415.6, '3.60V': 336.4, '4.20V': 283.7}  runtime {'idle': 14.53, 'message_continuous': 12.53, 'key_down_continuous': 10.68}  flags []
+Option C: I_bat typ @3.6 V {'safe_off': 44.45, 'idle_locked_muted': 225.27, 'key_down': 291.24, 'message_avg': 254.42}  worst KD {'3.00V': 485.4, '3.60V': 390.6, '4.20V': 328.4}  runtime {'idle': 11.72, 'message_continuous': 10.38, 'key_down_continuous': 9.06}  flags []
+Option D_reject: I_bat typ @3.6 V {'safe_off': 43.24, 'idle_locked_muted': 155.62, 'key_down': 220.16, 'message_avg': 184.14}  worst KD {'3.00V': 318.7, '3.60V': 285.8, '4.20V': 263.1}  runtime {'idle': 16.96, 'message_continuous': 14.34, 'key_down_continuous': 11.99}  flags []
+Option C LDO P_diss typ KD: {'LDO_3V3_RF': 0.1955, 'LDO_3V3_LOGIC': 0.0001}
+Wrote C:\CW_reg\calculations\output\power_budget.json

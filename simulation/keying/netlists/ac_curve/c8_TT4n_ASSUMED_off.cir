@@ -43,7 +43,7 @@ XD4 mpp1 bp DIO
 RpuB va bp 4.7k
 XCb bp b CBLK
 XRFQ bp q1 RFC
-Iser q1 0 DC 5.02216357e-16
+Iser q1 0 DC 5.02216446e-16
 Rrefq q1 0 10Meg
 XRFB vsh b RFC
 XCout b p2 CBLK

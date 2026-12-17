@@ -34,9 +34,28 @@ static_assert(CW_WPM <= MORSE_WPM_MAX && CW_WPM <= 60, "CW_WPM above 60 WPM is r
 #define CW_TEST_CARRIER_S 60UL            // auto-timeout of the steady carrier, seconds
 #endif
 static_assert(CW_TEST_CARRIER_S >= 1 && CW_TEST_CARRIER_S <= 60, "CW_TEST_CARRIER_S must be 1..60 s");
+// TEST BUILD ONLY (ECR-021, RK-23 envelope calibration, TP-1A section 7): with CW_TEST_CARRIER=1, 1 = the steady
+// key-down part of the carrier steps the envelope PWM code through ENV_CAL_STEPS (cw_scheduler.cpp; marker
+// 255 x 0.5 s, 0 x 0.5 s, then codes 0,5,...,250,254,255, CW_ENV_STEP_TICKS each), repeating until the carrier
+// timeout. Conducted measurement only (attenuators/dummy load): the code steps are not shaped.
+// firmware/tools/envelope_calibration.py `curve` turns an RTL-SDR capture of it into switch_attenuation.csv.
+#ifndef CW_TEST_ENV_STEPS
+#define CW_TEST_ENV_STEPS 0
+#endif
+#define CW_ENV_STEP_TICKS 400U            // 100 ms per code at CW_TICK_HZ 4000
+#if CW_TEST_ENV_STEPS
+#if !CW_TEST_CARRIER
+#error "CW_TEST_ENV_STEPS=1 needs CW_TEST_CARRIER=1"
+#endif
+#endif
 #if CW_TEST_CARRIER
+#if CW_TEST_ENV_STEPS
+#warning "CW_TEST_ENV_STEPS build: envelope-calibration code staircase on the test carrier (RK-23, TP-1A section 7, conducted only). NOT the demo build."
+#define FW_BUILD_MODE "TEST_ENV_STEPS"
+#else
 #warning "CW_TEST_CARRIER build: continuous-carrier TEST mode (auto-timeout CW_TEST_CARRIER_S, 50-ohm load only, needs RF_ARM). NOT the demo build."
 #define FW_BUILD_MODE "TEST_CARRIER"
+#endif
 #else
 #define FW_BUILD_MODE "DEFAULT"
 #endif
@@ -92,6 +111,16 @@ static_assert(CW_GAP_UNITS >= 1 && CW_GAP_UNITS <= 255, "CW_GAP_UNITS out of ran
 #define CW_READY_SETTLE_MS       20U      // after RF-on R4 write, lock must hold before first key
 #define CW_TICK_STALL_MS         50U      // main loop: tick ISR not advancing -> FAULT
 #define CW_CARRIER_GUARD_MS      2000U    // carrier test: main-loop backstop beyond the ISR timeout -> FAULT
+
+// Second key-off isolation mechanism (WO-B16, ECR-022): during the steady key-off part of every space/gap the
+// tick ISR writes the existing safe R4 word (DB5 = 0, RF output disabled; ADF4351 Rev. B p. 21) and writes the
+// RF-on R4 word again CW_UNMUTE_LEAD_TICKS before the next rise ramp starts. Only after adf_rf_enable() succeeded
+// (safe-start, ECR-011); never in safe test or in a CW_FORCE_SAFE_TEST build. 0 = diagnosis only (TP-1A key-off).
+#ifndef CW_KEYOFF_RF_MUTE
+#define CW_KEYOFF_RF_MUTE 1
+#endif
+#define CW_MUTE_DELAY_TICKS      4U       // mute 1 ms after the fall ramp ends (switch already off)
+#define CW_UNMUTE_LEAD_TICKS     8U       // unmute 2 ms before the rise ramp starts (PLL BW 20 kHz: settles in << 1 ms)
 
 // ---------------------------------------------------------------- pin map (PROPOSED)
 // Arduino pin numbers and the matching AVR port bits (ISR uses direct port access).

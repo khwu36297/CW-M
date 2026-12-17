@@ -12,7 +12,7 @@ description: Designs and reviews the hybrid power system (bench supply plus prot
 
 ## Required inputs and authoritative sources
 - Exact datasheets of every load (Nano board variant, ADF4351, TCXO, level shifter, switch, PA) and of the 18650 cell and protection IC — from `research/datasheet_register.csv`. Exact Nano variant and cell are OPEN (V2.0.18).
-- `bom/bom.csv` for which parts are fitted; `design_parameters.json` for any rail assumptions.
+- `bom/bom.csv` (generated from the schematic by `tools/gen_bom.py`, ECR-023) for which parts are fitted; `design_parameters.json` for any rail assumptions.
 
 ## Procedure
 1. List rails required by datasheets (5 V Nano rail or documented alternative; clean low-noise rail(s) for ADF4351/TCXO; separate PA rail only if a PA is installed).

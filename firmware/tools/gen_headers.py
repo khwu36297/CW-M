@@ -186,6 +186,17 @@ CAL_FILE = ROOT / "firmware" / "calibration" / "switch_attenuation.csv"
 # SIMULATED design curve (ECR-018, simulation/keying/derive_sim_switch_curve.py): used only while no MEASURED
 # file exists. The table is then still UNCALIBRATED for the built switch (RK-23): ENV_TABLE_CALIBRATED stays 0.
 SIM_CAL_FILE = ROOT / "firmware" / "calibration" / "switch_attenuation_SIMULATED.csv"
+# Minimax LUT across the three SIMULATED switch models (ECR-020, simulation/keying/design_minimax_lut.py): the
+# DEFAULT uncalibrated table. Priority: MEASURED curve > minimax LUT > single-model SIMULATED curve > code ramp.
+MINIMAX_FILE = ROOT / "firmware" / "calibration" / "envelope_lut_minimax_SIMULATED.json"
+
+
+def envelope_source() -> str:
+    if CAL_FILE.exists():
+        return "MEASURED"
+    if MINIMAX_FILE.exists():
+        return "MINIMAX"
+    return "SIMULATED_CURVE" if SIM_CAL_FILE.exists() else "CODE_RAMP"
 
 
 def envelope_table() -> tuple[list[int], str]:
@@ -198,6 +209,12 @@ def envelope_table() -> tuple[list[int], str]:
         rows = ec.load_curve(CAL_FILE)
         sha = hashlib.sha256(CAL_FILE.read_bytes()).hexdigest()
         return ec.predistorted_table(n, rows), f"CALIBRATED from {CAL_FILE.name} (sha256 {sha[:16]})"
+    if MINIMAX_FILE.exists():
+        d = json.loads(MINIMAX_FILE.read_text(encoding="utf-8"))
+        sha = hashlib.sha256(MINIMAX_FILE.read_bytes()).hexdigest()
+        return [int(x) for x in d["lut"]], (
+            f"UNCALIBRATED - minimax LUT over the SIMULATED switch models TT4n/TI/PY ({MINIMAX_FILE.name}, sha256 "
+            f"{sha[:16]}, ECR-020); NOT measured: calibrate on hardware (RK-23, TP-1A section 7) before the demo")
     if SIM_CAL_FILE.exists():
         import envelope_calibration as ec
         rows = ec.load_curve(SIM_CAL_FILE)
@@ -210,11 +227,13 @@ def envelope_table() -> tuple[list[int], str]:
 
 
 def render_envelope() -> str:
-    ramp_ms = float(P("cw", "envelope_ramp_total_ms"))
     tab, cal_note = envelope_table()
+    ramp_ms = len(tab) * 1000 / TICK_HZ
+    src = envelope_source()
     L = [_banner(),
          "// Keying-envelope ramp (rising direction; falling = reversed). Target: RF AMPLITUDE follows a raised",
-         "// cosine; the codes are pre-distorted for the switch curve named below (code-domain shape differs).",
+         "// cosine; the codes are pre-distorted for the switch curve named below (code-domain shape differs), or,",
+         "// while no measured curve exists, chosen minimax over the simulated switch models (ECR-020).",
          f"// Total ramp 0->100 % = {ramp_ms} ms = {len(tab)} ticks @ {TICK_HZ} Hz, centred on the nominal",
          "// Morse boundary (half before, half after) so the 50 % point is AT the golden edge and element",
          "// durations measured 50 %-to-50 % are unchanged. 10-90 % of the amplitude = 0.59 x total (DR-014:",
@@ -234,7 +253,8 @@ def render_envelope() -> str:
          f"#define ENV_RAMP_TICKS {len(tab)}",
          f"#define ENV_FULL_SCALE {ENV_FULL_SCALE}",
          f"#define ENV_TABLE_CALIBRATED {1 if CAL_FILE.exists() else 0}",
-         f"#define ENV_TABLE_PREDISTORTED {1 if (CAL_FILE.exists() or SIM_CAL_FILE.exists()) else 0}",
+         f"#define ENV_TABLE_PREDISTORTED {1 if src in ('MEASURED', 'SIMULATED_CURVE') else 0}",
+         f"#define ENV_TABLE_MINIMAX {1 if src == 'MINIMAX' else 0}",
          "",
          "static const uint8_t ENV_RAMP_UP[ENV_RAMP_TICKS] PROGMEM = {",
          "    " + ", ".join(str(v) for v in tab),

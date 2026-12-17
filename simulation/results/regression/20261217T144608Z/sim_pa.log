@@ -1,0 +1,63 @@
+(a) small-signal done 8.4 s
+(b) large-signal done 105.4 s
+{
+  "small_signal_hybrid_pi_S21_f0_dB": 6.89192890415164,
+  "K_min_corners_ngspice": 1.2696981063216837,
+  "mu_min_10MHz_3GHz_corners_ngspice": 1.51514979140582,
+  "GP_S21_f0_dB": 6.902590767274739,
+  "GP_K_min": 1.285309296588366,
+  "GP_mu_min": 1.0079522856244494,
+  "GP_Ic_mA": 32.111437169,
+  "GP_Vce_V": 1.8172974383,
+  "GP_P_transistor_mW": 58.3560325073551,
+  "P1dB_out_dBm_nominal": 12.015210993507417,
+  "P1dB_out_dBm_Ic_min": 11.058505818977055,
+  "H2_dBc_nominal_drive": -42.930435807174796,
+  "H3_dBc_nominal_drive": -56.87295744843351,
+  "H2_after_LPF_dBc_nominal": -80.0304358071748,
+  "H3_after_LPF_dBc_nominal": -116.87295744843351,
+  "H2_after_LPF_dBc_worst": -72.6280290920124,
+  "H3_after_LPF_dBc_worst": -103.03507669713966,
+  "PA_out_at_worst_drive_dBm": 8.730190152034274,
+  "J_ANT_at_worst_drive_dBm (LPF 0.759 dB)": 7.971190152034273,
+  "J_ANT_at_worst_drive_dBm (LPF IL allowance)": 7.2301901520342735,
+  "Psat_PA_out_dBm (+12 dBm in)": 12.089308188606092,
+  "J_ANT_absolute_cap_dBm": 11.330308188606091,
+  "J_ANT_worst_incl_max_corner_gain_dBm": 8.229127117492606,
+  "level_scheme": {
+    "pa_out_nominal_dBm": 4.5,
+    "pa_in_nominal_dBm": -2.391928904801077,
+    "pa_in_worst_dBm": 1.9080710951989233,
+    "J_ANT_worst_max_level_scheme_dBm": 8.3,
+    "lpf_IL_level_scheme_dB": 1.5,
+    "pa_gain_nominal_dB": 6.891928904801077,
+    "switch_IL_dB": 0.82,
+    "note": "PA input = setpoint + LPF IL allowance (design_parameters lpf_il_dB; 1.5 dB since ECR-013) - nominal gain; worst = + ADF 3 + passive 1 + pad 0.3 dB"
+  },
+  "matched_output_comparison_vs_python_quasistatic": {
+    "nominal @ PA out 4.0 dBm": {
+      "H2_sim": -43.481246938490514,
+      "H3_sim": -57.962419026172626,
+      "H2_python": -42.5,
+      "H3_python": -59.4
+    },
+    "Ic_min @ PA out 9.3 dBm": {
+      "H2_sim": -31.465723346920345,
+      "H3_sim": -37.21955518755916,
+      "H2_python": -30.0,
+      "H3_python": -38.6
+    },
+    "python_source": "calculations/output/pa_study.json harmonics_quasi_static_CONCEPTUAL"
+  },
+  "pass": {
+    "K_gt_1_all_corners": true,
+    "mu_gt_1_10MHz_3GHz_all_corners": true,
+    "GP_K_mu_gt_1": true,
+    "gain_within_1dB_of_6p9": true,
+    "harmonics_after_LPF_le_-46dBc_worst": true,
+    "J_ANT_worst_le_8p3dBm_level_scheme": true,
+    "J_ANT_worst_plus_U_le_10dBm": true,
+    "J_ANT_worst_plus_corner_gain_plus_U_le_10dBm": true
+  }
+}
+total 109.0 s
