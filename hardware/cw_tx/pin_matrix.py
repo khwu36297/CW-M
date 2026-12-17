@@ -139,10 +139,28 @@ ao = ("1", "SOT23 top/bottom view (named, no numbers); DS-18 PO-00001 ver. N out
 _ao_note = ("chain datasheet->symbol->footprint->net self-checked (review/pin_evidence/AO3401_chain.png, chain_check.md): "
             "G at pin-1 dot, D single lead = pad 3; no AOS document numbers the pins (DS-11, DS-12, DS-18, DS-19), "
             "so numbering rests on the JEDEC SOT-23 convention; owner confirmed the image (Message 12); condition: TP-IN IN-1 DMM body-diode test (anode D, cathode S) of each lot")
-add(["Q_REV1", "Q_REV2"], "AO3401", "SOT-23", "DS-11 Rev 6.1 + DS-18 PO-00001 ver. N", {
+add(["Q_REV1", "Q_REV2", "Q_OV1"], "AO3401", "SOT-23", "DS-11 Rev 6.1 + DS-18 PO-00001 ver. N", {
     "1": ("G", "gate", *ao, COND, INSPECT, _ao_note),
     "2": ("S", "source", *ao, COND, INSPECT, "as pin 1"),
     "3": ("D", "drain", *ao, COND, INSPECT, "as pin 1"),
+})
+# ECR-016 bench OVP parts (owner Q-C1): pinouts read from the exact-MPN documents on 2026-12-17
+tl = ("1", "SOT-23 pin diagram, version A/B (not AR/BR)")
+add(["U_OV1"], "MMTL431A", "SOT-23", "DS-34 Diotec MMTL431A Version 2026-08-07", {
+    "1": ("R", "reference input (divider)", *tl, PASS, "", "OV_REF; project symbol cw_tx:MMTL431A (KiCad TL431DBZ has K=1/REF=2 and is NOT used)"),
+    "2": ("K", "cathode", *tl, PASS, "", "OV_K -> PNP base resistor"),
+    "3": ("A", "anode", *tl, PASS, "", "GND"),
+})
+zd = ("1", "SOT-23 single-diode diagram BZX84Bxx")
+add(["D_GREV1", "D_GOV1"], "BZX84B10", "SOT-23", "DS-35 Diotec BZX84B2V4...B47 Version 2025-05-23", {
+    "1": ("anode", "anode", *zd, PASS, "", "to the FET gate"),
+    "2": ("NC", "not connected", *zd, PASS, "", "no-connect flag"),
+    "3": ("cathode", "cathode", *zd, PASS, "", "to the FET source"),
+})
+pn = ("1", "SOT-23 (TO-236) CASE 318 STYLE 6 pinout")
+add(["Q_OVD1"], "MMBT3906LT1G", "SOT-23", "DS-36 onsemi MMBT3906LT1/D Rev. 15", {
+    "1": ("BASE", "base", *pn, PASS, "", "OV_B"), "2": ("EMITTER", "emitter", *pn, PASS, "", "VIN_BENCH_P"),
+    "3": ("COLLECTOR", "collector", *pn, PASS, "", "QOV_G"),
 })
 mm = ("1", "SOT-23 CASE 318 STYLE 6 pinout")
 add(["Q_SW1", "Q_SW2"], "MMBT2222ALT1G", "SOT-23", "DS-13 Rev. 13", {

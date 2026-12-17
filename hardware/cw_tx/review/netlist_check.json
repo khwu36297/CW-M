@@ -1,11 +1,11 @@
 {
  "netlist": "C:\\CW\\hardware\\cw_tx\\review\\cw_tx.net",
- "spec_nets": 95,
- "netlist_nets": 95,
- "components": 217,
- "spec_components": 217,
- "nodes": 489,
- "no_connect_pins": 24,
+ "spec_nets": 100,
+ "netlist_nets": 100,
+ "components": 229,
+ "spec_components": 229,
+ "nodes": 516,
+ "no_connect_pins": 26,
  "dnp": [
   "BH1",
   "F1",

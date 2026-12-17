@@ -204,7 +204,16 @@ def _tg2520():
                        bottom=[("2", "GND", "power_in")])
 
 
-CUSTOM = {"LP3470M5-3.08": _lp3470, "MCP1642B-50": _mcp1642, "TG2520SMN": _tg2520, "SS-23-832C": _ss23}
+def _mmtl431a():
+    # Diotec MMTL431A (non-R) SOT-23: 1 = R (REF), 2 = K, 3 = A (Version 2026-08-07 p.1). The KiCad TL431DBZ symbol is
+    # K=1/REF=2/A=3 (TI DBZ pinning) and must NOT be used for this part (ECR-016).
+    return _box_symbol("MMTL431A", "U", "MMTL431A", "Package_TO_SOT_SMD:SOT-23",
+                       "Adjustable precision shunt regulator 2.495 V +-0.5 %, Diotec pinning R(1) K(2) A(3)",
+                       left=[("1", "REF", "input")], right=[("2", "K", "passive")], bottom=[("3", "A", "passive")])
+
+
+CUSTOM = {"LP3470M5-3.08": _lp3470, "MCP1642B-50": _mcp1642, "TG2520SMN": _tg2520, "SS-23-832C": _ss23,
+          "MMTL431A": _mmtl431a}
 
 
 def write_custom_lib(path: Path):
@@ -323,7 +332,7 @@ SHEET_NOTES = {
         "UVLO senses VIN_SYS (after S1): bench and battery mode; PTC/FET drop (<= 0.29 V) may trip it early.",
         "LP3470: 3.08 V +/-1 %, hysteresis only 35 mV typ (not the 3.0/3.3 V target); tRP = 200 ms (100 nF); pull-up 10k.",
         "LDO_RF input: bead + 10 uF + 47 uF/0.15 Ohm damping branch (power_rail_simulation.md); 47u/0.15R ES parts found.",
-        "Custom symbols: MCP1642B-50 (DS20005253A Table 3-1), LP3470 (SNVS003G p.3), SS-23-832C (ES drawing).",
+        "Custom symbols: MCP1642B-50 (DS20005253A Table 3-1), LP3470 (SNVS003G p.3), SS-23-832C (ES drawing), MMTL431A (Diotec R1 K2 A3).",
         "PA LDO choice: MCP1702-3.3 (PA ~35 mA). Rails: 5V0 / 3V3_RF (ADF4351+TCXO only) / 3V3_LOGIC / 3V3_PA separate.",
     ],
     "mcu_interface": [

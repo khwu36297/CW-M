@@ -54,10 +54,12 @@ CAT = {
     "R1k2": dict(value="1.2k", fp=R0603, mfr="Royalohm", mpn="0603WAF1201T5E", es="0150-3845-2"),
     "R2k2": dict(value="2.2k", fp=R0603, mfr="Royalohm", mpn="0603WAF2201T5E", es="0150-2233-2"),
     "R4k7": dict(value="4.7k", fp=R0603, mfr="Royalohm", mpn="0603WAF4701T5E", es="0150-3222-1"),
+    "R100k": dict(value="100k", fp=R0603, mfr="Royalohm", mpn="0603WAF1003T5E", es="0150-3056-5",
+                  note="ES lookup 2026-12-17: 25,278 pcs"),
+    "R220k": dict(value="220k", fp=R0603, mfr="Royalohm", mpn="0603WAF2203T5E", es="0150-3851-7",
+                  note="ES lookup 2026-12-17: 1,652 pcs"),
     "R10k": dict(value="10k", fp=R0603, mfr="Royalohm", mpn="0603WAF1002T5E", es="0150-2276-7",
                  note="ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs"),
-    "R100k": dict(value="100k", fp=R0603, mfr="TBD", mpn="TBD", es=ES_CHECK, status="TBD",
-                  note="100 kOhm 1 % 0603 not in bom.csv: ES check item"),
     "R232": dict(value="232", fp=R0603, mfr="ROHM", mpn="MCR03EZPFX2320", es="0176-1835-9"),
     "R1k62": dict(value="1.62k", fp=R0603, mfr="ROHM", mpn="MCR03EZPFX1621", es="0176-1829-4"),
     "RSET": dict(value="5.1k", fp=R0603, mfr="Royalohm", mpn="0603WAF5101T5E", es="0150-3071-8",
@@ -199,6 +201,34 @@ part("F2", S, "Device:Polyfuse", "RXEF075 0.75A", "Fuse:Fuse_Bourns_MF-RHT750", 
 part("Q_REV1", S, "Transistor_FET:AO3401A", "AO3401", "Package_TO_SOT_SMD:SOT-23", mfr="AOS", mpn="AO3401",
      es="1554-0006-1", note="bench reverse-polarity FET", pins={"1": "QREV1_G", "3": "VIN_BENCH", "2": "VIN_BENCH_P"})
 two("R_QREV1", S, "R", "R10k", "QREV1_G", "GND", "AO3401 gate pull-down")
+# ECR-016 (owner Q-C1, Option B): bench overvoltage cut-off. Protected range -12 V ... +12 V (run_bench_ovp.py).
+ZD = dict(mfr="Diotec", mpn="BZX84B10", es="1998-0157-5", status="PROPOSED")
+part("D_GREV1", S, "Diode:BZX84Cxx", "BZX84B10", "Package_TO_SOT_SMD:SOT-23", **ZD,
+     note="Q_REV1 |Vgs| clamp 9.8-10.2 V (DS-11 Vgs max 12 V); Diotec BZX84B2V4 series Version 2025-05-23: "
+          "1 = anode, 2 = NC, 3 = cathode; ES lookup 2026-12-17: 2,765 pcs",
+     pins={"1": "QREV1_G", "3": "VIN_BENCH_P"}, nc=("2",))
+part("Q_OV1", S, "Transistor_FET:AO3401A", "AO3401", "Package_TO_SOT_SMD:SOT-23", mfr="AOS", mpn="AO3401",
+     es="1554-0006-1", note="bench overvoltage cut-off P-FET (ECR-016): off above 4.95-5.25 V (sim trip 5.07 V)",
+     pins={"1": "QOV_G", "2": "VIN_BENCH_P", "3": "VIN_BENCH_OV"})
+two("R_GOV1", S, "R", "R100k", "QOV_G", "GND", "cut-off FET turn-on pull-down (soft start ~2-4 ms with C_GOV1)")
+two("C_GOV1", S, "C", "C100n", "QOV_G", "VIN_BENCH_P", "holds Q_OV1 off at hot-plug until the detector decides")
+part("D_GOV1", S, "Diode:BZX84Cxx", "BZX84B10", "Package_TO_SOT_SMD:SOT-23", **ZD,
+     note="Q_OV1 |Vgs| clamp 9.8-10.2 V; 1 = anode, 3 = cathode", pins={"1": "QOV_G", "3": "VIN_BENCH_P"}, nc=("2",))
+two("R_OVT1", S, "R", "R10k", "VIN_BENCH_P", "OV_REF", "OVP divider top (trip = 2.495 V x (1 + 10k / (10k || 220k)))")
+two("R_OVB1", S, "R", "R10k", "OV_REF", "GND", "OVP divider bottom")
+two("R_OVH1", S, "R", "R220k", "QOV_G", "OV_REF", "OVP hysteresis (trip 5.07 V / release 4.79 V simulated)")
+part("U_OV1", S, "cw_tx:MMTL431A", "MMTL431A", "Package_TO_SOT_SMD:SOT-23", mfr="Diotec", mpn="MMTL431A",
+     es="1998-0162-8", status="PROPOSED",
+     note="2.495 V +-0.5 % shunt reference as comparator; Diotec Version 2026-08-07 p.1 pinning R(1) K(2) A(3) "
+          "(differs from TI DBZ); ES lookup 2026-12-17: 8,415 pcs",
+     pins={"1": "OV_REF", "2": "OV_K", "3": "GND"})
+two("R_OVK1", S, "R", "R2k2", "OV_K", "OV_B", "PNP base drive from the TL431 cathode")
+two("R_OVBE1", S, "R", "R1k", "VIN_BENCH_P", "OV_B", "PNP base-emitter: keeps Q_OVD1 off with the TL431 sub-threshold current")
+part("Q_OVD1", S, "Transistor_BJT:MMBT3906", "MMBT3906", "Package_TO_SOT_SMD:SOT-23", mfr="onsemi",
+     mpn="MMBT3906LT1G", es="0235-0223-4", status="PROPOSED",
+     note="pulls Q_OV1 gate to source above the trip voltage; MMBT3906LT1/D Rev. 15 p.1: 1 = B, 2 = E, 3 = C; "
+          "ES lookup 2026-12-17: 28,693 pcs",
+     pins={"1": "OV_B", "2": "VIN_BENCH_P", "3": "QOV_G"})
 part("Q_REV2", S, "Transistor_FET:AO3401A", "AO3401", "Package_TO_SOT_SMD:SOT-23", mfr="AOS", mpn="AO3401",
      es="1554-0006-1", note="battery reverse-polarity FET", pins={"1": "QREV2_G", "3": "VBAT_P", "2": "VBAT_PROT"})
 two("R_QREV2", S, "R", "R10k", "QREV2_G", "GND", "AO3401 gate pull-down")
@@ -210,8 +240,8 @@ part("S1", S, "cw_tx:SS-23-832C", "BENCH/OFF/BATT", "cw_tx:SS-23-832C",
      note="2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). "
           "Footprint cw_tx:SS-23-832C from DS-16 (pitch 6.5 mm, rows 8.2 mm, pads 1-4 one row, 5-8 the other; S1-F1 fixed); "
           "verify the bridging sequence with a continuity check before fitting",
-     pins={"1": "VIN_BENCH_P", "2": "VIN_SYS", "3": "VIN_SYS", "4": "VBAT_PROT",
-           "5": "VIN_BENCH_P", "6": "VIN_SYS", "7": "VIN_SYS", "8": "VBAT_PROT"})
+     pins={"1": "VIN_BENCH_OV", "2": "VIN_SYS", "3": "VIN_SYS", "4": "VBAT_PROT",
+           "5": "VIN_BENCH_OV", "6": "VIN_SYS", "7": "VIN_SYS", "8": "VBAT_PROT"})
 # UVLO supervisor -> boost EN
 part("U_UVLO", S, "cw_tx:LP3470M5-3.08", "LP3470M5-3.08", "Package_TO_SOT_SMD:SOT-23-5", mfr="TI",
      mpn="LP3470M5-3.08/NOPB", es="0086-0806-6", status="PROPOSED",

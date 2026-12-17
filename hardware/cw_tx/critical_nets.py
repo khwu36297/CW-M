@@ -221,12 +221,31 @@ def _():
 
 
 @check("Q_REV1 path (WO-B13)", "P-FET reverse protection: drain to the source input, source to the load, gate to GND "
-       "via a resistor; |VGS| <= 12 V at the maximum input (5.5 V)",
+       "via a resistor; |VGS| <= 12 V (clamped by D_GREV1 BZX84B10, ECR-016)",
        "DS-11 AO3401 Rev 6.1 p.1 (VGS +/-12 V); owner-confirmed pinout (pin matrix)")
 def _():
     ok = (net("Q_REV1.3") == "VIN_BENCH" and net("Q_REV1.2") == "VIN_BENCH_P" and net("Q_REV1.1") == "QREV1_G"
           and other("R_QREV1", "QREV1_G") == "GND")
-    return ok, "D/S/G nets checked; |VGS| max = 5.5 V < 12 V"
+    ok = ok and net("D_GREV1.1") == "QREV1_G" and net("D_GREV1.3") == "VIN_BENCH_P"
+    return ok, "D/S/G nets checked; |VGS| clamped <= 10.2 V by D_GREV1 (sim worst 9.92 V at 12 V input)"
+
+
+@check("Bench OVP cut-off (ECR-016)", "Q_OV1 in series after Q_REV1 (S = VIN_BENCH_P, D = VIN_BENCH_OV -> S1); "
+       "MMTL431A detector R(1)/K(2)/A(3) with divider to VIN_BENCH_P; PNP E = VIN_BENCH_P, C = Q_OV1 gate; "
+       "gate clamps BZX84B10 (anode = gate, cathode = source) on Q_REV1 and Q_OV1; S1 fed from VIN_BENCH_OV only",
+       "Diotec MMTL431A Version 2026-08-07 p.1; Diotec BZX84 Version 2025-05-23 p.1; onsemi MMBT3906LT1/D Rev. 15 p.1; "
+       "DS-11 AO3401; simulation/power/run_bench_ovp.py")
+def _():
+    ok = (net("Q_OV1.2") == "VIN_BENCH_P" and net("Q_OV1.3") == "VIN_BENCH_OV" and net("Q_OV1.1") == "QOV_G"
+          and net("U_OV1.1") == "OV_REF" and net("U_OV1.2") == "OV_K" and net("U_OV1.3") == "GND"
+          and net("Q_OVD1.2") == "VIN_BENCH_P" and net("Q_OVD1.3") == "QOV_G" and net("Q_OVD1.1") == "OV_B"
+          and net("D_GREV1.1") == "QREV1_G" and net("D_GREV1.3") == "VIN_BENCH_P"
+          and net("D_GOV1.1") == "QOV_G" and net("D_GOV1.3") == "VIN_BENCH_P"
+          and other("R_OVT1", "OV_REF") == "VIN_BENCH_P" and other("R_OVB1", "OV_REF") == "GND"
+          and other("C_GOV1", "QOV_G") == "VIN_BENCH_P" and other("R_GOV1", "QOV_G") == "GND"
+          and net("S1.1") == "VIN_BENCH_OV" and net("S1.5") == "VIN_BENCH_OV"
+          and not any(x.startswith("S1.") for x in NETS["VIN_BENCH_P"]))
+    return ok, "series FET, detector pinning, clamps and S1 feed checked"
 
 
 @check("RF5 / J_ANT1", "LPF output to the SMA centre contact (R-06 measurement plane); body to GND",

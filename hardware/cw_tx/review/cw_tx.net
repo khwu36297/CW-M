@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\CW\\hardware\\cw_tx\\cw_tx.kicad_sch")
-		(date "2026-12-17T10:22:25")
+		(date "2026-12-17T11:28:26")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -819,6 +819,90 @@
 				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
 			)
 			(tstamps "597fb4f5-4ddb-5457-8688-73d1573ebeb2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C_GOV1")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(description "holds Q_OV1 off at hot-plug until the detector decides")
+			(fields
+				(field
+					(name "MPN") "0603B104K500CT")
+				(field
+					(name "Manufacturer") "Walsin")
+				(field
+					(name "ES_PN") "0328-0024-9")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "holds Q_OV1 off at hot-plug until the detector decides")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "holds Q_OV1 off at hot-plug until the detector decides")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "MPN")
+				(value "0603B104K500CT")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Walsin")
+			)
+			(property
+				(name "ES_PN")
+				(value "0328-0024-9")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "holds Q_OV1 off at hot-plug until the detector decides")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "0fa25b6b-d517-54fd-bb70-9ba8f1362b4e")
 			(units
 				(unit
 					(name "A")
@@ -1674,6 +1758,180 @@
 			)
 		)
 		(comp
+			(ref "D_GOV1")
+			(value "BZX84B10")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(description "Q_OV1 |Vgs| clamp 9.8-10.2 V; 1 = anode, 3 = cathode")
+			(fields
+				(field
+					(name "MPN") "BZX84B10")
+				(field
+					(name "Manufacturer") "Diotec")
+				(field
+					(name "ES_PN") "1998-0157-5")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "Q_OV1 |Vgs| clamp 9.8-10.2 V; 1 = anode, 3 = cathode")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Q_OV1 |Vgs| clamp 9.8-10.2 V; 1 = anode, 3 = cathode")
+			)
+			(libsource
+				(lib "Diode")
+				(part "BZX84Cxx")
+				(description "300mW Zener Diode, SOT-23")
+			)
+			(property
+				(name "MPN")
+				(value "BZX84B10")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Diotec")
+			)
+			(property
+				(name "ES_PN")
+				(value "1998-0157-5")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "Q_OV1 |Vgs| clamp 9.8-10.2 V; 1 = anode, 3 = cathode")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "zener diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "1131b842-9bc1-5f3f-86a8-799df9f05c82")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D_GREV1")
+			(value "BZX84B10")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(description "Q_REV1 |Vgs| clamp 9.8-10.2 V (DS-11 Vgs max 12 V); Diotec BZX84B2V4 series Version 2025-05-23: 1 = anode, 2 = NC, 3 = cathode; ES lookup 2026-12-17: 2,765 pcs")
+			(fields
+				(field
+					(name "MPN") "BZX84B10")
+				(field
+					(name "Manufacturer") "Diotec")
+				(field
+					(name "ES_PN") "1998-0157-5")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "Q_REV1 |Vgs| clamp 9.8-10.2 V (DS-11 Vgs max 12 V); Diotec BZX84B2V4 series Version 2025-05-23: 1 = anode, 2 = NC, 3 = cathode; ES lookup 2026-12-17: 2,765 pcs")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Q_REV1 |Vgs| clamp 9.8-10.2 V (DS-11 Vgs max 12 V); Diotec BZX84B2V4 series Version 2025-05-23: 1 = anode, 2 = NC, 3 = cathode; ES lookup 2026-12-17: 2,765 pcs")
+			)
+			(libsource
+				(lib "Diode")
+				(part "BZX84Cxx")
+				(description "300mW Zener Diode, SOT-23")
+			)
+			(property
+				(name "MPN")
+				(value "BZX84B10")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Diotec")
+			)
+			(property
+				(name "ES_PN")
+				(value "1998-0157-5")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "Q_REV1 |Vgs| clamp 9.8-10.2 V (DS-11 Vgs max 12 V); Diotec BZX84B2V4 series Version 2025-05-23: 1 = anode, 2 = NC, 3 = cathode; ES lookup 2026-12-17: 2,765 pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "zener diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "1b4de947-5064-5f9a-aef4-96803238c085")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "F1")
 			(value "1A fast")
 			(footprint "Fuse:Fuseholder_Clip-5x20mm_Littelfuse_100_Inline_P20.50x4.60mm_D1.30mm_Horizontal")
@@ -2100,6 +2358,180 @@
 			)
 		)
 		(comp
+			(ref "Q_OV1")
+			(value "AO3401")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(description "bench overvoltage cut-off P-FET (ECR-016): off above 4.95-5.25 V (sim trip 5.07 V)")
+			(fields
+				(field
+					(name "MPN") "AO3401")
+				(field
+					(name "Manufacturer") "AOS")
+				(field
+					(name "ES_PN") "1554-0006-1")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "bench overvoltage cut-off P-FET (ECR-016): off above 4.95-5.25 V (sim trip 5.07 V)")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "bench overvoltage cut-off P-FET (ECR-016): off above 4.95-5.25 V (sim trip 5.07 V)")
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "AO3401A")
+				(description "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23")
+			)
+			(property
+				(name "MPN")
+				(value "AO3401")
+			)
+			(property
+				(name "Manufacturer")
+				(value "AOS")
+			)
+			(property
+				(name "ES_PN")
+				(value "1554-0006-1")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "bench overvoltage cut-off P-FET (ECR-016): off above 4.95-5.25 V (sim trip 5.07 V)")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "P-Channel MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "2b35cbc5-1e38-52f5-acd5-4dd78de596a4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q_OVD1")
+			(value "MMBT3906")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(description "pulls Q_OV1 gate to source above the trip voltage; MMBT3906LT1/D Rev. 15 p.1: 1 = B, 2 = E, 3 = C; ES lookup 2026-12-17: 28,693 pcs")
+			(fields
+				(field
+					(name "MPN") "MMBT3906LT1G")
+				(field
+					(name "Manufacturer") "onsemi")
+				(field
+					(name "ES_PN") "0235-0223-4")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "pulls Q_OV1 gate to source above the trip voltage; MMBT3906LT1/D Rev. 15 p.1: 1 = B, 2 = E, 3 = C; ES lookup 2026-12-17: 28,693 pcs")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "pulls Q_OV1 gate to source above the trip voltage; MMBT3906LT1/D Rev. 15 p.1: 1 = B, 2 = E, 3 = C; ES lookup 2026-12-17: 28,693 pcs")
+			)
+			(libsource
+				(lib "Transistor_BJT")
+				(part "MMBT3906")
+				(description "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, SOT-23")
+			)
+			(property
+				(name "MPN")
+				(value "MMBT3906LT1G")
+			)
+			(property
+				(name "Manufacturer")
+				(value "onsemi")
+			)
+			(property
+				(name "ES_PN")
+				(value "0235-0223-4")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "pulls Q_OV1 gate to source above the trip voltage; MMBT3906LT1/D Rev. 15 p.1: 1 = B, 2 = E, 3 = C; ES lookup 2026-12-17: 28,693 pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "PNP Transistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "27ed41b2-682d-5126-8790-c17360538b09")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "Q_REV1")
 			(value "AO3401")
 			(footprint "Package_TO_SOT_SMD:SOT-23")
@@ -2430,6 +2862,510 @@
 				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
 			)
 			(tstamps "fb2aab54-5b7e-5215-a10f-f3ee94d5775a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_GOV1")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "ES lookup 2026-12-17: 25,278 pcs; cut-off FET turn-on pull-down (soft start ~2-4 ms with C_GOV1)")
+			(fields
+				(field
+					(name "MPN") "0603WAF1003T5E")
+				(field
+					(name "Manufacturer") "Royalohm")
+				(field
+					(name "ES_PN") "0150-3056-5")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "ES lookup 2026-12-17: 25,278 pcs; cut-off FET turn-on pull-down (soft start ~2-4 ms with C_GOV1)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "ES lookup 2026-12-17: 25,278 pcs; cut-off FET turn-on pull-down (soft start ~2-4 ms with C_GOV1)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1003T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Royalohm")
+			)
+			(property
+				(name "ES_PN")
+				(value "0150-3056-5")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "ES lookup 2026-12-17: 25,278 pcs; cut-off FET turn-on pull-down (soft start ~2-4 ms with C_GOV1)")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "e2b87e76-6710-5482-869b-21e351d4d191")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_OVB1")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider bottom")
+			(fields
+				(field
+					(name "MPN") "0603WAF1002T5E")
+				(field
+					(name "Manufacturer") "Royalohm")
+				(field
+					(name "ES_PN") "0150-2276-7")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider bottom")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider bottom")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1002T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Royalohm")
+			)
+			(property
+				(name "ES_PN")
+				(value "0150-2276-7")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider bottom")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "d6d2b234-90d8-517d-b509-cd0f142a2964")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_OVBE1")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "PNP base-emitter: keeps Q_OVD1 off with the TL431 sub-threshold current")
+			(fields
+				(field
+					(name "MPN") "0603WAF1001T5E")
+				(field
+					(name "Manufacturer") "Royalohm")
+				(field
+					(name "ES_PN") "0150-2454-3")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "PNP base-emitter: keeps Q_OVD1 off with the TL431 sub-threshold current")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "PNP base-emitter: keeps Q_OVD1 off with the TL431 sub-threshold current")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1001T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Royalohm")
+			)
+			(property
+				(name "ES_PN")
+				(value "0150-2454-3")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "PNP base-emitter: keeps Q_OVD1 off with the TL431 sub-threshold current")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "51603c3e-4d55-5216-8229-ab46ff89da87")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_OVH1")
+			(value "220k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "ES lookup 2026-12-17: 1,652 pcs; OVP hysteresis (trip 5.07 V / release 4.79 V simulated)")
+			(fields
+				(field
+					(name "MPN") "0603WAF2203T5E")
+				(field
+					(name "Manufacturer") "Royalohm")
+				(field
+					(name "ES_PN") "0150-3851-7")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "ES lookup 2026-12-17: 1,652 pcs; OVP hysteresis (trip 5.07 V / release 4.79 V simulated)")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "ES lookup 2026-12-17: 1,652 pcs; OVP hysteresis (trip 5.07 V / release 4.79 V simulated)")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF2203T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Royalohm")
+			)
+			(property
+				(name "ES_PN")
+				(value "0150-3851-7")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "ES lookup 2026-12-17: 1,652 pcs; OVP hysteresis (trip 5.07 V / release 4.79 V simulated)")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "2bb94c6f-5922-5930-9b33-d25a8c7f95ab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_OVK1")
+			(value "2.2k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "PNP base drive from the TL431 cathode")
+			(fields
+				(field
+					(name "MPN") "0603WAF2201T5E")
+				(field
+					(name "Manufacturer") "Royalohm")
+				(field
+					(name "ES_PN") "0150-2233-2")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "PNP base drive from the TL431 cathode")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "PNP base drive from the TL431 cathode")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF2201T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Royalohm")
+			)
+			(property
+				(name "ES_PN")
+				(value "0150-2233-2")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "PNP base drive from the TL431 cathode")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "d1a8de89-30d4-51de-8dab-836d24528c40")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_OVT1")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider top (trip = 2.495 V x (1 + 10k / (10k || 220k)))")
+			(fields
+				(field
+					(name "MPN") "0603WAF1002T5E")
+				(field
+					(name "Manufacturer") "Royalohm")
+				(field
+					(name "ES_PN") "0150-2276-7")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider top (trip = 2.495 V x (1 + 10k / (10k || 220k)))")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider top (trip = 2.495 V x (1 + 10k / (10k || 220k)))")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "MPN")
+				(value "0603WAF1002T5E")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Royalohm")
+			)
+			(property
+				(name "ES_PN")
+				(value "0150-2276-7")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider top (trip = 2.495 V x (1 + 10k / (10k || 220k)))")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "54ca0dc3-6f5e-57d4-8ba0-364967935828")
 			(units
 				(unit
 					(name "A")
@@ -3906,6 +4842,85 @@
 						)
 						(pin
 							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U_OV1")
+			(value "MMTL431A")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(description "2.495 V +-0.5 % shunt reference as comparator; Diotec Version 2026-08-07 p.1 pinning R(1) K(2) A(3) (differs from TI DBZ); ES lookup 2026-12-17: 8,415 pcs")
+			(fields
+				(field
+					(name "MPN") "MMTL431A")
+				(field
+					(name "Manufacturer") "Diotec")
+				(field
+					(name "ES_PN") "1998-0162-8")
+				(field
+					(name "Status") "PROPOSED")
+				(field
+					(name "Note") "2.495 V +-0.5 % shunt reference as comparator; Diotec Version 2026-08-07 p.1 pinning R(1) K(2) A(3) (differs from TI DBZ); ES lookup 2026-12-17: 8,415 pcs")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "2.495 V +-0.5 % shunt reference as comparator; Diotec Version 2026-08-07 p.1 pinning R(1) K(2) A(3) (differs from TI DBZ); ES lookup 2026-12-17: 8,415 pcs")
+			)
+			(libsource
+				(lib "cw_tx")
+				(part "MMTL431A")
+				(description "Adjustable precision shunt regulator 2.495 V +-0.5 %, Diotec pinning R(1) K(2) A(3)")
+			)
+			(property
+				(name "MPN")
+				(value "MMTL431A")
+			)
+			(property
+				(name "Manufacturer")
+				(value "Diotec")
+			)
+			(property
+				(name "ES_PN")
+				(value "1998-0162-8")
+			)
+			(property
+				(name "Status")
+				(value "PROPOSED")
+			)
+			(property
+				(name "Note")
+				(value "2.495 V +-0.5 % shunt reference as comparator; Diotec Version 2026-08-07 p.1 pinning R(1) K(2) A(3) (differs from TI DBZ); ES lookup 2026-12-17: 8,415 pcs")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/c7bae38a-ca6d-5abe-8470-5519b0972386/")
+			)
+			(tstamps "5044ca19-54cc-5701-ac56-50c51da3f46b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
 						)
 						(pin
 							(num "2")
@@ -19243,6 +20258,44 @@
 			)
 		)
 		(libpart
+			(lib "Diode")
+			(part "BZX84Cxx")
+			(description "300mW Zener Diode, SOT-23")
+			(docs "https://diotec.com/tl_files/diotec/files/pdf/datasheets/bzx84c2v4.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "BZX84Cxx")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "https://diotec.com/tl_files/diotec/files/pdf/datasheets/bzx84c2v4.pdf")
+				(field
+					(name "Description") "300mW Zener Diode, SOT-23")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "NC")
+					(type "no_connect")
+				)
+				(pin
+					(num "3")
+					(name "K")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
 			(lib "Logic_LevelTranslator")
 			(part "SN74LVC1T45DBV")
 			(description "Single-Bit Dual-Supply Bus Transceiver With Configurable Voltage Translation and 3-State Outputs, SOT-23-6")
@@ -19899,6 +20952,48 @@
 		)
 		(libpart
 			(lib "Transistor_BJT")
+			(part "MMBT3906")
+			(description "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, SOT-23")
+			(docs "https://www.onsemi.com/pdf/datasheet/pzt3906-d.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "MMBT3906")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "https://www.onsemi.com/pdf/datasheet/pzt3906-d.pdf")
+				(field
+					(name "Description") "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, SOT-23")
+				(field
+					(name "Sim.Device") "PNP")
+				(field
+					(name "Sim.Pins") "1=B 2=E 3=C")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "B")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "E")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "C")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_BJT")
 			(part "Q_NPN_BEC")
 			(description "NPN transistor, base/emitter/collector")
 			(fields
@@ -20077,6 +21172,41 @@
 					(num "8")
 					(name "VIN")
 					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "cw_tx")
+			(part "MMTL431A")
+			(description "Adjustable precision shunt regulator 2.495 V +-0.5 %, Diotec pinning R(1) K(2) A(3)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MMTL431A")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Adjustable precision shunt regulator 2.495 V +-0.5 %, Diotec pinning R(1) K(2) A(3)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "REF")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "A")
+					(type "passive")
 				)
 			)
 		)
@@ -21324,6 +22454,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R_GOV1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_OVB1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R_PA2")
 				(pin "2")
 				(pintype "passive")
@@ -21545,6 +22685,12 @@
 				(pin "2")
 				(pinfunction "GND_2")
 				(pintype "power_in")
+			)
+			(node
+				(ref "U_OV1")
+				(pin "3")
+				(pinfunction "A_3")
+				(pintype "passive")
 			)
 			(node
 				(ref "U_PLL1")
@@ -21919,6 +23065,69 @@
 		)
 		(net
 			(code "31")
+			(name "OV_B")
+			(class "Default")
+			(node
+				(ref "Q_OVD1")
+				(pin "1")
+				(pinfunction "B_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R_OVBE1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_OVK1")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "OV_K")
+			(class "Default")
+			(node
+				(ref "R_OVK1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_OV1")
+				(pin "2")
+				(pinfunction "K_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "OV_REF")
+			(class "Default")
+			(node
+				(ref "R_OVB1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_OVH1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_OVT1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U_OV1")
+				(pin "1")
+				(pinfunction "REF_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "34")
 			(name "PA_B")
 			(class "Default")
 			(node
@@ -21944,7 +23153,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "35")
 			(name "PA_BX")
 			(class "Default")
 			(node
@@ -21964,7 +23173,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "36")
 			(name "PA_C")
 			(class "Default")
 			(node
@@ -21991,7 +23200,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "37")
 			(name "PA_E")
 			(class "Default")
 			(node
@@ -22007,7 +23216,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "38")
 			(name "PA_F1")
 			(class "Default")
 			(node
@@ -22022,7 +23231,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "39")
 			(name "PA_F2")
 			(class "Default")
 			(node
@@ -22037,7 +23246,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "40")
 			(name "PA_VS")
 			(class "Default")
 			(node
@@ -22063,7 +23272,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "41")
 			(name "PA_X")
 			(class "Default")
 			(node
@@ -22083,7 +23292,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "42")
 			(name "PDBRF")
 			(class "Default")
 			(node
@@ -22099,7 +23308,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "43")
 			(name "PLL_TEMP")
 			(class "Default")
 			(node
@@ -22115,7 +23324,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "44")
 			(name "PLL_VCOM")
 			(class "Default")
 			(node
@@ -22131,7 +23340,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "45")
 			(name "PLL_VREF")
 			(class "Default")
 			(node
@@ -22147,7 +23356,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "46")
 			(name "Q1C")
 			(class "Default")
 			(node
@@ -22170,7 +23379,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "47")
 			(name "Q1E")
 			(class "Default")
 			(node
@@ -22186,7 +23395,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "48")
 			(name "Q2C")
 			(class "Default")
 			(node
@@ -22218,7 +23427,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "49")
 			(name "Q2E")
 			(class "Default")
 			(node
@@ -22234,9 +23443,53 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "50")
+			(name "QOV_G")
+			(class "Default")
+			(node
+				(ref "C_GOV1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D_GOV1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_OV1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "Q_OVD1")
+				(pin "3")
+				(pinfunction "C_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_GOV1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_OVH1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
 			(name "QREV1_G")
 			(class "Default")
+			(node
+				(ref "D_GREV1")
+				(pin "1")
+				(pinfunction "A_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "Q_REV1")
 				(pin "1")
@@ -22250,7 +23503,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "52")
 			(name "QREV2_G")
 			(class "Default")
 			(node
@@ -22266,7 +23519,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "53")
 			(name "REFIN")
 			(class "Default")
 			(node
@@ -22282,7 +23535,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "54")
 			(name "REF_LOAD")
 			(class "Default")
 			(node
@@ -22308,7 +23561,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "55")
 			(name "RF1")
 			(class "Default")
 			(node
@@ -22323,7 +23576,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "56")
 			(name "RF2")
 			(class "Default")
 			(node
@@ -22343,7 +23596,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "57")
 			(name "RF3")
 			(class "Default")
 			(node
@@ -22363,7 +23616,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "58")
 			(name "RF4")
 			(class "Default")
 			(node
@@ -22378,7 +23631,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "59")
 			(name "RF4P")
 			(class "Default")
 			(node
@@ -22399,7 +23652,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "60")
 			(name "RF5")
 			(class "Default")
 			(node
@@ -22421,7 +23674,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "61")
 			(name "RFA_N_TERM")
 			(class "Default")
 			(node
@@ -22436,7 +23689,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "62")
 			(name "RFB_N_TERM")
 			(class "Default")
 			(node
@@ -22451,7 +23704,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "63")
 			(name "RFB_P_TERM")
 			(class "Default")
 			(node
@@ -22466,7 +23719,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "64")
 			(name "RFOUTA_N")
 			(class "Default")
 			(node
@@ -22487,7 +23740,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "65")
 			(name "RFOUTA_P")
 			(class "Default")
 			(node
@@ -22508,7 +23761,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "66")
 			(name "RFOUTB_N")
 			(class "Default")
 			(node
@@ -22529,7 +23782,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "67")
 			(name "RFOUTB_P")
 			(class "Default")
 			(node
@@ -22550,7 +23803,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "68")
 			(name "RF_ARM")
 			(class "Default")
 			(node
@@ -22567,7 +23820,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "69")
 			(name "RSET")
 			(class "Default")
 			(node
@@ -22583,7 +23836,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "70")
 			(name "SPI_CLK")
 			(class "Default")
 			(node
@@ -22605,7 +23858,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "71")
 			(name "SPI_CLK_3V3")
 			(class "Default")
 			(node
@@ -22628,7 +23881,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "72")
 			(name "SPI_DATA")
 			(class "Default")
 			(node
@@ -22650,7 +23903,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "73")
 			(name "SPI_DATA_3V3")
 			(class "Default")
 			(node
@@ -22673,7 +23926,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "74")
 			(name "STATUS_LED")
 			(class "Default")
 			(node
@@ -22689,7 +23942,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "75")
 			(name "SW_A")
 			(class "Default")
 			(node
@@ -22716,7 +23969,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "76")
 			(name "SW_A1")
 			(class "Default")
 			(node
@@ -22738,7 +23991,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "77")
 			(name "SW_B")
 			(class "Default")
 			(node
@@ -22765,7 +24018,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "78")
 			(name "SW_BP")
 			(class "Default")
 			(node
@@ -22792,7 +24045,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "79")
 			(name "SW_K2")
 			(class "Default")
 			(node
@@ -22818,7 +24071,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "80")
 			(name "SW_K3")
 			(class "Default")
 			(node
@@ -22844,7 +24097,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "81")
 			(name "SW_K5")
 			(class "Default")
 			(node
@@ -22870,7 +24123,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "82")
 			(name "SW_M")
 			(class "Default")
 			(node
@@ -22897,7 +24150,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "83")
 			(name "SW_MP")
 			(class "Default")
 			(node
@@ -22924,7 +24177,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "84")
 			(name "SW_MPP")
 			(class "Default")
 			(node
@@ -22946,7 +24199,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "85")
 			(name "TAIL")
 			(class "Default")
 			(node
@@ -22966,7 +24219,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "86")
 			(name "TCXO_OUT")
 			(class "Default")
 			(node
@@ -22982,7 +24235,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "87")
 			(name "UVLO_SRT")
 			(class "Default")
 			(node
@@ -22998,7 +24251,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "88")
 			(name "VBAT")
 			(class "Default")
 			(node
@@ -23020,7 +24273,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "89")
 			(name "VBAT_F")
 			(class "Default")
 			(node
@@ -23035,7 +24288,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "90")
 			(name "VBAT_P")
 			(class "Default")
 			(node
@@ -23051,7 +24304,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "91")
 			(name "VBAT_PROT")
 			(class "Default")
 			(node
@@ -23074,7 +24327,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "92")
 			(name "VCTL")
 			(class "Default")
 			(node
@@ -23117,7 +24370,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "93")
 			(name "VIN_BENCH")
 			(class "Default")
 			(node
@@ -23140,13 +24393,13 @@
 			)
 		)
 		(net
-			(code "90")
-			(name "VIN_BENCH_P")
+			(code "94")
+			(name "VIN_BENCH_OV")
 			(class "Default")
 			(node
-				(ref "Q_REV1")
-				(pin "2")
-				(pinfunction "S_2")
+				(ref "Q_OV1")
+				(pin "3")
+				(pinfunction "D_3")
 				(pintype "passive")
 			)
 			(node
@@ -23163,7 +24416,57 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "95")
+			(name "VIN_BENCH_P")
+			(class "Default")
+			(node
+				(ref "C_GOV1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D_GOV1")
+				(pin "3")
+				(pinfunction "K_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "D_GREV1")
+				(pin "3")
+				(pinfunction "K_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_OV1")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_OVD1")
+				(pin "2")
+				(pinfunction "E_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q_REV1")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_OVBE1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_OVT1")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "96")
 			(name "VIN_SYS")
 			(class "Default")
 			(node
@@ -23242,7 +24545,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "97")
 			(name "VREF_SW")
 			(class "Default")
 			(node
@@ -23263,7 +24566,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "98")
 			(name "VSH_MID")
 			(class "Default")
 			(node
@@ -23280,7 +24583,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "99")
 			(name "VTUNE")
 			(class "Default")
 			(node
@@ -23307,7 +24610,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "100")
 			(name "V_SH")
 			(class "Default")
 			(node
@@ -23357,7 +24660,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "101")
 			(name "unconnected-(A_MCU1-3V3-Pad17)")
 			(class "Default")
 			(node
@@ -23368,7 +24671,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "102")
 			(name "unconnected-(A_MCU1-A1-Pad20)")
 			(class "Default")
 			(node
@@ -23379,7 +24682,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "103")
 			(name "unconnected-(A_MCU1-A2-Pad21)")
 			(class "Default")
 			(node
@@ -23390,7 +24693,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "104")
 			(name "unconnected-(A_MCU1-A3-Pad22)")
 			(class "Default")
 			(node
@@ -23401,7 +24704,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "105")
 			(name "unconnected-(A_MCU1-A4-Pad23)")
 			(class "Default")
 			(node
@@ -23412,7 +24715,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "106")
 			(name "unconnected-(A_MCU1-A5-Pad24)")
 			(class "Default")
 			(node
@@ -23423,7 +24726,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "107")
 			(name "unconnected-(A_MCU1-A6-Pad25)")
 			(class "Default")
 			(node
@@ -23434,7 +24737,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "108")
 			(name "unconnected-(A_MCU1-A7-Pad26)")
 			(class "Default")
 			(node
@@ -23445,7 +24748,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "109")
 			(name "unconnected-(A_MCU1-AREF-Pad18)")
 			(class "Default")
 			(node
@@ -23456,7 +24759,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "110")
 			(name "unconnected-(A_MCU1-D0{slash}RX-Pad2)")
 			(class "Default")
 			(node
@@ -23467,7 +24770,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "111")
 			(name "unconnected-(A_MCU1-D1{slash}TX-Pad1)")
 			(class "Default")
 			(node
@@ -23478,7 +24781,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "112")
 			(name "unconnected-(A_MCU1-D6-Pad9)")
 			(class "Default")
 			(node
@@ -23489,7 +24792,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "113")
 			(name "unconnected-(A_MCU1-D12-Pad15)")
 			(class "Default")
 			(node
@@ -23500,7 +24803,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "114")
 			(name "unconnected-(A_MCU1-VIN-Pad30)")
 			(class "Default")
 			(node
@@ -23511,7 +24814,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "115")
 			(name "unconnected-(A_MCU1-~{RESET}-Pad3)")
 			(class "Default")
 			(node
@@ -23522,7 +24825,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "116")
 			(name "unconnected-(A_MCU1-~{RESET}-Pad28)")
 			(class "Default")
 			(node
@@ -23533,7 +24836,29 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "117")
+			(name "unconnected-(D_GOV1-NC-Pad2)")
+			(class "Default")
+			(node
+				(ref "D_GOV1")
+				(pin "2")
+				(pinfunction "NC_2")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "118")
+			(name "unconnected-(D_GREV1-NC-Pad2)")
+			(class "Default")
+			(node
+				(ref "D_GREV1")
+				(pin "2")
+				(pinfunction "NC_2")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "119")
 			(name "unconnected-(U_BOOST1-NC-Pad2)")
 			(class "Default")
 			(node
@@ -23544,7 +24869,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "120")
 			(name "unconnected-(U_BOOST1-PG-Pad3)")
 			(class "Default")
 			(node
@@ -23555,7 +24880,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "121")
 			(name "unconnected-(U_LVL1-B5-Pad14)")
 			(class "Default")
 			(node
@@ -23566,7 +24891,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "122")
 			(name "unconnected-(U_LVL1-B6-Pad13)")
 			(class "Default")
 			(node
@@ -23577,7 +24902,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "123")
 			(name "unconnected-(U_LVL1-B7-Pad12)")
 			(class "Default")
 			(node
@@ -23588,7 +24913,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "124")
 			(name "unconnected-(U_LVL1-B8-Pad11)")
 			(class "Default")
 			(node
@@ -23599,7 +24924,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "125")
 			(name "unconnected-(U_PLL1-SW-Pad5)")
 			(class "Default")
 			(node
@@ -23610,7 +24935,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "126")
 			(name "unconnected-(Y_REF1-NC-Pad1)")
 			(class "Default")
 			(node

@@ -783,3 +783,13 @@ Pin-level verification is a blocker only for S1 until its contact sequence is co
 | RF performance | RK-31 PASS WITH CONDITIONS (SIMULATED) | `reports/rk31_real_model_rerun.md` |
 
 G6 status of the LPF block: **PASS WITH CONDITIONS** (simulation only; confirm with TP-1A step 5 Appendix B sweep while keying).
+
+## Addendum 2026-12-17: ECR-016 bench overvoltage cut-off (owner Q-C1)
+
+| Item | Result |
+|---|---|
+| Parts added | Q_OV1 AO3401; U_OV1 Diotec MMTL431A (ES 1998-0162-8); Q_OVD1 MMBT3906LT1G (ES 0235-0223-4); D_GREV1, D_GOV1 BZX84B10 (ES 1998-0157-5); R_GOV1 100k, R_OVH1 220k, R_OVT1/R_OVB1 10k, R_OVK1 2.2k, R_OVBE1 1k, C_GOV1 100 nF. All ES (dated lookups 2026-12-17) |
+| Pin evidence | MMTL431A R(1) K(2) A(3): DS-34 p.1. This differs from the KiCad TL431DBZ symbol (K=1, REF=2), so the project symbol `cw_tx:MMTL431A` is used. BZX84B10 A(1)/NC(2)/K(3): DS-35 p.1. MMBT3906 B(1) E(2) C(3): DS-36 p.1. AO3401 as Q_REV1 (owner-confirmed, TP-IN IN-1) |
+| Checks | ERC 0 errors (4 documented warnings, unchanged); netlist = spec PASS; critical nets 21/21, incl. the new "Bench OVP cut-off" check; pin matrix 92 PASS / 85 PASS WITH CONDITIONS / 0 BLOCKED |
+| Simulation | `simulation/power/run_bench_ovp.py`: trip 4.95–5.25 V worst case, hot-plug 5.5–12 V → VIN_SYS ≤ 1 mV, \|Vgs\| ≤ 9.92 V, reverse −12 V safe. Protected range −12 … +12 V |
+| G6 status of the bench-protection block | **PASS WITH CONDITIONS**: SIMULATED with ASSUMED FET, PNP and zener models; bench check TP-0 step 0a |

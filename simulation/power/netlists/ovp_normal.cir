@@ -1,0 +1,86 @@
+* bench input OVP (Option B)
+VSUP src 0 PWL(0 0 10u 0 60u 4.3 60m 4.3)
+RCAB src n1 0.05
+LCAB n1 jin 1e-06
+MREV jin grev vbp AO3401X
+RQREV grev 0 10000.0
+DGREV grev vbp DZ10
+
+MOV vsys gov vbp AO3401X
+RGOV gov 0 100000.0
+CGOV gov vbp 1e-07
+DGOV gov vbp DZ10
+RT vbp ref 10000.0
+RB ref 0 10000.0
+RH gov ref 220000.0
+XU ovk 0 ref MMTL431A
+RK ovk ob 2200.0
+RBE vbp ob 1000.0
+QD gov ob vbp Q3906
+
+CDOWN vsys cesr 1e-05
+RCE cesr 0 5m
+RLOAD vsys 0 1000.0
+
+.model AO3401X VDMOS(pchan Vto=-0.9 Kp=10 Rd=0.012 Rs=0.012 Rg=7.8 Cgdmax=200p Cgdmin=55p A=1 Cgs=590p
++ Cjo=120p Is=1e-12 N=1.1 Rb=0.02 BV=30)
+.model Q3906 PNP(Is=1.41f Xti=3 Eg=1.11 Vaf=18.7 Bf=180.7 Ne=1.5 Ise=0 Ikf=80m Xtb=1.5 Br=4.977 Nc=2 Isc=0
++ Ikr=0 Rc=2.5 Cjc=9.728p Mjc=.5776 Vjc=.75 Fc=.5 Cje=8.063p Mje=.3677 Vje=.75 Tr=33.42n Tf=179.3p Itf=.4
++ Vtf=4 Xtf=6 Rb=10)
+.model DZ10 D(Is=1e-14 N=1 Rs=15 BV=10 IBV=5m Cjo=40p)
+
+.subckt MMTL431A K A R
+
+R1 N014 A 0.8k
+R2 N009 N012 2.4k
+R3 N009 N010 7.2k
+R4 N005 N009 3.28k
+R5 N006 N011 4k
+R6 N013 N012 1k
+R7 K N001 800
+R8 K N002 800
+R9 N008 N007 150
+R10 N008 A 10k
+C1 K N004 11p
+C2 N010 N011 19p
+D1 A N004 D-AK
+D2 A K D-AK
+Q1 K R N005 Tr-npn
+Q2 N012 N012 A Tr-npn area=1.2
+Q3 N010 N012 N014 Tr-npn area=2.2
+Q4 N003 N005 N006 Tr-npn
+Q5 N011 N010 A Tr-npn
+Q6 N004 N013 A Tr-npn area=0.5
+Q7 N003 N003 N001 Tr-pnp
+Q8 N004 N003 N002 Tr-pnp
+Q9 K N004 N007 Tr-npn
+Q10 K N008 A Tr-npn area=5
+Q11 N004 N004 R Tr-npn
+
+.model Tr-npn NPN(Bf=138 Cje=1p Cjc=2.2p Rb=35 Vaf=80 Var=50 Kf=3.2e-16 Af=1)
+
+.model Tr-pnp PNP(Bf=62 Cje=1p Cjc=3.3p Rb=78 Vaf=70 Var=40)
+
+.model D-AK D(Rs=4.7 Cj0=4.7p)
+
+.ends
+.options reltol=1e-4 method=gear
+.control
+tran 1e-06 0.04 0 2e-05 uic
+let vgsrev = v(grev) - v(vbp)
+let vgsov = v(gov) - v(vbp)
+let vdsrev = v(vbp) - v(jin)
+let vdsov = v(vbp) - v(vsys)
+meas tran vsys_max max v(vsys)
+meas tran vbp_max max v(vbp)
+meas tran vgs_rev_min min vgsrev
+meas tran vgs_ov_min min vgsov
+meas tran vgs_ov_max max vgsov
+meas tran vds_rev_max max vdsrev
+meas tran vds_rev_min min vdsrev
+meas tran vds_ov_max max vdsov
+meas tran vsys_end avg v(vsys) from=38m to=40m
+meas tran t_on when v(vsys)=3.87 rise=1
+quit
+.endc
+.end

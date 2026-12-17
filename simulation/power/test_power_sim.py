@@ -63,3 +63,38 @@ def test_rk30_pass_and_r_choice():
         ch = r["results"]["R0.15"]
         assert ch["vin_peak_dB"] <= 1.0 and r["results"]["no_damping"]["vin_peak_dB"] > ch["vin_peak_dB"] + 2
         assert ch["spur_typ_dBc"] <= -46 and ch["spur_worst_dBc"] <= -40
+
+
+# ---- ECR-016 bench overvoltage cut-off (owner Q-C1, Message 19) ----
+def _ovp():
+    return json.loads((ps.RES / "bench_ovp.json").read_text(encoding="utf-8"))
+
+
+def test_ovp_values_match_schematic_spec():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "hardware" / "cw_tx"))
+    import netlist_spec as spec
+    import run_bench_ovp as ovp
+    val = {"R_OVT1": "RT", "R_OVB1": "RB", "R_OVH1": "RH", "R_OVK1": "RK", "R_OVBE1": "RBE", "R_GOV1": "RG", "R_QREV1": "RQREV"}
+    units = {"k": 1e3}
+    for ref, key in val.items():
+        v = spec.PARTS[ref]["value"]
+        num = float(v[:-1]) * units[v[-1]] if v[-1] in units else float(v)
+        assert num == pytest.approx(ovp.R[key]), ref
+    assert spec.PARTS["C_GOV1"]["value"] == "100n" and ovp.CGS == pytest.approx(100e-9)
+    assert spec.PARTS["U_OV1"]["lib_id"] == "cw_tx:MMTL431A"            # Diotec R(1) K(2) A(3), not TL431DBZ
+
+
+def test_ovp_threshold_window_and_hotplug():
+    d = _ovp()
+    assert d["PASS"] is True and all(d["checks"].values())
+    w = d["window_analytic"]
+    assert w["trip_corrected"]["min_V"] > 4.3 and w["trip_corrected"]["max_V"] <= 5.5
+    assert 4.3 < d["ramp_sim"]["trip_input_V"] <= 5.5 and d["ramp_sim"]["release_input_V"] > 4.3
+    assert {h["V"] for h in d["hotplug"]} >= {5.5, 6.0, 9.0, 12.0}
+    assert d["worst_hotplug_vsys_V_up_to_12V"] < 6.0
+    assert d["worst_vgs_abs_V_up_to_12V"] <= 12.0
+
+
+def test_ovp_beyond_range_is_reported_not_claimed():
+    d = _ovp()
+    assert d["beyond_range_20V"]["vds_max_V"] > 30.0          # why the protected range stops at 12 V

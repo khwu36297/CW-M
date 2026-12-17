@@ -96,3 +96,30 @@ Which bench overvoltage protection should be fitted?
 - (C) procedure only (TP-0 step 0).
 
 Recommendation: **B** (search and simulate under DR-008 once approved), keeping C in any case.
+
+## 6. Owner decision and implementation (2026-12-17, Message 19 → ECR-016)
+
+The owner approved Option B in principle, with conditions. The values were chosen and checked as follows.
+Simulation: `py simulation/power/run_bench_ovp.py` → `simulation/power/results/bench_ovp.json`.
+
+| Condition | Result | Status |
+|---|---|---|
+| 1. Trip window around 5.0 V | Diotec MMTL431A precision reference instead of a zener knee. Worst case 4.95–5.25 V: V_REF ±0.5 % plus 17 mV drift, I_REF ≤ 6.5 µA, resistors ±1 %, and the simulated offset of the TL431's gradual turn-on. Simulated trip 5.07 V, release 4.79 V (hysteresis R_OVH1). No trip at 4.3 V (4.2 V plus 0.1 V allowance); cut-off at least 0.75 V below the 6.0 V LP3470 limit | PASS (SIMULATED) |
+| 2. Hot-plug at 5.5 / 6 / 9 / 12 V | 32 cases: cable 0.3 and 3 µH, edge 50 ns and 1 µs, 4.8 and 10 µF downstream. Peak VIN_SYS ≤ 1 mV in every case: C_GOV1 holds Q_OV1 off until the detector has decided. The upstream node rings to 20.1 V at 12 V with 3 µH leads | PASS (SIMULATED) |
+| 3. \|Vgs\| of both AO3401 | BZX84B10 clamps on Q_REV1 (new D_GREV1) and Q_OV1. Worst \|Vgs\| 9.92 V against the 12 V rating (DS-11). V_DS ≤ 20.1 V against 30 V | PASS (SIMULATED) |
+| 4. Protected range | **−12 V … +12 V.** Above +12 V: at 20 V the cable ringing gives 30.6 V V_DS (above the 30 V rating), and R_OVK1 dissipation rises above the 0603 rating near 17 V. Not protected. Stated in TP-0 step 0a and on the silkscreen (LR-01) | Applied |
+| 5. ES parts, ECR, schematic, BOM, tests | MMTL431A ES 1998-0162-8, MMBT3906LT1G ES 0235-0223-4, BZX84B10 ES 1998-0157-5, plus resistors/capacitor already stocked. ECR-016. Schematic, netlist and ERC (0 errors), pin matrix 92/85/0, critical nets 21/21, BOM ES-only PASS. Tests and regression step `sim_bench_ovp` added | Done |
+
+**Design findings recorded honestly:**
+- The KiCad TL431DBZ symbol (K=1, REF=2, A=3) does not match the ES part's Diotec pinning (R=1, K=2, A=3). A
+  project symbol is used instead.
+- The first bias choice (R_OVBE1 10k) tripped falsely from about 3.6 V, because the TL431 conducts 66–150 µA below
+  V_REF. It was found in simulation and fixed (1k) before acceptance.
+
+**Models:**
+- MMTL431A: Diotec vendor SPICE.
+- AO3401: VDMOS fit to DS-11 (ASSUMED; AOS publishes no model on its product page).
+- MMBT3906: standard 2N3906 Gummel-Poon (ASSUMED representative).
+- BZX84B10: diode fit to the datasheet (ASSUMED).
+
+Bench verification: TP-0 step 0a.

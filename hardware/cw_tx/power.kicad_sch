@@ -1490,6 +1490,196 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Diode:BZX84Cxx"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "BZX84Cxx"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://diotec.com/tl_files/diotec/files/pdf/datasheets/bzx84c2v4.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "300mW Zener Diode, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "zener diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BZX84Cxx_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -1.27)
+						(xy -1.27 1.27)
+						(xy -0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0)
+						(xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27)
+						(xy 1.27 1.27)
+						(xy -1.27 0)
+						(xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "BZX84Cxx_1_1"
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 1.27 0 180)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Regulator_Linear:LD1117S33TR_SOT223"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1782,6 +1972,256 @@
 					(at 7.62 0 180)
 					(length 2.54)
 					(name "VO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_BJT:MMBT3906"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "MMBT3906"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3906-d.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, SOT-23"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "PNP"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=B 2=E 3=C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "PNP Transistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MMBT3906_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy 0.635 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 1.905)
+						(xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 0.635)
+						(xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635)
+						(xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 -1.778)
+						(xy 1.778 -2.286)
+						(xy 1.27 -1.27)
+						(xy 2.286 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "MMBT3906_1_1"
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2501,6 +2941,127 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "cw_tx:MMTL431A"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MMTL431A"
+				(at 0 -7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Adjustable precision shunt regulator 2.495 V +-0.5 %, Diotec pinning R(1) K(2) A(3)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MMTL431A_0_1"
+				(rectangle
+					(start -5.08 5.08)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "MMTL431A_1_1"
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "REF"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "cw_tx:SS-23-832C"
 			(pin_names
 				(offset 1.016)
@@ -2910,7 +3471,7 @@
 		)
 		(uuid "dda1651b-aaea-500b-950b-11ad2d3ef526")
 	)
-	(text "Custom symbols: MCP1642B-50 (DS20005253A Table 3-1), LP3470 (SNVS003G p.3), SS-23-832C (ES drawing)."
+	(text "Custom symbols: MCP1642B-50 (DS20005253A Table 3-1), LP3470 (SNVS003G p.3), SS-23-832C (ES drawing), MMTL431A (Diotec R1 K2 A3)."
 		(exclude_from_sim no)
 		(at 20 46 0)
 		(effects
@@ -3218,9 +3779,611 @@
 			)
 		)
 	)
+	(global_label "QREV1_G"
+		(shape passive)
+		(at 191.77 71.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e72e6baa-c962-5953-8676-cf04e7b1c753")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 191.77 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 189.23 71.12)
+		(uuid "714b484a-3516-561f-b12b-fa42b9ffeecb")
+	)
+	(global_label "VIN_BENCH_P"
+		(shape passive)
+		(at 184.15 71.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ac80c4f1-fb0b-5344-ae78-5335a777d5a7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 184.15 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "QOV_G"
+		(shape passive)
+		(at 228.6 88.9 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "78294597-bf73-5561-8cc7-cb006d385887")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 228.6 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "VIN_BENCH_P"
+		(shape passive)
+		(at 236.22 93.98 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "02eb524b-f1a3-5877-8e49-c1cdafc9e5a2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 236.22 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "VIN_BENCH_OV"
+		(shape passive)
+		(at 236.22 83.82 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a7ee1880-bcaf-510a-94cc-722a2e9e139c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 236.22 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "QOV_G"
+		(shape passive)
+		(at 254 77.47 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3a2b2530-49da-5769-8758-3dfe6b78329a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 254 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 254 85.09 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c516a3e3-4d20-5616-b6c6-b5f7724f521b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 254 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "QOV_G"
+		(shape passive)
+		(at 271.78 85.09 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c5499c42-bf72-5443-85ff-8d6f5498a196")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 271.78 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "VIN_BENCH_P"
+		(shape passive)
+		(at 271.78 92.71 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fd6e3da8-ff35-5380-8b19-4e72be36327a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 271.78 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "QOV_G"
+		(shape passive)
+		(at 313.69 71.12 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8c1aeff4-c34a-586e-ac7c-9623bb2b4974")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 313.69 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 311.15 71.12)
+		(uuid "2953c68f-d9ab-54d6-a49b-cde05589bbb2")
+	)
+	(global_label "VIN_BENCH_P"
+		(shape passive)
+		(at 306.07 71.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "69c3b66e-bc78-5905-90a5-0859f625d754")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 306.07 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "VIN_BENCH_P"
+		(shape passive)
+		(at 340.36 80.01 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ca5b65e1-6600-5611-8656-230bbe913f63")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OV_REF"
+		(shape passive)
+		(at 340.36 87.63 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6691e3b2-0755-578f-808c-0b0510931d30")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 340.36 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OV_REF"
+		(shape passive)
+		(at 358.14 77.47 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7108f8a6-7bd6-580f-9672-fb7b812b7798")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 358.14 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 358.14 85.09 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "9bcaf289-f723-5df0-b05d-0f06dbdd14c6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 358.14 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "QOV_G"
+		(shape passive)
+		(at 375.92 80.01 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e03cc50a-cdb7-5dd1-b087-0091aaaa9a02")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 375.92 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OV_REF"
+		(shape passive)
+		(at 375.92 87.63 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "5e929930-4a8b-5c00-a0c2-3b2e314ed46b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 375.92 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OV_REF"
+		(shape passive)
+		(at 403.86 76.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e220b198-8c67-5bd2-938e-54fec37b48dc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 403.86 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OV_K"
+		(shape passive)
+		(at 419.1 76.2 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "269dc731-1fda-59b3-9e21-cb5cb3e87032")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 419.1 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 411.48 86.36 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1adc38cc-89a0-5cbb-b5b1-a371b6c9d2cb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 411.48 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OV_K"
+		(shape passive)
+		(at 447.04 77.47 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8c1d620f-b744-5c0c-b5a8-a866b646c568")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 447.04 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OV_B"
+		(shape passive)
+		(at 447.04 85.09 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c269f061-fb14-52fb-8d40-bbdbc142e5c2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 447.04 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "VIN_BENCH_P"
+		(shape passive)
+		(at 464.82 77.47 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3b2d4d67-03c9-5504-b62f-9337e548c289")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 464.82 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OV_B"
+		(shape passive)
+		(at 464.82 85.09 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4b1885be-e0d4-5d0b-aeb0-aa59a7b4a8ca")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 464.82 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "OV_B"
+		(shape passive)
+		(at 490.22 88.9 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d6d7cc88-9413-50d1-a5d4-f2ee94d8cefb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 490.22 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "VIN_BENCH_P"
+		(shape passive)
+		(at 497.84 93.98 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "11033c32-7fa3-5273-9e52-7eba097ee096")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 497.84 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "QOV_G"
+		(shape passive)
+		(at 497.84 83.82 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "65a268ea-8523-560c-b709-c8799fb30991")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 497.84 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "QREV2_G"
 		(shape passive)
-		(at 180.34 88.9 180)
+		(at 35.56 137.16 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3230,7 +4393,7 @@
 		)
 		(uuid "1f8c9593-1f39-5d79-aba5-0f37f5ee10d1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 180.34 88.9 0)
+			(at 35.56 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3242,7 +4405,7 @@
 	)
 	(global_label "VBAT_PROT"
 		(shape passive)
-		(at 187.96 93.98 270)
+		(at 43.18 142.24 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3252,7 +4415,7 @@
 		)
 		(uuid "4b0d4fb5-6715-589a-a416-72981b112a8a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 93.98 0)
+			(at 43.18 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3264,7 +4427,7 @@
 	)
 	(global_label "VBAT_P"
 		(shape passive)
-		(at 187.96 83.82 90)
+		(at 43.18 132.08 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3274,7 +4437,7 @@
 		)
 		(uuid "aea931bb-c337-57ae-b852-10200438783f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.96 83.82 0)
+			(at 43.18 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3286,7 +4449,7 @@
 	)
 	(global_label "QREV2_G"
 		(shape passive)
-		(at 205.74 77.47 90)
+		(at 60.96 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3296,7 +4459,7 @@
 		)
 		(uuid "a65d7272-e51d-5c00-aad2-811045ec0dc6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.74 77.47 0)
+			(at 60.96 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3308,7 +4471,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 205.74 85.09 270)
+		(at 60.96 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3318,7 +4481,7 @@
 		)
 		(uuid "3556778e-8fce-57d0-894c-4538f948b674")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.74 85.09 0)
+			(at 60.96 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3328,9 +4491,9 @@
 			)
 		)
 	)
-	(global_label "VIN_BENCH_P"
+	(global_label "VIN_BENCH_OV"
 		(shape passive)
-		(at 238.76 71.12 180)
+		(at 93.98 119.38 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3340,7 +4503,7 @@
 		)
 		(uuid "490860cf-d7b5-5eff-9b4c-491f014ca4ae")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 71.12 0)
+			(at 93.98 119.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3352,7 +4515,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 238.76 73.66 180)
+		(at 93.98 121.92 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3362,7 +4525,7 @@
 		)
 		(uuid "cc3d9285-d51e-5da8-9b20-179d0e7074ec")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 73.66 0)
+			(at 93.98 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3374,7 +4537,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 238.76 76.2 180)
+		(at 93.98 124.46 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3384,7 +4547,7 @@
 		)
 		(uuid "67dd38d0-7d71-5cb7-b329-6459a8ef954d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 76.2 0)
+			(at 93.98 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3396,7 +4559,7 @@
 	)
 	(global_label "VBAT_PROT"
 		(shape passive)
-		(at 238.76 78.74 180)
+		(at 93.98 127 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3406,7 +4569,7 @@
 		)
 		(uuid "b8f44bfa-9805-5f6b-8338-cc159a77e9b1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 78.74 0)
+			(at 93.98 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3416,9 +4579,9 @@
 			)
 		)
 	)
-	(global_label "VIN_BENCH_P"
+	(global_label "VIN_BENCH_OV"
 		(shape passive)
-		(at 254 71.12 0)
+		(at 109.22 119.38 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3428,7 +4591,7 @@
 		)
 		(uuid "7612efaa-de31-5455-92b1-06317a1df12b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 254 71.12 0)
+			(at 109.22 119.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3440,7 +4603,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 254 73.66 0)
+		(at 109.22 121.92 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3450,7 +4613,7 @@
 		)
 		(uuid "047f55e0-0185-5152-970e-73ffdb18c17f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 254 73.66 0)
+			(at 109.22 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3462,7 +4625,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 254 76.2 0)
+		(at 109.22 124.46 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3472,7 +4635,7 @@
 		)
 		(uuid "82b068ac-b9c6-51ef-8a5f-b759fd4847fe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 254 76.2 0)
+			(at 109.22 124.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3484,7 +4647,7 @@
 	)
 	(global_label "VBAT_PROT"
 		(shape passive)
-		(at 254 78.74 0)
+		(at 109.22 127 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3494,7 +4657,7 @@
 		)
 		(uuid "cc25f2b1-6a9e-514d-842f-4389925b36a1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 254 78.74 0)
+			(at 109.22 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3506,7 +4669,7 @@
 	)
 	(global_label "UVLO_SRT"
 		(shape passive)
-		(at 299.72 81.28 180)
+		(at 154.94 132.08 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3516,7 +4679,7 @@
 		)
 		(uuid "093f9142-9977-546b-b90c-b9380ceeb248")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 299.72 81.28 0)
+			(at 154.94 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3528,7 +4691,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 307.34 86.36 270)
+		(at 162.56 137.16 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3538,7 +4701,7 @@
 		)
 		(uuid "3350bc0a-ef0c-55d7-9ce7-a4bed7f1147e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 307.34 86.36 0)
+			(at 162.56 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3550,7 +4713,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 299.72 78.74 180)
+		(at 154.94 129.54 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3560,7 +4723,7 @@
 		)
 		(uuid "c0df25b1-aa6f-5689-8324-b92dc82b45a7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 299.72 78.74 0)
+			(at 154.94 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3572,7 +4735,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 299.72 76.2 180)
+		(at 154.94 127 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3582,7 +4745,7 @@
 		)
 		(uuid "20440440-2885-568c-aa93-0bfe99fc13ca")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 299.72 76.2 0)
+			(at 154.94 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3594,7 +4757,7 @@
 	)
 	(global_label "BOOST_EN"
 		(shape passive)
-		(at 314.96 76.2 0)
+		(at 170.18 127 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3604,7 +4767,7 @@
 		)
 		(uuid "5db861c5-b303-5c1a-b366-8bdd961ede1b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 314.96 76.2 0)
+			(at 170.18 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3616,7 +4779,7 @@
 	)
 	(global_label "UVLO_SRT"
 		(shape passive)
-		(at 342.9 77.47 90)
+		(at 200.66 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3626,7 +4789,7 @@
 		)
 		(uuid "88af095b-1d03-5741-af89-882377156543")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 342.9 77.47 0)
+			(at 200.66 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3638,7 +4801,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 342.9 85.09 270)
+		(at 200.66 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3648,7 +4811,7 @@
 		)
 		(uuid "e36cd463-09b4-52a5-99b4-6261fd94db19")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 342.9 85.09 0)
+			(at 200.66 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3660,7 +4823,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 360.68 82.55 90)
+		(at 218.44 130.81 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3670,7 +4833,7 @@
 		)
 		(uuid "f26eded2-c6ee-5420-9939-9c2102156d04")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 360.68 82.55 0)
+			(at 218.44 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3682,7 +4845,7 @@
 	)
 	(global_label "BOOST_EN"
 		(shape passive)
-		(at 360.68 90.17 270)
+		(at 218.44 138.43 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3692,7 +4855,7 @@
 		)
 		(uuid "bf06d6d6-e4ed-5ffd-abdb-1d3b62a29a5c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 360.68 90.17 0)
+			(at 218.44 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3704,7 +4867,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 381 77.47 90)
+		(at 236.22 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3714,7 +4877,7 @@
 		)
 		(uuid "c45afb2a-b1c4-5090-8004-82e22061b67d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 381 77.47 0)
+			(at 236.22 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3726,7 +4889,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 381 85.09 270)
+		(at 236.22 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3736,7 +4899,7 @@
 		)
 		(uuid "1c686fef-c3be-5e3f-b03d-be9df77f334e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 381 85.09 0)
+			(at 236.22 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3748,7 +4911,7 @@
 	)
 	(global_label "BOOST_EN"
 		(shape passive)
-		(at 408.94 78.74 180)
+		(at 266.7 129.54 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3758,7 +4921,7 @@
 		)
 		(uuid "8eebcbcc-09b3-5d59-9846-ddf344609b59")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 408.94 78.74 0)
+			(at 266.7 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3769,16 +4932,16 @@
 		)
 	)
 	(no_connect
-		(at 429.26 81.28)
+		(at 287.02 132.08)
 		(uuid "a2b04588-383d-5a18-958c-efe86b3f9008")
 	)
 	(no_connect
-		(at 429.26 78.74)
+		(at 287.02 129.54)
 		(uuid "1814c30b-e2e8-5edd-ad92-12998cf2e5e8")
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 429.26 76.2 0)
+		(at 287.02 127 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3788,7 +4951,7 @@
 		)
 		(uuid "d88f0be2-c6b9-5e65-853e-be3e7a75f775")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 429.26 76.2 0)
+			(at 287.02 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3800,7 +4963,7 @@
 	)
 	(global_label "BOOST_SW"
 		(shape passive)
-		(at 408.94 81.28 180)
+		(at 266.7 132.08 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3810,7 +4973,7 @@
 		)
 		(uuid "9c2cc422-51f5-5605-8e72-d4f5fb0bb80c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 408.94 81.28 0)
+			(at 266.7 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3822,7 +4985,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 421.64 86.36 270)
+		(at 279.4 137.16 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3832,7 +4995,7 @@
 		)
 		(uuid "86bb125e-97fc-5237-8978-a7799c9ecc4b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 421.64 86.36 0)
+			(at 279.4 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3844,7 +5007,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 419.1 86.36 270)
+		(at 276.86 137.16 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3854,7 +5017,7 @@
 		)
 		(uuid "b4fc5663-cca9-50c4-af7d-f49a665dfa9f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 419.1 86.36 0)
+			(at 276.86 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3866,7 +5029,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 408.94 76.2 180)
+		(at 266.7 127 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3876,7 +5039,7 @@
 		)
 		(uuid "901950f7-c822-5f0c-a48b-a8dfe81cbf7f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 408.94 76.2 0)
+			(at 266.7 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3888,7 +5051,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 454.66 82.55 90)
+		(at 312.42 130.81 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3898,7 +5061,7 @@
 		)
 		(uuid "6abbcb61-dd35-5954-aab3-70ba7545aaf9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 454.66 82.55 0)
+			(at 312.42 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3910,7 +5073,7 @@
 	)
 	(global_label "BOOST_SW"
 		(shape passive)
-		(at 454.66 90.17 270)
+		(at 312.42 138.43 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3920,7 +5083,7 @@
 		)
 		(uuid "59d04ce3-6189-582a-97dd-b12f22b27390")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 454.66 90.17 0)
+			(at 312.42 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3932,7 +5095,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 472.44 77.47 90)
+		(at 330.2 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3942,7 +5105,7 @@
 		)
 		(uuid "19dd6154-bae2-58de-8569-84d92506e188")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 472.44 77.47 0)
+			(at 330.2 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3954,7 +5117,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 472.44 85.09 270)
+		(at 330.2 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3964,7 +5127,7 @@
 		)
 		(uuid "69380fe6-c06b-537b-aa65-af0873b185ab")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 472.44 85.09 0)
+			(at 330.2 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3976,7 +5139,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 490.22 77.47 90)
+		(at 347.98 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -3986,7 +5149,7 @@
 		)
 		(uuid "b06cb232-2c4c-5325-8f62-8b444fbf5586")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 490.22 77.47 0)
+			(at 347.98 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3998,7 +5161,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 490.22 85.09 270)
+		(at 347.98 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4008,7 +5171,7 @@
 		)
 		(uuid "0227584b-330b-5cd6-bb9d-ed852f545d8a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 490.22 85.09 0)
+			(at 347.98 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4020,7 +5183,7 @@
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 508 77.47 90)
+		(at 365.76 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4030,7 +5193,7 @@
 		)
 		(uuid "5214ee3d-7983-5da6-94f8-df57c311fa82")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 508 77.47 0)
+			(at 365.76 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4042,7 +5205,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 508 85.09 270)
+		(at 365.76 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4052,7 +5215,7 @@
 		)
 		(uuid "1fa932d0-3d42-5e6b-86b7-27f77dd089a7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 508 85.09 0)
+			(at 365.76 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4064,7 +5227,7 @@
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 22.86 123.19 90)
+		(at 383.54 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4074,7 +5237,7 @@
 		)
 		(uuid "1de66542-72af-5953-b310-fc750b97a30a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 22.86 123.19 0)
+			(at 383.54 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4086,7 +5249,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 22.86 130.81 270)
+		(at 383.54 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4096,7 +5259,7 @@
 		)
 		(uuid "320f9e21-2f25-542d-b51e-76bdd97e6cbe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 22.86 130.81 0)
+			(at 383.54 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4108,7 +5271,7 @@
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 43.18 123.19 90)
+		(at 401.32 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4118,7 +5281,7 @@
 		)
 		(uuid "9390f75b-e4d8-52ff-b2a4-46098bd9a21d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 43.18 123.19 0)
+			(at 401.32 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4130,7 +5293,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 43.18 130.81 270)
+		(at 401.32 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4140,7 +5303,7 @@
 		)
 		(uuid "e3928268-2dce-59f3-8616-4f250cc898a1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 43.18 130.81 0)
+			(at 401.32 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4152,7 +5315,7 @@
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 60.96 128.27 90)
+		(at 421.64 133.35 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4162,7 +5325,7 @@
 		)
 		(uuid "c9a32038-e7f0-5688-af38-66c553bb4544")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.96 128.27 0)
+			(at 421.64 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4174,7 +5337,7 @@
 	)
 	(global_label "5V0_RFLDO"
 		(shape passive)
-		(at 60.96 135.89 270)
+		(at 421.64 140.97 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4184,7 +5347,7 @@
 		)
 		(uuid "5c64b4c8-520d-530b-beeb-3f3b604ea838")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.96 135.89 0)
+			(at 421.64 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4196,7 +5359,7 @@
 	)
 	(global_label "5V0_RFLDO"
 		(shape passive)
-		(at 78.74 123.19 90)
+		(at 439.42 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4206,7 +5369,7 @@
 		)
 		(uuid "c06d6e16-f370-57c4-9711-ba53a5d9cc7d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.74 123.19 0)
+			(at 439.42 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4218,7 +5381,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 78.74 130.81 270)
+		(at 439.42 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4228,7 +5391,7 @@
 		)
 		(uuid "ae622849-e6b8-567b-97ee-0ad43a178749")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.74 130.81 0)
+			(at 439.42 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4240,7 +5403,7 @@
 	)
 	(global_label "5V0_RFLDO"
 		(shape passive)
-		(at 96.52 123.19 90)
+		(at 457.2 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4250,7 +5413,7 @@
 		)
 		(uuid "1b913c16-7976-5039-8695-06b1e784f729")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 96.52 123.19 0)
+			(at 457.2 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4262,7 +5425,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 96.52 130.81 270)
+		(at 457.2 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4272,7 +5435,7 @@
 		)
 		(uuid "24c2ac72-5328-5d64-b73a-f8f2bfc289df")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 96.52 130.81 0)
+			(at 457.2 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4284,7 +5447,7 @@
 	)
 	(global_label "5V0_RFLDO"
 		(shape passive)
-		(at 114.3 128.27 90)
+		(at 474.98 130.81 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4294,7 +5457,7 @@
 		)
 		(uuid "90ab772b-0f2b-5c33-9ff1-48eb63bf7ff3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 114.3 128.27 0)
+			(at 474.98 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4306,7 +5469,7 @@
 	)
 	(global_label "DAMP_MID"
 		(shape passive)
-		(at 114.3 135.89 270)
+		(at 474.98 138.43 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4316,7 +5479,7 @@
 		)
 		(uuid "3711a292-8122-57e8-b3dc-bec1d28a6aec")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 114.3 135.89 0)
+			(at 474.98 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4328,7 +5491,7 @@
 	)
 	(global_label "DAMP_MID"
 		(shape passive)
-		(at 132.08 123.19 90)
+		(at 492.76 125.73 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4338,7 +5501,7 @@
 		)
 		(uuid "90a19e28-3db4-5cdd-95ff-5bd16bd7d7d4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 132.08 123.19 0)
+			(at 492.76 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4350,7 +5513,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 132.08 130.81 270)
+		(at 492.76 133.35 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4360,7 +5523,7 @@
 		)
 		(uuid "cc28a71e-1b5d-58c9-86a8-decf59cb08ad")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 132.08 130.81 0)
+			(at 492.76 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4372,7 +5535,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 170.18 129.54 270)
+		(at 45.72 175.26 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4382,7 +5545,7 @@
 		)
 		(uuid "5ea9e570-6ee5-5bc8-a6d0-f5c31a67dff5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 170.18 129.54 0)
+			(at 45.72 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4394,7 +5557,7 @@
 	)
 	(global_label "3V3_RF"
 		(shape passive)
-		(at 177.8 121.92 0)
+		(at 53.34 167.64 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4404,7 +5567,7 @@
 		)
 		(uuid "f8bd1503-f636-5588-83eb-03d6229e3214")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 177.8 121.92 0)
+			(at 53.34 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4416,7 +5579,7 @@
 	)
 	(global_label "5V0_RFLDO"
 		(shape passive)
-		(at 162.56 121.92 180)
+		(at 38.1 167.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4426,7 +5589,7 @@
 		)
 		(uuid "ec4abf7b-9a6f-5f17-bbfa-c824c834175d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 162.56 121.92 0)
+			(at 38.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4438,7 +5601,7 @@
 	)
 	(global_label "3V3_RF"
 		(shape passive)
-		(at 205.74 123.19 90)
+		(at 81.28 166.37 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4448,7 +5611,7 @@
 		)
 		(uuid "fdbc8169-2d21-5e11-ae8d-78e73e57b625")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.74 123.19 0)
+			(at 81.28 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4460,7 +5623,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 205.74 130.81 270)
+		(at 81.28 173.99 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4470,7 +5633,7 @@
 		)
 		(uuid "091c4d4d-02b7-5c75-92a7-bcaebfa96937")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 205.74 130.81 0)
+			(at 81.28 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4482,7 +5645,7 @@
 	)
 	(global_label "3V3_RF"
 		(shape passive)
-		(at 223.52 123.19 90)
+		(at 99.06 166.37 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4492,7 +5655,7 @@
 		)
 		(uuid "307c236c-11c3-51b7-a268-a10b3d26aed5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 223.52 123.19 0)
+			(at 99.06 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4504,7 +5667,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 223.52 130.81 270)
+		(at 99.06 173.99 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4514,7 +5677,7 @@
 		)
 		(uuid "21c95aa8-5e35-53ed-8dfa-8b550ae941f6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 223.52 130.81 0)
+			(at 99.06 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4526,7 +5689,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 256.54 129.54 270)
+		(at 132.08 175.26 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4536,7 +5699,7 @@
 		)
 		(uuid "dd227c13-3e87-5892-b82f-a45207abf0d0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 256.54 129.54 0)
+			(at 132.08 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4548,7 +5711,7 @@
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 248.92 121.92 180)
+		(at 124.46 167.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4558,7 +5721,7 @@
 		)
 		(uuid "2937ce13-319c-556c-8c97-6215781e8cdf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 248.92 121.92 0)
+			(at 124.46 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4570,7 +5733,7 @@
 	)
 	(global_label "3V3_LOGIC"
 		(shape passive)
-		(at 264.16 121.92 0)
+		(at 139.7 167.64 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4580,7 +5743,7 @@
 		)
 		(uuid "4a4cdf02-af43-5f54-8b3b-baf6e2400feb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 264.16 121.92 0)
+			(at 139.7 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4592,7 +5755,7 @@
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 294.64 123.19 90)
+		(at 170.18 166.37 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4602,7 +5765,7 @@
 		)
 		(uuid "e1f57b5f-48fd-57c8-afb7-8d672748a972")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 294.64 123.19 0)
+			(at 170.18 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4614,7 +5777,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 294.64 130.81 270)
+		(at 170.18 173.99 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4624,7 +5787,7 @@
 		)
 		(uuid "71b2f191-54ba-56bb-bc28-b2f2a8e968e3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 294.64 130.81 0)
+			(at 170.18 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4636,7 +5799,7 @@
 	)
 	(global_label "3V3_LOGIC"
 		(shape passive)
-		(at 312.42 123.19 90)
+		(at 187.96 166.37 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4646,7 +5809,7 @@
 		)
 		(uuid "5e322dca-22c1-53a3-b7d0-293fd6b4929f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 312.42 123.19 0)
+			(at 187.96 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4658,7 +5821,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 312.42 130.81 270)
+		(at 187.96 173.99 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4668,7 +5831,7 @@
 		)
 		(uuid "88db1ef5-91f2-5ac9-8c7d-515d91e9cb17")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 312.42 130.81 0)
+			(at 187.96 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4680,7 +5843,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 345.44 129.54 270)
+		(at 220.98 175.26 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4690,7 +5853,7 @@
 		)
 		(uuid "76a4d5ea-57c8-502a-bb4c-8484b2e6bc6e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 345.44 129.54 0)
+			(at 220.98 175.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4702,7 +5865,7 @@
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 337.82 121.92 180)
+		(at 213.36 167.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4712,7 +5875,7 @@
 		)
 		(uuid "92609714-d078-5b54-9bf2-f998f31f9237")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 337.82 121.92 0)
+			(at 213.36 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4724,7 +5887,7 @@
 	)
 	(global_label "3V3_PA"
 		(shape passive)
-		(at 353.06 121.92 0)
+		(at 228.6 167.64 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4734,7 +5897,7 @@
 		)
 		(uuid "4e57e178-b9ab-5223-8a92-32468714e509")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 353.06 121.92 0)
+			(at 228.6 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4746,7 +5909,7 @@
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 381 123.19 90)
+		(at 256.54 166.37 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4756,7 +5919,7 @@
 		)
 		(uuid "84c1fa1f-fa25-527c-8980-06577b002a72")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 381 123.19 0)
+			(at 256.54 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4768,7 +5931,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 381 130.81 270)
+		(at 256.54 173.99 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4778,7 +5941,7 @@
 		)
 		(uuid "c35a9dff-558b-50f1-bf23-fbd17b62451a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 381 130.81 0)
+			(at 256.54 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4790,7 +5953,7 @@
 	)
 	(global_label "3V3_PA"
 		(shape passive)
-		(at 398.78 123.19 90)
+		(at 274.32 166.37 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4800,7 +5963,7 @@
 		)
 		(uuid "82020061-6309-51e4-9117-1cff52f06863")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 398.78 123.19 0)
+			(at 274.32 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4812,7 +5975,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 398.78 130.81 270)
+		(at 274.32 173.99 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4822,7 +5985,7 @@
 		)
 		(uuid "a215f438-846c-5548-99df-77fecac6d027")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 398.78 130.81 0)
+			(at 274.32 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4834,7 +5997,7 @@
 	)
 	(global_label "VBAT"
 		(shape passive)
-		(at 416.56 124.46 270)
+		(at 292.1 167.64 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4844,7 +6007,7 @@
 		)
 		(uuid "7a0254f9-62c7-5f0c-9c1b-5c5340ddb320")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 416.56 124.46 0)
+			(at 292.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4856,7 +6019,7 @@
 	)
 	(global_label "VIN_BENCH"
 		(shape passive)
-		(at 436.88 129.54 270)
+		(at 309.88 172.72 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4866,7 +6029,7 @@
 		)
 		(uuid "7f4dccf2-c82d-58ff-9b59-45059894d51f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 436.88 129.54 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4878,7 +6041,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 454.66 127 270)
+		(at 327.66 170.18 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4888,7 +6051,7 @@
 		)
 		(uuid "9c4915ba-945d-5f6d-b97d-fc9d24cc09d0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 454.66 127 0)
+			(at 327.66 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4900,7 +6063,7 @@
 	)
 	(global_label "BOOST_EN"
 		(shape passive)
-		(at 472.44 127 270)
+		(at 345.44 172.72 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4910,7 +6073,7 @@
 		)
 		(uuid "5d77c977-ad38-5ba0-bd6f-fb56dabedb3a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 472.44 127 0)
+			(at 345.44 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4922,7 +6085,7 @@
 	)
 	(global_label "5V0"
 		(shape passive)
-		(at 490.22 121.92 270)
+		(at 363.22 167.64 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4932,7 +6095,7 @@
 		)
 		(uuid "1af7f95e-fb95-529a-a617-d486731f8b48")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 490.22 121.92 0)
+			(at 363.22 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4944,7 +6107,7 @@
 	)
 	(global_label "3V3_RF"
 		(shape passive)
-		(at 508 127 270)
+		(at 381 170.18 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4954,7 +6117,7 @@
 		)
 		(uuid "7a159b7e-c044-51d6-aa31-6c5bf07882e2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 508 127 0)
+			(at 381 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4966,7 +6129,7 @@
 	)
 	(global_label "3V3_LOGIC"
 		(shape passive)
-		(at 525.78 129.54 270)
+		(at 398.78 172.72 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4976,7 +6139,7 @@
 		)
 		(uuid "83de2bad-3778-5ea2-bf54-336e73dfc201")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 525.78 129.54 0)
+			(at 398.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4988,7 +6151,7 @@
 	)
 	(global_label "3V3_PA"
 		(shape passive)
-		(at 22.86 167.64 270)
+		(at 416.56 170.18 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4998,7 +6161,7 @@
 		)
 		(uuid "c48e98b8-8d31-54c3-b1f7-b77c57550f74")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 22.86 167.64 0)
+			(at 416.56 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5010,7 +6173,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 43.18 162.56 270)
+		(at 436.88 167.64 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5020,7 +6183,7 @@
 		)
 		(uuid "3e427ea3-fa4d-5b6e-ae6d-471c7b10f7f0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 43.18 162.56 0)
+			(at 436.88 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5032,7 +6195,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 60.96 162.56 270)
+		(at 454.66 167.64 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5042,7 +6205,7 @@
 		)
 		(uuid "38e78765-471f-5f8c-aa44-1f57e3935776")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 60.96 162.56 0)
+			(at 454.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5054,7 +6217,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 78.74 162.56 270)
+		(at 472.44 167.64 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5064,7 +6227,7 @@
 		)
 		(uuid "319832e6-a55e-541b-9e4c-42348187a985")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 78.74 162.56 0)
+			(at 472.44 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5076,7 +6239,7 @@
 	)
 	(global_label "VIN_SYS"
 		(shape passive)
-		(at 96.52 167.64 270)
+		(at 490.22 170.18 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5086,7 +6249,7 @@
 		)
 		(uuid "21c03705-8255-5cea-9d7c-31263b7460b5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 96.52 167.64 0)
+			(at 490.22 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5098,7 +6261,7 @@
 	)
 	(global_label "5V0_RFLDO"
 		(shape passive)
-		(at 114.3 170.18 270)
+		(at 508 172.72 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5108,7 +6271,7 @@
 		)
 		(uuid "c269ff3c-9c4b-5662-9170-37f2ba650e4a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 114.3 170.18 0)
+			(at 508 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5854,16 +7017,16 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:AO3401A")
-		(at 185.42 88.9 0)
+		(lib_id "Diode:BZX84Cxx")
+		(at 187.96 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
-		(uuid "44b493ab-2ff6-5bec-b762-b24f23058eda")
-		(property "Reference" "Q_REV2"
-			(at 189.46 82.32 0)
+		(dnp no)
+		(uuid "1b4de947-5064-5f9a-aef4-96803238c085")
+		(property "Reference" "D_GREV1"
+			(at 193.27 69.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5871,8 +7034,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AO3401"
-			(at 189.46 84.82 0)
+		(property "Value" "BZX84B10"
+			(at 193.27 72.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5881,7 +7044,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 185.42 88.9 0)
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5891,7 +7054,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 88.9 0)
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5900,8 +7063,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "battery reverse-polarity FET"
-			(at 185.42 88.9 0)
+		(property "Description" "Q_REV1 |Vgs| clamp 9.8-10.2 V (DS-11 Vgs max 12 V); Diotec BZX84B2V4 series Version 2025-05-23: 1 = anode, 2 = NC, 3 = cathode; ES lookup 2026-12-17: 2,765 pcs"
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5910,8 +7073,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "AO3401"
-			(at 185.42 88.9 0)
+		(property "MPN" "BZX84B10"
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5920,8 +7083,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "AOS"
-			(at 185.42 88.9 0)
+		(property "Manufacturer" "Diotec"
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5930,8 +7093,8 @@
 				(hide yes)
 			)
 		)
-		(property "ES_PN" "1554-0006-1"
-			(at 185.42 88.9 0)
+		(property "ES_PN" "1998-0157-5"
+			(at 187.96 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5941,7 +7104,1486 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 185.42 88.9 0)
+			(at 187.96 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "Q_REV1 |Vgs| clamp 9.8-10.2 V (DS-11 Vgs max 12 V); Diotec BZX84B2V4 series Version 2025-05-23: 1 = anode, 2 = NC, 3 = cathode; ES lookup 2026-12-17: 2,765 pcs"
+			(at 187.96 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d440616d-e34a-58db-afa4-821575e2e04b")
+		)
+		(pin "2"
+			(uuid "792d9004-df3d-539e-9404-7c89a12b1983")
+		)
+		(pin "3"
+			(uuid "5d7e7f37-1911-5594-bca3-d71b30a0b644")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "D_GREV1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:AO3401A")
+		(at 233.68 88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2b35cbc5-1e38-52f5-acd5-4dd78de596a4")
+		(property "Reference" "Q_OV1"
+			(at 237.72 82.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3401"
+			(at 237.72 84.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 233.68 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 233.68 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "bench overvoltage cut-off P-FET (ECR-016): off above 4.95-5.25 V (sim trip 5.07 V)"
+			(at 233.68 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "AO3401"
+			(at 233.68 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "AOS"
+			(at 233.68 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "1554-0006-1"
+			(at 233.68 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 233.68 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "bench overvoltage cut-off P-FET (ECR-016): off above 4.95-5.25 V (sim trip 5.07 V)"
+			(at 233.68 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "003f289d-ee45-549b-a37c-1eabe12d20cd")
+		)
+		(pin "2"
+			(uuid "97fc3ba7-e1dd-5aa0-a49a-b0e72b965de3")
+		)
+		(pin "3"
+			(uuid "4f3880f1-1235-5e59-95f6-6da6988b8de0")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "Q_OV1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 254 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e2b87e76-6710-5482-869b-21e351d4d191")
+		(property "Reference" "R_GOV1"
+			(at 256.5 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 256.5 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 254 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 254 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "ES lookup 2026-12-17: 25,278 pcs; cut-off FET turn-on pull-down (soft start ~2-4 ms with C_GOV1)"
+			(at 254 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1003T5E"
+			(at 254 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Royalohm"
+			(at 254 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "0150-3056-5"
+			(at 254 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 254 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "ES lookup 2026-12-17: 25,278 pcs; cut-off FET turn-on pull-down (soft start ~2-4 ms with C_GOV1)"
+			(at 254 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f1221ff4-4d5f-588d-8749-3d7406782e9d")
+		)
+		(pin "2"
+			(uuid "18107dc2-d027-51c5-8c96-49736a7a28fe")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "R_GOV1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 271.78 88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0fa25b6b-d517-54fd-bb70-9ba8f1362b4e")
+		(property "Reference" "C_GOV1"
+			(at 274.28 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 274.28 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 271.78 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "holds Q_OV1 off at hot-plug until the detector decides"
+			(at 271.78 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603B104K500CT"
+			(at 271.78 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Walsin"
+			(at 271.78 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "0328-0024-9"
+			(at 271.78 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 271.78 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "holds Q_OV1 off at hot-plug until the detector decides"
+			(at 271.78 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "247deff4-d24b-58b0-a8a7-29f065428147")
+		)
+		(pin "2"
+			(uuid "8bfb18e1-c610-5063-ba86-83d783aaf419")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "C_GOV1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Diode:BZX84Cxx")
+		(at 309.88 71.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1131b842-9bc1-5f3f-86a8-799df9f05c82")
+		(property "Reference" "D_GOV1"
+			(at 315.19 69.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BZX84B10"
+			(at 315.19 72.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 309.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "Q_OV1 |Vgs| clamp 9.8-10.2 V; 1 = anode, 3 = cathode"
+			(at 309.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "BZX84B10"
+			(at 309.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Diotec"
+			(at 309.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "1998-0157-5"
+			(at 309.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 309.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "Q_OV1 |Vgs| clamp 9.8-10.2 V; 1 = anode, 3 = cathode"
+			(at 309.88 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "29acbcca-77b3-54d7-9657-269c6bf92172")
+		)
+		(pin "2"
+			(uuid "d2650b5c-dde1-583d-946b-1d20249d35ed")
+		)
+		(pin "3"
+			(uuid "24f04c8e-df36-5781-aa63-a08b1d38cca8")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "D_GOV1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 340.36 83.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "54ca0dc3-6f5e-57d4-8ba0-364967935828")
+		(property "Reference" "R_OVT1"
+			(at 342.86 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 342.86 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 340.36 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 340.36 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider top (trip = 2.495 V x (1 + 10k / (10k || 220k)))"
+			(at 340.36 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 340.36 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Royalohm"
+			(at 340.36 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "0150-2276-7"
+			(at 340.36 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 340.36 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider top (trip = 2.495 V x (1 + 10k / (10k || 220k)))"
+			(at 340.36 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8a84bcd8-cc9e-55a5-8402-ff86c51678ef")
+		)
+		(pin "2"
+			(uuid "1dcb2402-a923-58b0-90a2-26f2174352f6")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "R_OVT1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 358.14 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d6d2b234-90d8-517d-b509-cd0f142a2964")
+		(property "Reference" "R_OVB1"
+			(at 360.64 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 360.64 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 358.14 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 358.14 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider bottom"
+			(at 358.14 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1002T5E"
+			(at 358.14 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Royalohm"
+			(at 358.14 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "0150-2276-7"
+			(at 358.14 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 358.14 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; OVP divider bottom"
+			(at 358.14 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3f5f9049-f62b-52a9-8997-1a36277efed8")
+		)
+		(pin "2"
+			(uuid "3e3610aa-ba31-57a6-91c3-0e50a836f253")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "R_OVB1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 375.92 83.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2bb94c6f-5922-5930-9b33-d25a8c7f95ab")
+		(property "Reference" "R_OVH1"
+			(at 378.42 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "220k"
+			(at 378.42 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 375.92 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 375.92 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "ES lookup 2026-12-17: 1,652 pcs; OVP hysteresis (trip 5.07 V / release 4.79 V simulated)"
+			(at 375.92 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2203T5E"
+			(at 375.92 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Royalohm"
+			(at 375.92 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "0150-3851-7"
+			(at 375.92 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 375.92 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "ES lookup 2026-12-17: 1,652 pcs; OVP hysteresis (trip 5.07 V / release 4.79 V simulated)"
+			(at 375.92 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "27829147-4349-50e4-a40f-f08f931cc6e3")
+		)
+		(pin "2"
+			(uuid "6aa28b87-927b-576c-a329-340262b9566f")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "R_OVH1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cw_tx:MMTL431A")
+		(at 411.48 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5044ca19-54cc-5701-ac56-50c51da3f46b")
+		(property "Reference" "U_OV1"
+			(at 420.6 74.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MMTL431A"
+			(at 420.6 77.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 411.48 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 411.48 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "2.495 V +-0.5 % shunt reference as comparator; Diotec Version 2026-08-07 p.1 pinning R(1) K(2) A(3) (differs from TI DBZ); ES lookup 2026-12-17: 8,415 pcs"
+			(at 411.48 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MMTL431A"
+			(at 411.48 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Diotec"
+			(at 411.48 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "1998-0162-8"
+			(at 411.48 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 411.48 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "2.495 V +-0.5 % shunt reference as comparator; Diotec Version 2026-08-07 p.1 pinning R(1) K(2) A(3) (differs from TI DBZ); ES lookup 2026-12-17: 8,415 pcs"
+			(at 411.48 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3f5493da-f957-5655-8848-6e88ba6f25ae")
+		)
+		(pin "2"
+			(uuid "1ab842f5-0002-5388-8d96-5066fedcdf28")
+		)
+		(pin "3"
+			(uuid "75409357-e3e7-5eec-aa29-32c513e97867")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "U_OV1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 447.04 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d1a8de89-30d4-51de-8dab-836d24528c40")
+		(property "Reference" "R_OVK1"
+			(at 449.54 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 449.54 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 447.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 447.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "PNP base drive from the TL431 cathode"
+			(at 447.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF2201T5E"
+			(at 447.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Royalohm"
+			(at 447.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "0150-2233-2"
+			(at 447.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 447.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "PNP base drive from the TL431 cathode"
+			(at 447.04 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8082dfdc-eec5-502a-90dc-ce3107ca1333")
+		)
+		(pin "2"
+			(uuid "5cdaf835-7ebe-595a-acfe-5b44192e3845")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "R_OVK1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 464.82 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "51603c3e-4d55-5216-8229-ab46ff89da87")
+		(property "Reference" "R_OVBE1"
+			(at 467.32 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 467.32 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 464.82 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 464.82 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "PNP base-emitter: keeps Q_OVD1 off with the TL431 sub-threshold current"
+			(at 464.82 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF1001T5E"
+			(at 464.82 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Royalohm"
+			(at 464.82 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "0150-2454-3"
+			(at 464.82 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 464.82 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "PNP base-emitter: keeps Q_OVD1 off with the TL431 sub-threshold current"
+			(at 464.82 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "756f2852-9cb8-5ff9-b98c-9fc9f9f7b529")
+		)
+		(pin "2"
+			(uuid "f81044e4-1751-5114-9a46-436852b6d418")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "R_OVBE1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_BJT:MMBT3906")
+		(at 495.3 88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "27ed41b2-682d-5126-8790-c17360538b09")
+		(property "Reference" "Q_OVD1"
+			(at 499.34 82.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MMBT3906"
+			(at 499.34 84.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 495.3 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 495.3 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "pulls Q_OV1 gate to source above the trip voltage; MMBT3906LT1/D Rev. 15 p.1: 1 = B, 2 = E, 3 = C; ES lookup 2026-12-17: 28,693 pcs"
+			(at 495.3 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MMBT3906LT1G"
+			(at 495.3 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "onsemi"
+			(at 495.3 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "0235-0223-4"
+			(at 495.3 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 495.3 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Note" "pulls Q_OV1 gate to source above the trip voltage; MMBT3906LT1/D Rev. 15 p.1: 1 = B, 2 = E, 3 = C; ES lookup 2026-12-17: 28,693 pcs"
+			(at 495.3 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ec64ade1-60c1-5abc-9514-600fdc01d1eb")
+		)
+		(pin "2"
+			(uuid "8c6274ce-4311-55ae-8d0d-9b447fc86d99")
+		)
+		(pin "3"
+			(uuid "bf147424-fd14-514d-a73e-b5e52a19b73d")
+		)
+		(instances
+			(project "cw_tx"
+				(path "/515d0754-2d98-500c-aec1-ae1a894360e1/c7bae38a-ca6d-5abe-8470-5519b0972386"
+					(reference "Q_OVD1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:AO3401A")
+		(at 40.64 137.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid "44b493ab-2ff6-5bec-b762-b24f23058eda")
+		(property "Reference" "Q_REV2"
+			(at 44.68 130.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3401"
+			(at 44.68 133.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 40.64 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 40.64 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "battery reverse-polarity FET"
+			(at 40.64 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "AO3401"
+			(at 40.64 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "AOS"
+			(at 40.64 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "ES_PN" "1554-0006-1"
+			(at 40.64 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Status" "PROPOSED"
+			(at 40.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5951,7 +8593,7 @@
 			)
 		)
 		(property "Note" "battery reverse-polarity FET"
-			(at 185.42 88.9 0)
+			(at 40.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5980,7 +8622,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 205.74 81.28 0)
+		(at 60.96 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5988,7 +8630,7 @@
 		(dnp yes)
 		(uuid "6d2758ea-15fa-5291-b26b-ddc853d976e2")
 		(property "Reference" "R_QREV2"
-			(at 208.24 80.01 0)
+			(at 63.46 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5997,7 +8639,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 208.24 82.55 0)
+			(at 63.46 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6006,7 +8648,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 205.74 81.28 0)
+			(at 60.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6016,7 +8658,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 81.28 0)
+			(at 60.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6026,7 +8668,7 @@
 			)
 		)
 		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; AO3401 gate pull-down"
-			(at 205.74 81.28 0)
+			(at 60.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6036,7 +8678,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1002T5E"
-			(at 205.74 81.28 0)
+			(at 60.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6046,7 +8688,7 @@
 			)
 		)
 		(property "Manufacturer" "Royalohm"
-			(at 205.74 81.28 0)
+			(at 60.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6056,7 +8698,7 @@
 			)
 		)
 		(property "ES_PN" "0150-2276-7"
-			(at 205.74 81.28 0)
+			(at 60.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6066,7 +8708,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 205.74 81.28 0)
+			(at 60.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6076,7 +8718,7 @@
 			)
 		)
 		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; AO3401 gate pull-down"
-			(at 205.74 81.28 0)
+			(at 60.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6102,7 +8744,7 @@
 	)
 	(symbol
 		(lib_id "cw_tx:SS-23-832C")
-		(at 246.38 73.66 0)
+		(at 101.6 121.92 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6110,7 +8752,7 @@
 		(dnp no)
 		(uuid "c0331a67-0d18-57b6-b791-c6d6f1f8e156")
 		(property "Reference" "S1"
-			(at 255.5 69.62 0)
+			(at 110.72 117.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6119,7 +8761,7 @@
 			)
 		)
 		(property "Value" "BENCH/OFF/BATT"
-			(at 255.5 72.12 0)
+			(at 110.72 120.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6128,7 +8770,7 @@
 			)
 		)
 		(property "Footprint" "cw_tx:SS-23-832C"
-			(at 246.38 73.66 0)
+			(at 101.6 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6138,7 +8780,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 246.38 73.66 0)
+			(at 101.6 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6148,7 +8790,7 @@
 			)
 		)
 		(property "Description" "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint cw_tx:SS-23-832C from DS-16 (pitch 6.5 mm, rows 8.2 mm, pads 1-4 one row, 5-8 the other; S1-F1 fixed); verify the bridging sequence with a continuity check before fitting"
-			(at 246.38 73.66 0)
+			(at 101.6 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6158,7 +8800,7 @@
 			)
 		)
 		(property "MPN" "SS-23-832C"
-			(at 246.38 73.66 0)
+			(at 101.6 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6168,7 +8810,7 @@
 			)
 		)
 		(property "Manufacturer" "JIALONG"
-			(at 246.38 73.66 0)
+			(at 101.6 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6178,7 +8820,7 @@
 			)
 		)
 		(property "ES_PN" "0047-0004-3"
-			(at 246.38 73.66 0)
+			(at 101.6 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6188,7 +8830,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 246.38 73.66 0)
+			(at 101.6 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6198,7 +8840,7 @@
 			)
 		)
 		(property "Note" "2P3T slide 3 A; poles paralleled; contact order per ES drawing SS-23-832C.PDF (circuit view). Footprint cw_tx:SS-23-832C from DS-16 (pitch 6.5 mm, rows 8.2 mm, pads 1-4 one row, 5-8 the other; S1-F1 fixed); verify the bridging sequence with a continuity check before fitting"
-			(at 246.38 73.66 0)
+			(at 101.6 121.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6242,7 +8884,7 @@
 	)
 	(symbol
 		(lib_id "cw_tx:LP3470M5-3.08")
-		(at 307.34 78.74 0)
+		(at 162.56 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6250,7 +8892,7 @@
 		(dnp no)
 		(uuid "72e1ec5f-e899-564b-941e-5614cc63e51d")
 		(property "Reference" "U_UVLO1"
-			(at 316.46 74.7 0)
+			(at 171.68 125.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6259,7 +8901,7 @@
 			)
 		)
 		(property "Value" "LP3470M5-3.08"
-			(at 316.46 77.2 0)
+			(at 171.68 128 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6268,7 +8910,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 307.34 78.74 0)
+			(at 162.56 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6278,7 +8920,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 307.34 78.74 0)
+			(at 162.56 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6288,7 +8930,7 @@
 			)
 		)
 		(property "Description" "UVLO 3.08 V +/-1 %, hysteresis 35 mV typ; open-drain active-low Reset -> boost EN; senses VIN_SYS. Pinout SNVS003G p.3 Pin Functions: 1 SRT, 2 GND, 3 VCC1 (tie to VCC), 4 VCC, 5 Reset"
-			(at 307.34 78.74 0)
+			(at 162.56 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6298,7 +8940,7 @@
 			)
 		)
 		(property "MPN" "LP3470M5-3.08/NOPB"
-			(at 307.34 78.74 0)
+			(at 162.56 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6308,7 +8950,7 @@
 			)
 		)
 		(property "Manufacturer" "TI"
-			(at 307.34 78.74 0)
+			(at 162.56 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6318,7 +8960,7 @@
 			)
 		)
 		(property "ES_PN" "0086-0806-6"
-			(at 307.34 78.74 0)
+			(at 162.56 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6328,7 +8970,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 307.34 78.74 0)
+			(at 162.56 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6338,7 +8980,7 @@
 			)
 		)
 		(property "Note" "UVLO 3.08 V +/-1 %, hysteresis 35 mV typ; open-drain active-low Reset -> boost EN; senses VIN_SYS. Pinout SNVS003G p.3 Pin Functions: 1 SRT, 2 GND, 3 VCC1 (tie to VCC), 4 VCC, 5 Reset"
-			(at 307.34 78.74 0)
+			(at 162.56 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6373,7 +9015,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 342.9 81.28 0)
+		(at 200.66 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6381,7 +9023,7 @@
 		(dnp no)
 		(uuid "9a8be5c2-6e8f-55c7-bbcb-803093c9e12a")
 		(property "Reference" "C_SRT1"
-			(at 345.4 80.01 0)
+			(at 203.16 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6390,7 +9032,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 345.4 82.55 0)
+			(at 203.16 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6399,7 +9041,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 342.9 81.28 0)
+			(at 200.66 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6409,7 +9051,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 342.9 81.28 0)
+			(at 200.66 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6419,7 +9061,7 @@
 			)
 		)
 		(property "Description" "LP3470 SRT: tRP = 2000 x C1 = 200 ms with 100 nF (SNVS003G p.3 / 7.3.1)"
-			(at 342.9 81.28 0)
+			(at 200.66 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6429,7 +9071,7 @@
 			)
 		)
 		(property "MPN" "0603B104K500CT"
-			(at 342.9 81.28 0)
+			(at 200.66 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6439,7 +9081,7 @@
 			)
 		)
 		(property "Manufacturer" "Walsin"
-			(at 342.9 81.28 0)
+			(at 200.66 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6449,7 +9091,7 @@
 			)
 		)
 		(property "ES_PN" "0328-0024-9"
-			(at 342.9 81.28 0)
+			(at 200.66 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6459,7 +9101,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 342.9 81.28 0)
+			(at 200.66 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6469,7 +9111,7 @@
 			)
 		)
 		(property "Note" "LP3470 SRT: tRP = 2000 x C1 = 200 ms with 100 nF (SNVS003G p.3 / 7.3.1)"
-			(at 342.9 81.28 0)
+			(at 200.66 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6495,7 +9137,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 360.68 86.36 0)
+		(at 218.44 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6503,7 +9145,7 @@
 		(dnp no)
 		(uuid "fb2aab54-5b7e-5215-a10f-f3ee94d5775a")
 		(property "Reference" "R_EN1"
-			(at 363.18 85.09 0)
+			(at 220.94 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6512,7 +9154,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 363.18 87.63 0)
+			(at 220.94 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6521,7 +9163,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 360.68 86.36 0)
+			(at 218.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6531,7 +9173,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 360.68 86.36 0)
+			(at 218.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6541,7 +9183,7 @@
 			)
 		)
 		(property "Description" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; open-drain pull-up for boost EN; LP3470 requires 0.68-68 kOhm (SNVS003G 6.5 / 7.3.3); was 100k"
-			(at 360.68 86.36 0)
+			(at 218.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6551,7 +9193,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1002T5E"
-			(at 360.68 86.36 0)
+			(at 218.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6561,7 +9203,7 @@
 			)
 		)
 		(property "Manufacturer" "Royalohm"
-			(at 360.68 86.36 0)
+			(at 218.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6571,7 +9213,7 @@
 			)
 		)
 		(property "ES_PN" "0150-2276-7"
-			(at 360.68 86.36 0)
+			(at 218.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6581,7 +9223,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 360.68 86.36 0)
+			(at 218.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6591,7 +9233,7 @@
 			)
 		)
 		(property "Note" "ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 143,590 pcs; open-drain pull-up for boost EN; LP3470 requires 0.68-68 kOhm (SNVS003G 6.5 / 7.3.3); was 100k"
-			(at 360.68 86.36 0)
+			(at 218.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6617,7 +9259,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 381 81.28 0)
+		(at 236.22 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6625,7 +9267,7 @@
 		(dnp no)
 		(uuid "40d6a4a7-4635-5448-9678-20d71471ba8c")
 		(property "Reference" "C_UV1"
-			(at 383.5 80.01 0)
+			(at 238.72 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6634,7 +9276,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 383.5 82.55 0)
+			(at 238.72 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6643,7 +9285,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 381 81.28 0)
+			(at 236.22 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6653,7 +9295,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 381 81.28 0)
+			(at 236.22 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6663,7 +9305,7 @@
 			)
 		)
 		(property "Description" "LP3470 VCC bypass"
-			(at 381 81.28 0)
+			(at 236.22 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6673,7 +9315,7 @@
 			)
 		)
 		(property "MPN" "0603B104K500CT"
-			(at 381 81.28 0)
+			(at 236.22 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6683,7 +9325,7 @@
 			)
 		)
 		(property "Manufacturer" "Walsin"
-			(at 381 81.28 0)
+			(at 236.22 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6693,7 +9335,7 @@
 			)
 		)
 		(property "ES_PN" "0328-0024-9"
-			(at 381 81.28 0)
+			(at 236.22 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6703,7 +9345,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 381 81.28 0)
+			(at 236.22 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6713,7 +9355,7 @@
 			)
 		)
 		(property "Note" "LP3470 VCC bypass"
-			(at 381 81.28 0)
+			(at 236.22 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6739,7 +9381,7 @@
 	)
 	(symbol
 		(lib_id "cw_tx:MCP1642B-50")
-		(at 419.1 78.74 0)
+		(at 276.86 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6747,7 +9389,7 @@
 		(dnp no)
 		(uuid "69dc9a01-81c7-5186-a866-42f8bd6d4e11")
 		(property "Reference" "U_BOOST1"
-			(at 430.76 74.7 0)
+			(at 288.52 125.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6756,7 +9398,7 @@
 			)
 		)
 		(property "Value" "MCP1642B-50"
-			(at 430.76 77.2 0)
+			(at 288.52 128 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6765,7 +9407,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:MSOP-8_3x3mm_P0.65mm"
-			(at 419.1 78.74 0)
+			(at 276.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6775,7 +9417,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 419.1 78.74 0)
+			(at 276.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6785,7 +9427,7 @@
 			)
 		)
 		(property "Description" "5 V boost 1 MHz, PWM pulse-skipping; pinout DS20005253A Table 3-1 (fixed -50: 1 EN, 2 NC, 3 PG, 4 VOUT, 5 SW, 6 PGND, 7 SGND, 8 VIN); PG unused (NC); EN VIH >= 75 % VIN"
-			(at 419.1 78.74 0)
+			(at 276.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6795,7 +9437,7 @@
 			)
 		)
 		(property "MPN" "MCP1642B-50I/MS"
-			(at 419.1 78.74 0)
+			(at 276.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6805,7 +9447,7 @@
 			)
 		)
 		(property "Manufacturer" "Microchip"
-			(at 419.1 78.74 0)
+			(at 276.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6815,7 +9457,7 @@
 			)
 		)
 		(property "ES_PN" "0035-1846-2"
-			(at 419.1 78.74 0)
+			(at 276.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6825,7 +9467,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 419.1 78.74 0)
+			(at 276.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6835,7 +9477,7 @@
 			)
 		)
 		(property "Note" "5 V boost 1 MHz, PWM pulse-skipping; pinout DS20005253A Table 3-1 (fixed -50: 1 EN, 2 NC, 3 PG, 4 VOUT, 5 SW, 6 PGND, 7 SGND, 8 VIN); PG unused (NC); EN VIH >= 75 % VIN"
-			(at 419.1 78.74 0)
+			(at 276.86 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6879,7 +9521,7 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 454.66 86.36 0)
+		(at 312.42 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6887,7 +9529,7 @@
 		(dnp no)
 		(uuid "77502da7-0851-5287-98f4-86b376a8fbac")
 		(property "Reference" "L_BOOST1"
-			(at 457.16 85.09 0)
+			(at 314.92 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6896,7 +9538,7 @@
 			)
 		)
 		(property "Value" "4.7u"
-			(at 457.16 87.63 0)
+			(at 314.92 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6905,7 +9547,7 @@
 			)
 		)
 		(property "Footprint" "cw_tx:L_Murata_LQH44PN_4.0x4.0mm"
-			(at 454.66 86.36 0)
+			(at 312.42 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6915,7 +9557,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 454.66 86.36 0)
+			(at 312.42 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6925,7 +9567,7 @@
 			)
 		)
 		(property "Description" "boost inductor 4.7 uH +/-20 %: 2050 mA (inductance change) / 1900 mA (temperature rise), DCR 0.065 Ohm (Murata JELF243A_0190B-01 p.1 3.) >= 1.8 A requirement; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 6,131 pcs"
-			(at 454.66 86.36 0)
+			(at 312.42 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6935,7 +9577,7 @@
 			)
 		)
 		(property "MPN" "LQH44PN4R7MPRL"
-			(at 454.66 86.36 0)
+			(at 312.42 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6945,7 +9587,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 454.66 86.36 0)
+			(at 312.42 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6955,7 +9597,7 @@
 			)
 		)
 		(property "ES_PN" "0160-1109-7"
-			(at 454.66 86.36 0)
+			(at 312.42 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6965,7 +9607,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 454.66 86.36 0)
+			(at 312.42 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6975,7 +9617,7 @@
 			)
 		)
 		(property "Note" "boost inductor 4.7 uH +/-20 %: 2050 mA (inductance change) / 1900 mA (temperature rise), DCR 0.065 Ohm (Murata JELF243A_0190B-01 p.1 3.) >= 1.8 A requirement; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 6,131 pcs"
-			(at 454.66 86.36 0)
+			(at 312.42 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7001,7 +9643,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 472.44 81.28 0)
+		(at 330.2 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7009,7 +9651,7 @@
 		(dnp no)
 		(uuid "186bd4a4-78a8-5956-8380-08f7dfce3693")
 		(property "Reference" "C_BIN1"
-			(at 474.94 80.01 0)
+			(at 332.7 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7018,7 +9660,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 474.94 82.55 0)
+			(at 332.7 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7027,7 +9669,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 472.44 81.28 0)
+			(at 330.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7037,7 +9679,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 472.44 81.28 0)
+			(at 330.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7047,7 +9689,7 @@
 			)
 		)
 		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost input"
-			(at 472.44 81.28 0)
+			(at 330.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7057,7 +9699,7 @@
 			)
 		)
 		(property "MPN" "GRM21BR61C106KE15L"
-			(at 472.44 81.28 0)
+			(at 330.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7067,7 +9709,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 472.44 81.28 0)
+			(at 330.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7077,7 +9719,7 @@
 			)
 		)
 		(property "ES_PN" "0160-0260-1"
-			(at 472.44 81.28 0)
+			(at 330.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7087,7 +9729,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 472.44 81.28 0)
+			(at 330.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7097,7 +9739,7 @@
 			)
 		)
 		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost input"
-			(at 472.44 81.28 0)
+			(at 330.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7123,7 +9765,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 490.22 81.28 0)
+		(at 347.98 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7131,7 +9773,7 @@
 		(dnp no)
 		(uuid "1b84bc0d-2203-59b0-981c-9e3db4d45a07")
 		(property "Reference" "C_BIN2"
-			(at 492.72 80.01 0)
+			(at 350.48 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7140,7 +9782,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 492.72 82.55 0)
+			(at 350.48 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7149,7 +9791,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 490.22 81.28 0)
+			(at 347.98 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7159,7 +9801,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 490.22 81.28 0)
+			(at 347.98 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7169,7 +9811,7 @@
 			)
 		)
 		(property "Description" "boost input HF"
-			(at 490.22 81.28 0)
+			(at 347.98 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7179,7 +9821,7 @@
 			)
 		)
 		(property "MPN" "0603B104K500CT"
-			(at 490.22 81.28 0)
+			(at 347.98 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7189,7 +9831,7 @@
 			)
 		)
 		(property "Manufacturer" "Walsin"
-			(at 490.22 81.28 0)
+			(at 347.98 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7199,7 +9841,7 @@
 			)
 		)
 		(property "ES_PN" "0328-0024-9"
-			(at 490.22 81.28 0)
+			(at 347.98 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7209,7 +9851,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 490.22 81.28 0)
+			(at 347.98 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7219,7 +9861,7 @@
 			)
 		)
 		(property "Note" "boost input HF"
-			(at 490.22 81.28 0)
+			(at 347.98 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7245,7 +9887,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 508 81.28 0)
+		(at 365.76 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7253,7 +9895,7 @@
 		(dnp no)
 		(uuid "e1087d6d-224e-535b-aeed-2c34c2339bc7")
 		(property "Reference" "C_BOUT1"
-			(at 510.5 80.01 0)
+			(at 368.26 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7262,7 +9904,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 510.5 82.55 0)
+			(at 368.26 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7271,7 +9913,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 508 81.28 0)
+			(at 365.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7281,7 +9923,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 508 81.28 0)
+			(at 365.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7291,7 +9933,7 @@
 			)
 		)
 		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
-			(at 508 81.28 0)
+			(at 365.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7301,7 +9943,7 @@
 			)
 		)
 		(property "MPN" "GRM21BR61C106KE15L"
-			(at 508 81.28 0)
+			(at 365.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7311,7 +9953,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 508 81.28 0)
+			(at 365.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7321,7 +9963,7 @@
 			)
 		)
 		(property "ES_PN" "0160-0260-1"
-			(at 508 81.28 0)
+			(at 365.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7331,7 +9973,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 508 81.28 0)
+			(at 365.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7341,7 +9983,7 @@
 			)
 		)
 		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
-			(at 508 81.28 0)
+			(at 365.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7367,7 +10009,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 22.86 127 0)
+		(at 383.54 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7375,7 +10017,7 @@
 		(dnp no)
 		(uuid "ae4f42b6-4545-5a8a-be60-e6c9981d64b7")
 		(property "Reference" "C_BOUT3"
-			(at 25.36 125.73 0)
+			(at 386.04 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7384,7 +10026,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 25.36 128.27 0)
+			(at 386.04 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7393,7 +10035,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 22.86 127 0)
+			(at 383.54 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7403,7 +10045,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 127 0)
+			(at 383.54 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7413,7 +10055,7 @@
 			)
 		)
 		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
-			(at 22.86 127 0)
+			(at 383.54 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7423,7 +10065,7 @@
 			)
 		)
 		(property "MPN" "GRM21BR61C106KE15L"
-			(at 22.86 127 0)
+			(at 383.54 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7433,7 +10075,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 22.86 127 0)
+			(at 383.54 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7443,7 +10085,7 @@
 			)
 		)
 		(property "ES_PN" "0160-0260-1"
-			(at 22.86 127 0)
+			(at 383.54 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7453,7 +10095,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 22.86 127 0)
+			(at 383.54 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7463,7 +10105,7 @@
 			)
 		)
 		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; boost output (DS20005253A 5.5: 2 x 10 uF recommended)"
-			(at 22.86 127 0)
+			(at 383.54 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7489,7 +10131,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 43.18 127 0)
+		(at 401.32 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7497,7 +10139,7 @@
 		(dnp no)
 		(uuid "872354a0-395a-5af0-a97c-9e03050801cf")
 		(property "Reference" "C_BOUT2"
-			(at 45.68 125.73 0)
+			(at 403.82 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7506,7 +10148,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 45.68 128.27 0)
+			(at 403.82 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7515,7 +10157,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 43.18 127 0)
+			(at 401.32 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7525,7 +10167,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 127 0)
+			(at 401.32 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7535,7 +10177,7 @@
 			)
 		)
 		(property "Description" "boost output HF"
-			(at 43.18 127 0)
+			(at 401.32 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7545,7 +10187,7 @@
 			)
 		)
 		(property "MPN" "0603B104K500CT"
-			(at 43.18 127 0)
+			(at 401.32 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7555,7 +10197,7 @@
 			)
 		)
 		(property "Manufacturer" "Walsin"
-			(at 43.18 127 0)
+			(at 401.32 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7565,7 +10207,7 @@
 			)
 		)
 		(property "ES_PN" "0328-0024-9"
-			(at 43.18 127 0)
+			(at 401.32 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7575,7 +10217,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 43.18 127 0)
+			(at 401.32 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7585,7 +10227,7 @@
 			)
 		)
 		(property "Note" "boost output HF"
-			(at 43.18 127 0)
+			(at 401.32 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7611,7 +10253,7 @@
 	)
 	(symbol
 		(lib_id "Device:FerriteBead")
-		(at 60.96 132.08 0)
+		(at 421.64 137.16 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7619,7 +10261,7 @@
 		(dnp no)
 		(uuid "441f6920-159b-5242-81db-1d5a0896d61e")
 		(property "Reference" "FB1"
-			(at 63.46 130.81 0)
+			(at 424.14 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7628,7 +10270,7 @@
 			)
 		)
 		(property "Value" "BLM18PG121SN1D"
-			(at 63.46 133.35 0)
+			(at 424.14 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7637,7 +10279,7 @@
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
-			(at 60.96 132.08 0)
+			(at 421.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7647,7 +10289,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 132.08 0)
+			(at 421.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7657,7 +10299,7 @@
 			)
 		)
 		(property "Description" "bead used in power_rail_simulation model; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 24,000 pcs; 5V0 -> LDO_RF input filter"
-			(at 60.96 132.08 0)
+			(at 421.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7667,7 +10309,7 @@
 			)
 		)
 		(property "MPN" "BLM18PG121SN1D"
-			(at 60.96 132.08 0)
+			(at 421.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7677,7 +10319,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 60.96 132.08 0)
+			(at 421.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7687,7 +10329,7 @@
 			)
 		)
 		(property "ES_PN" "0160-1244-3"
-			(at 60.96 132.08 0)
+			(at 421.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7697,7 +10339,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 60.96 132.08 0)
+			(at 421.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7707,7 +10349,7 @@
 			)
 		)
 		(property "Note" "bead used in power_rail_simulation model; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 24,000 pcs; 5V0 -> LDO_RF input filter"
-			(at 60.96 132.08 0)
+			(at 421.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7733,7 +10375,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 78.74 127 0)
+		(at 439.42 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7741,7 +10383,7 @@
 		(dnp no)
 		(uuid "30fdb353-71b3-52b8-9e39-9372c79c5351")
 		(property "Reference" "C_RFI1"
-			(at 81.24 125.73 0)
+			(at 441.92 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7750,7 +10392,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 81.24 128.27 0)
+			(at 441.92 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7759,7 +10401,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 78.74 127 0)
+			(at 439.42 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7769,7 +10411,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 78.74 127 0)
+			(at 439.42 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7779,7 +10421,7 @@
 			)
 		)
 		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; LDO_RF input ceramic (low ESR, keep)"
-			(at 78.74 127 0)
+			(at 439.42 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7789,7 +10431,7 @@
 			)
 		)
 		(property "MPN" "GRM21BR61C106KE15L"
-			(at 78.74 127 0)
+			(at 439.42 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7799,7 +10441,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 78.74 127 0)
+			(at 439.42 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7809,7 +10451,7 @@
 			)
 		)
 		(property "ES_PN" "0160-0260-1"
-			(at 78.74 127 0)
+			(at 439.42 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7819,7 +10461,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 78.74 127 0)
+			(at 439.42 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7829,7 +10471,7 @@
 			)
 		)
 		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; LDO_RF input ceramic (low ESR, keep)"
-			(at 78.74 127 0)
+			(at 439.42 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7855,7 +10497,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 96.52 127 0)
+		(at 457.2 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7863,7 +10505,7 @@
 		(dnp no)
 		(uuid "b58628ee-a0ab-5f1a-8cc6-58dba6245460")
 		(property "Reference" "C_RFI2"
-			(at 99.02 125.73 0)
+			(at 459.7 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7872,7 +10514,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 99.02 128.27 0)
+			(at 459.7 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7881,7 +10523,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 96.52 127 0)
+			(at 457.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7891,7 +10533,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 127 0)
+			(at 457.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7901,7 +10543,7 @@
 			)
 		)
 		(property "Description" "LDO_RF input HF"
-			(at 96.52 127 0)
+			(at 457.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7911,7 +10553,7 @@
 			)
 		)
 		(property "MPN" "0603B104K500CT"
-			(at 96.52 127 0)
+			(at 457.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7921,7 +10563,7 @@
 			)
 		)
 		(property "Manufacturer" "Walsin"
-			(at 96.52 127 0)
+			(at 457.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7931,7 +10573,7 @@
 			)
 		)
 		(property "ES_PN" "0328-0024-9"
-			(at 96.52 127 0)
+			(at 457.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7941,7 +10583,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 96.52 127 0)
+			(at 457.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7951,7 +10593,7 @@
 			)
 		)
 		(property "Note" "LDO_RF input HF"
-			(at 96.52 127 0)
+			(at 457.2 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7977,7 +10619,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 114.3 132.08 0)
+		(at 474.98 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7985,7 +10627,7 @@
 		(dnp no)
 		(uuid "597fb4f5-4ddb-5457-8688-73d1573ebeb2")
 		(property "Reference" "C_DAMP1"
-			(at 116.8 130.81 0)
+			(at 477.48 133.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7994,7 +10636,7 @@
 			)
 		)
 		(property "Value" "47u"
-			(at 116.8 133.35 0)
+			(at 477.48 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8003,7 +10645,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 114.3 132.08 0)
+			(at 474.98 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8013,7 +10655,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 132.08 0)
+			(at 474.98 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8023,7 +10665,7 @@
 			)
 		)
 		(property "Description" "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC bias at 5 V -41.8 % -> 27.4 uF (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md; RK-30); damping branch 47 uF + 0.15 Ohm (RK-30 PASS)"
-			(at 114.3 132.08 0)
+			(at 474.98 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8033,7 +10675,7 @@
 			)
 		)
 		(property "MPN" "GRM32ER61C476ME15L"
-			(at 114.3 132.08 0)
+			(at 474.98 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8043,7 +10685,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 114.3 132.08 0)
+			(at 474.98 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8053,7 +10695,7 @@
 			)
 		)
 		(property "ES_PN" "0160-0237-1"
-			(at 114.3 132.08 0)
+			(at 474.98 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8063,7 +10705,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 114.3 132.08 0)
+			(at 474.98 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8073,7 +10715,7 @@
 			)
 		)
 		(property "Note" "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC bias at 5 V -41.8 % -> 27.4 uF (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md; RK-30); damping branch 47 uF + 0.15 Ohm (RK-30 PASS)"
-			(at 114.3 132.08 0)
+			(at 474.98 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8099,7 +10741,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 132.08 127 0)
+		(at 492.76 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8107,7 +10749,7 @@
 		(dnp no)
 		(uuid "93e881cf-9245-5f1c-a986-cddf8794c1b0")
 		(property "Reference" "R_DAMP1"
-			(at 134.58 125.73 0)
+			(at 495.26 128.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8116,7 +10758,7 @@
 			)
 		)
 		(property "Value" "0.15"
-			(at 134.58 128.27 0)
+			(at 495.26 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8125,7 +10767,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 132.08 127 0)
+			(at 492.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8135,7 +10777,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132.08 127 0)
+			(at 492.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8145,7 +10787,7 @@
 			)
 		)
 		(property "Description" "damping resistor of the 47 uF branch; RK-30 corners PASS with 0.15 ohm (R_opt 0.114-0.263 ohm, simulation/power/run_rk30_damping.py); ES stock only 40 pcs (2026-12-16) -> ES ALTERNATE: 2 x ROHM LTR18EZPFLR300 (0.30 ohm 1 % 1 W 1206, ES 0176-0655-2, 5,502 pcs 2026-12-17) in parallel = 0.15 ohm 2 W (layout LR-03); damping branch"
-			(at 132.08 127 0)
+			(at 492.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8155,7 +10797,7 @@
 			)
 		)
 		(property "MPN" "KRL2012E-C-R150-F-T5"
-			(at 132.08 127 0)
+			(at 492.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8165,7 +10807,7 @@
 			)
 		)
 		(property "Manufacturer" "Susumu"
-			(at 132.08 127 0)
+			(at 492.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8175,7 +10817,7 @@
 			)
 		)
 		(property "ES_PN" "0842-0054-7"
-			(at 132.08 127 0)
+			(at 492.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8185,7 +10827,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 132.08 127 0)
+			(at 492.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8195,7 +10837,7 @@
 			)
 		)
 		(property "Note" "damping resistor of the 47 uF branch; RK-30 corners PASS with 0.15 ohm (R_opt 0.114-0.263 ohm, simulation/power/run_rk30_damping.py); ES stock only 40 pcs (2026-12-16) -> ES ALTERNATE: 2 x ROHM LTR18EZPFLR300 (0.30 ohm 1 % 1 W 1206, ES 0176-0655-2, 5,502 pcs 2026-12-17) in parallel = 0.15 ohm 2 W (layout LR-03); damping branch"
-			(at 132.08 127 0)
+			(at 492.76 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8221,7 +10863,7 @@
 	)
 	(symbol
 		(lib_id "Regulator_Linear:LD1117S33TR_SOT223")
-		(at 170.18 121.92 0)
+		(at 45.72 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8229,7 +10871,7 @@
 		(dnp no)
 		(uuid "8c4d3fcd-bcce-5ea1-88b3-d17ee87aa364")
 		(property "Reference" "U_LDO_RF1"
-			(at 179.3 120.42 0)
+			(at 54.84 166.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8238,7 +10880,7 @@
 			)
 		)
 		(property "Value" "LDL1117S33R"
-			(at 179.3 122.92 0)
+			(at 54.84 168.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8247,7 +10889,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
-			(at 170.18 121.92 0)
+			(at 45.72 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8257,7 +10899,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 121.92 0)
+			(at 45.72 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8267,7 +10909,7 @@
 			)
 		)
 		(property "Description" "RF LDO 3V3_RF (ADF4351 + TCXO only); LD1117 SOT-223 symbol used, pinout to verify vs LDL1117"
-			(at 170.18 121.92 0)
+			(at 45.72 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8277,7 +10919,7 @@
 			)
 		)
 		(property "MPN" "LDL1117S33R"
-			(at 170.18 121.92 0)
+			(at 45.72 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8287,7 +10929,7 @@
 			)
 		)
 		(property "Manufacturer" "ST"
-			(at 170.18 121.92 0)
+			(at 45.72 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8297,7 +10939,7 @@
 			)
 		)
 		(property "ES_PN" "0083-0735-1"
-			(at 170.18 121.92 0)
+			(at 45.72 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8307,7 +10949,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 170.18 121.92 0)
+			(at 45.72 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8317,7 +10959,7 @@
 			)
 		)
 		(property "Note" "RF LDO 3V3_RF (ADF4351 + TCXO only); LD1117 SOT-223 symbol used, pinout to verify vs LDL1117"
-			(at 170.18 121.92 0)
+			(at 45.72 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8346,7 +10988,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 205.74 127 0)
+		(at 81.28 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8354,7 +10996,7 @@
 		(dnp no)
 		(uuid "a333931a-17fb-59b2-8082-d9c8518e13b1")
 		(property "Reference" "C_RFO1"
-			(at 208.24 125.73 0)
+			(at 83.78 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8363,7 +11005,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 208.24 128.27 0)
+			(at 83.78 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8372,7 +11014,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 205.74 127 0)
+			(at 81.28 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8382,7 +11024,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 127 0)
+			(at 81.28 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8392,7 +11034,7 @@
 			)
 		)
 		(property "Description" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; LDO_RF output"
-			(at 205.74 127 0)
+			(at 81.28 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8402,7 +11044,7 @@
 			)
 		)
 		(property "MPN" "GRM21BR61C106KE15L"
-			(at 205.74 127 0)
+			(at 81.28 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8412,7 +11054,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 205.74 127 0)
+			(at 81.28 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8422,7 +11064,7 @@
 			)
 		)
 		(property "ES_PN" "0160-0260-1"
-			(at 205.74 127 0)
+			(at 81.28 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8432,7 +11074,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 205.74 127 0)
+			(at 81.28 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8442,7 +11084,7 @@
 			)
 		)
 		(property "Note" "10 uF 16 V X5R 0805; ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 1,160 pcs (CL21A106KAYNNNE 0 stock); DC-bias derating at 5 V to include in the power re-run; LDO_RF output"
-			(at 205.74 127 0)
+			(at 81.28 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8468,7 +11110,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 223.52 127 0)
+		(at 99.06 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8476,7 +11118,7 @@
 		(dnp no)
 		(uuid "72a6e0bf-a169-5399-8cb6-b9723eb0ca57")
 		(property "Reference" "C_RFO2"
-			(at 226.02 125.73 0)
+			(at 101.56 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8485,7 +11127,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 226.02 128.27 0)
+			(at 101.56 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8494,7 +11136,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 223.52 127 0)
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8504,7 +11146,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 223.52 127 0)
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8514,7 +11156,7 @@
 			)
 		)
 		(property "Description" "LDO_RF output HF"
-			(at 223.52 127 0)
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8524,7 +11166,7 @@
 			)
 		)
 		(property "MPN" "0603B104K500CT"
-			(at 223.52 127 0)
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8534,7 +11176,7 @@
 			)
 		)
 		(property "Manufacturer" "Walsin"
-			(at 223.52 127 0)
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8544,7 +11186,7 @@
 			)
 		)
 		(property "ES_PN" "0328-0024-9"
-			(at 223.52 127 0)
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8554,7 +11196,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 223.52 127 0)
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8564,7 +11206,7 @@
 			)
 		)
 		(property "Note" "LDO_RF output HF"
-			(at 223.52 127 0)
+			(at 99.06 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8590,7 +11232,7 @@
 	)
 	(symbol
 		(lib_id "Regulator_Linear:MCP1700x-330xxMB")
-		(at 256.54 121.92 0)
+		(at 132.08 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8598,7 +11240,7 @@
 		(dnp no)
 		(uuid "8187c7e1-1d7f-55a6-bdc1-7ccf5428d83e")
 		(property "Reference" "U_LDO_LOGIC1"
-			(at 265.66 120.42 0)
+			(at 141.2 166.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8607,7 +11249,7 @@
 			)
 		)
 		(property "Value" "MCP1702-3.3"
-			(at 265.66 122.92 0)
+			(at 141.2 168.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8616,7 +11258,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
-			(at 256.54 121.92 0)
+			(at 132.08 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8626,7 +11268,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 256.54 121.92 0)
+			(at 132.08 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8636,7 +11278,7 @@
 			)
 		)
 		(property "Description" "3V3_LOGIC; MCP1700 SOT-89 symbol (MCP1702 pin-compatible, to verify)"
-			(at 256.54 121.92 0)
+			(at 132.08 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8646,7 +11288,7 @@
 			)
 		)
 		(property "MPN" "MCP1702T-3302E/MB"
-			(at 256.54 121.92 0)
+			(at 132.08 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8656,7 +11298,7 @@
 			)
 		)
 		(property "Manufacturer" "Microchip"
-			(at 256.54 121.92 0)
+			(at 132.08 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8666,7 +11308,7 @@
 			)
 		)
 		(property "ES_PN" "0035-0826-5"
-			(at 256.54 121.92 0)
+			(at 132.08 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8676,7 +11318,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 256.54 121.92 0)
+			(at 132.08 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8686,7 +11328,7 @@
 			)
 		)
 		(property "Note" "3V3_LOGIC; MCP1700 SOT-89 symbol (MCP1702 pin-compatible, to verify)"
-			(at 256.54 121.92 0)
+			(at 132.08 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8715,7 +11357,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 294.64 127 0)
+		(at 170.18 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8723,7 +11365,7 @@
 		(dnp no)
 		(uuid "9df1de1b-5c3a-5b7d-843d-9ba94fdc8fdf")
 		(property "Reference" "C_LGI1"
-			(at 297.14 125.73 0)
+			(at 172.68 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8732,7 +11374,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 297.14 128.27 0)
+			(at 172.68 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8741,7 +11383,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 294.64 127 0)
+			(at 170.18 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8751,7 +11393,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 294.64 127 0)
+			(at 170.18 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8761,7 +11403,7 @@
 			)
 		)
 		(property "Description" "LDO_LOGIC input"
-			(at 294.64 127 0)
+			(at 170.18 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8771,7 +11413,7 @@
 			)
 		)
 		(property "MPN" "CL21B105KBFNNNE"
-			(at 294.64 127 0)
+			(at 170.18 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8781,7 +11423,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung"
-			(at 294.64 127 0)
+			(at 170.18 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8791,7 +11433,7 @@
 			)
 		)
 		(property "ES_PN" "0082-0165-2"
-			(at 294.64 127 0)
+			(at 170.18 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8801,7 +11443,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 294.64 127 0)
+			(at 170.18 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8811,7 +11453,7 @@
 			)
 		)
 		(property "Note" "LDO_LOGIC input"
-			(at 294.64 127 0)
+			(at 170.18 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8837,7 +11479,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 312.42 127 0)
+		(at 187.96 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8845,7 +11487,7 @@
 		(dnp no)
 		(uuid "201e234e-d7a5-56ea-9b21-6cebc42b063f")
 		(property "Reference" "C_LGO1"
-			(at 314.92 125.73 0)
+			(at 190.46 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8854,7 +11496,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 314.92 128.27 0)
+			(at 190.46 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8863,7 +11505,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 312.42 127 0)
+			(at 187.96 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8873,7 +11515,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 312.42 127 0)
+			(at 187.96 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8883,7 +11525,7 @@
 			)
 		)
 		(property "Description" "LDO_LOGIC output"
-			(at 312.42 127 0)
+			(at 187.96 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8893,7 +11535,7 @@
 			)
 		)
 		(property "MPN" "CL21B105KBFNNNE"
-			(at 312.42 127 0)
+			(at 187.96 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8903,7 +11545,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung"
-			(at 312.42 127 0)
+			(at 187.96 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8913,7 +11555,7 @@
 			)
 		)
 		(property "ES_PN" "0082-0165-2"
-			(at 312.42 127 0)
+			(at 187.96 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8923,7 +11565,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 312.42 127 0)
+			(at 187.96 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8933,7 +11575,7 @@
 			)
 		)
 		(property "Note" "LDO_LOGIC output"
-			(at 312.42 127 0)
+			(at 187.96 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8959,7 +11601,7 @@
 	)
 	(symbol
 		(lib_id "Regulator_Linear:MCP1700x-330xxMB")
-		(at 345.44 121.92 0)
+		(at 220.98 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8967,7 +11609,7 @@
 		(dnp no)
 		(uuid "85e766b8-fd9f-5d0a-8c79-f84b4f76d1a1")
 		(property "Reference" "U_LDO_PA1"
-			(at 354.56 120.42 0)
+			(at 230.1 166.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8976,7 +11618,7 @@
 			)
 		)
 		(property "Value" "MCP1702-3.3"
-			(at 354.56 122.92 0)
+			(at 230.1 168.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8985,7 +11627,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-89-3"
-			(at 345.44 121.92 0)
+			(at 220.98 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8995,7 +11637,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 345.44 121.92 0)
+			(at 220.98 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9005,7 +11647,7 @@
 			)
 		)
 		(property "Description" "3V3_PA (PA ~35 mA, 250 mA part); MCP1702 chosen over a second LDL1117 (lower Iq, BOM reuse)"
-			(at 345.44 121.92 0)
+			(at 220.98 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9015,7 +11657,7 @@
 			)
 		)
 		(property "MPN" "MCP1702T-3302E/MB"
-			(at 345.44 121.92 0)
+			(at 220.98 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9025,7 +11667,7 @@
 			)
 		)
 		(property "Manufacturer" "Microchip"
-			(at 345.44 121.92 0)
+			(at 220.98 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9035,7 +11677,7 @@
 			)
 		)
 		(property "ES_PN" "0035-0826-5"
-			(at 345.44 121.92 0)
+			(at 220.98 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9045,7 +11687,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 345.44 121.92 0)
+			(at 220.98 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9055,7 +11697,7 @@
 			)
 		)
 		(property "Note" "3V3_PA (PA ~35 mA, 250 mA part); MCP1702 chosen over a second LDL1117 (lower Iq, BOM reuse)"
-			(at 345.44 121.92 0)
+			(at 220.98 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9084,7 +11726,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 381 127 0)
+		(at 256.54 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9092,7 +11734,7 @@
 		(dnp no)
 		(uuid "89e7a1e6-9418-5810-ad23-7b1898293e7c")
 		(property "Reference" "C_PAI1"
-			(at 383.5 125.73 0)
+			(at 259.04 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9101,7 +11743,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 383.5 128.27 0)
+			(at 259.04 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9110,7 +11752,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 381 127 0)
+			(at 256.54 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9120,7 +11762,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 381 127 0)
+			(at 256.54 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9130,7 +11772,7 @@
 			)
 		)
 		(property "Description" "LDO_PA input"
-			(at 381 127 0)
+			(at 256.54 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9140,7 +11782,7 @@
 			)
 		)
 		(property "MPN" "CL21B105KBFNNNE"
-			(at 381 127 0)
+			(at 256.54 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9150,7 +11792,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung"
-			(at 381 127 0)
+			(at 256.54 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9160,7 +11802,7 @@
 			)
 		)
 		(property "ES_PN" "0082-0165-2"
-			(at 381 127 0)
+			(at 256.54 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9170,7 +11812,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 381 127 0)
+			(at 256.54 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9180,7 +11822,7 @@
 			)
 		)
 		(property "Note" "LDO_PA input"
-			(at 381 127 0)
+			(at 256.54 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9206,7 +11848,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 398.78 127 0)
+		(at 274.32 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9214,7 +11856,7 @@
 		(dnp no)
 		(uuid "474f92b5-a606-5518-86bd-7242a8014224")
 		(property "Reference" "C_PAO1"
-			(at 401.28 125.73 0)
+			(at 276.82 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9223,7 +11865,7 @@
 			)
 		)
 		(property "Value" "1u"
-			(at 401.28 128.27 0)
+			(at 276.82 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9232,7 +11874,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 398.78 127 0)
+			(at 274.32 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9242,7 +11884,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 398.78 127 0)
+			(at 274.32 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9252,7 +11894,7 @@
 			)
 		)
 		(property "Description" "LDO_PA output"
-			(at 398.78 127 0)
+			(at 274.32 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9262,7 +11904,7 @@
 			)
 		)
 		(property "MPN" "CL21B105KBFNNNE"
-			(at 398.78 127 0)
+			(at 274.32 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9272,7 +11914,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung"
-			(at 398.78 127 0)
+			(at 274.32 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9282,7 +11924,7 @@
 			)
 		)
 		(property "ES_PN" "0082-0165-2"
-			(at 398.78 127 0)
+			(at 274.32 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9292,7 +11934,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 398.78 127 0)
+			(at 274.32 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9302,7 +11944,7 @@
 			)
 		)
 		(property "Note" "LDO_PA output"
-			(at 398.78 127 0)
+			(at 274.32 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9328,7 +11970,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 416.56 124.46 0)
+		(at 292.1 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9336,7 +11978,7 @@
 		(dnp no)
 		(uuid "c1c965dd-6ff7-56fb-808e-9d85551b8ac1")
 		(property "Reference" "TP_VBAT1"
-			(at 419.06 123.19 0)
+			(at 294.6 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9345,7 +11987,7 @@
 			)
 		)
 		(property "Value" "VBAT"
-			(at 419.06 125.73 0)
+			(at 294.6 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9354,7 +11996,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 416.56 124.46 0)
+			(at 292.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9364,7 +12006,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 416.56 124.46 0)
+			(at 292.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9374,7 +12016,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 416.56 124.46 0)
+			(at 292.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9384,7 +12026,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 416.56 124.46 0)
+			(at 292.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9394,7 +12036,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 416.56 124.46 0)
+			(at 292.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9404,7 +12046,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 416.56 124.46 0)
+			(at 292.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9414,7 +12056,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 416.56 124.46 0)
+			(at 292.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9424,7 +12066,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 416.56 124.46 0)
+			(at 292.1 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9447,7 +12089,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 436.88 129.54 0)
+		(at 309.88 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9455,7 +12097,7 @@
 		(dnp no)
 		(uuid "6c6bfc0e-1941-50cd-9534-63b448f20825")
 		(property "Reference" "TP_VIN_BENCH1"
-			(at 439.38 128.27 0)
+			(at 312.38 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9464,7 +12106,7 @@
 			)
 		)
 		(property "Value" "VIN_BENCH"
-			(at 439.38 130.81 0)
+			(at 312.38 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9473,7 +12115,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 436.88 129.54 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9483,7 +12125,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 436.88 129.54 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9493,7 +12135,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 436.88 129.54 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9503,7 +12145,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 436.88 129.54 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9513,7 +12155,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 436.88 129.54 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9523,7 +12165,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 436.88 129.54 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9533,7 +12175,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 436.88 129.54 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9543,7 +12185,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 436.88 129.54 0)
+			(at 309.88 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9566,7 +12208,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 454.66 127 0)
+		(at 327.66 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9574,7 +12216,7 @@
 		(dnp no)
 		(uuid "47b763f1-2db5-5f23-9329-2cb13ec1ae9a")
 		(property "Reference" "TP_VIN_SYS1"
-			(at 457.16 125.73 0)
+			(at 330.16 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9583,7 +12225,7 @@
 			)
 		)
 		(property "Value" "VIN_SYS"
-			(at 457.16 128.27 0)
+			(at 330.16 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9592,7 +12234,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 454.66 127 0)
+			(at 327.66 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9602,7 +12244,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 454.66 127 0)
+			(at 327.66 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9612,7 +12254,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 454.66 127 0)
+			(at 327.66 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9622,7 +12264,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 454.66 127 0)
+			(at 327.66 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9632,7 +12274,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 454.66 127 0)
+			(at 327.66 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9642,7 +12284,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 454.66 127 0)
+			(at 327.66 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9652,7 +12294,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 454.66 127 0)
+			(at 327.66 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9662,7 +12304,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 454.66 127 0)
+			(at 327.66 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9685,7 +12327,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 472.44 127 0)
+		(at 345.44 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9693,7 +12335,7 @@
 		(dnp no)
 		(uuid "380613b0-b1ff-5edd-9314-2cc588e82979")
 		(property "Reference" "TP_BOOST_EN1"
-			(at 474.94 125.73 0)
+			(at 347.94 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9702,7 +12344,7 @@
 			)
 		)
 		(property "Value" "BOOST_EN"
-			(at 474.94 128.27 0)
+			(at 347.94 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9711,7 +12353,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 472.44 127 0)
+			(at 345.44 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9721,7 +12363,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 472.44 127 0)
+			(at 345.44 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9731,7 +12373,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 472.44 127 0)
+			(at 345.44 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9741,7 +12383,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 472.44 127 0)
+			(at 345.44 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9751,7 +12393,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 472.44 127 0)
+			(at 345.44 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9761,7 +12403,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 472.44 127 0)
+			(at 345.44 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9771,7 +12413,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 472.44 127 0)
+			(at 345.44 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9781,7 +12423,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 472.44 127 0)
+			(at 345.44 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9804,7 +12446,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 490.22 121.92 0)
+		(at 363.22 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9812,7 +12454,7 @@
 		(dnp no)
 		(uuid "9982e0f0-2254-595b-ba6a-f3a198541faa")
 		(property "Reference" "TP_5V0"
-			(at 492.72 120.65 0)
+			(at 365.72 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9821,7 +12463,7 @@
 			)
 		)
 		(property "Value" "5V0"
-			(at 492.72 123.19 0)
+			(at 365.72 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9830,7 +12472,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 490.22 121.92 0)
+			(at 363.22 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9840,7 +12482,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 490.22 121.92 0)
+			(at 363.22 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9850,7 +12492,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 490.22 121.92 0)
+			(at 363.22 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9860,7 +12502,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 490.22 121.92 0)
+			(at 363.22 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9870,7 +12512,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 490.22 121.92 0)
+			(at 363.22 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9880,7 +12522,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 490.22 121.92 0)
+			(at 363.22 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9890,7 +12532,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 490.22 121.92 0)
+			(at 363.22 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9900,7 +12542,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 490.22 121.92 0)
+			(at 363.22 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9923,7 +12565,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 508 127 0)
+		(at 381 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9931,7 +12573,7 @@
 		(dnp no)
 		(uuid "8a614b74-8344-57ba-b250-a61b9d8c2c0b")
 		(property "Reference" "TP_3V3_RF1"
-			(at 510.5 125.73 0)
+			(at 383.5 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9940,7 +12582,7 @@
 			)
 		)
 		(property "Value" "3V3_RF"
-			(at 510.5 128.27 0)
+			(at 383.5 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9949,7 +12591,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 508 127 0)
+			(at 381 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9959,7 +12601,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 508 127 0)
+			(at 381 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9969,7 +12611,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 508 127 0)
+			(at 381 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9979,7 +12621,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 508 127 0)
+			(at 381 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9989,7 +12631,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 508 127 0)
+			(at 381 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9999,7 +12641,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 508 127 0)
+			(at 381 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10009,7 +12651,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 508 127 0)
+			(at 381 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10019,7 +12661,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 508 127 0)
+			(at 381 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10042,7 +12684,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 525.78 129.54 0)
+		(at 398.78 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10050,7 +12692,7 @@
 		(dnp no)
 		(uuid "334b8c12-44da-5d0f-9960-4c2a37445b6e")
 		(property "Reference" "TP_3V3_LOGIC1"
-			(at 528.28 128.27 0)
+			(at 401.28 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10059,7 +12701,7 @@
 			)
 		)
 		(property "Value" "3V3_LOGIC"
-			(at 528.28 130.81 0)
+			(at 401.28 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10068,7 +12710,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 525.78 129.54 0)
+			(at 398.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10078,7 +12720,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 525.78 129.54 0)
+			(at 398.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10088,7 +12730,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 525.78 129.54 0)
+			(at 398.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10098,7 +12740,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 525.78 129.54 0)
+			(at 398.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10108,7 +12750,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 525.78 129.54 0)
+			(at 398.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10118,7 +12760,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 525.78 129.54 0)
+			(at 398.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10128,7 +12770,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 525.78 129.54 0)
+			(at 398.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10138,7 +12780,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 525.78 129.54 0)
+			(at 398.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10161,7 +12803,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 22.86 167.64 0)
+		(at 416.56 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10169,7 +12811,7 @@
 		(dnp no)
 		(uuid "162b981c-498c-5ffb-955a-bf3f598d813d")
 		(property "Reference" "TP_3V3_PA1"
-			(at 25.36 166.37 0)
+			(at 419.06 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10178,7 +12820,7 @@
 			)
 		)
 		(property "Value" "3V3_PA"
-			(at 25.36 168.91 0)
+			(at 419.06 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10187,7 +12829,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 22.86 167.64 0)
+			(at 416.56 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10197,7 +12839,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 167.64 0)
+			(at 416.56 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10207,7 +12849,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 167.64 0)
+			(at 416.56 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10217,7 +12859,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 22.86 167.64 0)
+			(at 416.56 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10227,7 +12869,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 22.86 167.64 0)
+			(at 416.56 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10237,7 +12879,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 22.86 167.64 0)
+			(at 416.56 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10247,7 +12889,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 22.86 167.64 0)
+			(at 416.56 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10257,7 +12899,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 22.86 167.64 0)
+			(at 416.56 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10280,7 +12922,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 43.18 162.56 0)
+		(at 436.88 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10288,7 +12930,7 @@
 		(dnp no)
 		(uuid "fb8b99aa-6a2e-5839-ace9-d93afe7085d5")
 		(property "Reference" "TP_GND1"
-			(at 45.68 161.29 0)
+			(at 439.38 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10297,7 +12939,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 45.68 163.83 0)
+			(at 439.38 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10306,7 +12948,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 43.18 162.56 0)
+			(at 436.88 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10316,7 +12958,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 43.18 162.56 0)
+			(at 436.88 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10326,7 +12968,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 43.18 162.56 0)
+			(at 436.88 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10336,7 +12978,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 43.18 162.56 0)
+			(at 436.88 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10346,7 +12988,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 43.18 162.56 0)
+			(at 436.88 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10356,7 +12998,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 43.18 162.56 0)
+			(at 436.88 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10366,7 +13008,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 43.18 162.56 0)
+			(at 436.88 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10376,7 +13018,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 43.18 162.56 0)
+			(at 436.88 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10399,7 +13041,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 60.96 162.56 0)
+		(at 454.66 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10407,7 +13049,7 @@
 		(dnp no)
 		(uuid "b97d7abe-4c70-51e3-8947-6716b31e2709")
 		(property "Reference" "TP_GND2"
-			(at 63.46 161.29 0)
+			(at 457.16 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10416,7 +13058,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 63.46 163.83 0)
+			(at 457.16 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10425,7 +13067,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 60.96 162.56 0)
+			(at 454.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10435,7 +13077,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 162.56 0)
+			(at 454.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10445,7 +13087,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 60.96 162.56 0)
+			(at 454.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10455,7 +13097,7 @@
 			)
 		)
 		(property "MPN" "PCB test pad (no part)"
-			(at 60.96 162.56 0)
+			(at 454.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10465,7 +13107,7 @@
 			)
 		)
 		(property "Manufacturer" "-"
-			(at 60.96 162.56 0)
+			(at 454.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10475,7 +13117,7 @@
 			)
 		)
 		(property "ES_PN" "-"
-			(at 60.96 162.56 0)
+			(at 454.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10485,7 +13127,7 @@
 			)
 		)
 		(property "Status" "PROPOSED"
-			(at 60.96 162.56 0)
+			(at 454.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10495,7 +13137,7 @@
 			)
 		)
 		(property "Note" ""
-			(at 60.96 162.56 0)
+			(at 454.66 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10518,7 +13160,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 78.74 162.56 0)
+		(at 472.44 167.64 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10526,7 +13168,7 @@
 		(dnp no)
 		(uuid "28786657-16ad-5ed8-a7f2-b79563239034")
 		(property "Reference" "#FLG01"
-			(at 80.24 165.56 0)
+			(at 473.94 170.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10536,7 +13178,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 80.24 159.56 0)
+			(at 473.94 164.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10545,7 +13187,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 78.74 162.56 0)
+			(at 472.44 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10555,7 +13197,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 78.74 162.56 0)
+			(at 472.44 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10565,7 +13207,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 78.74 162.56 0)
+			(at 472.44 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10588,7 +13230,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 96.52 167.64 0)
+		(at 490.22 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10596,7 +13238,7 @@
 		(dnp no)
 		(uuid "63186858-6ca0-5070-b039-7b378790b6af")
 		(property "Reference" "#FLG02"
-			(at 98.02 170.64 0)
+			(at 491.72 173.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10606,7 +13248,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 98.02 164.64 0)
+			(at 491.72 167.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10615,7 +13257,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 96.52 167.64 0)
+			(at 490.22 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10625,7 +13267,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 96.52 167.64 0)
+			(at 490.22 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10635,7 +13277,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 96.52 167.64 0)
+			(at 490.22 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10658,7 +13300,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 114.3 170.18 0)
+		(at 508 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10666,7 +13308,7 @@
 		(dnp no)
 		(uuid "39972901-bae9-53f6-836f-3b9d9c28eb20")
 		(property "Reference" "#FLG03"
-			(at 115.8 173.18 0)
+			(at 509.5 175.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10676,7 +13318,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 115.8 167.18 0)
+			(at 509.5 169.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10685,7 +13327,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 114.3 170.18 0)
+			(at 508 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10695,7 +13337,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 170.18 0)
+			(at 508 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10705,7 +13347,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 170.18 0)
+			(at 508 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)

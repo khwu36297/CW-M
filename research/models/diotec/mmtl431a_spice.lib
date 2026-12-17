@@ -1,0 +1,49 @@
+* SPICE model Shunt Regulators ***MMTL431A(R)***
+* Use the symbol file ***mmtl431a.asy***
+*
+* (c) Diotec Semiconductor AG
+* www.diotec.com
+* 2017-10-16
+*
+*********************************************************
+* This model is for simulation purposes only. It does   *
+* not replace reviewing of the data sheet nor real life *
+* testing of the part inside the application.           *
+*********************************************************
+*
+
+.subckt MMTL431A K A R
+
+R1 N014 A 0k8
+R2 N009 N012 2k4
+R3 N009 N010 7k2
+R4 N005 N009 3k28
+R5 N006 N011 4k
+R6 N013 N012 1k
+R7 K N001 800
+R8 K N002 800
+R9 N008 N007 150
+R10 N008 A 10k
+C1 K N004 11p
+C2 N010 N011 19p
+D1 A N004 D-AK
+D2 A K D-AK
+Q1 K R N005 Tr-npn
+Q2 N012 N012 A Tr-npn area=1.2
+Q3 N010 N012 N014 Tr-npn area=2.2
+Q4 N003 N005 N006 Tr-npn
+Q5 N011 N010 A Tr-npn
+Q6 N004 N013 A Tr-npn area=0.5
+Q7 N003 N003 N001 Tr-pnp
+Q8 N004 N003 N002 Tr-pnp
+Q9 K N004 N007 Tr-npn
+Q10 K N008 A Tr-npn area=5
+Q11 N004 N004 R Tr-npn
+
+.model Tr-npn NPN(Bf=138 Cje=1p Cjc=2.2p Rb=35 Vaf=80 Var=50 Kf=3.2e-16 Af=1)
+
+.model Tr-pnp PNP(Bf=62 Cje=1p Cjc=3.3p Rb=78 Vaf=70 Var=40)
+
+.model D-AK D(Rs=4.7 Cj0=4.7p)
+
+.ends

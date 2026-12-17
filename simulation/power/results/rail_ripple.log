@@ -42,15 +42,14 @@ vofs#branch                            -0.1135
 vr#branch                          7.10543e-15
 vb#branch                          7.10543e-15
 
- Reference value :  3.28029e-04
- Reference value :  6.56449e-04
- Reference value :  9.90264e-04
- Reference value :  1.32901e-03
- Reference value :  1.66090e-03
- Reference value :  2.00008e-03
- Reference value :  2.34563e-03
- Reference value :  2.62425e-03
- Reference value :  2.90074e-03
+ Reference value :  3.41059e-04
+ Reference value :  6.82319e-04
+ Reference value :  1.02333e-03
+ Reference value :  1.35850e-03
+ Reference value :  1.70690e-03
+ Reference value :  2.04101e-03
+ Reference value :  2.38756e-03
+ Reference value :  2.69050e-03
 
 No. of Data Rows : 719992
 vco_pp              =  1.10188e-07 from=  2.98000e-03 to=  3.00000e-03

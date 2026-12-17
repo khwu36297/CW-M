@@ -224,7 +224,7 @@ def test_dr005_battery_path_dnp():
 # DS-16 (JIALONG 11-SS-23-832C rev A0) CIRCUIT view: 2 rows x 4 contacts; the slider of each pole bridges two
 # ADJACENT contacts of its row. Knob position k (1 = BENCH, 2 = OFF, 3 = BATT) bridges contacts k and k+1,
 # counted along the row from the contact-1 end. The sequence itself still needs a continuity test of a sample.
-EXPECTED_POSITIONS = {"BENCH": {"VIN_BENCH_P", "VIN_SYS"}, "OFF": {"VIN_SYS"}, "BATT": {"VIN_SYS", "VBAT_PROT"}}
+EXPECTED_POSITIONS = {"BENCH": {"VIN_BENCH_OV", "VIN_SYS"}, "OFF": {"VIN_SYS"}, "BATT": {"VIN_SYS", "VBAT_PROT"}}
 
 
 def _kicad_mod_pads(path):
@@ -261,7 +261,7 @@ def test_s1_footprint_switch_positions():
     assert len(pads) == 8
     got = switch_positions(pads, _s1_pin_net())
     assert got == EXPECTED_POSITIONS, got
-    assert not any({"VIN_BENCH_P", "VBAT_PROT"} <= v for v in got.values())   # sources never bridged
+    assert not any({"VIN_BENCH_OV", "VBAT_PROT"} <= v for v in got.values())   # sources never bridged
     xs = sorted({round(x, 3) for x, _ in pads.values()})
     ys = sorted({round(y, 3) for _, y in pads.values()})
     assert [round(b - a, 3) for a, b in zip(xs, xs[1:])] == [6.5, 6.5, 6.5]      # DS-16 pitch
@@ -276,14 +276,14 @@ def test_placeholder_footprint_would_fail():
     # the header's physical rows run along y; transpose so a "row" is a column of the header
     got = switch_positions({k: (y, x) for k, (x, y) in pads.items()}, _s1_pin_net())
     assert got != EXPECTED_POSITIONS
-    assert "VIN_BENCH_P" in got["OFF"] or any({"VIN_BENCH_P", "VBAT_PROT"} <= v for v in got.values())
+    assert "VIN_BENCH_OV" in got["OFF"] or any({"VIN_BENCH_OV", "VBAT_PROT"} <= v for v in got.values())
 
 
 # --- Critical-net review (WO-B note): datasheet requirements checked on the KiCad-exported netlist -----------
 def test_critical_nets_all_pass():
     import critical_nets
     rows, fails = critical_nets.run()
-    assert len(rows) == 20
+    assert len(rows) == 21          # + bench OVP cut-off (ECR-016)
     assert fails == 0, [r for r in rows if r[3] != "PASS"]
 
 

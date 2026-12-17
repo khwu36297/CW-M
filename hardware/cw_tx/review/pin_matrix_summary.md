@@ -10,6 +10,11 @@
 | U_LD (U_LD1) | SN74LVC1T45DBVR | SOT-23-6 (DBV) | 6 | 0 | 0 | — | DS-10 SCES515N |
 | U_MUX (U_MUX1) | SN74LVC1T45DBVR | SOT-23-6 (DBV) | 6 | 0 | 0 | — | DS-10 SCES515N |
 | Q_REV (Q_REV1, Q_REV2) | AO3401 | SOT-23 | 0 | 6 | 0 | 4× owner-confirmed; incoming inspection (TP-IN): as pin 1<br>2× owner-confirmed; incoming inspection (TP-IN): chain datasheet->symbol->footprint->net self-checked (review/pin_evidence/AO3401_chain.png | DS-11 Rev 6.1 + DS-18 PO-00001 ver. N |
+| Q_OV (Q_OV1) | AO3401 | SOT-23 | 0 | 3 | 0 | 2× owner-confirmed; incoming inspection (TP-IN): as pin 1<br>1× owner-confirmed; incoming inspection (TP-IN): chain datasheet->symbol->footprint->net self-checked (review/pin_evidence/AO3401_chain.png | DS-11 Rev 6.1 + DS-18 PO-00001 ver. N |
+| U_OV (U_OV1) | MMTL431A | SOT-23 | 3 | 0 | 0 | — | DS-34 Diotec MMTL431A Version 2026-08-07 |
+| D_GREV (D_GREV1) | BZX84B10 | SOT-23 | 3 | 0 | 0 | — | DS-35 Diotec BZX84B2V4...B47 Version 2025-05-23 |
+| D_GOV (D_GOV1) | BZX84B10 | SOT-23 | 3 | 0 | 0 | — | DS-35 Diotec BZX84B2V4...B47 Version 2025-05-23 |
+| Q_OVD (Q_OVD1) | MMBT3906LT1G | SOT-23 | 3 | 0 | 0 | — | DS-36 onsemi MMBT3906LT1/D Rev. 15 |
 | Q_SW (Q_SW1, Q_SW2) | MMBT2222ALT1G | SOT-23 | 6 | 0 | 0 | — | DS-13 Rev. 13 |
 | Q_PA (Q_PA1) | 2SC3355G-AL3-R | SOT-323 (AL3) | 3 | 0 | 0 | — | DS-04 QW-R201-036.H |
 | Y_REF (Y_REF1) | X1G005421030514 (TG2520SMN) | 2.5 x 2.0 mm SMD | 3 | 1 | 0 | 1× measurement-dependent: REFIN network PROPOSED, NOT electrically verified | DS-06 ver.2.0 |

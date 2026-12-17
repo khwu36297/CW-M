@@ -19,6 +19,13 @@ C_LF3,1,PLL loop filter C3 680 pF C0G,Murata,GRM31B5C2J681JW01L,680 pF C0G +/-5 
 R_LF2,1,PLL loop filter R2 (ADIsimPLL R1),ROHM,MCR03EZPFX2320,232 ohm 1 %,0603,1/10 W,TBD,ES 0176-1835-9,VERIFIED-LISTED (400 pcs 2026-12-16),0.09 (100),Proposed ECR-007,
 R_LF3,1,PLL loop filter R3 (ADIsimPLL R2),ROHM,MCR03EZPFX1621,1.62 kohm 1 %,0603,1/10 W,TBD,ES 0176-1829-4,VERIFIED-LISTED (9000 pcs 2026-12-16),0.09 (100),Proposed ECR-007,
 Q_PROT,2,Reverse-polarity P-MOSFET,AOS,AO3401,-,SOT-23,-,TBD,ES 155400061,VERIFIED-LISTED (9642 pcs),-,Proposed,Q_REV1 (bench) fitted; Q_REV2 (battery) DNP under DR-005 (Configuration A; provisional)
+Q_OV1,1,Bench overvoltage cut-off P-MOSFET (ECR-016),AOS,AO3401,-,SOT-23,-,DS-11,ES 155400061,VERIFIED-LISTED (9642 pcs),-,Proposed ECR-016 (SIMULATED run_bench_ovp.py),Series after Q_REV1; off above 4.95-5.25 V (sim 5.07 V); protected range -12...+12 V
+U_OV1,1,OVP detector shunt reference 2.495 V +/-0.5 %,Diotec,MMTL431A,2.495 V,SOT-23,36 V,DS-34,ES 1998-0162-8,VERIFIED-LISTED (8415 pcs 2026-12-17),2.36,Proposed ECR-016,Diotec pinning R(1) K(2) A(3) - project symbol (not KiCad TL431DBZ)
+Q_OVD1,1,OVP gate-pull PNP,onsemi,MMBT3906LT1G,-40 V 200 mA,SOT-23,-,DS-36,ES 0235-0223-4,VERIFIED-LISTED (28693 pcs 2026-12-17),0.55,Proposed ECR-016,
+D_GREV1 D_GOV1,2,Gate-source clamp zener 10 V +/-2 %,Diotec,BZX84B10,9.8-10.2 V 300 mW,SOT-23,-,DS-35,ES 1998-0157-5,VERIFIED-LISTED (2765 pcs 2026-12-17),1.15,Proposed ECR-016,|Vgs| <= 10.2 V on Q_REV1 and Q_OV1 (DS-11 max 12 V)
+R_GOV1,1,OVP FET gate pull-down 100k 1 %,Royalohm,0603WAF1003T5E,100 kOhm 1 %,0603,1/10 W,-,ES 0150-3056-5,VERIFIED-LISTED (25278 pcs 2026-12-17),0.07 (100),Proposed ECR-016,
+R_OVH1,1,OVP hysteresis 220k 1 %,Royalohm,0603WAF2203T5E,220 kOhm 1 %,0603,1/10 W,-,ES 0150-3851-7,VERIFIED-LISTED (1652 pcs 2026-12-17),0.06 (100),Proposed ECR-016,
+R_OVT1 R_OVB1 R_OVK1 R_OVBE1 C_GOV1,5,OVP divider 2 x 10k / base 2.2k / 1k / gate cap 100 nF,Royalohm / Walsin,0603WAF1002T5E / 0603WAF2201T5E / 0603WAF1001T5E / 0603B104K500CT,see values,0603,-,-,ES 0150-2276-7 ; 0150-2233-2 ; 0150-2454-3 ; 0328-0024-9,VERIFIED-LISTED (catalogue parts already in this BOM),-,Proposed ECR-016,
 F_PTC,1,PTC 0.75 A hold,TBD,RXEF075,0.75 A,radial,-,TBD,ES listing,VERIFIED-LISTED (269 pcs),-,Proposed,DNP under DR-005 (Configuration A; provisional) - schematic F2
 U_UVLO,1,UVLO supervisor 3.08 V,TI,LP3470M5-3.08,-,SOT-23-5,-,TBD,ES listing,VERIFIED-LISTED (1134 pcs),-,Proposed,Drives boost enable
 U_LDO_LOGIC,1,3.3 V logic LDO,Microchip,MCP1702T-3302E/MB,-,SOT-89,-,TBD,https://www.es.co.th/detail.asp?Prod=003508265,VERIFIED-LISTED (574 pcs),22.06,Proposed,
