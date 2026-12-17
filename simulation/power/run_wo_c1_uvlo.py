@@ -2,10 +2,11 @@
 LP3470 UVLO -> MCP1642B boost, transient over seconds.
 
 Questions (owner Messages 20/21):
-  1. No UVLO restart cycling at bench set-points 3.7 / 4.0 / 4.2 V with the full path impedance
+  1. No UVLO restart cycling at bench set-points 3.8 / 4.0 / 4.2 V (owner range, Messages 21/22: setpoint 4.0 V,
+     allowed 3.8-4.2 V at the board; test leads <= 0.2 ohm loop, no PTC in the bench path) with the full path impedance
      (lead R + Q_REV1 + Q_OV1 at their actual Vgs (transistor models, + hot-Rds(on) corner) + PTC corner) and the
      boost start-up surge plus the PA key-down load step.
-  2. Normal start-up timing at 3.7 / 4.0 / 4.2 V (Q_OV1 on, UVLO release, boost start) and a slow ramp 0 -> 12 -> 0 V
+  2. Normal start-up timing at 3.8 / 4.0 / 4.2 V (Q_OV1 on, UVLO release, boost start) and a slow ramp 0 -> 12 -> 0 V
      (cut-off below 6.0 V, recovery, no oscillation).
 
 Model (behavioural parts ASSUMED, values cited):
@@ -25,7 +26,10 @@ Model (behavioural parts ASSUMED, values cited):
     dividers), key-down 247.5 mA; efficiency 85 % (ASSUMED). Key-down pattern: 60 ms on / 60 ms off (20 WPM dit)
     with 5 ms ramps, from 0.5 s.
 Pass:
-  * restart cycling: the boost EN goes high exactly once and never falls during the 1.5 s run, at every corner;
+  * restart cycling: the boost EN goes high exactly once and never falls during the 1.5 s run, at every set-point with
+    leads 0.1 / 0.2 ohm and no PTC (the allowed set-up). Reported, not pass/fail: leads 0.3 ohm (margin) and a 0.25 ohm
+    PTC stress corner (no PTC is fitted in the Configuration A bench path). History: with 3.7 V as the lower limit,
+    0.3 ohm leads cycled (Q-G6-1, 2026-12-17) -> owner chose 3.8-4.2 V + the lead limit;
   * VIN_SYS minimum after boost start stays above V_RTH(max) 3.126 V;
   * slow ramp: VIN_SYS max < 6.0 V; after the ramp returns below the release voltage the boost restarts and runs;
     Q_OV1 switches off once on the way up and on once on the way down (no oscillation at the OVP threshold).
@@ -55,8 +59,9 @@ C_BIN = 6e-6
 LEADS = (0.1, 0.2, 0.3)
 PTC = (0.0, 0.25)
 RDS_HOT = 0.03
-SETPOINTS = (3.7, 4.0, 4.2)          # owner range (Message 21)
-INFO_SETPOINTS = (3.8, 3.9)          # informational only (options for the owner if 3.7 V fails)
+SETPOINTS = (3.8, 4.0, 4.2)          # owner range (Messages 21/22)
+INFO_SETPOINTS = ()
+LEAD_LIMIT = 0.2                     # TP-0 test-lead loop limit (owner Q-G6-1)
 
 
 def key_pwl(t0=0.5, t1=1.5, on=60e-3, ramp=5e-3) -> str:
@@ -93,8 +98,8 @@ RBLEED vload 0 10k
 """
 
 
-def build(src: str, rlead: float, rptc: float, tmax: float, maxstep: float, meas: str) -> str:
-    net = ovp.circuit(src, 1e-6, C_BIN, 1e9, tmax, 1e-6, meas, maxstep=maxstep)
+def build(src: str, rlead: float, rptc: float, tmax: float, maxstep: float, meas: str, step: float = 10e-6) -> str:
+    net = ovp.circuit(src, 1e-6, C_BIN, 1e9, tmax, step, meas, maxstep=maxstep)
     net = net.replace("RCAB src n1 0.05", f"RCAB src n1 {rlead}")
     net = net.replace(f"CDOWN vsys cesr {C_BIN}\nRCE cesr 0 5m\nRLOAD vsys 0 1000000000.0\n", downstream(rptc))
     assert "BIN vload" in net, "downstream insertion failed"
@@ -128,7 +133,7 @@ def main() -> int:
                      "restart_cycling": cyc, **{k: r[k] for k in ("en_up1",) if k in r}})
     # slow ramp 0 -> 12 -> 0 V (2 V/s) with the boost load, nominal path
     src = "VSUP src 0 PWL(0 0 6 12 12 0)"
-    rm = ovp.ngspice(build(src, 0.2, 0.0, 12.5, 100e-6, """let vgsov = v(gov) - v(vbp)
+    rm = ovp.ngspice(build(src, 0.2, 0.0, 12.5, 100e-6, step=100e-6, meas="""let vgsov = v(gov) - v(vbp)
 meas tran vsys_max max v(vsys)
 meas tran off1 when vgsov=-0.5 rise=1 from=1
 meas tran off2 when vgsov=-0.5 rise=2 from=1
@@ -149,10 +154,9 @@ meas tran v_end avg v(vload) from=9.9 to=10.0"""), "ramp")
             "boost_enable_count": sum(1 for k in ("en_up1", "en_up2", "en_up3") if k in rm),
             "boost_enable_times_s": [rm[k] for k in ("en_up1", "en_up2", "en_up3") if k in rm],
             "vin_sys_at_9.9_10s_V (input 4.2-4.0 V, after reconnect)": rm.get("v_end")}
-    owner_runs = [r_ for r_ in runs if r_["Vset"] in SETPOINTS]
+    owner_runs = [r_ for r_ in runs if r_["Vset"] in SETPOINTS and r_["Rptc"] == 0 and r_["Rlead"] <= LEAD_LIMIT]
     steady_ok = all(not r_["restart_cycling"] and r_["vin_sys_min_after_start_V"] is not None
                     and r_["vin_sys_min_after_start_V"] > VRTH for r_ in owner_runs)
-    steady_ok_no_ptc_leads_le_0p2 = all(not r_["restart_cycling"] for r_ in owner_runs if r_["Rptc"] == 0 and r_["Rlead"] <= 0.2)
     ramp_ok = (ramp["vsys_max_V"] < 6.0 and ramp["cut_off_at_input_V"] is not None and ramp["cut_off_at_input_V"] < 6.0
                and not ramp["second_cut_off"] and ramp["reconnect_at_input_V"] is not None
                and not ramp["second_reconnect"] and ramp["vin_sys_at_9.9_10s_V (input 4.2-4.0 V, after reconnect)"] > 3.9)
@@ -162,8 +166,9 @@ meas tran v_end avg v(vload) from=9.9 to=10.0"""), "ramp")
                      "P_key_W": P_KEY, "C_out_eff_F": C_OUT, "t_ss_s": TSS, "I_lim_A": ILIM, "C_BIN_eff_F": C_BIN,
                      "Rds_hot_extra_ohm": RDS_HOT},
            "steady_runs": runs, "slow_ramp": ramp,
-           "checks": {"no_restart_cycling_3.7_4.2V_all_corners": steady_ok, "slow_ramp_cut_off_recovery_no_oscillation": ramp_ok},
-           "info": {"no_cycling_without_PTC_and_leads_le_0.2_ohm": steady_ok_no_ptc_leads_le_0p2,
+           "checks": {"no_restart_cycling_3.8_4.2V_leads_le_0.2_no_PTC": steady_ok, "slow_ramp_cut_off_recovery_no_oscillation": ramp_ok},
+           "info": {"no_cycling_with_0.3_ohm_leads_no_PTC": all(not r_["restart_cycling"] for r_ in runs if r_["Rptc"] == 0),
+                    "PTC_0.25_stress_corner_cycling_setpoints": sorted({r_["Vset"] for r_ in runs if r_["Rptc"] > 0 and r_["restart_cycling"]}),
                     "ramp_boost_enable_count_note": "enables during the slow ramp through the UVLO band (below the 3.7 V range)"},
            }
     out["PASS"] = all(out["checks"].values())

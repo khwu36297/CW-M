@@ -615,3 +615,27 @@ If any item fails, the approval is void: STOP and report. When all pass, record 
   - RTL-SDR max input (Stage 1b safety): assume a conservative limit, and require enough fixed attenuation in TP-1B to keep the receiver input well below it at max transmit power (+10 dBm). Document the attenuator value.
   - Rise/fall 5 ms definition, OBW99 method, Morse timing tolerance, key-off criterion: use the strictest reasonable interpretation, and design/test to it.
 - Keep the TA email draft in the repo for reference only; no owner action is required on it.
+
+---
+
+## Message 22 (2026-12-17) — Owner answer Q-G6-1
+
+"Range 3.8–4.2 V + leads": options (b) + (a). Bench setpoint 4.0 V, allowed range **3.8–4.2 V at the board**, and the
+TP-0 test-lead constraint (lead loop resistance ≤ 0.2 Ω including terminals; no PTC in the bench path, as designed).
+
+---
+
+## Message 23 (2026-12-17) — Owner decision Q-G6-1, options (a) + (b) (detailed)
+
+1. (b) Bench range changed to 3.8–4.2 V at the board, setpoint 4.0 V. Update TP-0, silkscreen LR-01, G6 assessment B2, owner_assumptions and any other reference consistently.
+2. (a) In TP-0, replace the lead-resistance requirement with a practical check: during key-down transmission (PA at full drive), the voltage measured at the board's bench terminals must be ≥ V_min_board, where V_min_board is derived from WO-C1 with margin. Also state: no PTC/fuse in the bench leads, and the max total loop resistance the design tolerates at 3.8 V (from simulation), for reference.
+3. Re-run WO-C1 over the new range (3.8/4.0/4.2 V × leads 0.1–0.3 Ω, no PTC, hot corner). Keep the PTC rows as an informational stress table only.
+4. Note in TP-0: the boost may restart once while the supply passes ~3.5 V during a slow ramp-up. This is expected and harmless; set the voltage before connecting (step 0).
+5. Battery-path backlog (DR-007): add (i) UVLO hysteresis fix, (ii) hold-up capacitance, (iii) lower-threshold supervisor variant, as items to evaluate before any battery reinstatement. Cell internal resistance + PTC will make cycling worse than these bench results.
+
+If the re-run passes: G6-B4 conditions 1–3 are met → record G6-B4 APPROVED (PASS WITH CONDITIONS, Configuration A) with date and carried conditions, then continue Phase C (C8, C9, C10…). If it does not pass: STOP and report.
+
+## Message 24 (2026-12-17) — Two checks before recording G6-B4
+
+1. TP-0 practical check: a DMM cannot reliably measure ≤ 0.2 Ω (lead resistance and resolution are of the same order). Make the PRIMARY acceptance check: "During key-down at full PA drive, the voltage at J_BENCH1 terminals ≥ V_min_board", with V_min_board derived from WO-C1 with margin. Keep the loop-resistance figure as reference only (or specify a 4-wire / voltage-drop-at-known-current method if you keep it).
+2. Time-step validity: the boost start-up surge and key-down step are fast events. With the coarser step, either (a) limit the max step only around the fast events (boost enable, key-down edges), or (b) split the slow 0→12→0 V ramp into its own simulation and keep the fine step for the UVLO-cycling cases. Show convergence: the minimum VIN_SYS at the worst pass case changes by < 5 mV when the max step is halved. Only then record G6-B4.

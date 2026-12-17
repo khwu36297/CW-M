@@ -84,7 +84,7 @@ Q11 N004 N004 R Tr-npn
 .ends
 .options reltol=1e-4 method=gear
 .control
-tran 1e-06 12.5 0 0.0001 uic
+tran 0.0001 12.5 0 0.0001 uic
 let vgsov = v(gov) - v(vbp)
 meas tran vsys_max max v(vsys)
 meas tran off1 when vgsov=-0.5 rise=1 from=1

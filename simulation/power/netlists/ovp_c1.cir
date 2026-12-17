@@ -1,5 +1,5 @@
 * bench input OVP (Option B)
-VSUP src 0 PWL(0 0 10m 0 10.05m 3.9 2 3.9)
+VSUP src 0 PWL(0 0 10m 0 10.05m 4.2 2 4.2)
 RCAB src n1 0.3
 LCAB n1 jin 1e-06
 MREV jin grev vbp AO3401X
@@ -84,11 +84,11 @@ Q11 N004 N004 R Tr-npn
 .ends
 .options reltol=1e-4 method=gear
 .control
-tran 1e-06 1.5 0 2e-05 uic
+tran 1e-05 1.5 0 2e-05 uic
 meas tran en_up1 when v(en)=0.5 rise=1
 meas tran en_up2 when v(en)=0.5 rise=2
 meas tran en_dn1 when v(en)=0.5 fall=1
-meas tran t_qov when v(vsys)=3.51 rise=1
+meas tran t_qov when v(vsys)=3.7800000000000002 rise=1
 meas tran vmin_run min v(vload) from=0.25 to=1.5
 meas tran vsys_max max v(vsys)
 meas tran iin_max min i(VSUP)

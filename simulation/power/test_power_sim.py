@@ -98,3 +98,28 @@ def test_ovp_threshold_window_and_hotplug():
 def test_ovp_beyond_range_is_reported_not_claimed():
     d = _ovp()
     assert d["beyond_range_20V"]["vds_max_V"] > 30.0          # why the protected range stops at 12 V
+
+
+# ---- WO-C1 UVLO restart cycling + ECR-016 start-up / slow ramp (G6-B4 conditions 1-2, owner Messages 20-22) ----
+def _c1():
+    return json.loads((ps.RES / "wo_c1_uvlo.json").read_text(encoding="utf-8"))
+
+
+def test_wo_c1_covers_owner_range_and_path_corners():
+    d = _c1()
+    vs = {r["Vset"] for r in d["steady_runs"]}
+    assert vs >= {3.8, 4.0, 4.2}
+    assert {r["Rlead"] for r in d["steady_runs"]} >= {0.1, 0.2, 0.3} and {r["Rptc"] for r in d["steady_runs"]} >= {0.0, 0.25}
+    assert d["model"]["VHYST_V"] <= 0.015 and d["model"]["VRTH_V"] >= 3.126      # worst-case LP3470 corner
+
+
+def test_wo_c1_no_cycling_in_allowed_setup_and_ramp_ok():
+    d = _c1()
+    assert d["PASS"] is True and all(d["checks"].values())
+    for r in d["steady_runs"]:
+        if r["Rptc"] == 0 and r["Rlead"] <= 0.2:
+            assert not r["restart_cycling"] and r["vin_sys_min_after_start_V"] > 3.126
+            assert 1.5 < r["t_Q_OV1_on_ms"] < 5 and 195 < r["t_EN_ms"] < 215
+    rp = d["slow_ramp"]
+    assert rp["vsys_max_V"] < 6.0 and rp["cut_off_at_input_V"] < 6.0 and not rp["second_cut_off"]
+    assert rp["reconnect_at_input_V"] is not None and not rp["second_reconnect"]
