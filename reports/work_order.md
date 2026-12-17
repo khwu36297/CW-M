@@ -639,3 +639,11 @@ If the re-run passes: G6-B4 conditions 1–3 are met → record G6-B4 APPROVED (
 
 1. TP-0 practical check: a DMM cannot reliably measure ≤ 0.2 Ω (lead resistance and resolution are of the same order). Make the PRIMARY acceptance check: "During key-down at full PA drive, the voltage at J_BENCH1 terminals ≥ V_min_board", with V_min_board derived from WO-C1 with margin. Keep the loop-resistance figure as reference only (or specify a 4-wire / voltage-drop-at-known-current method if you keep it).
 2. Time-step validity: the boost start-up surge and key-down step are fast events. With the coarser step, either (a) limit the max step only around the fast events (boost enable, key-down edges), or (b) split the slow 0→12→0 V ramp into its own simulation and keep the fine step for the UVLO-cycling cases. Show convergence: the minimum VIN_SYS at the worst pass case changes by < 5 mV when the max step is halved. Only then record G6-B4.
+
+---
+
+## Message 25 (2026-12-17) — Owner review after DR-015 (pasted before compaction)
+
+G6 approval (DR-015) acknowledged. Addition for TP-0 (to do after compaction): the key-down voltage criterion (drop ≤ 0.07 V) needs a steady carrier long enough for a DMM reading. Confirm the firmware has a continuous-carrier test mode (into a 50 Ω dummy load, requires RF_ARM). If it does not, add one under DR-008 item 3 (with host tests) and reference it in TP-0.
+
+Lesson carried forward: for every simulation with fast events (C8 key-off edges, C9 envelope, C10), show time-step convergence before reporting PASS.
