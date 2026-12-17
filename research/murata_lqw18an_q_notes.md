@@ -56,8 +56,8 @@ For 56 nH, the ES part LQW18AN56NG00D belongs to the _00 series. The S3 table fo
 
 | Part | L @146.85 MHz | Q @146.85 MHz | Q @ datasheet test f (S2P) vs Q min | SRF (S2P, Im Z = 0) | SRF min (datasheet) | DCR max | I rated | L @100 MHz (S2P) |
 |---|---|---|---|---|---|---|---|---|
-| **LQW18AN33NJ10D** | **32.5 nH** | **45.5** | 63.4 @ 250 MHz vs min 42: **PASS** | 4.67 GHz (|Z| peak 4.68 GHz) | 2500 MHz | 0.132 Ω | 550 mA | 32.67 nH |
-| **LQW18AN56NG00D** | **54.6 nH** | **35.8** | 42.0 @ 200 MHz vs min 38: **PASS** | 3.94 GHz (|Z| peak 3.97 GHz) | 2400 MHz | 0.35 Ω | 360 mA | 54.88 nH |
+| **LQW18AN33NJ10D** | **32.5 nH** | **45.5** | 63.4 @ 250 MHz vs min 42: **PASS** | 4.67 GHz (\|Z\| peak 4.68 GHz) | 2500 MHz | 0.132 Ω | 550 mA | 32.67 nH |
+| **LQW18AN56NG00D** | **54.6 nH** | **35.8** | 42.0 @ 200 MHz vs min 38: **PASS** | 3.94 GHz (\|Z\| peak 3.97 GHz) | 2400 MHz | 0.35 Ω | 360 mA | 54.88 nH |
 | (LQW18AN33NJ00D, comparison only) | 32.2 nH | 31.3 | 40.5 @ 250 MHz vs min 40 (marginal) | 3.59 GHz | 3200 MHz | 0.23 Ω | 420 mA | 32.40 nH |
 
 Datasheet facts:

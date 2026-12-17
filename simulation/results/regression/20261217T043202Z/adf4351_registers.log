@@ -1,0 +1,8 @@
+R5 = 0x00580005
+R4 = 0x00C8243C
+R3 = 0x000004B3
+R2 = 0x19004E42
+R1 = 0x000080A1
+R0 = 0x00490088
+Safe mode R4 (RF output disabled) = 0x00C8241C
+Wrote C:\CW\calculations\output\adf4351_registers.json

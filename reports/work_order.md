@@ -578,3 +578,40 @@ The 45-min regression caught a missed header regeneration only after commit. Add
 RK-30 / ECR-015: accepted. The change to criterion (c) was disclosed and justified. Keep the bead DC-bias corners labelled ASSUMED.
 
 Owner note: approve G6 after the Q-C1 ECR is in; the owner will review `reports/G6_config_A_assessment.md`. TA email still pending.
+
+---
+
+## Message 20 (2026-12-17) — Owner decision G6-B4: CONDITIONAL APPROVAL (Configuration A)
+
+G6 = PASS WITH CONDITIONS for Configuration A is approved, and takes effect automatically when ALL of the following are met and recorded:
+1. WO-C1: no UVLO restart cycling on bench supply. The path impedance must include lead resistance + Q_REV1 + Q_OV1 Rds(on) (at actual Vgs) + PTC resistance, with the PA key-down load step, at the bench setpoint range below.
+2. ECR-016 follow-ups pass: normal start-up at 3.7/4.0/4.2 V (Q_OV1 turns on, boost starts, timing reported) and slow-ramp 0→12→0 V (cut-off < 6.0 V, clean recovery, no oscillation).
+3. Document fixes in G6_config_A_assessment.md:
+   - Make the bench range consistent everywhere (TP-0, silkscreen LR-01, B2): setpoint 4.0 V, allowed 3.7–4.2 V at the board. Justify against the 3.08 V UVLO threshold.
+   - Complete the truncated "Protection and battery" row.
+4. R-10 "No modules": quote the exact R-10 wording from the course source and confirm that an Arduino Nano is permitted. If the wording is ambiguous, mark R-10 PASS WITH CONDITIONS (pending TA confirmation), and add this question to reports/ta_insted_questions_draft.md.
+
+If any item fails, the approval is void: STOP and report.
+When all pass: record G6-B4 as approved (DR entry, date, conditions carried to G7 as listed in §3), then continue with Phase C. Phase D (layout) may start only after G6-B4 is recorded AND Phase C is complete, per the work order.
+
+Owner note: the R-10 / Nano question should be added to the TA email and sent soon.
+
+---
+
+## Message 21 (2026-12-17) — Owner decisions: G6-B4 conditional approval (restated) + DR-014
+
+### G6-B4 — CONDITIONAL APPROVAL (Configuration A)
+G6 = PASS WITH CONDITIONS for Configuration A is approved. It takes effect automatically when ALL of the following are met and recorded:
+1. WO-C1: no UVLO restart cycling on bench supply. Path impedance = lead resistance + Q_REV1 + Q_OV1 Rds(on) (at actual Vgs) + PTC resistance, with the PA key-down load step, over the bench setpoint range below.
+2. ECR-016 follow-ups pass: normal start-up at 3.7/4.0/4.2 V (Q_OV1 turns on, boost starts, timing reported); slow ramp 0→12→0 V (cut-off < 6.0 V, clean recovery, no oscillation).
+3. Document fixes in G6_config_A_assessment.md: bench range consistent everywhere (TP-0, silkscreen LR-01, B2): setpoint 4.0 V, allowed 3.7–4.2 V at the board, justified against the 3.08 V UVLO threshold. Complete the truncated "Protection and battery" row.
+If any item fails, the approval is void: STOP and report. When all pass, record G6-B4 as approved (DR entry, date, conditions carried to G7), then continue Phase C. Phase D starts only after G6-B4 is recorded AND Phase C is complete.
+
+### DR-014 — proceed without TA/INSTED answers
+- R-10: an Arduino Nano is PERMITTED (owner decision). Mark R-10 PASS.
+- Do not wait for TA/INSTED answers on any item. For each open TA question, record the owner-chosen working assumption in reports/owner_assumptions.md (question, assumption, rationale, affected requirements/tests) and proceed.
+- Items an owner decision cannot settle (missing numbers, not permissions):
+  - R-09 link budget: use conservative, clearly labelled ASSUMED values (low station antenna gain, high feed loss, conservative receiver sensitivity; cite any generic source used). Report the margin and break-even values. Status PASS WITH CONDITIONS at most; never PASS on assumed data.
+  - RTL-SDR max input (Stage 1b safety): assume a conservative limit, and require enough fixed attenuation in TP-1B to keep the receiver input well below it at max transmit power (+10 dBm). Document the attenuator value.
+  - Rise/fall 5 ms definition, OBW99 method, Morse timing tolerance, key-off criterion: use the strictest reasonable interpretation, and design/test to it.
+- Keep the TA email draft in the repo for reference only; no owner action is required on it.

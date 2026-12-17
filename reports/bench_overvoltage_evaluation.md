@@ -17,7 +17,7 @@ side and are DNP.
 | ATmega328P (Nano, through JP_5V1) | 5V0 | maximum operating voltage 6.0 V | DS-21 DS40002061B p.308 |
 | Q_REV1 AO3401 | bench input | V_GS ±12 V, V_DS −30 V | DS-11 Rev 6.1 p.1 |
 
-Normal operation is 3.0–4.2 V (TP-0). The 5.0 V boost output also passes a higher input through to its output: with
+Normal operation: setpoint 4.0 V, allowed 3.7–4.2 V at the board (owner Message 21; was 3.0–4.2 V when this evaluation was written). The 5.0 V boost output also passes a higher input through to its output: with
 VIN above VOUT, 5V0 follows VIN. So a 5 V bench setting is still inside every absolute maximum, but outside the
 operating range. A **6 V setting already exceeds the LP3470**, and a **12 V setting exceeds every part on VIN_SYS
 and 5V0**, and sits at the Q_REV1 V_GS limit.
@@ -84,7 +84,7 @@ only.
 
 ## 5. Applied now (documentation level, as instructed)
 
-Silkscreen requirement "**3.0–4.2 V MAX**" plus "+ / −" at J_BENCH1 is added to
+Silkscreen requirement (now "**SET 4.0 V (3.7–4.2 V) — PROTECTED −12…+12 V ONLY**") plus "+ / −" at J_BENCH1 is added to
 `hardware/cw_tx/layout_requirements.md` (Phase D input; LR-01).
 
 ## Q-C1 (owner decision, batched)

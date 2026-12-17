@@ -1,6 +1,6 @@
 * bench input OVP (Option B)
-VSUP src 0 PWL(0 0 2m 3 32m 7 62m 3)
-RCAB src n1 0.05
+VSUP src 0 PWL(0 0 6 12 12 0)
+RCAB src n1 0.2
 LCAB n1 jin 1e-06
 MREV jin grev vbp AO3401X
 RQREV grev 0 10000.0
@@ -18,9 +18,27 @@ RK ovk ob 2200.0
 RBE vbp ob 1000.0
 QD gov ob vbp Q3906
 
-CDOWN vsys cesr 1e-05
-RCE cesr 0 5m
-RLOAD vsys 0 1000.0
+
+* series PTC / hot-Rds corner between Q_OV1 drain and VIN_SYS node used by the loads
+RPTC vsys vload 0.03
+CBIN vload cbe 6e-06
+RCBE cbe 0 5m
+* LP3470: comparator with hysteresis -> t_PD filter -> reset release timer t_RP
+BCMP cmp 0 V = V(vload) > (3.126 + 0.015 * (1 - V(okf))) ? 1 : 0
+RPD cmp okf 100000.0
+CPD okf 0 1n
+BTMR 0 tmr I = V(okf) > 0.5 ? (V(tmr) < 2 ? 1e-6 / 0.2 : 0) : -V(tmr) * 1
+CTMR tmr 0 1u
+BEN en 0 V = V(tmr) > 1 ? 1 : 0
+* MCP1642B soft start: ss 0 -> 1 in 550 us when EN, fast reset when not
+BSS 0 ss I = V(en) > 0.5 ? (V(ss) < 1 ? 1e-6 / 0.00055 : 0) : -V(ss) * 1e-1
+CSS ss 0 1u
+VKEY key 0 PWL(0 0 0.5 0 0.505000 1 0.560000 1 0.565000 0 0.620000 0 0.625000 1 0.680000 1 0.685000 0 0.740000 0 0.745000 1 0.800000 1 0.805000 0 0.860000 0 0.865000 1 0.920000 1 0.925000 0 0.980000 0 0.985000 1 1.040000 1 1.045000 0 1.100000 0 1.105000 1 1.160000 1 1.165000 0 1.220000 0 1.225000 1 1.280000 1 1.285000 0 1.340000 0 1.345000 1 1.400000 1 1.405000 0 1.460000 0)
+* boost input current: (load power + output-capacitor charging power) / (eta * VIN), limited to 1.8 A
+BIN vload 0 I = V(en) > 0.5 ? max(0, min(1.8, (min(V(ss),1) * (1.1294117647058823 + (1.4558823529411766 - 1.1294117647058823) * V(key))
++ + 6.68e-05 * 25 * min(V(ss),1) * max(ddt(V(ss)), 0) / 0.85) / max(V(vload), 0.6)))
++ * min(1, max(0, (V(vload) - 0.65) / 0.2)) : 0
+RBLEED vload 0 10k
 
 .model AO3401X VDMOS(pchan Vto=-0.9 Kp=10 Rd=0.012 Rs=0.012 Rg=7.8 Cgdmax=200p Cgdmin=55p A=1 Cgs=590p
 + Cjo=120p Is=1e-12 N=1.1 Rb=0.02 BV=30)
@@ -66,11 +84,19 @@ Q11 N004 N004 R Tr-npn
 .ends
 .options reltol=1e-4 method=gear
 .control
-tran 2e-06 0.062 0 2e-05 uic
+tran 1e-06 12.5 0 0.0001 uic
 let vgsov = v(gov) - v(vbp)
-meas tran trip_t when vgsov=-0.5 rise=1 from=8m
-meas tran rel_t when vgsov=-0.5 fall=last from=33m
 meas tran vsys_max max v(vsys)
+meas tran off1 when vgsov=-0.5 rise=1 from=1
+meas tran off2 when vgsov=-0.5 rise=2 from=1
+meas tran on1 when vgsov=-0.5 fall=1 from=3.2
+meas tran on2 when vgsov=-0.5 fall=2 from=3.2
+meas tran en_up1 when v(en)=0.5 rise=1
+meas tran en_up2 when v(en)=0.5 rise=2
+meas tran en_up3 when v(en)=0.5 rise=3
+meas tran en_up_last when v(en)=0.5 rise=last
+meas tran en_dn_last when v(en)=0.5 fall=last
+meas tran v_end avg v(vload) from=9.9 to=10.0
 quit
 .endc
 .end

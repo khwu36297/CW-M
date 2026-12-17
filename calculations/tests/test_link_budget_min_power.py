@@ -28,3 +28,22 @@ def test_link_budget_reports_min_power_corner_and_stays_open():
     assert "Appendix C" in m["R09_margin_formula"]
     assert m["R09_uncalibrated_min_margin_change_dB"] == pytest.approx(-0.555)
     assert r["status"].startswith("OPEN")
+
+
+def test_dr014_assumed_case_conservative_and_not_pass():
+    r = lb.main()
+    c = r["owner_assumed_case_DR014"]
+    a = c["assumptions"]
+    assert a["gs_antenna_gain_dBi"] <= 0.0 and a["gs_feedline_loss_dB"] >= 4.0 and a["gs_rx_sensitivity_dBm"] >= -120.0
+    assert a["terrestrial_excess_loss_dB"] >= 20.0
+    worst = min(x["margin_dB"] for x in c["cases"])
+    assert worst > 0
+    assert c["R09_status"].startswith("PASS WITH CONDITIONS")
+    for x in c["cases"]:
+        assert x["break_even_excess_loss_dB"] == pytest.approx(a["terrestrial_excess_loss_dB"] + x["margin_dB"])
+
+
+def test_stage1b_attenuation_keeps_rtl_sdr_below_minus_60dBm():
+    r = lb.main()
+    s = r["stage1b_note"]
+    assert s["DR014_required_attenuation_dB"] >= 70 and s["DR014_rtl_sdr_input_at_max_+10dBm_with_70dB_dBm"] <= -60

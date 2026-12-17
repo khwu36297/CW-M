@@ -1,6 +1,6 @@
 # TP-1B Conducted decode (Stage 1b: R-01, pass ≥ 9/10)
 
-**Setup:** TX → ≥ 60 dB total attenuation (each pad power-rated; first pad rated for the full TX power) → RTL-SDR at the INSTED GS configuration (USB, dial 146.849300 MHz, CW decoder). Expected RTL-SDR input: at most +10 − 60 = −50 dBm; confirm the RTL-SDR safe and linear input level with INSTED beforehand (A-18), and add attenuation if needed.
+**Setup:** TX → **≥ 70 dB total fixed attenuation** (DR-014; for example 30 dB + 40 dB pads; each pad power-rated, the first pad rated ≥ 1 W, far above the +10 dBm = 10 mW maximum) → RTL-SDR at the INSTED GS configuration (USB, dial 146.849300 MHz, CW decoder). RTL-SDR input: at most +10 − 70 = **−60 dBm** at the worst-case transmitter output. This is 60 dB below the ASSUMED 0 dBm damage limit and 20 dB below the ASSUMED −40 dBm linear limit (`reports/owner_assumptions.md` item 4; no INSTED answer awaited). Record the actual pad values and verify the total with the analyser before connecting the RTL-SDR. If the decoder needs more signal, reduce attenuation only after a measured check, never below 60 dB.
 
 **RF arming (ECR-011 safe-start; do this every time power is applied or the board is reset):**
 a. Connect the load first (attenuator/dummy load per this procedure, or the antenna in TP-2). Never arm into an open port (TP-0 50 Ω rule).

@@ -7,7 +7,7 @@ Date: 2026-12-16, **updated 2026-12-17** (DR-010, DR-011, ECR-015, ECR-016). Req
 | ID | Blocker (G6 review §3) | Battery path | **Configuration A** | Evidence / what closes it |
 |---|---|---|---|---|
 | B1 | Li-ion cell protection (RK-20) | BLOCKED | **NOT APPLICABLE** | BH1, F1, F2, Q_REV2, R_QREV2 are DNP (`netlist_spec.DR005_DNP`, `(dnp yes)`, netlist check enforces the set). Battery operation stays BLOCKED until a protected cell or a verified protection IC is sourced |
-| B2 | UVLO hysteresis (35 mV typ, SNVS003G p.5) | BLOCKED | **PASS WITH CONDITIONS** | With a bench supply the source impedance is the lead resistance only. Condition: bench set to 3.7–4.2 V at the board (TP-0 additions), well above the 3.08 V threshold; WO-C1 must show no restart cycling with the lead resistance and the PA load step. If the battery returns, B2 must be fixed first (DR-007) |
+| B2 | UVLO hysteresis (35 mV typ, 15 mV worst; SNVS003G p.5) | BLOCKED | **BLOCKED — G6-B4 condition 1 FAILED at corners (2026-12-17)** | Bench range now setpoint 4.0 V, allowed 3.7–4.2 V at the board (Message 21). Margin above the LP3470 threshold (3.08 V ±1.5 % → 3.126 V max): 0.57 V at 3.7 V with no load. WO-C1 (`simulation/power/run_wo_c1_uvlo.py`, `results/wo_c1_uvlo.json`; path = lead R + Q_REV1 + Q_OV1 (models, actual Vgs) + hot-Rds 0.03 Ω + PTC corner; boost soft-start surge 1.1–1.7 A + key-down step): **no restart cycling** at 3.7/4.0/4.2 V when no PTC is fitted (true for Configuration A) and the lead loop is ≤ 0.2 Ω (VIN_SYS min 3.55 V at 3.7 V). **Restart cycling** at 3.7 V with 0.3 Ω leads (min 2.96 V), at 3.7–3.9 V with a 0.25 Ω PTC corner, and at 4.0 V with 0.3 Ω + 0.25 Ω. Cause: the boost start-up surge × path resistance against only 15 mV worst-case hysteresis. Owner decision needed (see `reports/progress.md`, Q-G6-1) |
 | B3 | BOM reconciliation (46 TBD) | — | **PASS** | Closed 2026-12-16; now `bom/bom_from_schematic.md` 72 lines after ECR-016 (2026-12-17), ES-only audit PASS (`tools/gen_bom.py`, regression step `bom_check`). Remaining TBD only on DNP parts (BH1, F1) and A_MCU1 (RK-34) |
 | B4 | Owner approval of G6 | — | **BLOCKED (owner action)** | After the items in §3 |
 
@@ -24,9 +24,9 @@ Date: 2026-12-16, **updated 2026-12-17** (DR-010, DR-011, ECR-015, ECR-016). Req
 | BPF, PA, switch, LPF present | PASS | unchanged |
 | TCXO → REFin | PASS WITH CONDITIONS | CN-3; measure at bring-up |
 | Test points | PASS | 31 pads + JP_5V1 |
-| Protection and battery | NOT APPLICABLE (battery DNP); bench path PASS WITH CONDITIONS | Q_REV1 reverse protection (WO-B13, TP-IN IN-1) with |Vgs| clamp D_GREV1; **overvoltage cut-off Q_OV1 + MMTL431A (ECR-016, owner Q-C1 Option B)**: trip 4.95–5.25 V worst case (sim 5.07 V), hot-plug 5.5–12 V keeps VIN_SYS ≤ 1 mV (SIMULATED, `simulation/power/run_bench_ovp.py`); protected range −12 … +12 V; RF safety rules in TP-0 |
+| Protection and battery | NOT APPLICABLE (battery DNP); bench path PASS WITH CONDITIONS | Q_REV1 reverse protection (WO-B13, TP-IN IN-1) with \|Vgs\| clamp D_GREV1; **overvoltage cut-off Q_OV1 + MMTL431A (ECR-016, owner Q-C1 Option B)**: trip 4.95–5.25 V worst case (sim 5.07 V), hot-plug 5.5–12 V keeps VIN_SYS ≤ 1 mV (SIMULATED, `simulation/power/run_bench_ovp.py`); protected range −12 … +12 V; RF safety rules in TP-0 |
 | Connector polarity | PASS WITH CONDITIONS | Bench terminal ED350V-02P is not keyed (keyed XH not at ES); reverse polarity to −12 V is absorbed by Q_REV1 (simulated). Owner Q-B4 accepted with conditions (DR-011): silkscreen LR-01, TP-0 step 0 |
-| No modules; single MCU (R-10) | PASS | unchanged |
+| No modules; single MCU (R-10) | PASS | Owner decision DR-014 (2026-12-17): the Arduino Nano is permitted. Source wording (Design Instruction v1.0, 2026-11-28): R-10 "Only one MCU shall be used, and no prohibited modules (Section 2)"; §2 item 1 prohibits "ready-made RF modules"; §2 item 3: "General-purpose ICs … and one MCU development board are allowed"; §5.1 lists "One MCU development board (e.g. Arduino, …)". One Nano; ADF4351 bare IC (ECR-002) |
 | Footprints | PASS WITH CONDITIONS (G7) | Project footprints from manufacturer drawings: S1 (DS-16), L_BOOST1 (DS-25), J_BENCH1 (DS-26). Still placeholder: **J_ANT1** (Samtec edge-mount pattern; the 7087-SJ7501 "Recommended P.C.B Layout", DS-17, is to be drawn at the start of Phase D); DNP parts BH1/F1/F2 |
 | ERC | PASS | 0 errors, 4 documented warnings (unchanged after ECR-016) |
 
@@ -36,7 +36,7 @@ Date: 2026-12-16, **updated 2026-12-17** (DR-010, DR-011, ECR-015, ECR-016). Req
 1. ~~S1 contact sequence~~ **Done 2026-12-17:** the owner accepted DS-16 for G6 (DR-010); the continuity test moved to incoming inspection (TP-IN IN-3).
 2. WO-C1 shows no UVLO restart cycling on bench supply (Phase C).
 3. Bench overvoltage protection decided and applied (Q-C1 → ECR-016, 2026-12-17).
-4. Owner approval (B4) — ready for the owner's review now; item 2 is the only open engineering item.
+4. Owner approval (B4): **conditional approval given (Message 21) but NOT yet in effect** — condition 1 (WO-C1) failed at the 0.3 Ω-lead and PTC corners; condition 2 (OVP start-up 3.7/4.0/4.2 V and slow ramp 0→12→0 V) passed; condition 3 (documents) done. Awaiting the owner's choice (Q-G6-1).
 
 Conditions that remain after G6 (carried to G7 and bring-up): J_ANT1 footprint, OVP bench verification (TP-0 step 0a), RK-30 ripple check (TP-0 step 2), decoupling placement, scope check of the reset states, RF1 level measurement, REFin measurement, incoming inspection TP-IN, RK-34 board choice.
 

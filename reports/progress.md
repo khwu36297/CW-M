@@ -11,7 +11,12 @@
 - **Owner answers Q-B1…Q-B5 received (Message 17), recorded as DR-009…DR-012** (DR-006 cancelled; DS-16 accepted → S1 rows PASS WITH CONDITIONS, pin matrix 80 / 82 / 0; bench terminal accepted with TP-0 step 0 and silkscreen LR-01; FT232R value stays ASSUMED). RK-34 Nano still pending (owner lab check).
 - **WO-C1 first item RK-30 DONE (ECR-015, 2026-12-17):** derated caps + Murata bead model, 9 corners, 0.15 Ω kept, R_DAMP1 ES alternate added; `reports/rk30_damping_c1.md`.
 - **Q-C1 decided (Message 19): Option B applied as ECR-016** — MMTL431A detector + Q_OV1 cut-off, gate clamps on both FETs; trip 4.95–5.25 V worst, hot-plug 5.5–12 V → VIN_SYS ≤ 1 mV; protected range −12…+12 V (TP-0 step 0a, LR-01). `tools/precommit_check.py` added (DR-013).
-- **G6 is ready for owner review:** `reports/G6_config_A_assessment.md` updated 2026-12-17 (pin matrix 92/85/0, ERC 0 errors, critical nets 21/21). Remaining engineering item before G6: WO-C1 UVLO restart cycling (next task).
+- **G6-B4 conditional approval (Messages 20/21): NOT in effect — STOPPED for owner decision Q-G6-1 (2026-12-17).**
+  - Condition 1 (WO-C1, `simulation/power/run_wo_c1_uvlo.py`): FAILED at corners. No cycling at 3.7/4.0/4.2 V with no PTC and leads ≤ 0.2 Ω; cycling at 3.7 V with 0.3 Ω leads, at ≤ 3.9 V with a 0.25 Ω PTC corner, at 4.0 V with 0.3 + 0.25 Ω.
+  - Condition 2: PASS — Q_OV1 on 2.4–2.7 ms after plug-in, boost EN at ~202.5 ms (t_RP), slow ramp 0→12→0 V: VIN_SYS max 5.09 V, single cut-off at 5.16 V, single reconnect at 4.92 V, recovery to 4.0 V. Note: one boost restart at VIN ≈ 3.54 V on the slow ramp up (below the 3.7 V range).
+  - Condition 3: done (range 4.0 / 3.7–4.2 V in TP-0, LR-01, B2; table row repaired; R-10 PASS by DR-014).
+  - Q-G6-1 options: (a) TP-0 lead constraint loop ≤ 0.2 Ω, no PTC (doc only); (b) allowed range 3.8–4.2 V (passes with 0.3 Ω leads, no PTC); (c) design change for UVLO hysteresis / input hold-up (safety-related, owner).
+- **DR-014 done:** R-10 PASS; R-09 PASS WITH CONDITIONS (ASSUMED station data, margin 22.0 dB worst); TP-1B ≥ 70 dB attenuation; strict criteria for C8/C9 in `reports/owner_assumptions.md`.
 - **Still with the owner:** G6-B4 approval (review of `reports/G6_config_A_assessment.md`), TA email.
 - **Phase C: STARTING.** Plan below, in this order (each item: `sim/<block>/` with model files, run script, result file and README stating assumptions and model sources; wire into `tools/run_regression.py`; commit per item).
 

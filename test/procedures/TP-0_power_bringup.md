@@ -12,7 +12,7 @@
 
 **DR-005 (Configuration A, provisional):** the battery path (BH1, F1, F2, Q_REV2, R_QREV2) is DNP. Skip step 7 until the owner reinstates the battery path; then G6-B1 (protected cell) and G6-B2 (UVLO hysteresis) must be closed first.
 
-0. **Bench supply set-up BEFORE connecting (DR-011, owner Q-B4):** with the output OFF and the board NOT connected, set the voltage to the step value (3.0–4.2 V; never above 5.5 V, the MCP1642B input limit; above 12 V the Q_REV1 gate rating, DS-11 p.1, is exceeded) and set the current limit (step 1 value; ≤ 0.49 A in later steps). Verify both on the open output with a DMM, then switch OFF. Check that the leads match the + / − silkscreen marking at J_BENCH1 (screw terminal, not keyed). Pass: voltage and limit recorded before the first connection. Only then connect and switch ON.
+0. **Bench supply set-up BEFORE connecting (DR-011, owner Q-B4):** with the output OFF and the board NOT connected, set the voltage to the **4.0 V setpoint (allowed 3.7–4.2 V at the board terminals**, Message 21; justification in `reports/G6_config_A_assessment.md` B2; never above 5.5 V, the MCP1642B input limit; above 12 V the Q_REV1 gate rating, DS-11 p.1, is exceeded) and set the current limit (step 1 value; ≤ 0.49 A in later steps). Verify both on the open output with a DMM, then switch OFF. Check that the leads match the + / − silkscreen marking at J_BENCH1 (screw terminal, not keyed). Pass: voltage and limit recorded before the first connection. Only then connect and switch ON.
 0a. **Protected range (ECR-016):** the bench input is protected from **−12 V to +12 V** (reverse polarity by Q_REV1, overvoltage by the Q_OV1 cut-off, which opens above 4.95–5.25 V and closes again below about 4.8 V). **Above +12 V or below −12 V the board is NOT protected** (FET V_DS 30 V and gate-clamp/resistor ratings can be exceeded by cable ringing; simulated 30.6 V V_DS at 20 V). First bring-up check of the cut-off on the bare board (no ICs fitted, VIN_SYS loaded with 1 kΩ): raise the bench from 4.2 V in 0.1 V steps with a 50 mA limit; record the trip voltage (pass: 4.9–5.3 V) and the release voltage on the way down (pass: ≥ 4.6 V); then 4.2 V must pass to VIN_SYS within 0.1 V.
 1. Bench supply: current limit 100 mA (adjust after the current budget is calculated), input voltage at the nominal value. Check polarity with a DMM before connecting.
 2. Measure every rail with no load ICs fitted (if sockets/0 Ω links allow): 5V0 and 3V3_RF. Record values and ripple (oscilloscope, 20 MHz BW limit, ground spring).
@@ -26,9 +26,9 @@
 **Pass:** rails within tolerance (TBD from datasheets); no unintended RF; lock detected; currents recorded.
 
 ## Additions from the power trade study (option C)
-- **Bench input:** 3.0 / 3.7 / 4.2 V at the battery port, current limit ≈ 0.49 A, never above 5.5 V.
+- **Bench input:** setpoint 4.0 V; also test 3.7 V and 4.2 V **measured at J_BENCH1** (the allowed range); current limit ≈ 0.49 A; leads ≤ 1 m, ≥ 0.5 mm² (loop resistance ≤ 0.2 Ω incl. terminals, as simulated in WO-C1); never above 5.5 V.
 - **Rails:** measure VBAT, 5V0, 3V3_RF and 3V3_LOGIC in each state: SAFE_OFF, idle (locked, RF muted) and key-down.
-- **UVLO:** confirm the trip at about 3.0 V falling and release at about 3.3 V rising.
+- **UVLO (LP3470, DS-07):** confirm the reset trip at 3.08 V ±1.5 % falling and release about 35 mV higher (15–65 mV) after t_RP ≈ 200 ms; at the 3.7 V lower limit the boost must start once and run through key-down without a restart (WO-C1).
 - **Ripple on 3V3_RF:** use a 1 MHz-aware probe setup. Target ≤ 10 mV peak at the VCO supply (PROPOSED, RK-19).
 - **Thermal:** touch or IR check of the RF LDO, which is expected to dissipate about 0.2 W.
 - **Reference values for comparison (CALCULATED):** 225 mA idle and 291 mA key-down at 3.6 V.

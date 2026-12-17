@@ -99,6 +99,29 @@ def min_power_corner() -> dict:
             "note": "Max-power side unchanged: a higher LPF loss only lowers the antenna-port power (R-06 +10 dBm)."}
 
 
+# DR-014 (owner Message 21): working assumptions in place of Appendix C [TBS]; see reports/owner_assumptions.md.
+DR014 = {"gs_antenna_gain_dBi": 0.0, "gs_feedline_loss_dB": 4.0, "gs_rx_sensitivity_dBm": -120.0,
+         "terrestrial_excess_loss_dB": 20.0,
+         "basis": "ASSUMED (DR-014): GS gain 0 dBi (deliberately low); feed loss 4 dB (~20 m RG-58-class + connectors, "
+                  "generic catalogue attenuation 16-20 dB/100 m at ~150 MHz, not fetched); sensitivity "
+                  "-174 dBm/Hz + 10log10(2500 Hz) + NF 10 dB + SNR 10 dB = -120 dBm; +20 dB excess loss for the 500 m "
+                  "ground path (plane-earth ~ +11 dB over free space at 1.5 m / 15 m heights, plus obstruction)"}
+
+
+def owner_assumed_case(p_tx_dBm: float, label: str) -> dict:
+    """R-09 margin with the DR-014 assumed station values (status at most PASS WITH CONDITIONS)."""
+    tx = "link_budget_tx"
+    f, d = P("carrier", "f_carrier_Hz"), P("link_budget_tx", "distance_m")
+    b = budget(p_tx_dBm, P(tx, "tx_feeder_loss_dB"), P(tx, "tx_antenna_gain_dBi"), P(tx, "polarization_loss_dB"), f, d)
+    prx = (b["prx_at_gs_antenna_terminal_excl_gs_gain_dBm"] - DR014["terrestrial_excess_loss_dB"]
+           + DR014["gs_antenna_gain_dBi"] - DR014["gs_feedline_loss_dB"])
+    margin = prx - DR014["gs_rx_sensitivity_dBm"]
+    return {"case": label, "p_tx_dBm": p_tx_dBm, "prx_at_receiver_dBm": prx, "margin_dB": margin,
+            "break_even_sensitivity_dBm": prx,
+            "break_even_excess_loss_dB": DR014["terrestrial_excess_loss_dB"] + margin,
+            "break_even_gs_gain_dBi": DR014["gs_antenna_gain_dBi"] - margin}
+
+
 def pa_level_passive_tol() -> float:
     import pa_study as pa
     return pa.LEVEL_ASSUMED["passive_loss_tol_dB"]
@@ -134,6 +157,13 @@ def main() -> dict:
         "far_field_distance_m_for_1m_dipole": far_field_distance_m(f, 1.0),
         "budget": b,
         "budget_low_power_case_(target-6dB)": worst_tx,
+        "owner_assumed_case_DR014": {
+            "assumptions": DR014,
+            "cases": [owner_assumed_case(p_tx, "setpoint +3 dBm"),
+                      owner_assumed_case(mpc["p_tx_min_uncalibrated_dBm"], "min-power corner, uncalibrated"),
+                      owner_assumed_case(mpc["p_tx_min_after_select_on_test_dBm"], "min-power corner, after select-on-test")],
+            "R09_status": "PASS WITH CONDITIONS (ASSUMED station data, DR-014; never PASS on assumed data)",
+        },
         "min_power_corner_ECR013": {
             **mpc, "budgets": mpc_budget,
             "R09_margin_formula": ("margin_dB = Prx_excl_gs_gain_dBm + G_gs_dBi - L_gs_feed_dB - S_gs_dBm "
@@ -146,7 +176,10 @@ def main() -> dict:
         "sensitivity_rows_HYPOTHETICAL": len(rows),
         "stage1b_note": {
             "rtl_sdr_input_at_target_with_60dB_dBm": p_tx - 60.0,
-            "comment": "RTL-SDR overload/maximum-input level not verified; confirm with INSTED before Stage 1b.",
+            "DR014_required_attenuation_dB": 70.0,
+            "DR014_rtl_sdr_input_at_max_+10dBm_with_70dB_dBm": P("carrier", "max_antenna_port_power_dBm") - 70.0,
+            "DR014_assumed_limits": "damage 0 dBm, linear below -40 dBm (ASSUMED, conservative; reports/owner_assumptions.md item 4)",
+            "comment": "TP-1B uses >= 70 dB fixed attenuation (DR-014); input <= -60 dBm at +10 dBm worst-case output.",
         },
     }
     outdir = ensure_output_dir()
