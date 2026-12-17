@@ -560,3 +560,21 @@ Owner also noted: G6-B4 (G6 approval) is needed before Phase D; owner will revie
 2. RK-30 sweep: include the ferrite bead (BLM18PG121SN1) DC-bias behaviour at the actual rail load current (Murata data), not only its small-signal L. Also check the bead + C_RFI1 (derated 4.8 µF) resonance (~100 kHz estimate with 0.5 µH) in addition to the input-filter resonance. Pass criterion: no peaking above the boost/LDO stability limit, and ripple at the ADF4351 supply within the WO-C2 ripple→spur budget.
 
 Continue as planned after the regression finishes.
+
+---
+
+## Message 19 (2026-12-17) — Owner decision Q-C1: Option B APPROVED in principle, with conditions
+
+Apply Option B (series cut-off) under these conditions, then report:
+1. Threshold window: set the trip threshold around 5.0 V (not 4.3 V). Show with zener tolerance, knee behaviour at the actual bias current, transistor Vbe spread and temperature that: (a) no trip at 4.2 V + bench tolerance; (b) guaranteed cut-off below 6.0 V minus margin (LP3470 abs-max, DS-07 §6.1). Choose the ES zener/divider to meet this.
+2. Hot-plug transient: simulate connecting a supply already set to 5.5, 6, 9 and 12 V (fast edge, realistic cable inductance). Peak VIN_SYS must stay < 6.0 V at all times, including before the FET turns off. Include the downstream capacitance.
+3. Vgs limits: show |Vgs| ≤ rating (DS-11) for BOTH AO3401 (Q_REV1 and the new cut-off FET) at up to 12 V input. Add gate zener clamps if needed.
+4. Define the protected range explicitly (e.g. −12 V to +12 V including reverse polarity with Q_REV1). State what happens above it, and add that statement to TP-0 and the silkscreen note.
+5. ES parts only; record as ECR; update schematic/netlist/BOM; tests + regression.
+
+## Process note
+The 45-min regression caught a missed header regeneration only after commit. Add a fast pre-commit check script (headers, netlist, pin matrix, unit tests; a few minutes) and run it before every checkpoint commit. Keep the full regression for phase ends and major ECRs.
+
+RK-30 / ECR-015: accepted. The change to criterion (c) was disclosed and justified. Keep the bead DC-bias corners labelled ASSUMED.
+
+Owner note: approve G6 after the Q-C1 ECR is in; the owner will review `reports/G6_config_A_assessment.md`. TA email still pending.

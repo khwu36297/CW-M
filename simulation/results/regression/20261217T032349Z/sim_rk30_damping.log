@@ -1,0 +1,11 @@
+un-derated caps (47u/10u, Murata bead, 0.15 ohm): vin peak -0.3 dB @ 5 kHz; undamped 5.5 dB
+bead 0A / C nom      fLC   77.8 kHz  Ropt 0.216  best ES 0.47  vin pk -0.02 dB @     5 kHz (undamped   8.7)  vco pk  -45.4 dB  spur -155/-146 dBc  PASS
+bead 0A / C lo       fLC   88.6 kHz  Ropt 0.263  best ES 0.47  vin pk  0.33 dB @    21 kHz (undamped   9.8)  vco pk  -44.2 dB  spur -153/-144 dBc  PASS
+bead 0A / C hi       fLC   72.7 kHz  Ropt 0.192  best ES 0.47  vin pk -0.09 dB @     5 kHz (undamped   8.2)  vco pk  -46.2 dB  spur -156/-147 dBc  PASS
+bead k0.7 / C nom    fLC   93.0 kHz  Ropt 0.181  best ES 0.47  vin pk -0.09 dB @     5 kHz (undamped   7.2)  vco pk  -46.0 dB  spur -152/-143 dBc  PASS
+bead k0.7 / C lo     fLC  105.9 kHz  Ropt 0.220  best ES 0.47  vin pk -0.01 dB @     5 kHz (undamped   8.2)  vco pk  -44.9 dB  spur -150/-141 dBc  PASS
+bead k0.7 / C hi     fLC   86.9 kHz  Ropt 0.161  best ES 0.47  vin pk -0.17 dB @     5 kHz (undamped   6.6)  vco pk  -46.6 dB  spur -153/-144 dBc  PASS
+bead k0.35 / C nom   fLC  131.5 kHz  Ropt 0.128  best ES 0.47  vin pk -0.17 dB @     5 kHz (undamped   4.0)  vco pk  -46.6 dB  spur -146/-136 dBc  PASS
+bead k0.35 / C lo    fLC  149.8 kHz  Ropt 0.156  best ES 0.47  vin pk -0.07 dB @     5 kHz (undamped   5.1)  vco pk  -45.7 dB  spur -144/-135 dBc  PASS
+bead k0.35 / C hi    fLC  122.8 kHz  Ropt 0.114  best ES 0.47  vin pk -0.27 dB @     5 kHz (undamped   3.5)  vco pk  -47.2 dB  spur -147/-137 dBc  PASS
+R_opt range 0.114-0.263 ohm -> PASS

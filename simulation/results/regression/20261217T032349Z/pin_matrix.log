@@ -1,0 +1,8 @@
+Totals: 80 PASS, 82 PASS WITH CONDITIONS, 0 BLOCKED (162 rows)
+| PASS WITH CONDITIONS | datasheet ambiguity / value not stated | 10 |
+| PASS WITH CONDITIONS | design choice beyond datasheet | 3 |
+| PASS WITH CONDITIONS | layout-dependent | 6 |
+| PASS WITH CONDITIONS | measurement-dependent | 3 |
+| PASS WITH CONDITIONS | owner-accepted DS-16 (DR-010); TP-IN IN-3 continuity test | 8 |
+| PASS WITH CONDITIONS | owner-confirmed; MCU board not decided (RK-34) | 30 |
+| PASS WITH CONDITIONS | owner-confirmed; incoming inspection (TP-IN) | 22 |

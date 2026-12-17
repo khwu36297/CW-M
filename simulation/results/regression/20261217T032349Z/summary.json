@@ -1,0 +1,190 @@
+{
+  "timestamp_utc": "20261217T032349Z",
+  "git": "bec13760123511fc5a3a8fe00e1971f42a5fe788+dirty",
+  "python": "3.14.3",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "pandas": "3.0.2",
+    "matplotlib": "3.10.8",
+    "pytest": "9.2.0",
+    "scikit-rf": "2.3.0"
+  },
+  "parameters_sha256": "f92c853d5120599df0dbf503ef49f6955522be0ce6d4683dfc3bf1a9038db492",
+  "steps": [
+    {
+      "step": "frequency_plan",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "adf4351_registers",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "morse_timing",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "link_budget",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "harmonic_rejection",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "rf_level_plan",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "keying_spectrum",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "pll_loop_filter",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "filter_synthesis",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "power_budget",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "rf_switch",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "pa_study",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "dipole",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "register_audit",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "firmware_headers_check",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "netlist_check",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "pin_matrix",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "critical_nets",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "bom_check",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "sim_filters",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "sim_rf_switch",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "sim_pa",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "sim_power",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "sim_rk30_damping",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "sim_rf_chain",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "sim_lpf_c7e_notch_mc",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "step": "pytest",
+      "returncode": 0,
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "output_sha256": {
+    "adf4351_registers.json": "b1a001cff26b6681d5d10336be7264a43c89ec1a4e87cbae2f40714467975859",
+    "dipole.json": "a312c51502f4a580e59bdc462e7ddb38f450a022ccb66587c0f2ab0c4ffff74c",
+    "dipole_swr.png": "f7a7d23fc2a3e5e7fcd80d4ad08d9773a365764e3f5cfa317b4d32caecae4733",
+    "filter_bpf_ideal.s2p": "e15420163cb5990ac25766c7c5f9aac5404bd3854c823a340b78ef442890f22a",
+    "filter_bpf_realistic.s2p": "e074bf60ab4c1adb035d178a5ce84d5e06992d9a5c073c0710a4fdd86a2e4b51",
+    "filter_bpf_wideband.png": "78589ee33dcddad4e8c2451ba5cf895cc7382fc320a5cbf05badf7806b78302e",
+    "filter_cascade_ideal.s2p": "80bb84453703f4533e1342c209027eff6ab0c8d96cdf788fc570cf23afa8b5c2",
+    "filter_cascade_montecarlo.png": "899fb04205c4a8bf74a7d5919648ce34e2ccc048b691cb42bf1d669498401811",
+    "filter_cascade_realistic.s2p": "0690a23a209b7b1721289adb58de40ee8364bc05a9a2b525b67404c1ce557be5",
+    "filter_cascade_wideband.png": "c4d5a5ac83c83c730e4eeb8ca1f6b483bc217ec421ffb405b1cbbabf26815c79",
+    "filter_lpf_ideal.s2p": "d9cbd3e64a496d73ed457a934475c47654ab94c38dfd299028dd8915eda62ced",
+    "filter_lpf_realistic.s2p": "7d392a59da821106dc3f9250948e450b01ab5b6f66b6f1fab63a9e92150fa665",
+    "filter_lpf_wideband.png": "e9504137b2e01dd83516059a9ada271a5915bc9e2563d7320de47b11e5391798",
+    "filter_montecarlo.json": "3dced113bb0d6d5a9c3b6b111aa00211da7d48932481ec71253377ab7197f279",
+    "filter_passband_candidates.png": "dc763f72f6b4e844bbaf930d9c820bf00f35267f9282f6200103e2bf5c407179",
+    "filter_synthesis.json": "472d758b1251d8302fb0b14bd3126ae20f67fcff7bd414645641b1977c18b518",
+    "frequency_plan.json": "e3525db953d42ee605bd1f6b71a68767dcfff5afeeeb77d8fb6fae7f9d4757f8",
+    "harmonic_rejection.json": "8fc8d5fd131d7495567a83d11ca59571a60235fbc8d9220385fa0f7d65667a6b",
+    "keying_spectrum.json": "29f9c9c21b1d74b943d3218edbca6bae5bd2c7d924b73cdd3da2348a1f83d8ee",
+    "keying_spectrum.png": "d1a644fe65d5671597529d20e8d4da1fb1ecbfde8f51f0d2a74afb002b7d38ac",
+    "link_budget.json": "f190341d284a7a67d9fdf5360c6d1bc71b3b58144b1d08be4156dfd1b4affae3",
+    "link_budget_sensitivity_HYPOTHETICAL.csv": "6e20553ecc81e16829044e9d755d2c22ea271897cd56a696a80bdb2126204fd4",
+    "morse_golden_20wpm.json": "0920d387e4e1c13f5ba769996a15450dfe8f8cd33637ad7dc26e78d614b67f33",
+    "pa_feedback_conceptual.s2p": "1a9590748d8978f2f7864c997d7fd55927382ae924155cbf7755db7acc5ec0a3",
+    "pa_stability.png": "2430fdb6598f8dd958ed288f22bd118ece9c92a5b45a59b57a228fa893e3226b",
+    "pa_study.json": "7e21ea3b3553d42eb4edc9d0f4b4d1d7b49eeca2ecc078fa4c3d3cf358ee2981",
+    "pll_loop_filter.json": "adcdad4b44be632fb052001ccd9deb51fe0ea1f653cf1947b38e519482f27ec7",
+    "power_budget.json": "477af8ca71b9c616c2e906f90adcee2a7c1e241f5234527101b9a5ef7f67b07b",
+    "register_audit.json": "027ae4d5d615f7cd09525895e74cc0711e2348fd4e2c23d374d4638cfb0d2300",
+    "rf_level_plan.json": "746bf0d80a7381ada03f532ee5150bad4d829f2ab2ce659d40952c59b34cd7d3",
+    "rf_switch.json": "2b7743237af93bbfe832cc6810f6b5515673a0cbf5b5b743171282a0087672c4",
+    "rf_switch.png": "e6a38620ca85d0be51ce7af2911ca9dde99ebcd2b13d525685d4e09311f3814b",
+    "rf_switch_PI2_off.s2p": "4bdd7f3dd3823333402a180f2c062468823d661fe471da81062d401368df56c7",
+    "rf_switch_PI2_on.s2p": "307b4fd321aff30bfa78db29caf1af8d6644e78520c5646f4b4c6f4dd2924fd1"
+  },
+  "note": "Calculations, firmware header check, qucsator/ngspice circuit simulations and pytest. ADIsimPLL not available (see tool_smoke_test.json)."
+}

@@ -42,7 +42,7 @@
     "H3_after_LPF_dBc_worst": -103.03507669713966,
     "PA_out_at_worst_drive_dBm": 8.730190152034274,
     "J_ANT_at_worst_drive_dBm (LPF 0.759 dB)": 7.971190152034273,
-    "J_ANT_at_worst_drive_dBm (LPF 1.0 dB level scheme)": 7.7301901520342735,
+    "J_ANT_at_worst_drive_dBm (LPF IL allowance)": 7.2301901520342735,
     "Psat_PA_out_dBm (+12 dBm in)": 12.089308188606092,
     "J_ANT_absolute_cap_dBm": 11.330308188606091,
     "J_ANT_worst_incl_max_corner_gain_dBm": 8.229127117492606,
@@ -54,7 +54,7 @@
       "lpf_IL_level_scheme_dB": 1.5,
       "pa_gain_nominal_dB": 6.891928904801077,
       "switch_IL_dB": 0.82,
-      "note": "PA input = setpoint + LPF IL (1.0 dB ASSUMED in level scheme) - nominal gain; worst = + ADF 3 + passive 1 + pad 0.3 dB"
+      "note": "PA input = setpoint + LPF IL allowance (design_parameters lpf_il_dB; 1.5 dB since ECR-013) - nominal gain; worst = + ADF 3 + passive 1 + pad 0.3 dB"
     },
     "matched_output_comparison_vs_python_quasistatic": {
       "nominal @ PA out 4.0 dBm": {
@@ -854,5 +854,5 @@
       }
     }
   },
-  "runtime_s": 34.476056814193726
+  "runtime_s": 96.57477760314941
 }
