@@ -1,7 +1,7 @@
 {
  "status": "SIMULATED (ngspice-47 chain transient + scikit-rf S2P cascade); NOT MEASURED",
- "run_utc": "20261217T050038Z",
- "runtime_s": 1459.7,
+ "run_utc": "20261217T073013Z",
+ "runtime_s": 2557.3,
  "lpf_variant": "C7E",
  "models": {
   "LPF_inductor_fits (LQW18AN56NG00, LQW18AN33NJ10)": {

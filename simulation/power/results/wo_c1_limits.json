@@ -147,16 +147,16 @@
   "4.0": 0.26511767247893003,
   "4.2": 0.3631548659958541
  },
- "checks": {
-  "surge_convergence_lt_5mV": true,
-  "criterion_keeps_R_below_Rstar_over_margin": true,
-  "allowed_leads_0.2_below_Rstar": true
- },
- "PASS": true,
  "margin_factor_of_0.2ohm_reference": {
   "3.8": 1.419788405484185,
   "4.0": 2.104240441077592,
   "4.2": 2.795293960805226
  },
- "note": "The 0.2 ohm loop is a reference only (margin factor 1.42 at 3.8 V); the 1.5 margin is enforced by the primary TP-0 key-down terminal-voltage criterion V_min_board."
+ "note": "The 0.2 ohm loop is a reference only (margin factor 1.42 at 3.8 V); the 1.5 margin is enforced by the primary TP-0 key-down terminal-voltage criterion V_min_board.",
+ "checks": {
+  "surge_convergence_lt_5mV": true,
+  "allowed_leads_0.2_below_Rstar": true,
+  "criterion_keeps_R_below_Rstar_over_margin": true
+ },
+ "PASS": true
 }

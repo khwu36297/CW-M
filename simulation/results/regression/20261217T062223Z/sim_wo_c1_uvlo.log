@@ -1,0 +1,20 @@
+V 3.8 Rl 0.1 Rptc 0.0: QOV on 2.63 ms, EN 202.7 ms, VIN_SYS min (20us) 3.043 V, surge min (1us) 3.444 V, Ipk 1.49 A, cycling False
+V 3.8 Rl 0.1 Rptc 0.25: QOV on 2.63 ms, EN 202.7 ms, VIN_SYS min (20us) 3.005 V, surge min (1us) 3.004 V, Ipk 1.55 A, cycling False
+V 3.8 Rl 0.2 Rptc 0.0: QOV on 2.63 ms, EN 202.7 ms, VIN_SYS min (20us) 3.281 V, surge min (1us) 3.282 V, Ipk 1.43 A, cycling False
+V 3.8 Rl 0.2 Rptc 0.25: QOV on 2.63 ms, EN 202.7 ms, VIN_SYS min (20us) 2.868 V, surge min (1us) 2.968 V, Ipk 1.43 A, cycling True
+V 3.8 Rl 0.3 Rptc 0.0: QOV on 2.63 ms, EN 202.7 ms, VIN_SYS min (20us) 2.996 V, surge min (1us) 3.096 V, Ipk 1.62 A, cycling False
+V 3.8 Rl 0.3 Rptc 0.25: QOV on 2.63 ms, EN 202.7 ms, VIN_SYS min (20us) 2.878 V, surge min (1us) 2.939 V, Ipk 1.29 A, cycling True
+V 4.0 Rl 0.1 Rptc 0.0: QOV on 2.50 ms, EN 202.5 ms, VIN_SYS min (20us) 3.567 V, surge min (1us) 3.674 V, Ipk 1.52 A, cycling False
+V 4.0 Rl 0.1 Rptc 0.25: QOV on 2.50 ms, EN 202.5 ms, VIN_SYS min (20us) 3.277 V, surge min (1us) 3.279 V, Ipk 1.44 A, cycling False
+V 4.0 Rl 0.2 Rptc 0.0: QOV on 2.50 ms, EN 202.5 ms, VIN_SYS min (20us) 3.525 V, surge min (1us) 3.525 V, Ipk 1.34 A, cycling False
+V 4.0 Rl 0.2 Rptc 0.25: QOV on 2.50 ms, EN 202.5 ms, VIN_SYS min (20us) 3.067 V, surge min (1us) 3.081 V, Ipk 1.54 A, cycling False
+V 4.0 Rl 0.3 Rptc 0.0: QOV on 2.50 ms, EN 202.5 ms, VIN_SYS min (20us) 3.359 V, surge min (1us) 3.361 V, Ipk 1.40 A, cycling False
+V 4.0 Rl 0.3 Rptc 0.25: QOV on 2.50 ms, EN 202.5 ms, VIN_SYS min (20us) 2.872 V, surge min (1us) 2.922 V, Ipk 1.59 A, cycling True
+V 4.2 Rl 0.1 Rptc 0.0: QOV on 2.38 ms, EN 202.4 ms, VIN_SYS min (20us) 3.833 V, surge min (1us) 3.899 V, Ipk 1.21 A, cycling False
+V 4.2 Rl 0.1 Rptc 0.25: QOV on 2.38 ms, EN 202.4 ms, VIN_SYS min (20us) 3.536 V, surge min (1us) 3.539 V, Ipk 1.33 A, cycling False
+V 4.2 Rl 0.2 Rptc 0.0: QOV on 2.38 ms, EN 202.4 ms, VIN_SYS min (20us) 3.762 V, surge min (1us) 3.762 V, Ipk 1.25 A, cycling False
+V 4.2 Rl 0.2 Rptc 0.25: QOV on 2.38 ms, EN 202.4 ms, VIN_SYS min (20us) 3.359 V, surge min (1us) 3.364 V, Ipk 1.40 A, cycling False
+V 4.2 Rl 0.3 Rptc 0.0: QOV on 2.38 ms, EN 202.4 ms, VIN_SYS min (20us) 3.616 V, surge min (1us) 3.613 V, Ipk 1.29 A, cycling False
+V 4.2 Rl 0.3 Rptc 0.25: QOV on 2.38 ms, EN 202.4 ms, VIN_SYS min (20us) 3.168 V, surge min (1us) 3.164 V, Ipk 1.47 A, cycling False
+ramp {'vsys_max_V': 5.09035, 'cut_off_at_input_V': 5.15776, 'second_cut_off': False, 'reconnect_at_input_V': 4.915099999999999, 'second_reconnect': False, 'boost_enable_count': 3, 'boost_enable_times_s': [1.77062, 1.90876, 9.74359], 'vin_sys_at_9.9_10s_V (input 4.2-4.0 V, after reconnect)': 4.00099}
+CHECKS {'no_restart_cycling_3.8_4.2V_leads_le_0.2_no_PTC': True, 'slow_ramp_cut_off_recovery_no_oscillation': True} PASS

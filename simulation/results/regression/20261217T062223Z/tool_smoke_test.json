@@ -1,0 +1,29 @@
+{
+  "ngspice": {
+    "status": "PASS",
+    "path": "C:\\Users\\ACER\\tools\\ngspice-47\\Spice64\\bin\\ngspice_con.exe",
+    "version": "ngspice-47",
+    "expected_f3dB_Hz": 1000.0310593270208,
+    "got_f3dB_Hz": 1000.03
+  },
+  "qucsator": {
+    "status": "PASS",
+    "path": "C:\\Users\\ACER\\tools\\qucs-s-26.2.0\\bin\\qucsator_rf.exe",
+    "expected_S21": 0.6666666666666666,
+    "got_S21": 0.6666666666666666
+  },
+  "kicad-cli": {
+    "status": "PASS",
+    "path": "C:\\Users\\ACER\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\kicad-cli.exe",
+    "version": "10.0.9"
+  },
+  "adisimpll": {
+    "status": "PRESENT",
+    "paths": [
+      "C:/Program Files (x86)\\Applied Radio Labs\\ADIsimPLL Ver 5.90\\unins000.exe",
+      "C:/Program Files (x86)\\Applied Radio Labs\\ADIsimPLL Ver 5.90\\bin\\LibEdit.exe",
+      "C:/Program Files (x86)\\Applied Radio Labs\\ADIsimPLL Ver 5.90\\bin\\SimPLL_AD.exe"
+    ],
+    "note": "GUI tool - design runs are manual; save .pll project + report under simulation/pll/"
+  }
+}

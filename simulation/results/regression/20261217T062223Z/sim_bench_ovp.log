@@ -1,0 +1,6 @@
+window: trip 4.993..5.248 V (nom 5.111), release 4.778..5.050 V
+ramp sim: trip at 5.067973333333333 V, release at 4.7941199999999995 V
+hot-plug <=12 V: worst VIN_SYS 0.001 V, worst |Vgs| 9.92 V, worst VIN_BENCH_P peak 20.1 V
+20 V: {'vsys_max_V': 0.000861915, 'vgs_abs_max_V': 9.97499, 'vds_max_V': 30.6347}
+normal turn-on (ms): {'3.0V/4.8uF/15.0ohm': 3.9587299999999996, '3.0V/4.8uF/1000.0ohm': 3.3031900000000003, '3.0V/10.0uF/15.0ohm': 4.02628, '3.0V/10.0uF/1000.0ohm': 3.52219, '4.2V/4.8uF/15.0ohm': 2.73576, '4.2V/4.8uF/1000.0ohm': 2.35386, '4.2V/10.0uF/15.0ohm': 2.79957, '4.2V/10.0uF/1000.0ohm': 2.5123200000000003, '4.3V/4.8uF/15.0ohm': 2.66983, '4.3V/4.8uF/1000.0ohm': 2.30088, '4.3V/10.0uF/15.0ohm': 2.73363, '4.3V/10.0uF/1000.0ohm': 2.4562299999999997}
+CHECKS {'window_no_trip_at_4.3V': True, 'window_cut_off_le_5.5V': True, 'ramp_trip_between_4.3_and_5.5V': True, 'hotplug_vsys_lt_6V_up_to_12V': True, 'hotplug_vgs_le_12V_up_to_12V': True, 'hotplug_vds_le_30V_up_to_12V': True, 'normal_passes_no_trip': True, 'reverse_-12V_vsys_within_0.3V': True, 'reverse_-12V_vgs_vds_ok': True}
