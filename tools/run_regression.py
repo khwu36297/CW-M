@@ -73,15 +73,19 @@ def main() -> int:
                          ("sim_wo_c1_uvlo", "simulation/power/run_wo_c1_uvlo.py"),   # WO-C1 / G6-B4 condition 1-2 (~7 min)
                          ("sim_wo_c1_limits", "simulation/power/run_wo_c1_limits.py"),   # TP-0 V_min_board + convergence (~10 min)
                          ("sim_rf_chain", "simulation/rf_chain/run_rf_chain.py"),   # RK-31 WO-C6+C7 (~15 min)
-                         ("sim_lpf_c7e_notch_mc", "simulation/rf_chain/lpf_c7e_notch_mc.py")):   # after sim_rf_chain
-        r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True)
+                         ("sim_lpf_c7e_notch_mc", "simulation/rf_chain/lpf_c7e_notch_mc.py"),   # after sim_rf_chain
+                         # WO-C8/C9 (ECR-018), after sim_rf_switch (reads its .ac curves): firmware LUT = SIMULATED curve?
+                         ("sim_switch_curve_check", "simulation/keying/derive_sim_switch_curve.py --check"),
+                         ("sim_c8_c9_envelope", "simulation/keying/run_c8_c9_envelope.py"),        # ~3 min
+                         ("sim_c9_calibration_loop", "simulation/keying/run_c9_calibration_loop.py")):   # ~10 min
+        r = subprocess.run([sys.executable, *script.split()], cwd=ROOT, capture_output=True, text=True)
         (out / f"{name}.log").write_text(r.stdout + r.stderr, encoding="utf-8")
         steps.append({"step": name, "returncode": r.returncode, "passed": r.returncode == 0})
     # Tool smoke test is informational: ADIsimPLL is a known missing tool (owner action).
     r = subprocess.run([sys.executable, "tools/tool_smoke_test.py"], cwd=ROOT, capture_output=True, text=True)
     (out / "tool_smoke_test.json").write_text(r.stdout + r.stderr, encoding="utf-8")
     r = subprocess.run([sys.executable, "-m", "pytest", "calculations/tests", "firmware/tests",
-                        "simulation/filters", "simulation/rf_switch", "simulation/amplifier", "simulation/pll", "simulation/power", "simulation/rf_chain", "hardware/cw_tx", "-q", "-p", "no:anyio",
+                        "simulation/filters", "simulation/rf_switch", "simulation/amplifier", "simulation/pll", "simulation/power", "simulation/rf_chain", "simulation/keying", "hardware/cw_tx", "-q", "-p", "no:anyio",
                         f"--junitxml={out / 'pytest_junit.xml'}"], cwd=ROOT, capture_output=True, text=True)
     (out / "pytest.log").write_text(r.stdout + r.stderr, encoding="utf-8")
     steps.append({"step": "pytest", "returncode": r.returncode, "passed": r.returncode == 0})

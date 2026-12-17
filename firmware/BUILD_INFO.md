@@ -3,14 +3,14 @@
 | Field | Value |
 |---|---|
 | Firmware | cw_tx **FW 0.1.0** (`FW_VERSION` in `cw_tx/config.h`) |
-| Date | 2026-12-15 |
+| Date | 2026-12-15 (rebuilt 2026-12-17, ECR-017/018) |
 | Build host | Windows 11 Home 10.0.26300 |
 | arduino-cli | 1.6.0 (commit 50a0e80da) |
 | Core | arduino:avr 1.8.8 |
 | Compiler | avr-gcc / avr-g++ 7.3.0 (package `7.3.0-atmel3.6.1-arduino7`) |
 | FQBN | `arduino:avr:nano` (ATmega328P, new bootloader). `arduino:avr:nano:cpu=atmega328old` also compiles with the same size; the Nano variant is **OPEN** |
-| Configuration | defaults: CW_WPM = 20, CW_REPEAT = 1, CW_GAP_UNITS = 7, CW_FORCE_SAFE_TEST = 0 (RF_ARM jumper decides), CW_SAFE_REQUIRE_LOCK = 0, CW_SERIAL_STATUS = 0, CW_USE_MUXOUT_LD = 0, CW_USE_WATCHDOG = 1, CW_POWER_CHECK_VCC = 1, **CW_TEST_CARRIER = 0** (build mode `DEFAULT`; ECR-017 source change leaves this build byte-identical, re-built 2026-12-17: hex `482d1b75…`, 3448 B / 85 B) |
-| Generated headers | from `firmware/tools/gen_headers.py`, parameter revision P0.2; `--check` = OK |
+| Configuration | defaults: CW_WPM = 20, CW_REPEAT = 1, CW_GAP_UNITS = 7, CW_FORCE_SAFE_TEST = 0 (RF_ARM jumper decides), CW_SAFE_REQUIRE_LOCK = 0, CW_SERIAL_STATUS = 0, CW_USE_MUXOUT_LD = 0, CW_USE_WATCHDOG = 1, CW_POWER_CHECK_VCC = 1, **CW_TEST_CARRIER = 0** (build mode `DEFAULT`; the ECR-017 source change alone left this build byte-identical to ECR-011, hex `482d1b75…`) |
+| Generated headers | from `firmware/tools/gen_headers.py`, parameter revision **P0.11** (ECR-018: envelope ramp 34 ticks = 8.5 ms, pre-distorted from the SIMULATED switch curve, still UNCALIBRATED, RK-23); `--check` = OK |
 | Morse sequence SHA-256 | `f692c66ba01f182499a03e6b6606ca7483984d0379c2a02f02a54f1b838b9668` |
 
 ## Command
@@ -34,10 +34,10 @@
 |---|---|
 | Compile | **PASS**, exit code 0 |
 | Warnings | **1 intentional `#warning` in sketch sources** (cw_scheduler.cpp: envelope table uncalibrated for the ECR-008 driver, RK-23); otherwise none. The 4 warnings are all `-Wunused-parameter` inside the Arduino core's `new.cpp`, which is not project code |
-| Flash | **3448 B** of 30720 B (11 %) (ECR-011 safe-start) |
+| Flash | **3462 B** of 30720 B (11 %) (ECR-018 34-tick envelope table; ECR-011 safe-start) |
 | RAM (static) | **85 B** of 2048 B (4 %) (ECR-011) |
-| `cw_tx.ino.hex` SHA-256 | `482d1b756ef557408b903ef351db64240347771a4f83c41092fc20a73de34944`, ECR-011 (RF safe-start), parameters P0.9, 2026-12-16. Previous: `ef6685f2…` (ECR-010, pull-ups on unused inputs). Previous: `ced1ffd1…` (P0.9 / ECR-009, band-select 130). Previous: `e9cb4337…` (P0.5–P0.8). Previous: `8774823e…0121b9` (P0.2–P0.4) |
-| `cw_tx.ino.elf` SHA-256 | `7efb7af372ecfff6ec5ee0429983079cd9e525ffc2739d2e571e1aeca3bac68e` (P0.9, ECR-011) |
+| `cw_tx.ino.hex` SHA-256 | `0e3a55b599a267495faa134147983e37b5cf7f1379313f3dfac3640a9cf73a7c`, ECR-018 (envelope table), parameters P0.11, 2026-12-17. Previous: `482d1b75…` ECR-011 (RF safe-start), P0.9, 2026-12-16 (also = ECR-017 default build). Previous: `ef6685f2…` (ECR-010, pull-ups on unused inputs). Previous: `ced1ffd1…` (P0.9 / ECR-009, band-select 130). Previous: `e9cb4337…` (P0.5–P0.8). Previous: `8774823e…0121b9` (P0.2–P0.4) |
+| `cw_tx.ino.elf` SHA-256 | `b29790a27b835989f1bf72260da2002d3f97e04b895637db3b801b0d27226c29` (P0.11, ECR-018). Previous `7efb7af3…` (P0.9, ECR-011) |
 | Early safe init | `cw_early_safe_init` is linked in `.init3` (checked with avr-objdump: DDRD = 0xB8, PORTB = 0x01) |
 | Timer1 ISR (`__vector_11`) | 326 B of code |
 
@@ -51,7 +51,7 @@
 | `-DCW_WPM=5 -DCW_REPEAT=0 -DCW_USE_MUXOUT_LD=1` | PASS, 3450 B / 85 B |
 | `-DCW_WPM=61` | **REFUSED as intended**: `static assertion failed: CW_WPM above 60 WPM is refused (R-03)` |
 | FQBN `arduino:avr:nano:cpu=atmega328old` | PASS, 3448 B / 85 B |
-| `-DCW_TEST_CARRIER=1` (ECR-017, 2026-12-17; **TEST build, not the demo build**) | PASS with the intended `#warning` "CW_TEST_CARRIER build: continuous-carrier TEST mode …" (plus the envelope warning); build mode `TEST_CARRIER`, carrier 60 s; 3610 B / 89 B; hex SHA-256 `99e6b3e7df4a10e359fd462fb0d56397eacdfa7999a74a5862cfd9881fd7d731` |
+| `-DCW_TEST_CARRIER=1` (ECR-017, 2026-12-17; **TEST build, not the demo build**) | PASS with the intended `#warning` "CW_TEST_CARRIER build: continuous-carrier TEST mode …" (plus the envelope warning); build mode `TEST_CARRIER`, carrier 60 s; 3624 B / 89 B (P0.11); hex SHA-256 `5b841c79d5cf05fd60be1584b34e771cf9e44ca0832c8984e9a912037c45aebf` (at P0.10: 3610 B, `99e6b3e7…`) |
 | `-DCW_TEST_CARRIER=1 -DCW_SERIAL_STATUS=1` | PASS (+ warning), 5546 B / 356 B; banner prints `BUILD TEST_CARRIER CARRIER_S=60` |
 | `-DCW_TEST_CARRIER=1 -DCW_FORCE_SAFE_TEST=1` | PASS (+ warning), 3412 B / 88 B (RF never enabled) |
 | `-DCW_TEST_CARRIER=1 -DCW_TEST_CARRIER_S=61` | **REFUSED as intended**: `static assertion failed: CW_TEST_CARRIER_S must be 1..60 s` |

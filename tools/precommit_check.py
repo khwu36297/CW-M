@@ -67,7 +67,8 @@ def main() -> int:
                               lambda: sorted(HW.glob("*.kicad_sch"))),
         run("pytest (unit tests)", [py, "-m", "pytest", "-q", "-p", "no:anyio", "calculations/tests", "firmware/tests",
                                     "simulation/filters", "simulation/rf_switch", "simulation/amplifier",
-                                    "simulation/pll", "simulation/power", "simulation/rf_chain", "hardware/cw_tx"]),
+                                    "simulation/pll", "simulation/power", "simulation/rf_chain", "simulation/keying",
+                                    "hardware/cw_tx"]),
     ]
     ok = all(results)
     print("PRE-COMMIT", "PASS" if ok else "FAIL")

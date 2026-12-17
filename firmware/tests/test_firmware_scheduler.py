@@ -56,12 +56,27 @@ def test_60wpm_dot_20ms():
     assert got[-1][0] == 2580.0
 
 
+def _sim_curve():
+    import envelope_calibration as ec
+    return ec, ec.load_curve(sm.ROOT / "firmware" / "calibration" / "switch_attenuation_SIMULATED.csv")
+
+
+PREDISTORTED = "ENV_TABLE_PREDISTORTED 1" in (sm.SKETCH / "envelope_table.h").read_text(encoding="utf-8")
+
+
 def test_ramp_table_shape():
     r = ENV["ramp"]
-    assert len(r) * TICK_MS == pytest.approx(5.0)          # ~5 ms total ramp
+    assert len(r) * TICK_MS == pytest.approx(8.5)          # ECR-018: 10-90 % amplitude 5.0 ms (DR-014)
     assert all(b >= a for a, b in zip(r, r[1:]))           # monotonic
-    assert all(r[k] + r[-1 - k] == FULL for k in range(len(r)))   # symmetric about 50 %
-    assert r[-1] == FULL and r[0] < 0.01 * FULL + 1
+    if PREDISTORTED:                                       # symmetric about 50 % in RF AMPLITUDE (curve)
+        ec, rows = _sim_curve()
+        a = ec.predicted_amplitudes(r, rows)
+        assert r == ec.predistorted_table(len(r), rows)
+        assert all(abs(a[k] + a[-1 - k] - 1.0) < 0.02 for k in range(len(r)))
+        assert a[0] < 0.005 and a[-1] > 0.995
+    else:                                                  # code ramp: symmetric in code
+        assert all(r[k] + r[-1 - k] == FULL for k in range(len(r)))
+        assert r[-1] == FULL and r[0] < 0.01 * FULL + 1
 
 
 @pytest.mark.parametrize("wpm", [20, 60, 13])
@@ -75,7 +90,8 @@ def test_envelope_centred_on_boundaries_and_gate(wpm):
         # ramp spans [t-H, t+H): symmetric about the nominal boundary -> 50 % point at t
         seg = envl[t - H:t + H]
         assert seg == (ENV["ramp"] if v else ENV["ramp"][::-1])
-        assert envl[t - 1] + envl[t] == FULL
+        if not PREDISTORTED:
+            assert envl[t - 1] + envl[t] == FULL
         assert all(gate[t - H:t + H])
         if t + H < len(trace):
             assert envl[t + H] == (FULL if v else 0)
@@ -90,8 +106,15 @@ def test_envelope_centred_on_boundaries_and_gate(wpm):
     for i, (k, g, e) in enumerate(trace):
         if i not in in_ramp:
             assert e == (FULL if k else 0) and g == k
-    # 50 %-to-50 % envelope durations equal nominal key durations (no symbol lengthening)
-    cross = [i for i in range(1, len(envl)) if (envl[i - 1] < FULL / 2) != (envl[i] < FULL / 2)]
+    # 50 %-to-50 % envelope durations equal nominal key durations (no symbol lengthening); for a pre-distorted
+    # table the 50 % point is in RF amplitude (through the curve), not in code
+    if PREDISTORTED:
+        ec, rows = _sim_curve()
+        amp = dict(zip(range(256), ec.predicted_amplitudes(list(range(256)), rows)))
+        lv = [amp[e] for e in envl]
+    else:
+        lv = [e / FULL for e in envl]
+    cross = [i for i in range(1, len(lv)) if (lv[i - 1] < 0.5) != (lv[i] < 0.5)]
     assert cross == [t for t, _ in ke]
     # starts and ends silent
     assert trace[0] == (0, 0, 0) and trace[-1] == (0, 0, 0)

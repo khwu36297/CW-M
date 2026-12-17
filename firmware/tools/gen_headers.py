@@ -183,31 +183,42 @@ def ramp_table(ramp_ms: float, tick_hz: int = TICK_HZ, full: int = ENV_FULL_SCAL
 
 
 CAL_FILE = ROOT / "firmware" / "calibration" / "switch_attenuation.csv"
+# SIMULATED design curve (ECR-018, simulation/keying/derive_sim_switch_curve.py): used only while no MEASURED
+# file exists. The table is then still UNCALIBRATED for the built switch (RK-23): ENV_TABLE_CALIBRATED stays 0.
+SIM_CAL_FILE = ROOT / "firmware" / "calibration" / "switch_attenuation_SIMULATED.csv"
 
 
 def envelope_table() -> tuple[list[int], str]:
     """Raised-cosine ramp. If a MEASURED switch curve exists, the table is pre-distorted so the RF
     AMPLITUDE follows the raised cosine; otherwise the uncalibrated code ramp is used (RK-23)."""
-    ramp_ms = float(P("cw", "rise_fall_time_ms"))
+    ramp_ms = float(P("cw", "envelope_ramp_total_ms"))
     n = round(ramp_ms * TICK_HZ / 1000)
     if CAL_FILE.exists():
         import envelope_calibration as ec
         rows = ec.load_curve(CAL_FILE)
         sha = hashlib.sha256(CAL_FILE.read_bytes()).hexdigest()
         return ec.predistorted_table(n, rows), f"CALIBRATED from {CAL_FILE.name} (sha256 {sha[:16]})"
+    if SIM_CAL_FILE.exists():
+        import envelope_calibration as ec
+        rows = ec.load_curve(SIM_CAL_FILE)
+        sha = hashlib.sha256(SIM_CAL_FILE.read_bytes()).hexdigest()
+        return ec.predistorted_table(n, rows), (
+            f"UNCALIBRATED - pre-distorted from the SIMULATED switch curve {SIM_CAL_FILE.name} (sha256 {sha[:16]}, "
+            "TT 4 ns ASSUMED card, ECR-018); NOT measured: calibrate on hardware (RK-23)")
     return ramp_table(ramp_ms), ("UNCALIBRATED code ramp - does NOT match the ECR-008 switch driver; "
                                  "measure firmware/calibration/switch_attenuation.csv first (RK-23)")
 
 
 def render_envelope() -> str:
-    ramp_ms = float(P("cw", "rise_fall_time_ms"))
+    ramp_ms = float(P("cw", "envelope_ramp_total_ms"))
     tab, cal_note = envelope_table()
     L = [_banner(),
-         "// Raised-cosine keying-envelope ramp (rising direction; falling = reversed).",
+         "// Keying-envelope ramp (rising direction; falling = reversed). Target: RF AMPLITUDE follows a raised",
+         "// cosine; the codes are pre-distorted for the switch curve named below (code-domain shape differs).",
          f"// Total ramp 0->100 % = {ramp_ms} ms = {len(tab)} ticks @ {TICK_HZ} Hz, centred on the nominal",
          "// Morse boundary (half before, half after) so the 50 % point is AT the golden edge and element",
-         "// durations measured 50 %-to-50 % are unchanged. 10-90 % of this shape = 0.59 x total.",
-         "// Convention (total vs 10-90 %) is OPEN (assumption A-14); regenerate if it changes.",
+         "// durations measured 50 %-to-50 % are unchanged. 10-90 % of the amplitude = 0.59 x total (DR-014:",
+         "// 10-90 % amplitude 4.5-5.5 ms; C9 simulation/keying/run_c8_c9_envelope.py).",
          f"// Envelope table status: {cal_note}",
          "#ifndef ENVELOPE_TABLE_H",
          "#define ENVELOPE_TABLE_H",
@@ -223,6 +234,7 @@ def render_envelope() -> str:
          f"#define ENV_RAMP_TICKS {len(tab)}",
          f"#define ENV_FULL_SCALE {ENV_FULL_SCALE}",
          f"#define ENV_TABLE_CALIBRATED {1 if CAL_FILE.exists() else 0}",
+         f"#define ENV_TABLE_PREDISTORTED {1 if (CAL_FILE.exists() or SIM_CAL_FILE.exists()) else 0}",
          "",
          "static const uint8_t ENV_RAMP_UP[ENV_RAMP_TICKS] PROGMEM = {",
          "    " + ", ".join(str(v) for v in tab),

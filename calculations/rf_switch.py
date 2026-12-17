@@ -527,7 +527,9 @@ def rc_step(u):
 
 
 def firmware_table(drv: dict = DRIVER) -> np.ndarray:
-    """Reproduces firmware/cw_tx/envelope_table.h (linear-amplitude raised cosine)."""
+    """LEGACY (pre-ECR-018) firmware table: 20-tick code-linear raised cosine. Since ECR-018 the firmware uses a
+    34-tick table pre-distorted from the SIMULATED switch curve (simulation/keying, reports/c8_c9_keying.md);
+    this function is kept for the historical study below."""
     n = drv["ramp_ticks"]
     return np.round(drv["full_scale"] * rc_step((np.arange(n) + 0.5) / n)).astype(int)
 
@@ -689,7 +691,7 @@ def main(make_plot: bool = True) -> dict:
     dots = {}
     for name, (tab_, cur) in {
             "ideal raised cosine (5 ms total)": (None, None),
-            "firmware table as-is (no pre-distortion), nominal diodes": (fw, curves["nominal"]),
+            "legacy pre-ECR-018 code-ramp table (no pre-distortion), nominal diodes": (fw, curves["nominal"]),
             "PROPOSED pre-distorted table, nominal diodes": (lut, curves["nominal"]),
             "pre-distorted (nominal LUT), worst diodes": (lut, curves["worst"]),
             "pre-distorted (nominal LUT), best diodes": (lut, curves["best"])}.items():

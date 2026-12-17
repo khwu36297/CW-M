@@ -1,0 +1,246 @@
+{
+ "status": "SIMULATED (ngspice-47 driver transient + Python/SPICE-.ac switch models); NOT MEASURED",
+ "criteria": {
+  "rise_fall_10_90_ms": [
+   4.5,
+   5.5
+  ],
+  "obw99_Hz_max": 5000.0,
+  "timing_rel_max": 0.01,
+  "key_off_dBc_max": -50.0,
+  "conv_dvctl_mV_max": 5.0,
+  "conv_damp_max": 0.005
+ },
+ "lut": [
+  67,
+  83,
+  105,
+  129,
+  151,
+  168,
+  178,
+  187,
+  193,
+  199,
+  203,
+  206,
+  208,
+  210,
+  212,
+  214,
+  216,
+  217,
+  219,
+  220,
+  221,
+  222,
+  223,
+  224,
+  225,
+  227,
+  229,
+  230,
+  231,
+  233,
+  234,
+  234,
+  235,
+  243
+ ],
+ "ramp_ticks": 34,
+ "lut_source": "firmware/cw_tx/envelope_table.h",
+ "wpm": 20,
+ "fs_Hz": 256000.0,
+ "template_half_window_ms": 26.0,
+ "convergence": {
+  "tmax_s": 2.5e-07,
+  "tmax_half_s": 1.25e-07,
+  "max_dV_CTL_mV": 0.07588735365171573,
+  "PY": {
+   "max_d_amplitude": 0.0006181605100292753,
+   "d_rise_10_90_ms": 1.310184221559041e-06,
+   "d_fall_90_10_ms": -9.529236706384836e-07,
+   "d_obw99_worst_Hz": 0.0
+  },
+  "TT4n": {
+   "max_d_amplitude": 5.432524401672884e-05,
+   "d_rise_10_90_ms": 2.3726655040690048e-07,
+   "d_fall_90_10_ms": 1.8788537392566695e-07,
+   "d_obw99_worst_Hz": 0.0
+  },
+  "TI": {
+   "max_d_amplitude": 0.00015783059430975844,
+   "d_rise_10_90_ms": -9.662532440835037e-07,
+   "d_fall_90_10_ms": -1.666991686910535e-07,
+   "d_obw99_worst_Hz": 0.0
+  },
+  "converged": true
+ },
+ "c8_key_off": {
+  "TT4n_ASSUMED": {
+   "S21_on_dB": -0.36454466790093126,
+   "S21_off_dB": -113.15174993478993,
+   "key_off_dBc": -112.787205266889
+  },
+  "TI_1N4148_TLC555LIB": {
+   "S21_on_dB": -0.37013541603690125,
+   "S21_off_dB": -125.1218193825187,
+   "key_off_dBc": -124.75168396648179
+  },
+  "PY_nominal": {
+   "S21_on_dB": -0.6957017484401782,
+   "S21_off_dB": -82.03164324842041,
+   "key_off_dBc": -81.33594149998024
+  },
+  "qucsator_worst_corner": {
+   "isolation_dB": 61.04971694394571,
+   "IL_on_dB": 0.9795457161225274,
+   "key_off_dBc": -60.07017122782318,
+   "note": "small-signal ASSUMED worst diode corner (Cj max), bias from rf_switch.py"
+  },
+  "layout_bypass_C_max_pF_for_-56dBc": 0.017204221968537676,
+  "bias": {
+   "I_series_off_mA": 5.02215762286542e-13,
+   "I_shunt_total_off_mA": 16.146177711000007,
+   "I_series_on_mA": 24.47479283,
+   "I_shunt_total_on_mA": -3.0035808489893187e-06,
+   "V_CTL_off_V": 0.6142382399
+  },
+  "worst_key_off_dBc": -60.07017122782318,
+  "pass": true
+ },
+ "models": {
+  "PY": {
+   "edges": {
+    "rise_10_90_ms": 3.840628285754086,
+    "fall_90_10_ms": 3.7922193955379075,
+    "rise_50_delay_ms": -1.3630906972350656,
+    "fall_50_delay_ms": 1.9944444505217984,
+    "element_length_error_ms": 3.357535147756857,
+    "rise_10_90_power_ms": 3.241375506025129,
+    "fall_90_10_power_ms": 3.2381743276843347,
+    "timing_error_rel_dot": 0.05595891912928095
+   },
+   "spectrum": {
+    "obw99_periodic_full_band_Hz": 83.33333333333333,
+    "obw99_periodic_span20k_Hz": 83.33333333333333,
+    "power_outside_2k5_dB": -61.06474029393812,
+    "power_outside_5k_dB": -64.37160454480157,
+    "obw99_maxhold_span20k_Hz": 266.6666666666667,
+    "maxhold_rbw_Hz": 100.0,
+    "obw99_worst_Hz": 266.6666666666667
+   },
+   "settle": {
+    "rise_end_dev": 3.3439655556759824e-16,
+    "rise_start_dev": 1.3559142986170475e-20,
+    "fall_end_dev": 1.3559142986170475e-20,
+    "fall_start_dev": 3.3439655556759824e-16,
+    "edges_per_period": 70,
+    "period_s": 8.16
+   },
+   "key_off_floor_dBc_dynamic": -81.33594149998021,
+   "ms_after_fall_edge_to_below_-50dBc": 4.2500000000000036,
+   "pass": {
+    "rise_fall": false,
+    "obw99": true,
+    "timing": false,
+    "settled": true
+   }
+  },
+  "TT4n": {
+   "edges": {
+    "rise_10_90_ms": 4.948592548883326,
+    "fall_90_10_ms": 4.922046275185429,
+    "rise_50_delay_ms": 0.45789337854886325,
+    "fall_50_delay_ms": 0.1492346074091766,
+    "element_length_error_ms": -0.3086587711396832,
+    "rise_10_90_power_ms": 3.915378560906964,
+    "fall_90_10_power_ms": 3.93530415071254,
+    "timing_error_rel_dot": -0.0051443128523280535
+   },
+   "spectrum": {
+    "obw99_periodic_full_band_Hz": 83.33333333333333,
+    "obw99_periodic_span20k_Hz": 83.33333333333333,
+    "power_outside_2k5_dB": -68.34500866735522,
+    "power_outside_5k_dB": -74.94947942200022,
+    "obw99_maxhold_span20k_Hz": 266.6666666666667,
+    "maxhold_rbw_Hz": 100.0,
+    "obw99_worst_Hz": 266.6666666666667
+   },
+   "settle": {
+    "rise_end_dev": 1.1102230246251565e-16,
+    "rise_start_dev": 2.117582368135751e-22,
+    "fall_end_dev": 2.117582368135751e-22,
+    "fall_start_dev": 1.1102230246251565e-16,
+    "edges_per_period": 70,
+    "period_s": 8.16
+   },
+   "key_off_floor_dBc_dynamic": -114.72201897378481,
+   "ms_after_fall_edge_to_below_-50dBc": 4.2500000000000036,
+   "pass": {
+    "rise_fall": true,
+    "obw99": true,
+    "timing": true,
+    "settled": true
+   }
+  },
+  "TI": {
+   "edges": {
+    "rise_10_90_ms": 2.9948378418494968,
+    "fall_90_10_ms": 2.9642023647541564,
+    "rise_50_delay_ms": 2.3945743028932416,
+    "fall_50_delay_ms": -1.8003651841105444,
+    "element_length_error_ms": -4.194939487003786,
+    "rise_10_90_power_ms": 1.8743277601724062,
+    "fall_90_10_power_ms": 1.7394011827601834,
+    "timing_error_rel_dot": -0.06991565811672977
+   },
+   "spectrum": {
+    "obw99_periodic_full_band_Hz": 100.0,
+    "obw99_periodic_span20k_Hz": 100.0,
+    "power_outside_2k5_dB": -65.91080087385166,
+    "power_outside_5k_dB": -72.61508064028747,
+    "obw99_maxhold_span20k_Hz": 266.6666666666667,
+    "maxhold_rbw_Hz": 100.0,
+    "obw99_worst_Hz": 266.6666666666667
+   },
+   "settle": {
+    "rise_end_dev": 2.220446049250313e-16,
+    "rise_start_dev": 0.0,
+    "fall_end_dev": 0.0,
+    "fall_start_dev": 2.220446049250313e-16,
+    "edges_per_period": 70,
+    "period_s": 8.16
+   },
+   "key_off_floor_dBc_dynamic": -124.41665387648183,
+   "ms_after_fall_edge_to_below_-50dBc": 4.2500000000000036,
+   "pass": {
+    "rise_fall": false,
+    "obw99": true,
+    "timing": false,
+    "settled": true
+   }
+  }
+ },
+ "driver_runs": {
+  "tmax": {
+   "netlist": "simulation\\keying\\netlists\\driver_firmware_tmax.cir",
+   "tmax_s": 2.5e-07,
+   "points": 507084,
+   "run_s": 29.54395890235901
+  },
+  "tmax_half": {
+   "netlist": "simulation\\keying\\netlists\\driver_firmware_tmax_half.cir",
+   "tmax_s": 1.25e-07,
+   "points": 984326,
+   "run_s": 50.82851505279541
+  }
+ },
+ "notes": [
+  "PA treated linear: nominal PA output 4.5 dBm vs P1dB 12.0 dBm (pa_sim.json); at the worst-drive corner (8.7 dBm vs P1dB 11.1 dBm) mild AM-AM compression would shorten the top of the ramp slightly (not modelled).",
+  "LPF-C7E (ECR-012) and BPF: passband ~200 MHz vs ms-scale envelope -> constant gain/delay; IL cancels in dBc.",
+  "SPICE .ac switch curves are mapped by the series-diode current (magnitude only); PY includes AM-PM.",
+  "One-tick ISR output latency is common to all edges and does not change element lengths.",
+  "Envelope LUT is UNCALIBRATED for the built switch (RK-23): TP-1A / switch_attenuation.csv calibration remains mandatory whatever these SIMULATED results show."
+ ]
+}

@@ -75,9 +75,18 @@ def test_coupling_floor_power_sum():
 
 
 def test_firmware_table_matches_header():
-    h = (Path(__file__).resolve().parents[2] / "firmware" / "cw_tx" / "envelope_table.h").read_text()
+    """ECR-018: the header is the 34-tick table pre-distorted from the SIMULATED curve; sw.firmware_table() is the
+    legacy 20-tick code ramp, identical to gen_headers.ramp_table(5.0) (history for the study in rf_switch.py)."""
+    root = Path(__file__).resolve().parents[2]
+    import sys
+    sys.path.insert(0, str(root / "firmware" / "tools"))
+    import envelope_calibration as ec
+    import gen_headers as gh
+    h = (root / "firmware" / "cw_tx" / "envelope_table.h").read_text()
     vals = [int(v) for v in re.search(r"ENV_RAMP_UP\[[^\]]*\][^{]*\{([^}]*)\}", h).group(1).split(",") if v.strip()]
-    assert vals == sw.firmware_table().tolist()
+    rows = ec.load_curve(root / "firmware" / "calibration" / "switch_attenuation_SIMULATED.csv")
+    assert vals == ec.predistorted_table(34, rows)
+    assert sw.firmware_table().tolist() == gh.ramp_table(5.0)
 
 
 def test_steering_pair_complementary_and_failsafe():

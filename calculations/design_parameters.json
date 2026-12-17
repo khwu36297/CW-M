@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for design parameters. Every value carries a status label per Master Brief V2.0.1. Scripts must read from here; do not hard-code these numbers elsewhere.",
-  "_revision": "P0.10 (2026-12-17) - ECR-013 LPF IL allowance 1.0 -> 1.5 dB (LPF-C7E, ECR-012); nothing approved for fabrication",
+  "_revision": "P0.11 (2026-12-17) - ECR-018 envelope ramp 8.5 ms total (10-90 % amplitude 5 ms, DR-014), LUT pre-distorted from the SIMULATED switch curve; nothing approved for fabrication",
   "carrier": {
     "f_carrier_Hz": {
       "value": 146850000.0,
@@ -67,7 +67,12 @@
     "rise_fall_time_ms": {
       "value": 5.0,
       "status": "SPECIFIED",
-      "source": "s3.2 'shaped rise and fall (~5 ms)', p2; exact definition (10-90 %?) OPEN"
+      "source": "s3.2 'shaped rise and fall (~5 ms)', p2; definition fixed by DR-014 (owner_assumptions item 5): 10-90 % of the RF envelope AMPLITUDE, accepted 4.5-5.5 ms"
+    },
+    "envelope_ramp_total_ms": {
+      "value": 8.5,
+      "status": "DESIGN",
+      "source": "ECR-018: raised-cosine amplitude ramp, 10-90 % = 0.5903 x total -> 5.0 ms / 0.5903 = 8.47 ms -> 34 ticks @ 4 kHz (10-90 % 5.02 ms); firmware table length. C9 (simulation/keying) result: 4.95/4.92 ms with the TT4n design model"
     }
   },
   "synthesizer": {
