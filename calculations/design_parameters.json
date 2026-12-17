@@ -1,6 +1,6 @@
 {
   "_comment": "Single source of truth for design parameters. Every value carries a status label per Master Brief V2.0.1. Scripts must read from here; do not hard-code these numbers elsewhere.",
-  "_revision": "P0.9 (2026-12-16) - ECR-009 band-select divider 130 (DR-003); nothing approved for fabrication",
+  "_revision": "P0.10 (2026-12-17) - ECR-013 LPF IL allowance 1.0 -> 1.5 dB (LPF-C7E, ECR-012); nothing approved for fabrication",
   "carrier": {
     "f_carrier_Hz": {
       "value": 146850000.0,
@@ -193,17 +193,24 @@
     "bpf_il_dB": {
       "value": 3.0,
       "status": "ASSUMED",
-      "source": "Allowance kept; BPF-ES CALCULATED 1.99 dB nominal / 2.71 dB MC max; SIMULATED qucsator 2.70 / 2.81 dB MC max (reports/bpf_es_redesign.md)"
+      "source": "Allowance kept; BPF-ES CALCULATED 1.99 dB nominal / 2.71 dB MC max; SIMULATED qucsator 2.70 / 2.81 dB MC max (reports/bpf_es_redesign.md)",
+      "nominal_dB": 1.99,
+      "mc_max_dB": 2.71
     },
     "switch_il_dB": {
       "value": 1.0,
       "status": "ASSUMED",
-      "source": "Allowance kept; ES retune P0.2: 0.685 nominal / 0.98 dB worst (calc = qucsator) (reports/switch_pa_es_retune.md)"
+      "source": "Allowance kept; ES retune P0.2: 0.685 nominal / 0.98 dB worst (calc = qucsator) (reports/switch_pa_es_retune.md)",
+      "nominal_dB": 0.685,
+      "mc_max_dB": 0.98
     },
     "lpf_il_dB": {
-      "value": 1.0,
-      "status": "ASSUMED",
-      "source": "Allowance kept; CALCULATED 0.76 dB nominal / 0.96 dB MC max; exceeds 1 dB if inductor Q < ~25"
+      "value": 1.5,
+      "status": "PROPOSED",
+      "nominal_dB": 0.89,
+      "mc_max_dB": 1.29,
+      "worst_stacked_corner_dB": 1.43,
+      "source": "ECR-013: LPF-C7E (ECR-012) vendor-S2P model: 0.89 dB nominal (simulation/rf_chain/results/rf_chain_sim.json), 1.29 dB Monte Carlo max and 1.43 dB stacked worst corner incl. +0.5 pF stray across the tank (simulation/rf_chain/results/lpf_c7e_notch_mc.json). Was 1.0 dB ASSUMED (LPF-C7)."
     },
     "interconnect_il_dB": {
       "value": 0.5,
@@ -319,7 +326,11 @@
     "lpf": {
       "value": {
         "design": "LPF-C7E",
-        "L_nH": [56, "33 || 9.0 pF (tank, zero at 2f0)", 56],
+        "L_nH": [
+          56,
+          "33 || 9.0 pF (tank, zero at 2f0)",
+          56
+        ],
         "C_pF": [
           27,
           33,

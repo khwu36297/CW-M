@@ -208,7 +208,10 @@ def test_max_setpoint_and_level_scheme():
     s = pa.level_scheme(0.72, 6.87, 3.0)
     assert s["adf4351_setting_dBm"] == 5.0
     assert s["worst_case_max_plus_U_dBm"] <= 10.0 and s["within_limit"]
-    assert s["pad_nominal_dB"] == pytest.approx(5 - (3 + 0.5 + 0.72 + 1) + 6.87 - 3.0)
+    # LPF allowance read from design_parameters (ECR-013: 1.5 dB for LPF-C7E); BPF 3.0, interconnect 0.5 dB
+    lpf = pa.LEVEL_ASSUMED["lpf_il_dB"]
+    assert lpf == 1.5
+    assert s["pad_nominal_dB"] == pytest.approx(5 - (3 + 0.5 + 0.72 + lpf) + 6.87 - 3.0)
     assert s["no_PA_alternative"]["worst_max_dBm"] <= 10.0
     with pytest.raises(ValueError):
         pa.level_scheme(0.72, 0.0, 3.0)

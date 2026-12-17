@@ -32,7 +32,7 @@ def test_inductor_fits_match_s2p_at_all_harmonics():
 def test_lpf_fit_error_below_1dB_at_every_harmonic():
     t = rc.lpf_tables({"L56": rc.fit_inductor(rc.S2P_L56), "L33": rc.fit_inductor(rc.S2P_L33)})
     for e in t["fit_error_vs_S2P"]:
-        # magnitude rule from Message 15 item 4; phase near the C7E notch moves fast (6.9 deg at 2f0), so 10 deg
+        # magnitude rule from Message 15 item 4; phase near the C7E notch moves fast (6.9 deg at 2f0), so 10 deg (ECR-014a)
         assert abs(e["dS21_dB"]) < 1.0 and abs(e["dphase_deg"]) < 10.0, e
 
 
@@ -74,7 +74,7 @@ def test_result_covers_all_cards_and_harmonics(res):
 
 def test_settled(res):
     # 0.5 dB settling where H2 is within 20 dB of the -46 dBc limit; far below it (C7E: about -90 dBc) a few dB of
-    # FFT/settling noise cannot change the verdict, so <= 10 dB is accepted there.
+    # FFT/settling noise cannot change the verdict, so <= 10 dB is accepted there (ECR-014b).
     for key, rows in res["stage1"]["rows"].items():
         for r in rows:
             lim = 0.5 if r["H2_J_ANT_rel_on_dBc"] > -66.0 else 10.0
@@ -92,3 +92,25 @@ def test_pass_flag_consistent(res):
     assert s["PASS"] == (s["final_worst_H2_at_J_ANT_dBc"] <= -46.0
                          and all(h["vs_-46_dBc_target"] == "PASS" for h in s["harmonics_J_ANT"].values())
                          and s["LPF_fit_valid (|error| <= 1 dB at 2f0..5f0)"])
+
+
+# ---- LPF-C7E notch robustness (owner review after ECR-012, item 1) ----
+def _notch():
+    return json.loads((HERE / "results" / "lpf_c7e_notch_mc.json").read_text())
+
+
+def test_notch_mc_uses_part_code_tolerances_and_stray():
+    d = _notch()
+    t = d["tolerances_from_part_codes"]["used"]
+    assert t["L33"] == 0.05 and t["L56"] == 0.02 and t["Ct_abs_pF"] == 0.25 and t["Cs_rel"] == 0.05
+    assert max(d["stray_across_tank_pF"]["corners"]) >= 0.5 and d["stray_across_tank_pF"]["MC_range"][1] >= 0.5
+    assert d["A_corners"]["count"] == 3 * 3 * 3 * 9 * 3
+
+
+def test_notch_stray_pulls_notch_down_and_pass_is_consistent():
+    d = _notch()
+    ns = d["nominal_vs_stray"]
+    assert ns["0.5"]["notch_MHz"] < ns["0.2"]["notch_MHz"] < ns["0.0"]["notch_MHz"]
+    assert d["worst_rej_2f0_dB"] >= d["required_rej_2f0_dB"]
+    assert d["worst_H2_J_ANT_dBc"] <= d["limit_dBc"] and d["PASS"] is True
+    assert d["B_MC_all_random"]["yield_rej_ge_required"] >= 0.95

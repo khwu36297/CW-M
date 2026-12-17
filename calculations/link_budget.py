@@ -75,6 +75,35 @@ def sensitivity_table(eirp_dBm: float, fspl_dB: float, pol_dB: float) -> list[di
     return rows
 
 
+def min_power_corner() -> dict:
+    """ECR-013: lowest antenna-port power, with the chain IL spreads from simulation (not only the allowances).
+
+    Uncalibrated: setpoint - ADF4351 tolerance - PA gain tolerance - pad tolerance - passive spread, where the passive
+    spread is the larger of the level-scheme allowance (1 dB) and the stacked (worst - nominal) IL of BPF + switch + LPF.
+    After select-on-test (pad chosen at TP-1A, room temperature): setpoint - residual drift terms (pa_study).
+    """
+    import pa_study as pa
+    a = "rf_chain_assumptions"
+    L = pa.LEVEL_ASSUMED
+    sp = {"BPF": meta(a, "bpf_il_dB")["mc_max_dB"] - meta(a, "bpf_il_dB")["nominal_dB"],
+          "switch": meta(a, "switch_il_dB")["mc_max_dB"] - meta(a, "switch_il_dB")["nominal_dB"],
+          "LPF": meta(a, "lpf_il_dB")["worst_stacked_corner_dB"] - meta(a, "lpf_il_dB")["nominal_dB"]}
+    passive = max(L["passive_loss_tol_dB"], sum(sp.values()))
+    setpoint = P(a, "antenna_port_target_dBm")
+    uncal = setpoint - L["adf4351_tol_dB"] - L["pa_gain_tol_dB"] - L["pad_resistor_tol_dB"] - passive
+    cal = setpoint - (L["cal_src_temp_drift_dB"] + L["cal_pa_gain_drift_dB"] + L["cal_passive_drift_dB"]
+                      + L["pad_resistor_tol_dB"] + L["cal_pad_step_dB"])
+    return {"setpoint_dBm": setpoint, "IL_spread_worst_minus_nominal_dB": sp, "passive_spread_used_dB": passive,
+            "lpf_il_allowance_dB": P(a, "lpf_il_dB"),
+            "p_tx_min_uncalibrated_dBm": uncal, "p_tx_min_after_select_on_test_dBm": cal,
+            "note": "Max-power side unchanged: a higher LPF loss only lowers the antenna-port power (R-06 +10 dBm)."}
+
+
+def pa_level_passive_tol() -> float:
+    import pa_study as pa
+    return pa.LEVEL_ASSUMED["passive_loss_tol_dB"]
+
+
 def main() -> dict:
     f = P("carrier", "f_carrier_Hz")
     d = P("link_budget_tx", "distance_m")
@@ -88,6 +117,10 @@ def main() -> dict:
     worst_tx = budget(P("carrier", "max_antenna_port_power_dBm") - 6.0, P(tx, "tx_feeder_loss_dB"),
                       P(tx, "tx_antenna_gain_dBi"), P(tx, "polarization_loss_dB"), f, d)
     rows = sensitivity_table(b["eirp_dBm"], b["fspl_dB"], b["pol_loss_dB"])
+    mpc = min_power_corner()
+    mpc_budget = {k: budget(mpc[k], P(tx, "tx_feeder_loss_dB"), P(tx, "tx_antenna_gain_dBi"),
+                            P(tx, "polarization_loss_dB"), f, d)
+                  for k in ("p_tx_min_uncalibrated_dBm", "p_tx_min_after_select_on_test_dBm")}
     result = {
         "status": b["status"],
         "parameter_revision": revision(),
@@ -101,6 +134,15 @@ def main() -> dict:
         "far_field_distance_m_for_1m_dipole": far_field_distance_m(f, 1.0),
         "budget": b,
         "budget_low_power_case_(target-6dB)": worst_tx,
+        "min_power_corner_ECR013": {
+            **mpc, "budgets": mpc_budget,
+            "R09_margin_formula": ("margin_dB = Prx_excl_gs_gain_dBm + G_gs_dBi - L_gs_feed_dB - S_gs_dBm "
+                                   "(Appendix C [TBS]; status OPEN until supplied)"),
+            "R09_nominal_margin_change_dB": 0.0,
+            "R09_nominal_margin_note": "select-on-test pad holds the +3 dBm setpoint; the higher LPF IL is taken by a "
+                                       "0.5 dB smaller nominal pad (pa_study level_scheme pad_nominal_dB)",
+            "R09_uncalibrated_min_margin_change_dB": -(mpc["passive_spread_used_dB"] - pa_level_passive_tol()),
+        },
         "sensitivity_rows_HYPOTHETICAL": len(rows),
         "stage1b_note": {
             "rtl_sdr_input_at_target_with_60dB_dBm": p_tx - 60.0,

@@ -157,3 +157,63 @@ about 3 × 10⁻⁷ of the edge time and cannot change OBW99. C9 is the next Pha
 Open: the lumped-model LPF-C7 figures in `calculations/filter_synthesis.py`, `simulation/filters/`, `simulation/rf_switch`
 (`LPF_REJ_2F0_dB` 37.1) and `simulation/amplifier` (H2 after LPF) are history for LPF-C7 and are superseded for the board by
 this report; C10 (filter Monte Carlo in qucsator) is to be re-run for C7E.
+
+## 5. Follow-up review (2026-12-17): notch robustness, test limits, IL allowance, RK-30
+
+### 5.1 Notch Monte Carlo with part-code tolerances and stray C across the tank (ECR-012a)
+
+`py simulation/rf_chain/lpf_c7e_notch_mc.py` → `results/lpf_c7e_notch_mc.json` (regression step `sim_lpf_c7e_notch_mc`).
+Tolerances are the ones of the exact part codes (dated ES listings 2026-12-16; vendor datasheets not stored locally):
+LQW18AN33NJ10D **±5 %** (J), LQW18AN56NG00D ±2 % (G), CC0603CRNPO9BN9R0 **±0.25 pF** (C), 0603N270/330J500CT ±5 % (J).
+These were already the values in both earlier Monte Carlo runs. New: a stray/pad capacitance **across** the 9.0 pF
+(0, +0.2, +0.5 pF; it pulls the notch down). Earlier, pad C was modelled only from each node to ground.
+
+| Case | Notch (MHz) | 2f0 rejection min (dB) | IL f0 max (dB) |
+|---|---|---|---|
+| Nominal | 292.2 | 76.1 | 0.89 |
+| Corners, stray 0 pF (L_t ±5 %, C_t ±0.25 pF, 9 parasitic corners, other parts all-low/nom/all-high) | 279.8–304.9 | 58.7 | 1.43 |
+| Corners, stray +0.2 pF | 277.0–301.6 | 57.0 | 1.43 |
+| Corners, stray +0.5 pF | 272.9–296.8 | **54.8** | 1.43 |
+| Monte Carlo 5000, stray uniform 0–0.5 pF, parasitics uniform | 274.1–303.0 | 58.2 (P1 60.5) | 1.29 |
+| Monte Carlo 3000, stray +0.5 pF at the worst parasitic corner | 275.5–296.6 | 56.7 (P1 57.8) | 0.91 |
+
+The notch moves by up to −19 / +13 MHz from 2f0 = 293.7 MHz. Rejection still needed for H2 ≤ −46 dBc: 32.2 dB (H2 at the
+LPF input −13.8 dBc). Worst H2 at J_ANT = −13.8 − 54.8 = **−68.6 dBc → PASS, margin 22.6 dB** (was 29.3 dB). Yield 100 %
+in both Monte Carlo sets. The margin falls by 6.7 dB; it does not disappear, so no tighter capacitor or wider notch is
+needed. Status: CALCULATED (vendor S2P inductors, ASSUMED parasitics, no layout yet).
+
+### 5.2 Relaxed test limits (ECR-014)
+
+Two limits in `simulation/rf_chain/test_rf_chain.py` were relaxed during development:
+- **LPF fit phase, 5° → 10°.** At 2f0 the phase error is 6.95°, on the slope of the transmission zero; the magnitude error
+  there is 0.10 dB.
+- **Settling, 0.5 dB → 10 dB, only where H2 < −66 dBc.** The largest value seen is 6.5 dB, at about −90 dBc.
+
+The justification for each is in ECR-014. A diff of the first test file against commit 6dccc30 shows no other limit was
+relaxed.
+
+### 5.3 IL allowance (ECR-013)
+
+`lpf_il_dB` changes from 1.0 to **1.5 dB**, which covers the 1.43 dB stacked worst corner.
+
+The link budget now reports a min-power corner:
+- uncalibrated **−2.85 dBm** (the passive spread is now 1.555 dB instead of 1.0 dB, so the margin is 0.555 dB lower);
+- **0.0 dBm** after select-on-test;
+- the R-09 margin formula with the Appendix C values [TBS] (R-09 is still OPEN).
+
+The nominal +3 dBm setpoint is held by a select-on-test pad that is 0.5 dB smaller.
+
+### 5.4 RK-30 evidence
+
+The damping branch is in the repo with full evidence:
+- C_DAMP1 GRM32ER61C476ME15L, ES 0160-0237-1, 47 µF 16 V X5R 1210, 24,752 pcs;
+- R_DAMP1 KRL2012E-C-R150-F-T5, ES 0842-0054-7, 0.15 Ω 1 % 0805 1 W, 40 pcs;
+- ES listings from 2026-12-16 (`research/datasheet_notes_batch2.md` §6a/6b);
+- circuit location CN-18 PASS (WO-B14).
+
+Still open for WO-C1:
+- X5R DC-bias derating at 5 V;
+- MLCC ESR;
+- the vendor datasheets are not stored.
+
+This evidence is in the repo independently of the background agent that ended without an output file.
