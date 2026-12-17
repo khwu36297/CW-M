@@ -1,0 +1,162 @@
+{
+ "status": "SIMULATED (models of run_wo_c1_uvlo.py, fine-step surge window); NOT MEASURED",
+ "convergence": [
+  {
+   "Vset": 3.8,
+   "Rlead": 0.1,
+   "vmin_1us": 3.44449,
+   "vmin_0p5us": 3.44475,
+   "delta_mV": 0.25999999999992696
+  },
+  {
+   "Vset": 3.8,
+   "Rlead": 0.2,
+   "vmin_1us": 3.28154,
+   "vmin_0p5us": 3.28177,
+   "delta_mV": 0.22999999999973042
+  },
+  {
+   "Vset": 4.0,
+   "Rlead": 0.1,
+   "vmin_1us": 3.67427,
+   "vmin_0p5us": 3.67425,
+   "delta_mV": -0.020000000000131024
+  },
+  {
+   "Vset": 4.0,
+   "Rlead": 0.2,
+   "vmin_1us": 3.52541,
+   "vmin_0p5us": 3.52592,
+   "delta_mV": 0.5100000000002325
+  },
+  {
+   "Vset": 4.2,
+   "Rlead": 0.1,
+   "vmin_1us": 3.89901,
+   "vmin_0p5us": 3.89903,
+   "delta_mV": 0.020000000000131024
+  },
+  {
+   "Vset": 4.2,
+   "Rlead": 0.2,
+   "vmin_1us": 3.7624,
+   "vmin_0p5us": 3.76225,
+   "delta_mV": -0.1500000000000945
+  },
+  {
+   "Vset": 3.8,
+   "Rlead": 0.3,
+   "vmin_1us": 3.09628,
+   "vmin_0p5us": 3.0963,
+   "delta_mV": 0.019999999999686935
+  }
+ ],
+ "lead_limits": {
+  "3.8": {
+   "surge_min_by_R": [
+    [
+     0.1,
+     3.44449
+    ],
+    [
+     0.2,
+     3.28154
+    ],
+    [
+     0.3,
+     3.09628
+    ]
+   ],
+   "R_star_ohm": 0.283957681096837,
+   "i_keydown_A": 0.398751,
+   "vterm_keydown_at_0.2ohm_V": 3.72024
+  },
+  "4.0": {
+   "surge_min_by_R": [
+    [
+     0.1,
+     3.67427
+    ],
+    [
+     0.2,
+     3.52541
+    ],
+    [
+     0.3,
+     3.36092
+    ],
+    [
+     0.4,
+     3.17251
+    ],
+    [
+     0.5,
+     2.94942
+    ]
+   ],
+   "R_star_ohm": 0.42084808821551845,
+   "i_keydown_A": 0.377191,
+   "vterm_keydown_at_0.2ohm_V": 3.92455
+  },
+  "4.2": {
+   "surge_min_by_R": [
+    [
+     0.1,
+     3.89901
+    ],
+    [
+     0.2,
+     3.7624
+    ],
+    [
+     0.3,
+     3.61321
+    ],
+    [
+     0.4,
+     3.44702
+    ],
+    [
+     0.5,
+     3.2589
+    ],
+    [
+     0.6,
+     3.03387
+    ]
+   ],
+   "R_star_ohm": 0.5590587921610453,
+   "i_keydown_A": 0.357974,
+   "vterm_keydown_at_0.2ohm_V": 4.1284
+  }
+ },
+ "margin_factor": 1.5,
+ "V_min_board_keydown_V": {
+  "3.8": 3.73,
+  "4.0": 3.9,
+  "4.2": 4.07
+ },
+ "max_keydown_drop_V": {
+  "3.8": 0.07,
+  "4.0": 0.1,
+  "4.2": 0.13
+ },
+ "setpoint_independent_drop_rule_V": 0.07,
+ "implied_max_loop_ohm_at_setpoint": {
+  "3.8": 0.17554814909555044,
+  "4.0": 0.26511767247893003,
+  "4.2": 0.3631548659958541
+ },
+ "checks": {
+  "surge_convergence_lt_5mV": true,
+  "criterion_keeps_R_below_Rstar_over_margin": true,
+  "allowed_leads_0.2_below_Rstar": true
+ },
+ "PASS": true,
+ "margin_factor_of_0.2ohm_reference": {
+  "3.8": 1.419788405484185,
+  "4.0": 2.104240441077592,
+  "4.2": 2.795293960805226
+ },
+ "note": "The 0.2 ohm loop is a reference only (margin factor 1.42 at 3.8 V); the 1.5 margin is enforced by the primary TP-0 key-down terminal-voltage criterion V_min_board."
+}

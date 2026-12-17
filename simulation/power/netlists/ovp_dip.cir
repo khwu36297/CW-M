@@ -1,0 +1,99 @@
+* bench input OVP (Option B)
+VSUP src 0 PWL(0 0 10m 0 10.05m 4.0 2 4.0)
+RCAB src n1 0.3
+LCAB n1 jin 1e-06
+MREV jin grev vbp AO3401X
+RQREV grev 0 10000.0
+DGREV grev vbp DZ10
+
+MOV vsys gov vbp AO3401X
+RGOV gov 0 100000.0
+CGOV gov vbp 1e-07
+DGOV gov vbp DZ10
+RT vbp ref 10000.0
+RB ref 0 10000.0
+RH gov ref 220000.0
+XU ovk 0 ref MMTL431A
+RK ovk ob 2200.0
+RBE vbp ob 1000.0
+QD gov ob vbp Q3906
+
+
+* series PTC / hot-Rds corner between Q_OV1 drain and VIN_SYS node used by the loads
+RPTC vsys vload 0.03
+CBIN vload cbe 6e-06
+RCBE cbe 0 5m
+* LP3470: comparator with hysteresis -> t_PD filter -> reset release timer t_RP
+BCMP cmp 0 V = V(vload) > (3.126 + 0.015 * (1 - V(okf))) ? 1 : 0
+RPD cmp okf 100000.0
+CPD okf 0 1n
+BTMR 0 tmr I = V(okf) > 0.5 ? (V(tmr) < 2 ? 1e-6 / 0.2 : 0) : -V(tmr) * 1
+CTMR tmr 0 1u
+BEN en 0 V = V(tmr) > 1 ? 1 : 0
+* MCP1642B soft start: ss 0 -> 1 in 550 us when EN, fast reset when not
+BSS 0 ss I = V(en) > 0.5 ? (V(ss) < 1 ? 1e-6 / 0.00055 : 0) : -V(ss) * 1e-1
+CSS ss 0 1u
+VKEY key 0 PWL(0 0 0.5 0 0.505000 1 0.560000 1 0.565000 0 0.620000 0 0.625000 1 0.680000 1 0.685000 0 0.740000 0 0.745000 1 0.800000 1 0.805000 0 0.860000 0 0.865000 1 0.920000 1 0.925000 0 0.980000 0 0.985000 1 1.040000 1 1.045000 0 1.100000 0 1.105000 1 1.160000 1 1.165000 0 1.220000 0 1.225000 1 1.280000 1 1.285000 0 1.340000 0 1.345000 1 1.400000 1 1.405000 0 1.460000 0)
+* boost input current: (load power + output-capacitor charging power) / (eta * VIN), limited to 1.8 A
+BIN vload 0 I = V(en) > 0.5 ? max(0, min(1.8, (min(V(ss),1) * (1.1294117647058823 + (1.4558823529411766 - 1.1294117647058823) * V(key))
++ + 6.68e-05 * 25 * min(V(ss),1) * max(ddt(V(ss)), 0) / 0.85) / max(V(vload), 0.6)))
++ * min(1, max(0, (V(vload) - 0.65) / 0.2)) : 0
+RBLEED vload 0 10k
+
+.model AO3401X VDMOS(pchan Vto=-0.9 Kp=10 Rd=0.012 Rs=0.012 Rg=7.8 Cgdmax=200p Cgdmin=55p A=1 Cgs=590p
++ Cjo=120p Is=1e-12 N=1.1 Rb=0.02 BV=30)
+.model Q3906 PNP(Is=1.41f Xti=3 Eg=1.11 Vaf=18.7 Bf=180.7 Ne=1.5 Ise=0 Ikf=80m Xtb=1.5 Br=4.977 Nc=2 Isc=0
++ Ikr=0 Rc=2.5 Cjc=9.728p Mjc=.5776 Vjc=.75 Fc=.5 Cje=8.063p Mje=.3677 Vje=.75 Tr=33.42n Tf=179.3p Itf=.4
++ Vtf=4 Xtf=6 Rb=10)
+.model DZ10 D(Is=1e-14 N=1 Rs=15 BV=10 IBV=5m Cjo=40p)
+
+.subckt MMTL431A K A R
+
+R1 N014 A 0.8k
+R2 N009 N012 2.4k
+R3 N009 N010 7.2k
+R4 N005 N009 3.28k
+R5 N006 N011 4k
+R6 N013 N012 1k
+R7 K N001 800
+R8 K N002 800
+R9 N008 N007 150
+R10 N008 A 10k
+C1 K N004 11p
+C2 N010 N011 19p
+D1 A N004 D-AK
+D2 A K D-AK
+Q1 K R N005 Tr-npn
+Q2 N012 N012 A Tr-npn area=1.2
+Q3 N010 N012 N014 Tr-npn area=2.2
+Q4 N003 N005 N006 Tr-npn
+Q5 N011 N010 A Tr-npn
+Q6 N004 N013 A Tr-npn area=0.5
+Q7 N003 N003 N001 Tr-pnp
+Q8 N004 N003 N002 Tr-pnp
+Q9 K N004 N007 Tr-npn
+Q10 K N008 A Tr-npn area=5
+Q11 N004 N004 R Tr-npn
+
+.model Tr-npn NPN(Bf=138 Cje=1p Cjc=2.2p Rb=35 Vaf=80 Var=50 Kf=3.2e-16 Af=1)
+
+.model Tr-pnp PNP(Bf=62 Cje=1p Cjc=3.3p Rb=78 Vaf=70 Var=40)
+
+.model D-AK D(Rs=4.7 Cj0=4.7p)
+
+.ends
+.options reltol=1e-4 method=gear
+.control
+tran 5e-06 0.5 0 5e-06 uic
+meas tran en_up1 when v(en)=0.5 rise=1
+meas tran en_up2 when v(en)=0.5 rise=2
+meas tran en_dn1 when v(en)=0.5 fall=1
+meas tran t_qov when v(vsys)=3.6 rise=1
+meas tran vmin_run min v(vload) from=0.2 to=1.5
+meas tran vsys_max max v(vsys)
+meas tran iin_max min i(VSUP)
+meas tran t_below when v(vload)=3.126 fall=1 from=0.2
+meas tran t_above when v(vload)=3.126 rise=1 from=0.2
+quit
+.endc
+.end

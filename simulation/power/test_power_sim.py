@@ -118,8 +118,31 @@ def test_wo_c1_no_cycling_in_allowed_setup_and_ramp_ok():
     assert d["PASS"] is True and all(d["checks"].values())
     for r in d["steady_runs"]:
         if r["Rptc"] == 0 and r["Rlead"] <= 0.2:
-            assert not r["restart_cycling"] and r["vin_sys_min_after_start_V"] > 3.126
+            assert not r["restart_cycling"] and r["vin_sys_min_surge_fine_V"] > 3.126     # strict, fine-step surge
             assert 1.5 < r["t_Q_OV1_on_ms"] < 5 and 195 < r["t_EN_ms"] < 215
     rp = d["slow_ramp"]
     assert rp["vsys_max_V"] < 6.0 and rp["cut_off_at_input_V"] < 6.0 and not rp["second_cut_off"]
     assert rp["reconnect_at_input_V"] is not None and not rp["second_reconnect"]
+
+
+def _lim():
+    return json.loads((ps.RES / "wo_c1_limits.json").read_text(encoding="utf-8"))
+
+
+def test_surge_minimum_converged():
+    d = _lim()
+    assert all(abs(c["delta_mV"]) < 5.0 for c in d["convergence"])
+
+
+def test_tp0_keydown_criterion_values():
+    d = _lim()
+    vmb = d["V_min_board_keydown_V"]
+    assert set(vmb) == {"3.8", "4.0", "4.2"}
+    for v, lim in d["lead_limits"].items():
+        assert lim["R_star_ohm"] > 0.2
+        # the criterion implies a loop resistance <= R*/1.5
+        assert (float(v) - vmb[v]) / lim["i_keydown_A"] <= lim["R_star_ohm"] / 1.5 + 1e-6
+    assert d["setpoint_independent_drop_rule_V"] <= 0.07 + 1e-9
+    tp0 = (Path(__file__).resolve().parents[2] / "test" / "procedures" / "TP-0_power_bringup.md").read_text(encoding="utf-8")
+    for v in vmb.values():
+        assert f"{v:.2f} V" in tp0

@@ -71,6 +71,7 @@ def main() -> int:
                          ("sim_rk30_damping", "simulation/power/run_rk30_damping.py"),   # RK-30, WO-C1 first item
                          ("sim_bench_ovp", "simulation/power/run_bench_ovp.py"),   # ECR-016 bench OVP (owner Q-C1)
                          ("sim_wo_c1_uvlo", "simulation/power/run_wo_c1_uvlo.py"),   # WO-C1 / G6-B4 condition 1-2 (~7 min)
+                         ("sim_wo_c1_limits", "simulation/power/run_wo_c1_limits.py"),   # TP-0 V_min_board + convergence (~10 min)
                          ("sim_rf_chain", "simulation/rf_chain/run_rf_chain.py"),   # RK-31 WO-C6+C7 (~15 min)
                          ("sim_lpf_c7e_notch_mc", "simulation/rf_chain/lpf_c7e_notch_mc.py")):   # after sim_rf_chain
         r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True)

@@ -11,7 +11,7 @@
 - **Owner answers Q-B1…Q-B5 received (Message 17), recorded as DR-009…DR-012** (DR-006 cancelled; DS-16 accepted → S1 rows PASS WITH CONDITIONS, pin matrix 80 / 82 / 0; bench terminal accepted with TP-0 step 0 and silkscreen LR-01; FT232R value stays ASSUMED). RK-34 Nano still pending (owner lab check).
 - **WO-C1 first item RK-30 DONE (ECR-015, 2026-12-17):** derated caps + Murata bead model, 9 corners, 0.15 Ω kept, R_DAMP1 ES alternate added; `reports/rk30_damping_c1.md`.
 - **Q-C1 decided (Message 19): Option B applied as ECR-016** — MMTL431A detector + Q_OV1 cut-off, gate clamps on both FETs; trip 4.95–5.25 V worst, hot-plug 5.5–12 V → VIN_SYS ≤ 1 mV; protected range −12…+12 V (TP-0 step 0a, LR-01). `tools/precommit_check.py` added (DR-013).
-- **G6-B4: conditions 1–3 met, recording PENDING the Message 24 checks (TP-0 terminal-voltage criterion, time-step convergence).** Owner chose range 3.8–4.2 V + lead loop ≤ 0.2 Ω (Message 22); WO-C1 no cycling (VIN_SYS min 3.657 V), OVP start-up/ramp PASS; conditions carried to G7 listed in DR-015.
+- **G6-B4 APPROVED (DR-015, 2026-12-17): G6 = PASS WITH CONDITIONS, Configuration A.** Range 3.8–4.2 V (setpoint 4.0 V); TP-0 key-down J_BENCH1 ≥ 3.73/3.90/4.07 V; surge minimum ≥ 3.282 V (converged). Conditions carried to G7 in DR-015. **Next: Phase C item 2 (C8, C9, C10 with LPF-C7E, strict DR-014 criteria).**
 - **Phase D may start only after Phase C is complete** (work order).
 - **DR-014 done:** R-10 PASS; R-09 PASS WITH CONDITIONS (ASSUMED station data, margin 22.0 dB worst); TP-1B ≥ 70 dB attenuation; strict criteria for C8/C9 in `reports/owner_assumptions.md`.
 - **Still with the owner:** G6-B4 approval (review of `reports/G6_config_A_assessment.md`), TA email.
@@ -88,3 +88,11 @@ PyMuPDF install stalled. **pypdfium2** (PyPI wheel, user site) is used for rende
 - **(b) LPF included:** yes. −49.5 dBc = −12.4 dBc − 37.1 dB, where 37.1 dB is the LPF-C7 (fc 200 MHz) **CALCULATED** lumped-model rejection at 2f₀, not an S2P model. The margin is 3.5 dB to the −46 dBc design target (9.5 dB to the −40 dBc limit).
 - **(c) Nonlinear after the LPF:** no. The chain is BPF → pad → switch → PA → LPF → J_ANT. Note that the PA sits between the switch and the LPF; its own H2 at nominal drive (−43 dBc) is added in-band before the LPF, and how the switch and PA H2 combine during the ramp is not yet analysed.
 - **(d) Dates/versions:** the ramp analysis is from 2026-12-16 (ECR-008, switch P0.2); LPF-C7 has been unchanged since M2 (2026-12-15). The rejection figure is the lumped model with Q 35, so WO-C6 must re-run it with Murata S2P inductors and real capacitor models together with WO-C7.
+
+## Battery-path backlog (DR-007; evaluate BEFORE any battery reinstatement — owner Message 23 item 5)
+Cell internal resistance plus the PTC/fuse make UVLO restart cycling worse than the bench results (WO-C1 PTC stress
+rows already cycle at 3.8-4.0 V). Items to evaluate:
+1. UVLO hysteresis fix (G6-B2): external hysteresis or a supervisor with a larger, defined hysteresis.
+2. Hold-up capacitance on VIN_SYS against the boost soft-start surge (1.2-1.6 A for ~0.55 ms; mF-class if used alone).
+3. Lower-threshold supervisor variant (e.g. an LP3470 option with a lower V_RTH), checked against the cell cut-off.
+Plus the RK-20 protected-cell sourcing (B1).

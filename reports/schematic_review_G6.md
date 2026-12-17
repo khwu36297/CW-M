@@ -793,3 +793,9 @@ G6 status of the LPF block: **PASS WITH CONDITIONS** (simulation only; confirm w
 | Checks | ERC 0 errors (4 documented warnings, unchanged); netlist = spec PASS; critical nets 21/21, incl. the new "Bench OVP cut-off" check; pin matrix 92 PASS / 85 PASS WITH CONDITIONS / 0 BLOCKED |
 | Simulation | `simulation/power/run_bench_ovp.py`: trip 4.95–5.25 V worst case, hot-plug 5.5–12 V → VIN_SYS ≤ 1 mV, \|Vgs\| ≤ 9.92 V, reverse −12 V safe. Protected range −12 … +12 V |
 | G6 status of the bench-protection block | **PASS WITH CONDITIONS**: SIMULATED with ASSUMED FET, PNP and zener models; bench check TP-0 step 0a |
+
+## Addendum 2026-12-17: G6-B4 recorded (DR-015)
+
+G6 = **PASS WITH CONDITIONS** for Configuration A. The owner gave conditional approval in Messages 20/21; the
+conditions and the Message 24 checks were verified and recorded as DR-015. Bench range 3.8–4.2 V (setpoint 4.0 V).
+TP-0 primary check: key-down J_BENCH1 voltage ≥ 3.73 / 3.90 / 4.07 V. Conditions carried to G7 are listed in DR-015.

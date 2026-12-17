@@ -115,6 +115,17 @@ meas tran vsys_max max v(vsys)
 meas tran iin_max min i(VSUP)"""
 
 
+SURGE_STEP = 1e-6   # converged: 1 -> 0.5 us changes VIN_SYS min by <= 0.5 mV (results/wo_c1_surge_fine.json);
+#                     the leads (1 uH) and C_BIN (6 uF) ring with a ~15 us period, so 5-20 us steps were NOT converged
+
+
+def surge_min(vset: float, rl: float, rp: float, maxstep: float = SURGE_STEP) -> float:
+    """Minimum VIN_SYS in the boost-enable surge window (0.2-0.25 s) with a fine time step."""
+    src = f"VSUP src 0 PWL(0 0 10m 0 10.05m {vset} 2 {vset})"
+    r = ovp.ngspice(build(src, rl, rp, 0.25, maxstep, "meas tran vmin_s min v(vload) from=0.2 to=0.25", step=maxstep), "surge")
+    return r["vmin_s"]
+
+
 def main() -> int:
     if not ps.NGSPICE.exists():
         print(f"BLOCKED: ngspice not found at {ps.NGSPICE}")
@@ -122,15 +133,17 @@ def main() -> int:
     runs = []
     for vset, rl, rp in itertools.product(SETPOINTS + INFO_SETPOINTS, LEADS, PTC):
         src = f"VSUP src 0 PWL(0 0 10m 0 10.05m {vset} 2 {vset})"
-        m = MEAS.replace("VQOV", f"{0.9 * vset}").replace("TFROM", "0.25")
+        m = MEAS.replace("VQOV", f"{0.9 * vset}").replace("TFROM", "0.2")   # from 0.2 s: includes the boost-enable surge (~0.2125 s)
         r = ovp.ngspice(build(src, rl, rp, 1.5, 20e-6, m), "c1")
         cyc = ("en_up2" in r) or ("en_dn1" in r)
+        vs = surge_min(vset, rl, rp)
         runs.append({"Vset": vset, "Rlead": rl, "Rptc": rp, "Rpath_total_note": "lead + FETs (model) + PTC + hot 0.03",
                      "t_Q_OV1_on_ms": (r.get("t_qov", float("nan")) - 10e-3) * 1e3,
                      "t_EN_ms": (r.get("en_up1", float("nan")) - 10e-3) * 1e3,
                      "vin_sys_min_after_start_V": r.get("vmin_run"), "input_current_peak_A": -r.get("iin_max", 0.0)
                      if r.get("iin_max", 0) < 0 else r.get("iin_max"),
-                     "restart_cycling": cyc, **{k: r[k] for k in ("en_up1",) if k in r}})
+                     "restart_cycling": cyc, "vin_sys_min_surge_fine_V": vs,
+                     "below_VRTH_max": vs < VRTH, **{k: r[k] for k in ("en_up1",) if k in r}})
     # slow ramp 0 -> 12 -> 0 V (2 V/s) with the boost load, nominal path
     src = "VSUP src 0 PWL(0 0 6 12 12 0)"
     rm = ovp.ngspice(build(src, 0.2, 0.0, 12.5, 100e-6, step=100e-6, meas="""let vgsov = v(gov) - v(vbp)
@@ -155,8 +168,8 @@ meas tran v_end avg v(vload) from=9.9 to=10.0"""), "ramp")
             "boost_enable_times_s": [rm[k] for k in ("en_up1", "en_up2", "en_up3") if k in rm],
             "vin_sys_at_9.9_10s_V (input 4.2-4.0 V, after reconnect)": rm.get("v_end")}
     owner_runs = [r_ for r_ in runs if r_["Vset"] in SETPOINTS and r_["Rptc"] == 0 and r_["Rlead"] <= LEAD_LIMIT]
-    steady_ok = all(not r_["restart_cycling"] and r_["vin_sys_min_after_start_V"] is not None
-                    and r_["vin_sys_min_after_start_V"] > VRTH for r_ in owner_runs)
+    # strict: no cycling AND the fine-step surge minimum stays above V_RTH(max) (no reliance on the LP3470 t_PD filter)
+    steady_ok = all(not r_["restart_cycling"] and r_["vin_sys_min_surge_fine_V"] > VRTH for r_ in owner_runs)
     ramp_ok = (ramp["vsys_max_V"] < 6.0 and ramp["cut_off_at_input_V"] is not None and ramp["cut_off_at_input_V"] < 6.0
                and not ramp["second_cut_off"] and ramp["reconnect_at_input_V"] is not None
                and not ramp["second_reconnect"] and ramp["vin_sys_at_9.9_10s_V (input 4.2-4.0 V, after reconnect)"] > 3.9)
@@ -176,7 +189,7 @@ meas tran v_end avg v(vload) from=9.9 to=10.0"""), "ramp")
     (ps.RES / "wo_c1_uvlo.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     for r_ in runs:
         print(f"V {r_['Vset']} Rl {r_['Rlead']} Rptc {r_['Rptc']}: QOV on {r_['t_Q_OV1_on_ms']:.2f} ms, EN {r_['t_EN_ms']:.1f} ms, "
-              f"VIN_SYS min {r_['vin_sys_min_after_start_V']:.3f} V, Ipk {r_['input_current_peak_A']:.2f} A, "
+              f"VIN_SYS min (20us) {r_['vin_sys_min_after_start_V']:.3f} V, surge min (1us) {r_['vin_sys_min_surge_fine_V']:.3f} V, Ipk {r_['input_current_peak_A']:.2f} A, "
               f"cycling {r_['restart_cycling']}")
     print("ramp", ramp)
     print("CHECKS", out["checks"], "PASS" if out["PASS"] else "FAIL")
