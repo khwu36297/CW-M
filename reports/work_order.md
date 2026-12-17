@@ -653,3 +653,6 @@ Lesson carried forward: for every simulation with fast events (C8 key-off edges,
 1. Auto-timeout: carrier stops automatically after a fixed time (e.g. 60 s) and returns to the safe state. Restarting requires RF_ARM again. Add a host test.
 2. Build guard: a build with this mode enabled must emit a build-time warning (same mechanism as the uncalibrated-envelope warning), and BUILD_INFO must record the mode. The default/demo build must have it disabled. Add a test that the default build excludes it.
 3. Thermal: include the 100%-duty continuous-carrier case (for the timeout duration) in WO-C11 for the PA (2SC3355), LDO and boost, in addition to the normal Morse duty cycle.
+
+## Message 27 (2026-12-17) — Process note
+DR-013 says run precommit_check before every commit. Either run it for documentation-only commits too (35 s), or record an explicit exception rule in DR-013 and follow it consistently. → Decision recorded: no exceptions (DR-013 clarified).
