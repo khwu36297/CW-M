@@ -5,6 +5,8 @@
 
 #include <stdint.h>
 
+#include "config.h"
+
 enum FaultCode : uint8_t {
   FAULT_NONE = 0,
   FAULT_VCC_RANGE = 1,      // POWER_CHECK: bandgap-measured VCC outside window
@@ -14,6 +16,7 @@ enum FaultCode : uint8_t {
   FAULT_TICK_STALL = 5,     // tick ISR stopped advancing
   FAULT_ARM_REMOVED = 6,    // RF_ARM jumper opened while RF armed
   FAULT_BAD_STATE = 7,      // defensive default
+  FAULT_CARRIER_GUARD = 8,  // carrier test (ECR-017): main-loop backstop, ISR timeout did not end the carrier
 };
 
 void hal_outputs_safe();          // key/gate/env/CE low (callable any time, also from ISR)
@@ -23,6 +26,9 @@ uint8_t hal_ld_high_ticks();      // consecutive ticks with lock detect high (sa
 bool hal_ld_now();
 void hal_lock_monitor(bool armed);
 void hal_tx_start(uint8_t gap_units, bool repeat);
+#if CW_TEST_CARRIER
+void hal_tx_start_carrier(uint8_t gap_units, uint32_t hold_ticks);  // test build only (ECR-017)
+#endif
 bool hal_tx_active();
 void hal_tx_stop();               // stop scheduler and force outputs off
 uint8_t hal_isr_fault();          // fault raised by the ISR (FAULT_NONE if none)

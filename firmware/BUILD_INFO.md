@@ -9,7 +9,7 @@
 | Core | arduino:avr 1.8.8 |
 | Compiler | avr-gcc / avr-g++ 7.3.0 (package `7.3.0-atmel3.6.1-arduino7`) |
 | FQBN | `arduino:avr:nano` (ATmega328P, new bootloader). `arduino:avr:nano:cpu=atmega328old` also compiles with the same size; the Nano variant is **OPEN** |
-| Configuration | defaults: CW_WPM = 20, CW_REPEAT = 1, CW_GAP_UNITS = 7, CW_FORCE_SAFE_TEST = 0 (RF_ARM jumper decides), CW_SAFE_REQUIRE_LOCK = 0, CW_SERIAL_STATUS = 0, CW_USE_MUXOUT_LD = 0, CW_USE_WATCHDOG = 1, CW_POWER_CHECK_VCC = 1 |
+| Configuration | defaults: CW_WPM = 20, CW_REPEAT = 1, CW_GAP_UNITS = 7, CW_FORCE_SAFE_TEST = 0 (RF_ARM jumper decides), CW_SAFE_REQUIRE_LOCK = 0, CW_SERIAL_STATUS = 0, CW_USE_MUXOUT_LD = 0, CW_USE_WATCHDOG = 1, CW_POWER_CHECK_VCC = 1, **CW_TEST_CARRIER = 0** (build mode `DEFAULT`; ECR-017 source change leaves this build byte-identical, re-built 2026-12-17: hex `482d1b75…`, 3448 B / 85 B) |
 | Generated headers | from `firmware/tools/gen_headers.py`, parameter revision P0.2; `--check` = OK |
 | Morse sequence SHA-256 | `f692c66ba01f182499a03e6b6606ca7483984d0379c2a02f02a54f1b838b9668` |
 
@@ -51,6 +51,10 @@
 | `-DCW_WPM=5 -DCW_REPEAT=0 -DCW_USE_MUXOUT_LD=1` | PASS, 3450 B / 85 B |
 | `-DCW_WPM=61` | **REFUSED as intended**: `static assertion failed: CW_WPM above 60 WPM is refused (R-03)` |
 | FQBN `arduino:avr:nano:cpu=atmega328old` | PASS, 3448 B / 85 B |
+| `-DCW_TEST_CARRIER=1` (ECR-017, 2026-12-17; **TEST build, not the demo build**) | PASS with the intended `#warning` "CW_TEST_CARRIER build: continuous-carrier TEST mode …" (plus the envelope warning); build mode `TEST_CARRIER`, carrier 60 s; 3610 B / 89 B; hex SHA-256 `99e6b3e7df4a10e359fd462fb0d56397eacdfa7999a74a5862cfd9881fd7d731` |
+| `-DCW_TEST_CARRIER=1 -DCW_SERIAL_STATUS=1` | PASS (+ warning), 5546 B / 356 B; banner prints `BUILD TEST_CARRIER CARRIER_S=60` |
+| `-DCW_TEST_CARRIER=1 -DCW_FORCE_SAFE_TEST=1` | PASS (+ warning), 3412 B / 88 B (RF never enabled) |
+| `-DCW_TEST_CARRIER=1 -DCW_TEST_CARRIER_S=61` | **REFUSED as intended**: `static assertion failed: CW_TEST_CARRIER_S must be 1..60 s` |
 
 ## Tests at this build
 

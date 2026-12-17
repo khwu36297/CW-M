@@ -38,6 +38,9 @@ static bool     s_repeat;
 static bool     s_finishing;  // current gap is the tail gap (no further message)
 static bool     s_running;
 static uint32_t s_cycles;
+#if CW_TEST_CARRIER
+static uint32_t s_carrier;   // 0 = Morse; else key-down ticks of the single carrier element
+#endif
 
 uint32_t cw_ticks_of_units(uint32_t u) { return (u * K_TICKS + CW_WPM / 2) / CW_WPM; }
 
@@ -51,7 +54,15 @@ static void enter(uint8_t idx, uint8_t prev_state) {
     s_state = 0;
     s_len = cw_ticks_of_units(s_gap_units);
     s_next = s_finishing ? 0 : 1;  // message always starts with a mark
-  } else {
+  }
+#if CW_TEST_CARRIER
+  else if (s_carrier) {  // single carrier element, then the tail gap
+    s_state = 1;
+    s_len = s_carrier;
+    s_next = 0;
+  }
+#endif
+  else {
     uint8_t e = elem_byte(idx - 1);
     uint8_t u = e & 0x7F;
     s_state = (e & MORSE_STATE_BIT) ? 1 : 0;
@@ -66,9 +77,25 @@ void cw_sched_start(uint8_t gap_units, bool repeat) {
   s_finishing = false;
   s_cum = 0;
   s_cycles = 0;
+#if CW_TEST_CARRIER
+  s_carrier = 0;
+#endif
   enter(0, 0);
   s_running = true;
 }
+
+#if CW_TEST_CARRIER
+void cw_sched_start_carrier(uint8_t gap_units, uint32_t hold_ticks) {
+  s_gap_units = gap_units;
+  s_repeat = false;
+  s_finishing = false;
+  s_cum = 0;
+  s_cycles = 0;
+  s_carrier = hold_ticks > (uint32_t)ENV_RAMP_TICKS ? hold_ticks : (uint32_t)ENV_RAMP_TICKS + 1;
+  enter(0, 0);
+  s_running = true;
+}
+#endif
 
 void cw_sched_stop() { s_running = false; }
 bool cw_sched_running() { return s_running; }
@@ -106,7 +133,15 @@ bool cw_sched_step(CwOut* o) {
         s_cum = 0;
         enter(1, st);
       }
-    } else if (s_idx < MORSE_ELEMENT_COUNT) {
+    }
+#if CW_TEST_CARRIER
+    else if (s_carrier) {  // carrier element done -> tail gap -> stop (auto-timeout)
+      ++s_cycles;
+      s_finishing = true;
+      enter(0, st);
+    }
+#endif
+    else if (s_idx < MORSE_ELEMENT_COUNT) {
       s_cum += elem_byte(s_idx - 1) & 0x7F;
       enter(s_idx + 1, st);
     } else {  // end of message

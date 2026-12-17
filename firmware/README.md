@@ -95,6 +95,9 @@ Mapping to Master Brief §13:
 - PLL_LOCK_WAIT = WAIT_LOCK
 - READY, TRANSMIT and FAULT keep their names.
 
+### Continuous-carrier TEST build (ECR-017, owner Messages 25/26)
+`-DCW_TEST_CARRIER=1` replaces the Morse message by ONE steady key-down of `CW_TEST_CARRIER_S` seconds (default 60, max 60) between the normal raised-cosine ramps, for the TP-0 step 0 key-down voltage check and C11 thermal checks, **into a 50 Ω dummy load only**. RF is still armed only by the RF_ARM safe-start (open → fitted). After the timeout the firmware returns to the safe state (RF disabled, CE low); another carrier needs RF_ARM open → fitted again. The build prints a `#warning`, the serial banner reports `BUILD TEST_CARRIER`, and BUILD_INFO records it. The default/demo build has `CW_TEST_CARRIER = 0` (host test; hex unchanged).
+
 ## 4. Fault handling
 
 | Code | Fault | Detected by | Response | Latency |
@@ -106,6 +109,7 @@ Mapping to Master Brief §13:
 | 5 | Tick ISR not advancing for > 50 ms | main loop | FAULT | ≤ 50 ms |
 | 6 | RF_ARM jumper opened while armed | main loop | FAULT | one loop pass |
 | 7 | Invalid state (defensive) | main loop | FAULT | — |
+| 8 | Carrier test build only (ECR-017): carrier still on 2 s after `CW_TEST_CARRIER_S` | main loop | FAULT (backstop; the ISR scheduler normally ends the carrier) | ≤ timeout + 2 s |
 | — | Main loop hang | watchdog (500 ms) | MCU reset → pins Hi-Z → external pull-downs → RF off | ≤ 500 ms |
 
 The FAULT state is latched. It is left only by reset or power cycle; there is no automatic retry. In FAULT the main loop keeps serving the watchdog, so the part stays in FAULT rather than resetting.
@@ -220,6 +224,7 @@ $cli = "$env:LOCALAPPDATA\Programs\Arduino IDE\resources\app\lib\backend\resourc
 & $cli compile --fqbn arduino:avr:nano --warnings all --output-dir firmware/build firmware/cw_tx
 #   old-bootloader Nano: --fqbn arduino:avr:nano:cpu=atmega328old   (variant OPEN)
 #   options: --build-property "compiler.cpp.extra_flags=-DCW_SERIAL_STATUS=1 -DCW_FORCE_SAFE_TEST=1"
+#   TEST build only: --build-property "compiler.cpp.extra_flags=-DCW_TEST_CARRIER=1"   (continuous carrier, 60 s, ECR-017)
 certutil -hashfile firmware/build/cw_tx.ino.hex SHA256
 ```
 

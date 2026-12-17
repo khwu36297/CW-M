@@ -21,6 +21,26 @@ static_assert(CW_WPM <= MORSE_WPM_MAX && CW_WPM <= 60, "CW_WPM above 60 WPM is r
 #define CW_FORCE_SAFE_TEST 0
 #endif
 
+// TEST BUILD ONLY (Message 26, ECR-017): 1 = continuous-carrier test mode for TP-0 step 0 (key-down supply
+// drop at J_BENCH1) and C11 thermal checks, into a 50-ohm dummy load. Still behind RF_ARM safe-start
+// (ECR-011): RF only after the jumper is seen open then fitted. One ramp-up, CW_TEST_CARRIER_S seconds of
+// steady key-down, ramp-down, then COMPLETE in the safe state (RF disabled, CE low). A new carrier needs
+// RF_ARM again (open -> fitted). The default/demo build MUST keep 0 (checked by firmware/tests); a build
+// with 1 emits a #warning and is recorded in firmware/BUILD_INFO.md.
+#ifndef CW_TEST_CARRIER
+#define CW_TEST_CARRIER 0
+#endif
+#ifndef CW_TEST_CARRIER_S
+#define CW_TEST_CARRIER_S 60UL            // auto-timeout of the steady carrier, seconds
+#endif
+static_assert(CW_TEST_CARRIER_S >= 1 && CW_TEST_CARRIER_S <= 60, "CW_TEST_CARRIER_S must be 1..60 s");
+#if CW_TEST_CARRIER
+#warning "CW_TEST_CARRIER build: continuous-carrier TEST mode (auto-timeout CW_TEST_CARRIER_S, 50-ohm load only, needs RF_ARM). NOT the demo build."
+#define FW_BUILD_MODE "TEST_CARRIER"
+#else
+#define FW_BUILD_MODE "DEFAULT"
+#endif
+
 // In safe test mode, 1 = still require PLL lock (lock timeout / loss -> FAULT), for PLL bring-up
 // and fault-injection tests. 0 = lock is observed only, Morse keying runs without an ADF4351.
 #ifndef CW_SAFE_REQUIRE_LOCK
@@ -71,6 +91,7 @@ static_assert(CW_GAP_UNITS >= 1 && CW_GAP_UNITS <= 255, "CW_GAP_UNITS out of ran
 #define CW_LOCK_LOSS_TICKS       4U       // LD low for 1 ms while armed -> FAULT (ISR, immediate RF off)
 #define CW_READY_SETTLE_MS       20U      // after RF-on R4 write, lock must hold before first key
 #define CW_TICK_STALL_MS         50U      // main loop: tick ISR not advancing -> FAULT
+#define CW_CARRIER_GUARD_MS      2000U    // carrier test: main-loop backstop beyond the ISR timeout -> FAULT
 
 // ---------------------------------------------------------------- pin map (PROPOSED)
 // Arduino pin numbers and the matching AVR port bits (ISR uses direct port access).

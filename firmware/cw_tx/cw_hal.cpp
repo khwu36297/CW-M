@@ -164,6 +164,16 @@ void hal_tx_start(uint8_t gap_units, bool repeat) {
   }
 }
 
+#if CW_TEST_CARRIER
+void hal_tx_start_carrier(uint8_t gap_units, uint32_t hold_ticks) {
+  ATOMIC_BLOCK(ATOMIC_RESTORESTATE) {
+    cw_sched_start_carrier(gap_units, hold_ticks);
+    cw_sched_step(&g_next);
+    g_tx = 1;
+  }
+}
+#endif
+
 bool hal_tx_active() { return g_tx != 0; }
 
 void hal_tx_stop() {

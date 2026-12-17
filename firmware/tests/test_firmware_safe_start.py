@@ -52,9 +52,14 @@ def test_source_safe_off_decision():
 
 
 def test_source_seen_open_only_set_true_and_initially_false():
-    assert re.search(r"static bool g_arm_seen_open = false;", INO)
-    assignments = re.findall(r"(?<!bool )g_arm_seen_open\s*=\s*(\w+);", INO)
+    from scheduler_model import select_flag
+    ino = select_flag(INO, "CW_TEST_CARRIER", 0)                # default/demo build
+    assert re.search(r"static bool g_arm_seen_open = false;", ino)
+    assignments = re.findall(r"(?<!bool )g_arm_seen_open\s*=\s*(\w+);", ino)
     assert assignments and set(assignments) == {"true"}         # never cleared, never set from elsewhere
+    # CW_TEST_CARRIER=1 test build (ECR-017): the only clear is the carrier auto-timeout (forces a new RF_ARM)
+    car = select_flag(INO, "CW_TEST_CARRIER", 1)
+    assert sorted(re.findall(r"(?<!bool )g_arm_seen_open\s*=\s*(\w+);", car)) == ["false", "true", "true"]
 
 
 def test_source_loop_restart_on_explicit_start():

@@ -17,6 +17,8 @@
 
 #include <stdint.h>
 
+#include "config.h"
+
 struct CwOut {
   uint8_t key_ref;  // nominal key command (1 = key down)
   uint8_t gate;     // RF switch / PA gate (1 = path enabled)
@@ -29,6 +31,11 @@ void cw_sched_start(uint8_t gap_units, bool repeat);
 // Compute the outputs for the current tick interval and advance one tick.
 // Returns false (and all-off outputs) once the schedule has finished.
 bool cw_sched_step(CwOut* out);
+#if CW_TEST_CARRIER
+// Continuous-carrier test (ECR-017): lead-in gap, ONE key-down element of hold_ticks, tail gap, stop.
+// Same raised-cosine ramps as Morse keying; the timeout is the element length (counted in ISR ticks).
+void cw_sched_start_carrier(uint8_t gap_units, uint32_t hold_ticks);
+#endif
 void cw_sched_stop();
 bool cw_sched_running();
 uint32_t cw_sched_cycles();  // completed message transmissions

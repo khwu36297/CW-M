@@ -72,6 +72,32 @@ def load_adf(path: Path = SKETCH / "adf4351_regs.h") -> dict:
     return {"regs": regs, "init_seq_names": seq_names, "init_seq": [regs[n] for n in seq_names]}
 
 
+def select_flag(text: str, name: str, value: int) -> str:
+    """Keep only the source a build with macro `name` = value compiles, for `#if NAME` / `#if !NAME` blocks
+    (with optional #else). Other #if/#ifdef blocks are kept whole (both branches), which is conservative for
+    the absence checks in firmware/tests."""
+    out, stack = [], []          # stack entries: (is_flag_block, keep_current_branch)
+    for line in text.splitlines(keepends=True):
+        s = line.strip()
+        m = re.fullmatch(r"#if\s+(!?)\s*(\w+)", s)
+        if s.startswith("#if"):
+            if m and m.group(2) == name:
+                keep = bool(value) != bool(m.group(1))
+                stack.append([True, keep])
+                continue
+            stack.append([False, True])
+        elif s.startswith("#else") and stack and stack[-1][0]:
+            stack[-1][1] = not stack[-1][1]
+            continue
+        elif s.startswith("#endif") and stack:
+            flag = stack.pop()[0]
+            if flag:
+                continue
+        if all(k for _, k in stack):
+            out.append(line)
+    return "".join(out)
+
+
 def sequence_sha256(seq) -> str:
     return hashlib.sha256(json.dumps([list(e) for e in seq], separators=(",", ":")).encode()).hexdigest()
 
@@ -88,6 +114,7 @@ class Scheduler:
             raise ValueError("ramp/WPM combination refused (static_assert in firmware)")
         self.running = False
         self.cycles = 0
+        self.carrier = 0          # CW_TEST_CARRIER build only (ECR-017): key-down ticks of the single element
 
     def ticks_of_units(self, u: int) -> int:
         return (u * self.K + self.wpm // 2) // self.wpm
@@ -98,6 +125,8 @@ class Scheduler:
             self.state = 0
             self.len = self.ticks_of_units(self.gap_units)
             self.next = 0 if self.finishing else 1
+        elif self.carrier:
+            self.state, self.len, self.next = 1, self.carrier, 0
         else:
             s, u = self.seq[idx - 1]
             self.state = s
@@ -107,6 +136,15 @@ class Scheduler:
     def start(self, gap_units: int, repeat: bool):
         self.gap_units, self.repeat, self.finishing = gap_units, repeat, False
         self.cum, self.cycles = 0, 0
+        self.carrier = 0
+        self._enter(0, 0)
+        self.running = True
+
+    def start_carrier(self, gap_units: int, hold_ticks: int):
+        """Port of cw_sched_start_carrier (CW_TEST_CARRIER=1 builds only)."""
+        self.gap_units, self.repeat, self.finishing = gap_units, False, False
+        self.cum, self.cycles = 0, 0
+        self.carrier = hold_ticks if hold_ticks > len(self.ramp) else len(self.ramp) + 1
         self._enter(0, 0)
         self.running = True
 
@@ -136,6 +174,10 @@ class Scheduler:
                 else:
                     self.cum = 0
                     self._enter(1, st)
+            elif self.carrier:
+                self.cycles += 1
+                self.finishing = True
+                self._enter(0, st)
             elif self.idx < len(self.seq):
                 self.cum += self.seq[self.idx - 1][1]
                 self._enter(self.idx + 1, st)

@@ -133,6 +133,12 @@ void setup() {
   Serial.print(F(FW_NAME " FW " FW_VERSION " WPM="));
   Serial.println(CW_WPM);
   Serial.println(F("MSG " MORSE_MESSAGE " SHA256 " MORSE_SEQUENCE_SHA256));
+  Serial.print(F("BUILD " FW_BUILD_MODE));
+#if CW_TEST_CARRIER
+  Serial.print(F(" CARRIER_S="));
+  Serial.print(CW_TEST_CARRIER_S);
+#endif
+  Serial.println();
 #endif
   adf_spi_init();
   hal_timers_init();
@@ -236,17 +242,35 @@ void loop() {
 
     case ST_READY:
       if (dt >= CW_READY_SETTLE_MS) {  // lock must hold (ISR monitor) before the first key
+#if CW_TEST_CARRIER
+        hal_tx_start_carrier(CW_GAP_UNITS, CW_TEST_CARRIER_S * CW_TICK_HZ);  // ECR-017 test build
+#else
         hal_tx_start(CW_GAP_UNITS, CW_REPEAT != 0);
+#endif
         go(ST_TRANSMIT);
       }
       break;
 
     case ST_TRANSMIT:  // KEY_DOWN / KEY_UP sub-states are run by the tick ISR scheduler
+#if CW_TEST_CARRIER
+      // Backstop: the ISR ends the carrier after CW_TEST_CARRIER_S; if it has not, latch a fault.
+      if (dt > CW_TEST_CARRIER_S * 1000UL + CW_CARRIER_GUARD_MS) {
+        fault(FAULT_CARRIER_GUARD);
+        break;
+      }
+#endif
       if (!hal_tx_active()) {
         hal_tx_stop();
         hal_lock_monitor(false);
         if (!g_safe_mode) adf_rf_disable();
         adf_power_down();
+#if CW_TEST_CARRIER
+        // Auto-timeout done: back to the safe state. A new carrier needs RF_ARM again (open -> fitted),
+        // handled by the safe-start block at the top of loop() (ECR-011 / ECR-017).
+        g_safe_mode = true;
+        g_arm_seen_open = false;
+        LOGLN(F("CARRIER TIMEOUT -> SAFE (re-arm: RF_ARM open then fitted)"));
+#endif
         go(ST_COMPLETE);
       }
       break;
