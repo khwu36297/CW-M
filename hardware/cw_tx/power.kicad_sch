@@ -8022,7 +8022,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC-bias derating at 5 V not checked; damping branch 47 uF + 0.15 Ohm (part TBD)"
+		(property "Description" "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC bias at 5 V -41.8 % -> 27.4 uF (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md; RK-30); damping branch 47 uF + 0.15 Ohm (RK-30 PASS)"
 			(at 114.3 132.08 0)
 			(effects
 				(font
@@ -8072,7 +8072,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC-bias derating at 5 V not checked; damping branch 47 uF + 0.15 Ohm (part TBD)"
+		(property "Note" "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC bias at 5 V -41.8 % -> 27.4 uF (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md; RK-30); damping branch 47 uF + 0.15 Ohm (RK-30 PASS)"
 			(at 114.3 132.08 0)
 			(effects
 				(font
@@ -8144,7 +8144,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "damping resistor of the 47 uF branch (power_rail_simulation.md); ES stock only 40 pcs (research/datasheet_notes_batch2.md 6b); damping branch"
+		(property "Description" "damping resistor of the 47 uF branch; RK-30 corners PASS with 0.15 ohm (R_opt 0.114-0.263 ohm, simulation/power/run_rk30_damping.py); ES stock only 40 pcs (2026-12-16) -> ES ALTERNATE: 2 x ROHM LTR18EZPFLR300 (0.30 ohm 1 % 1 W 1206, ES 0176-0655-2, 5,502 pcs 2026-12-17) in parallel = 0.15 ohm 2 W (layout LR-03); damping branch"
 			(at 132.08 127 0)
 			(effects
 				(font
@@ -8194,7 +8194,7 @@
 				(hide yes)
 			)
 		)
-		(property "Note" "damping resistor of the 47 uF branch (power_rail_simulation.md); ES stock only 40 pcs (research/datasheet_notes_batch2.md 6b); damping branch"
+		(property "Note" "damping resistor of the 47 uF branch; RK-30 corners PASS with 0.15 ohm (R_opt 0.114-0.263 ohm, simulation/power/run_rk30_damping.py); ES stock only 40 pcs (2026-12-16) -> ES ALTERNATE: 2 x ROHM LTR18EZPFLR300 (0.30 ohm 1 % 1 W 1206, ES 0176-0655-2, 5,502 pcs 2026-12-17) in parallel = 0.15 ohm 2 W (layout LR-03); damping branch"
 			(at 132.08 127 0)
 			(effects
 				(font

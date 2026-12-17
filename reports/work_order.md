@@ -532,3 +532,31 @@ Received: 2026-12-16 (pasted by the owner mid-turn). Verbatim:
 4. Record as ECR, update BOM via gen_bom.py, re-run full regression, commit.
 
 Answers to Q-B1–Q-B5 are in the owner's separate message.
+
+---
+
+## Message 17 (2026-12-17) — Owner answers Q-B1 to Q-B5, and review items for WO-C1
+
+## Owner answers — Q-B1 to Q-B5
+
+- Q-B1: DR-006 CANCELLED. The register audit (43 fields PASS) is sufficient; no ADI installer. Record the cancellation. (If the owner later places the zip in C:\Users\ACER\tools\adi_download\, treat it as optional.)
+- Q-B2: ACCEPT DS-16 for G6. Change the 8 S1 rows to PASS WITH CONDITIONS; condition = TP-IN IN-3 continuity test on received parts before soldering.
+- Q-B3: Lab Nano check is pending. Keep RK-34 and all Nano rows conditional. Do not block other work.
+- Q-B4: ACCEPTED with conditions: (1) clear +/− polarity marking on the silkscreen at the bench terminal; (2) verify Q_REV1 ratings against max bench voltage and the current-limit setting, citing the datasheet; (3) TP-0 must require setting the bench current limit before connecting. Record as DR.
+- Q-B5: SKIPPED. The USB budget margin is insensitive to the FT232R current. Keep the assumed value, labelled as assumed.
+
+## Additional review items (for WO-C1)
+1. RK-30: do DC-bias derating FIRST in C1. Use the manufacturer's DC-bias curve for the exact 47 µF MPN at 5 V (and temperature). Recompute the input-filter resonance and the optimal damping R (≈ √(L/C_eff)). If 0.15 Ω is no longer appropriate, select a new ES value under DR-008.
+2. 0.15 Ω stock is only 40 pcs: add an ES alternate (e.g. a parallel pair giving the same value and power rating) to the BOM.
+3. For the notch-setting parts (33 nH, 9.0 pF), add manufacturer datasheets confirming the tolerance codes to MANIFEST (ES pages alone are not sufficient evidence).
+
+Owner also noted: G6-B4 (G6 approval) is needed before Phase D; owner will review `reports/G6_config_A_assessment.md`. TA email still to be sent by the owner.
+
+---
+
+## Message 18 (2026-12-17) — Review: Q-B decisions and RK-30 data accepted; two additions
+
+1. Bench input overvoltage (safety, under Config A the bench supply is the main source): a mis-set supply (5 V or 12 V are common lab settings) would exceed the MCP1642B max input (cite DS-02 abs-max) before reaching the Q_REV1 Vgs limit. Evaluate, without applying, an overvoltage protection using ES parts, e.g. TVS/Zener clamp + PTC or fuse (crowbar) at the bench input. Report: clamp voltage vs MCP1642B abs-max and vs 4.2 V max operating, fault current and PTC trip time, power ratings, effect on normal operation (leakage at 4.2 V). Also add "3.0–4.2 V MAX" silkscreen marking at the bench terminal (documentation-level, apply). The protection circuit itself is a safety-related design change → STOP for owner decision after the evaluation (batched with the other questions is fine).
+2. RK-30 sweep: include the ferrite bead (BLM18PG121SN1) DC-bias behaviour at the actual rail load current (Murata data), not only its small-signal L. Also check the bead + C_RFI1 (derated 4.8 µF) resonance (~100 kHz estimate with 0.5 µH) in addition to the input-filter resonance. Pass criterion: no peaking above the boost/LDO stability limit, and ripple at the ADF4351 supply within the WO-C2 ripple→spur budget.
+
+Continue as planned after the regression finishes.

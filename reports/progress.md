@@ -7,8 +7,11 @@
 - **Phase C item 1 (RK-31, WO-C6+C7): DONE** at `6dccc30`: LPF-C7 FAIL (H2 −43.0 dBc) → ECR-012 LPF-C7E PASS WITH CONDITIONS (H2 −73.8 dBc, H3–H5 ≤ −85.7 dBc, MC yield 100 %; SIMULATED). Report `reports/rk31_real_model_rerun.md`. Full regression 20261216T161153Z: 25/25 steps PASS, pytest 312 passed / 1 skipped; rf_chain result reproduced without the cache.
 - **Resume here:** Phase C item 2: C8 key-off ≤ −50 dBc, C9 envelope/OBW99 ≤ 5 kHz with the firmware LUT, C10 Monte Carlo — all with LPF-C7E (C10: re-run the qucsator filter Monte Carlo for C7E; the lumped LPF-C7 figures in filter_synthesis / simulation/filters / rf_switch LPF_REJ_2F0_dB / run_pa are history).
 - **Review follow-ups after ECR-012 (2026-12-17): DONE** — ECR-012a notch MC with stray C across the tank (worst H2 −68.6 dBc, margin 22.6 dB, PASS); ECR-014 relaxed test limits recorded (2, no others); ECR-013 LPF IL allowance 1.5 dB + link-budget min-power corner (−2.85 dBm uncal / 0.0 dBm after select-on-test); RK-30 evidence present (DC-bias/ESR open → WO-C1). Sims run sequentially (owner item 5).
-- **Inputs carried to C1:** LPF IL allowance 1.5 dB (ECR-013; 0.89 nominal / 1.29 MC / 1.43 stacked); RK-30 47 µF X5R DC-bias derating at 5 V and ESR.
-- **Owner:** Q-B1…Q-B5 answers pending (owner said they come in a separate message); ADI zip drop folder `C:\Users\ACER\tools\adi_download\`.
+- **Inputs carried to C1 (rest):** LPF IL allowance 1.5 dB (ECR-013); WO-C1 motorboating with cell/lead resistance and PA step; PWR-B1 +24 mA; power corners ≤ +10 dBm.
+- **Owner answers Q-B1…Q-B5 received (Message 17), recorded as DR-009…DR-012** (DR-006 cancelled; DS-16 accepted → S1 rows PASS WITH CONDITIONS, pin matrix 80 / 82 / 0; bench terminal accepted with TP-0 step 0 and silkscreen LR-01; FT232R value stays ASSUMED). RK-34 Nano still pending (owner lab check).
+- **WO-C1 first item RK-30 DONE (ECR-015, 2026-12-17):** derated caps + Murata bead model, 9 corners, 0.15 Ω kept, R_DAMP1 ES alternate added; `reports/rk30_damping_c1.md`.
+- **Batched owner question (STOP item, safety): Q-C1 bench overvoltage protection** — options A/B/C in `reports/bench_overvoltage_evaluation.md` (LP3470 6 V abs-max is the first part to fail; recommendation B). Nothing applied.
+- **Still with the owner:** G6-B4 approval (review of `reports/G6_config_A_assessment.md`), TA email.
 - **Phase C: STARTING.** Plan below, in this order (each item: `sim/<block>/` with model files, run script, result file and README stating assumptions and model sources; wire into `tools/run_regression.py`; commit per item).
 
 | Order | Item | First concrete step | Inputs / notes |

@@ -1,0 +1,28 @@
+........................................................................ [ 22%]
+........................................................................ [ 45%]
+....................................................F................... [ 67%]
+...............................s........................................ [ 90%]
+..............................                                           [100%]
+================================== FAILURES ===================================
+____________________ test_generated_headers_are_up_to_date ____________________
+
+    def test_generated_headers_are_up_to_date():
+        for path, text in gen_headers.outputs().items():
+            assert path.exists(), f"{path.name} missing - run py firmware/tools/gen_headers.py"
+>           assert path.read_text(encoding="utf-8") == text, f"{path.name} out of date - regenerate"
+E           AssertionError: adf4351_regs.h out of date - regenerate
+E           assert '// AUTO-GENE...4351_REGS_H\n' == '// AUTO-GENE...4351_REGS_H\n'
+E             
+E             Skipping 191 identical leading characters in diff, use -v to show
+E             - ision: P0.10 (2026-12-17) - ECR-013 LPF IL allowance 1.0 -> 1.5 dB (LPF-C7E, ECR-012); nothing approved for fabrication
+E             + ision: P0.9 (2026-12-16) - ECR-009 band-select divider 130 (DR-003); nothing approved for fabrication
+E               
+E               // ADF4351 register image (CALCULATED, PROVISIONAL - see calculations/output/adf4351_registers.json).
+E               // f_REF = 32.000000 MHz, R = 1, doubler = 0, RDIV2 = 1 -> f_PFD = 16.000000 MHz...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+firmware\tests\test_firmware_headers.py:22: AssertionError
+=========================== short test summary info ===========================
+FAILED firmware/tests/test_firmware_headers.py::test_generated_headers_are_up_to_date
+1 failed, 316 passed, 1 skipped in 91.96s (0:01:31)

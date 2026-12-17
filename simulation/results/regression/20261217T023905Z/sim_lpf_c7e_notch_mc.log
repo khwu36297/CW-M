@@ -1,0 +1,8 @@
+H2 at LPF input -13.8 dBc -> required 2f0 rejection 32.2 dB
+nominal notch 292.20 MHz, rej2f0 76.1 dB
+stray 0.0 pF corners: notch 279.8..304.9 MHz, rej2f0 min 58.7 dB, IL max 1.43 dB
+stray 0.2 pF corners: notch 277.0..301.6 MHz, rej2f0 min 57.0 dB, IL max 1.43 dB
+stray 0.5 pF corners: notch 272.9..296.8 MHz, rej2f0 min 54.8 dB, IL max 1.43 dB
+MC random: notch 274.1..303.0 MHz, rej2f0 min 58.2 / p1 60.5 dB, yield 1.000, IL max 1.29 dB
+MC stray 0.5 @ worst corner: notch 275.5..296.6 MHz, rej2f0 min 56.7 / p1 57.8 dB, yield 1.000, IL max 0.91 dB
+worst H2 at J_ANT -68.6 dBc (limit -46.0) -> PASS

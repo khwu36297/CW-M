@@ -64,8 +64,10 @@ CAT = {
                  note="RSET 5.1 kOhm 1 % (design_parameters rset_ohm); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json): 41,506 pcs"),
     "RDAMP": dict(value="0.15", fp="Resistor_SMD:R_0805_2012Metric", mfr="Susumu", mpn="KRL2012E-C-R150-F-T5",
                   es="0842-0054-7",
-                  note="damping resistor of the 47 uF branch (power_rail_simulation.md); ES stock only 40 pcs "
-                       "(research/datasheet_notes_batch2.md 6b)"),
+                  note="damping resistor of the 47 uF branch; RK-30 corners PASS with 0.15 ohm (R_opt 0.114-0.263 ohm, "
+                       "simulation/power/run_rk30_damping.py); ES stock only 40 pcs (2026-12-16) -> ES ALTERNATE: "
+                       "2 x ROHM LTR18EZPFLR300 (0.30 ohm 1 % 1 W 1206, ES 0176-0655-2, 5,502 pcs 2026-12-17) in "
+                       "parallel = 0.15 ohm 2 W (layout LR-03)"),
     "RPAD_SH": dict(value="220", fp=R0603, mfr="Royalohm", mpn="0603WAF2200T5E", es="0150-2399-9",
                     note="pi pad shunt, select-on-test; 251 Ohm theoretical not at ES; 220/20/220 = 3.69 dB, "
                          "S11 -32 dB (CALCULATED); ES lookup 2026-12-16 (bom/es_lookup_2026-12-16.json)"),
@@ -101,8 +103,8 @@ CAT = {
                  status="TBD", note="boost output capacitor (power_rail_simulation model 22 uF)"),
     "C47u": dict(value="47u", fp="Capacitor_SMD:C_1210_3225Metric", mfr="Murata", mpn="GRM32ER61C476ME15L",
                  es="0160-0237-1",
-                 note="damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC-bias "
-                      "derating at 5 V not checked"),
+                 note="damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC bias at "
+                      "5 V -41.8 % -> 27.4 uF (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md; RK-30)"),
     "C_SRT": dict(value="100n", fp=C0603, mfr="Walsin", mpn="0603B104K500CT", es="0328-0024-9",
                   note="LP3470 SRT: tRP = 2000 x C1 = 200 ms with 100 nF (SNVS003G p.3 / 7.3.1)"),
     # inductors / beads ----------------------------------------------------
@@ -237,7 +239,7 @@ two("C_BOUT2", S, "C", "C100n", "5V0", "GND", "boost output HF")
 two("FB1", S, "FB", "FB", "5V0", "5V0_RFLDO", "5V0 -> LDO_RF input filter")
 two("C_RFI1", S, "C", "C10u", "5V0_RFLDO", "GND", "LDO_RF input ceramic (low ESR, keep)")
 two("C_RFI2", S, "C", "C100n", "5V0_RFLDO", "GND", "LDO_RF input HF")
-two("C_DAMP", S, "C", "C47u", "5V0_RFLDO", "DAMP_MID", "damping branch 47 uF + 0.15 Ohm (part TBD)")
+two("C_DAMP", S, "C", "C47u", "5V0_RFLDO", "DAMP_MID", "damping branch 47 uF + 0.15 Ohm (RK-30 PASS)")
 two("R_DAMP", S, "R", "RDAMP", "DAMP_MID", "GND", "damping branch")
 part("U_LDO_RF", S, "Regulator_Linear:LD1117S33TR_SOT223", "LDL1117S33R", "Package_TO_SOT_SMD:SOT-223-3_TabPin2",
      mfr="ST", mpn="LDL1117S33R", es="0083-0735-1", status="PROPOSED",

@@ -42,13 +42,13 @@ PARAMS = {
     "boost_ripple_pp_V": (0.050, "ASSUMED: datasheet gives no number; Eq.5-2 dV=Iout*dt/Cout with 20 uF, 0.2 A, ~0.25 us -> ~2.5 mV + ESR spikes; 50 mV kept conservative"),
     "boost_ripple_pp_worst_V": (0.150, "ASSUMED worst-case 150 mV p-p"),
     "boost_rout_ohm": (0.10, "ASSUMED closed-loop output resistance"),
-    "boost_cout_F": (20e-6, "MCP1642B datasheet: 2 x 10 uF suggested (10-100 uF X5R/X7R)"),
+    "boost_cout_F": (9.6e-6, "2 x GRM21BR61C106KE15L (C_BOUT1/3) at 5 V DC bias: 2 x 10 uF x 0.48 (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md SS-2; RK-30 2026-12-17; was 20 uF)"),
     "keying_load_A": (0.060, "RF switch bias ~25 mA + PA LDO ~35 mA (switch/PA studies)"),
     "keying_edge_s": (10e-6, "ASSUMED worst-case fast PA-bias edge (switch current itself ramps over ~5 ms)"),
-    "fb_L_H": (1.0e-6, "ASSUMED low-frequency inductance of BLM18PG121SN1D ferrite bead"),
-    "fb_R_ohm": (120.0, "ASSUMED loss resistance (bead rated 120 ohm at 100 MHz)"),
-    "fb_dcr_ohm": (0.05, "ASSUMED DCR"),
-    "ldo_cin_F": (10e-6, "PROPOSED LDO input capacitor"),
+    "fb_model": ("research/models/murata/BLM18PG121SN1.cir", "Murata SPICE netlist (0 A, L0 = 0.87 uH, DCR 0.04 ohm); replaces the behavioural 1 uH || 120 ohm bead (RK-30 2026-12-17)"),
+    "ldo_cin_F": (4.8e-6, "C_RFI1 GRM21BR61C106KE15L 10 uF at 5 V DC bias (-52 %, SimSurfing SS-2; was 10 uF)"),
+    "damp_C_F": (27.4e-6, "C_DAMP1 GRM32ER61C476ME15L 47 uF at 5 V DC bias (-41.8 %, SimSurfing SS-1)"),
+    "damp_R_ohm": (0.15, "R_DAMP1 0.15 ohm (RK-30 damping branch; corners in run_rk30_damping.py)"),
     "ldo_dropout_V": (0.35, "ES listing typical dropout (LDL1117)"),
     "ldo_psrr_dc_dB": (80.0, "LDL1117 DS12022 Rev7: 87 dB @120 Hz, 80 dB @1 kHz (table); 80 used"),
     "ldo_psrr_hf_dB": (44.0, "LDL1117 Fig.18 (5 V curve) ~44 dB @100 kHz (table says 65 dB); conservative 44 dB used above corner; 1 MHz NOT given"),
@@ -65,6 +65,13 @@ PARAMS = {
 
 def p(name):
     return PARAMS[name][0]
+
+
+BEAD_CIR = HERE.parents[1] / "research" / "models" / "murata" / "BLM18PG121SN1.cir"
+
+
+def bead_model() -> str:
+    return "\n".join(l for l in BEAD_CIR.read_text().splitlines() if l.strip() and not l.startswith("*")) + "\n"
 
 
 def netlist(analysis: str, ripple_pp: float = 0.0) -> str:
@@ -97,13 +104,15 @@ RB {src_node} v5 {p('boost_rout_ohm')}
 CB v5 cb_esr {p('boost_cout_F')}
 RBE cb_esr 0 0.01
 {load5}
-* ferrite bead BLM18PG121SN1D (behavioral): L || R, plus DCR
-RFD v5 fb1 {p('fb_dcr_ohm')}
-LFB fb1 vin {p('fb_L_H')}
-RFB fb1 vin {p('fb_R_ohm')}
+* ferrite bead BLM18PG121SN1D: Murata SPICE netlist (research/models/murata/BLM18PG121SN1.cir)
+XFB v5 vin BLM18PG121SN1
 CIN vin cin_esr {p('ldo_cin_F')}
 RCE cin_esr 0 0.01
 CIN2 vin 0 100n
+* RK-30 damping branch C_DAMP1 + R_DAMP1 (DC-bias-derated C)
+CDMP vin dmid {p('damp_C_F')}
+RDMP dmid dmid2 {p('damp_R_ohm')}
+RDMPE dmid2 0 0.003
 * LDO LDL1117S33R behavioral: regulated core (dropout-limited) + PSRR feed-through (DC + high-pass path)
 BCORE core 0 V = min(3.3, max(0, V(vin) - {p('ldo_dropout_V')}))
 CHP vin hp {c_hp}
@@ -118,7 +127,7 @@ RCO cout_esr 0 0.01
 RTR v33 vco 0.02
 CLOC vco 0 {p('local_decoupling_F')}
 ILOAD vco 0 DC {p('load_3v3_A')}
-.end
+{bead_model()}.end
 """
 
 
@@ -252,7 +261,7 @@ def main() -> int:
         "parameters": {k: {"value": v[0], "basis": v[1]} for k, v in PARAMS.items()},
         "ac_transfer_boost_to_vco_dB": {"100kHz": ac["h100k"], "1MHz": ac["h1m"], "2MHz": ac["h2m"], "3MHz": ac["h3m"]},
         "bead_cin_resonance": {"f_Hz": ac.get("respk_at"), "peak_transfer_dB": ac.get("respk"),
-                               "note": "Ferrite-bead L with LDO Cin resonates near 50 kHz; 5V noise there is attenuated only by the LDO PSRR (FINDING - add damping)"},
+                               "note": "RK-30: bead + derated C_RFI1 resonance (75-150 kHz) is damped by C_DAMP1 + 0.15 ohm; corners in rk30_damping.json"},
         "ripple_transient": {"typical_50mVpp": {k: v * 1e3 for k, v in rip.items()},
                              "worst_150mVpp": {k: v * 1e3 for k, v in rip_w.items()}, "unit": "mV"},
         "supply_pushing_spurs": spurs,

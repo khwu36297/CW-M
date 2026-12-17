@@ -12,6 +12,7 @@
 
 **DR-005 (Configuration A, provisional):** the battery path (BH1, F1, F2, Q_REV2, R_QREV2) is DNP. Skip step 7 until the owner reinstates the battery path; then G6-B1 (protected cell) and G6-B2 (UVLO hysteresis) must be closed first.
 
+0. **Bench supply set-up BEFORE connecting (DR-011, owner Q-B4):** with the output OFF and the board NOT connected, set the voltage to the step value (3.0–4.2 V; never above 5.5 V, the MCP1642B input limit; above 12 V the Q_REV1 gate rating, DS-11 p.1, is exceeded) and set the current limit (step 1 value; ≤ 0.49 A in later steps). Verify both on the open output with a DMM, then switch OFF. Check that the leads match the + / − silkscreen marking at J_BENCH1 (screw terminal, not keyed). Pass: voltage and limit recorded before the first connection. Only then connect and switch ON.
 1. Bench supply: current limit 100 mA (adjust after the current budget is calculated), input voltage at the nominal value. Check polarity with a DMM before connecting.
 2. Measure every rail with no load ICs fitted (if sockets/0 Ω links allow): 5V0 and 3V3_RF. Record values and ripple (oscilloscope, 20 MHz BW limit, ground spring).
 3. Reverse-polarity test on the protection circuit only (sacrificial board, or before the ICs are fitted).

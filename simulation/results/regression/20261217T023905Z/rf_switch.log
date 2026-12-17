@@ -1,0 +1,24 @@
+Proposed topology: PI2 (double pi: shunt-series-shunt-series-shunt (5 diodes))
+  SS   IL nom/worst 0.32/0.52 dB, iso nom/worst 38.8/28.4 dB (floor 28.4), RL ramp worst 0.1 dB
+  T    IL nom/worst 0.59/0.98 dB, iso nom/worst 59.0/42.3 dB (floor 42.2), RL ramp worst 0.1 dB
+  PI   IL nom/worst 0.34/0.55 dB, iso nom/worst 54.2/40.9 dB (floor 40.9), RL ramp worst 2.7 dB
+  PI2  IL nom/worst 0.76/1.09 dB, iso nom/worst 85.1/63.2 dB (floor 58.3), RL ramp worst 3.4 dB
+Filter: f0 1026 Hz Q 0.49, PWM atten -71.4 dB, V_ctl 1.23-2.30 V
+Steering: code0 ser 0.000 sh 17.78 mA; code255 ser 25.30 sh 0.029 mA
+  code0: Vce Q1 3.57 V, Vce Q2 1.63 V, V_SH 3.52 V, rev bias 0.00 V, I5V 25.8 mA
+  code255: Vce Q1 1.84 V, Vce Q2 2.03 V, V_SH 3.68 V, rev bias 1.27 V, I5V 34.1 mA
+  supply step 8.3 mA (P0.1 7.5 mA); IL@code255 0.68/0.98 dB (shunts 0 V: 0.64/0.98); iso 82.5/61.0 dB
+Key-off: {'best': -60.0, 'nominal': -60.0, 'worst': -57.0}
+LUT: [67, 82, 98, 119, 140, 159, 173, 183, 191, 198, 202, 206, 210, 212, 214, 216, 217, 219, 220, 221]
+  dot ideal raised cosine (5 ms total)                        10-90 2.95 ms, d50 0.00/0.00, len err +0.000 ms
+  dot firmware table as-is (no pre-distortion), nominal diode 10-90 1.21 ms, d50 1.29/-0.66, len err -1.951 ms
+  dot PROPOSED pre-distorted table, nominal diodes            10-90 2.94 ms, d50 0.34/0.32, len err -0.013 ms
+  dot pre-distorted (nominal LUT), worst diodes               10-90 3.13 ms, d50 0.27/0.38, len err +0.102 ms
+  dot pre-distorted (nominal LUT), best diodes                10-90 2.84 ms, d50 0.61/0.03, len err -0.580 ms
+  spec ideal raised cosine (5 ms total)                   OBW99 108 Hz, >2.5k -58.4 dB, >12.5k -67.1 dB
+  spec firmware table as-is, nominal diodes               OBW99 150 Hz, >2.5k -56.4 dB, >12.5k -92.0 dB
+  spec PROPOSED pre-distorted, nominal diodes             OBW99 109 Hz, >2.5k -62.6 dB, >12.5k -88.2 dB
+  spec pre-distorted (nominal LUT), worst diodes          OBW99 104 Hz, >2.5k -62.6 dB, >12.5k -88.3 dB
+Ripple: {'nominal': -69.5, 'worst': -69.8}
+QS series: [(20.0, -1.5, -56.5, -78.0, 0.29), (10.0, -1.5, -44.0, -59.6, 0.5), (3.0, -1.5, -16.1, -25.1, 2.91), (1.0, -1.5, -6.0, -20.6, 10.28), (20.0, 2.5, -52.0, -69.3, 0.29), (10.0, 2.5, -37.8, -48.5, 0.56), (3.0, 2.5, -9.4, -28.3, 5.53), (1.0, 2.5, -3.9, -12.1, 13.72), (20.0, -1.5, -55.8, -77.4, 0.39), (10.0, -1.5, -43.4, -59.2, 0.63), (3.0, -1.5, -16.5, -25.7, 3.02), (1.0, -1.5, -6.1, -21.4, 10.34), (20.0, 2.5, -51.4, -68.8, 0.4), (10.0, 2.5, -37.3, -48.3, 0.69), (3.0, 2.5, -9.6, -27.9, 5.58), (1.0, 2.5, -4.1, -12.4, 13.75)]
+QS shunt off: [(-1.5, -94.9, -98.9), (2.5, -70.7, -73.2), (-1.5, -94.4, -98.9), (2.5, -73.0, -75.8)]

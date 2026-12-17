@@ -72,7 +72,7 @@ Revision P0.1, 2026-12-15. Scores: S = severity, L = likelihood (1–5). RPN = S
 | ID | Update |
 |---|---|
 | RK-19 | Conducted 1 MHz ripple path SIMULATED (behavioral): −112 dB to the VCO, spur ≤ −148 dBc even at 10 MHz/V pushing, so conducted ripple is not a concern. Radiated and layout coupling remain OPEN |
-| RK-30 | **New:** ferrite-bead / LDO-Cin resonance at about 52 kHz (5 V → VCO only −32 dB there). Mitigation: a parallel 47 µF + 0.15 Ω damping branch (−45 dB). ES parts found 2026-12-16 (C_DAMP1 GRM32ER61C476ME15L ES 0160-0237-1, 47 µF 16 V X5R 1210, 24,752 pcs; R_DAMP1 KRL2012E-C-R150-F-T5 ES 0842-0054-7, 0.15 Ω 1 % 0805 1 W, 40 pcs; research/datasheet_notes_batch2.md §6); circuit location CN-18 PASS (WO-B14). Still OPEN: X5R DC-bias derating at 5 V, MLCC ESR, vendor datasheets not stored → re-simulate in WO-C1 |
+| RK-30 | **New:** ferrite-bead / LDO-Cin resonance at about 52 kHz (5 V → VCO only −32 dB there). Mitigation: a parallel 47 µF + 0.15 Ω damping branch (−45 dB). ES parts found 2026-12-16 (C_DAMP1 GRM32ER61C476ME15L ES 0160-0237-1, 47 µF 16 V X5R 1210, 24,752 pcs; R_DAMP1 KRL2012E-C-R150-F-T5 ES 0842-0054-7, 0.15 Ω 1 % 0805 1 W, 40 pcs; research/datasheet_notes_batch2.md §6); circuit location CN-18 PASS (WO-B14). **2026-12-17 (ECR-015): re-simulated with DC-bias-derated C (27.4 / 4.8 µF) and the Murata bead model, 9 corners incl. bead DC-bias ×0.35: peaking ≤ +0.33 dB, 0.15 Ω within R_opt 0.114–0.263 Ω → MITIGATED (SIMULATED); confirm ripple in TP-0 step 2** (reports/rk30_damping_c1.md) |
 
 ## ECR-008 updates (2026-12-16)
 

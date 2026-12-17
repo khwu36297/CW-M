@@ -17,9 +17,13 @@ bsrc                                         5
 bsrc_r                                   4.925
 v5                                       4.925
 cb_esr                                       0
-fb1                                      4.925
+xfb.1                                    4.925
+xfb.2                                    4.925
+xfb.3                                    4.925
 vin                                      4.925
 cin_esr                                      0
+dmid                                         0
+dmid2                                        0
 core                                       3.3
 hp                                           0
 ft1                                    3.30049
@@ -29,41 +33,46 @@ v33                                    3.29659
 cout_esr                                     0
 vco                                    3.29432
 bcore#branch                           -0.1135
-lfb#branch                                   0
+l.xfb.l3#branch                   -5.39032e-15
+l.xfb.l2#branch                   -5.39963e-15
+l.xfb.l1#branch                   -7.10543e-15
 eft2#branch                            -0.1135
 eft1#branch                            -0.1135
 vofs#branch                            -0.1135
-vr#branch                         -1.42109e-14
-vb#branch                         -1.42109e-14
+vr#branch                          7.10543e-15
+vb#branch                          7.10543e-15
 
- Reference value :  1.18484e-04
- Reference value :  2.44979e-04
- Reference value :  3.69000e-04
- Reference value :  5.00839e-04
- Reference value :  5.94179e-04
- Reference value :  6.89639e-04
- Reference value :  8.36074e-04
- Reference value :  9.75404e-04
- Reference value :  1.11834e-03
- Reference value :  1.20866e-03
- Reference value :  1.28650e-03
- Reference value :  1.42441e-03
- Reference value :  1.56450e-03
- Reference value :  1.70650e-03
- Reference value :  1.83864e-03
- Reference value :  1.92947e-03
- Reference value :  2.04586e-03
- Reference value :  2.17767e-03
- Reference value :  2.32200e-03
- Reference value :  2.46395e-03
- Reference value :  2.52497e-03
- Reference value :  2.59557e-03
- Reference value :  2.73057e-03
- Reference value :  2.85550e-03
- Reference value :  2.99700e-03
+ Reference value :  1.40344e-04
+ Reference value :  2.35502e-04
+ Reference value :  3.07719e-04
+ Reference value :  4.22500e-04
+ Reference value :  5.33854e-04
+ Reference value :  6.44014e-04
+ Reference value :  7.51439e-04
+ Reference value :  8.35954e-04
+ Reference value :  9.28444e-04
+ Reference value :  1.03794e-03
+ Reference value :  1.15150e-03
+ Reference value :  1.26221e-03
+ Reference value :  1.34500e-03
+ Reference value :  1.41950e-03
+ Reference value :  1.51750e-03
+ Reference value :  1.63329e-03
+ Reference value :  1.74891e-03
+ Reference value :  1.86233e-03
+ Reference value :  1.96413e-03
+ Reference value :  2.04400e-03
+ Reference value :  2.20552e-03
+ Reference value :  2.31523e-03
+ Reference value :  2.42044e-03
+ Reference value :  2.50047e-03
+ Reference value :  2.57350e-03
+ Reference value :  2.69100e-03
+ Reference value :  2.80547e-03
+ Reference value :  2.92424e-03
 
 No. of Data Rows : 719992
-vco_pp              =  1.13632e-07 from=  2.98000e-03 to=  3.00000e-03
-vin_pp              =  4.25546e-05 from=  2.98000e-03 to=  3.00000e-03
-v5_pp               =  1.43348e-02 from=  2.98000e-03 to=  3.00000e-03
+vco_pp              =  3.30565e-07 from=  2.98000e-03 to=  3.00000e-03
+vin_pp              =  1.21380e-04 from=  2.98000e-03 to=  3.00000e-03
+v5_pp               =  2.04336e-02 from=  2.98000e-03 to=  3.00000e-03
 ngspice-47 done

@@ -11,9 +11,9 @@ What is done:
 
 What blocks G6:
 - An ERC pass is not enough (owner review, 2026-12-16).
-- **Datasheet pin-to-pin verification (S0.3, after owner visual confirmation): 80 PASS, 74 PASS WITH CONDITIONS, 8 BLOCKED** of 162 rows (§7.4). The S0.2 figure "0 BLOCKED" hid rows whose pin numbers were not confirmed from an exact MPN/package document; the owner's reclassification exposed them.
+- **Datasheet pin-to-pin verification (S0.4, 2026-12-17, after DR-010): 80 PASS, 82 PASS WITH CONDITIONS, 0 BLOCKED** of 162 rows (§7.4). S0.3 had 80 / 74 / 8; the 8 S1 rows changed after the owner accepted DS-16 (DR-010, Message 17 Q-B2). The S0.2 figure "0 BLOCKED" hid rows whose pin numbers were not confirmed from an exact MPN/package document; the owner's reclassification exposed them.
 - 52 rows (AO3401 ×2, 1N4148W ×8, Nano) were self-checked and **confirmed by the owner** from the evidence images in `hardware/cw_tx/review/pin_evidence/` (2026-12-16, `reports/work_order.md` Message 12). They are PASS WITH CONDITIONS: AO3401 and 1N4148W on incoming inspection (TP-IN IN-1/IN-2), Nano on RK-34.
-- 8 BLOCKED rows (S1, SS-23-832C): project-defined numbering and break-before-make not stated. **Finding S1-F1** (placeholder footprint with the wrong pad order) is **fixed** (§7.4).
+- 8 S1 rows (SS-23-832C): numbering is project-defined and break-before-make is not stated. **PASS WITH CONDITIONS** since 2026-12-17: the owner accepted DS-16 for G6 (DR-010); condition = TP-IN IN-3 continuity test on the received parts before soldering. **Finding S1-F1** (placeholder footprint with the wrong pad order) is **fixed** (§7.4).
 - Two real mismatches were found and fixed earlier: the **LP3470 pinout** and its pull-up value, and the **SS-23-832C**, which is a 2P3T switch, not SP3T (§7.1).
 - **DR-005 (owner, 2026-12-16): Configuration A (bench supply only) is adopted provisionally for G6.** The battery path stays in the schematic with its parts DNP. G6 condition: **"battery operation BLOCKED by RK-20 / G6-B1 / G6-B2"**.
 - BOM TBD closure (Phase B, 2026-12-16): the 46 TBD references are closed except BH1 and F1 (DNP under DR-005) and A_MCU1 (RK-34). Generated BOM `bom/bom_from_schematic.md`: 65 lines, ES-only audit PASS (`py tools/gen_bom.py`, in the regression).
@@ -269,7 +269,7 @@ How the text was obtained:
 - The SOT-23 view of the AO3401 was read from a layout-mode text extraction.
 - The SS-23-832C and 7087-SJ7501 drawings are vector-only, so they were read visually in the built-in PDF viewer.
 
-**Totals (S0.3): 80 PASS, 74 PASS WITH CONDITIONS, 8 BLOCKED pin rows** (`py hardware/cw_tx/pin_matrix.py`). History: S0.1 31 / 34 / 85; S0.2 80 / 82 / 0; reclassification 82 / 22 / 58; self-check 80 / 22 / 60; S0.3 after owner confirmation 80 / 74 / 8 (§7.4).
+**Totals (S0.4, DR-010): 80 PASS, 82 PASS WITH CONDITIONS, 0 BLOCKED pin rows** (S0.3: 80 / 74 / 8) (`py hardware/cw_tx/pin_matrix.py`). History: S0.1 31 / 34 / 85; S0.2 80 / 82 / 0; reclassification 82 / 22 / 58; self-check 80 / 22 / 60; S0.3 after owner confirmation 80 / 74 / 8 (§7.4).
 
 ### 7.1 Mismatches found and fixed in S0.2
 
@@ -617,7 +617,7 @@ Status/category totals:
 
 | Status | Category | Rows |
 |---|---|---|
-| BLOCKED | pinout not confirmed from exact MPN/package document | 8 |
+| BLOCKED | pinout not confirmed from exact MPN/package document | 0 (the 8 S1 rows moved to PASS WITH CONDITIONS, DR-010) |
 | PASS WITH CONDITIONS | datasheet ambiguity / value not stated | 10 |
 | PASS WITH CONDITIONS | design choice beyond datasheet | 3 |
 | PASS WITH CONDITIONS | layout-dependent | 6 |
@@ -750,14 +750,14 @@ BLOCKED rows are listed in §7.4. These carry conditions:
 | Item | Status | Evidence / what is missing |
 |---|---|---|
 | Exact MPN or explicit TBD | **PASS WITH CONDITIONS** | Tests `test_bom_parts_have_mpn_or_tbd`, `test_bom_generated_and_es_only` (ES-only audit PASS). Remaining TBD: BH1/F1 (DNP, DR-005), A_MCU1 (RK-34). |
-| Every pin matches the datasheet pinout and package drawing | **BLOCKED** (S1 only) | §7.4: 80 PASS, 74 PASS WITH CONDITIONS, 8 BLOCKED. The 52 AO3401/1N4148W/Nano rows are owner-confirmed (conditions TP-IN, RK-34); 8 rows (S1) need a continuity test of a sample (S1-F1 footprint fixed). Footprints compared with drawings so far: SOT-23 (AO3401), SOD-123F (1N4148W), Nano, SS-23-832C. |
+| Every pin matches the datasheet pinout and package drawing | **PASS WITH CONDITIONS** (S1 by DR-010) | §7.4: 80 PASS, 82 PASS WITH CONDITIONS, 0 BLOCKED (2026-12-17). The 52 AO3401/1N4148W/Nano rows are owner-confirmed (conditions TP-IN, RK-34); 8 rows (S1) need a continuity test of a sample (S1-F1 footprint fixed). Footprints compared with drawings so far: SOT-23 (AO3401), SOD-123F (1N4148W), Nano, SS-23-832C. |
 | Power pins, exposed pads, thermal pads and NC pins reviewed | **PASS WITH CONDITIONS** | ADF4351 EP to GND; LDL1117 tab = VOUT; MCP1702 tab = VIN; LP3470 VCC1 tied to VCC; all NC pins flagged. Decoupling values PROPOSED. |
 | Logic voltage compatibility | **PASS** | Nano 5 V → '245 (VI ≤ 5.5 V, V_IH 2 V at 3.3 V; SCAS218X p. 5) → ADF4351 (V_INH 1.5 V). LD/MUXOUT 3.3 V → 1T45 (VCCA 3.3 V / VCCB 5 V) → Nano. MCP1642B EN driven within V_IH/V_IL (§7.2a). |
 | Reset and boot states safe | **PASS WITH CONDITIONS** | Pull-downs on CE/LE (both sides), KEY_GATE, ENV_PWM, LD_5V, MUXOUT_5V. **KEY_GATE now forces key-off in hardware (SIMULATED).** Hardware scope check NOT RUN. |
 | RF signal path and 50 Ω reference planes documented | **PASS WITH CONDITIONS** | RF1–RF5; J_ANT1 = R-06 plane; 1 nF DC blocks. No RF test launches. |
 | BPF, PA study, RF switch and final LPF accounted for | **PASS** | `test_rf_chain_order`. Whether the PA is fitted is TBD (A-03). |
 | Test points and measurement access | **PASS WITH CONDITIONS** | 31 test pads plus the JP_5V1 current link |
-| Protection, battery and connector polarity | **BLOCKED** (battery) / evaluated under DR-005 (bench only) | DR-005: Configuration A provisional, battery parts DNP; battery operation BLOCKED by RK-20 / G6-B1 / G6-B2. Bench path: reverse FET Q_REV1 (pending pin confirmation); S1 footprint fixed (S1-F1), continuity test open. The UVLO hysteresis issue is open. |
+| Protection, battery and connector polarity | **BLOCKED** (battery) / evaluated under DR-005 (bench only) | DR-005: Configuration A provisional, battery parts DNP; battery operation BLOCKED by RK-20 / G6-B1 / G6-B2. Bench path: reverse FET Q_REV1 (pending pin confirmation); S1 footprint fixed (S1-F1), DS-16 accepted (DR-010), continuity test TP-IN IN-3 open. Bench input: Q_REV1 ratings PASS for 3.0–4.2 V (DR-011); overvoltage protection evaluated, owner decision Q-C1 (reports/bench_overvoltage_evaluation.md). The UVLO hysteresis issue is open. |
 | ERC | **PASS** | 0 errors, 4 documented warnings |
 | Netlist ↔ spec / BOM | **PASS** (spec) / OPEN (BOM) | §6 |
 | R-10 prohibited modules | **PASS** | Single MCU, no RF module |

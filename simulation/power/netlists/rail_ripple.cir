@@ -2,16 +2,18 @@
 VB bsrc 0 DC 5.0
 VR bsrc_r bsrc PULSE(-0.025 0.025 0 4.99999e-07 4.99999e-07 1e-12 1e-06)
 RB bsrc_r v5 0.1
-CB v5 cb_esr 2e-05
+CB v5 cb_esr 9.6e-06
 RBE cb_esr 0 0.01
 
-* ferrite bead BLM18PG121SN1D (behavioral): L || R, plus DCR
-RFD v5 fb1 0.05
-LFB fb1 vin 1e-06
-RFB fb1 vin 120.0
-CIN vin cin_esr 1e-05
+* ferrite bead BLM18PG121SN1D: Murata SPICE netlist (research/models/murata/BLM18PG121SN1.cir)
+XFB v5 vin BLM18PG121SN1
+CIN vin cin_esr 4.8e-06
 RCE cin_esr 0 0.01
 CIN2 vin 0 100n
+* RK-30 damping branch C_DAMP1 + R_DAMP1 (DC-bias-derated C)
+CDMP vin dmid 2.74e-05
+RDMP dmid dmid2 0.15
+RDMPE dmid2 0 0.003
 * LDO LDL1117S33R behavioral: regulated core (dropout-limited) + PSRR feed-through (DC + high-pass path)
 BCORE core 0 V = min(3.3, max(0, V(vin) - 0.35))
 CHP vin hp 1e-08
@@ -26,6 +28,16 @@ RCO cout_esr 0 0.01
 RTR v33 vco 0.02
 CLOC vco 0 4e-07
 ILOAD vco 0 DC 0.1135
+.SUBCKT BLM18PG121SN1 port1 port2
+R1 port1 1 30.38
+L1 port1 1 5.506e-7
+C1 port1 2 6.613e-13
+R2 1 2 76.15
+L2 1 2 1.236e-7
+R3 2 3 44.43
+L3 2 3 1.980e-7
+R4 3 port2 4.000e-2
+.ENDS BLM18PG121SN1
 .control
 * run 3 ms so the ~52 kHz bead/Cin ring excited at t=0 has decayed; measure steady state only
 tran 5n 3m 0 5n

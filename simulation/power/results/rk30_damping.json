@@ -1,0 +1,703 @@
+{
+ "status": "SIMULATED (ngspice, behavioural rail model from run_power_sim.py; DC-bias-derated capacitors from Murata SimSurfing typical curves + tolerance + X5R limit; bead L from SimSurfing |X| at 1 MHz). NOT MEASURED",
+ "inputs": "research/murata_dc_bias_simsurfing_notes.md; research/models/murata/BLM18PG121SN1.cir",
+ "bead_L0_uH": 0.8722,
+ "bead_dc_bias_k": {
+  "0A": 1.0,
+  "k0.7": 0.7,
+  "k0.35": 0.35
+ },
+ "R_chosen_ohm": 0.15,
+ "R_ES_values_ohm": [
+  0.1,
+  0.15,
+  0.22,
+  0.3,
+  0.47
+ ],
+ "underated_caps_47u_10u_murata_bead": {
+  "with_0.15": {
+   "vin_peak_dB": -0.343502,
+   "vin_peak_f_kHz": 5.0,
+   "vco_peak_dB": -47.4332,
+   "vco_peak_f_kHz": 15.6445,
+   "vco_1MHz_dB": -119.883,
+   "spur_typ_dBc": -163.85139456088385,
+   "spur_worst_dBc": -154.3089694664906
+  },
+  "no_damping": {
+   "vin_peak_dB": 5.50441,
+   "vin_peak_f_kHz": 55.5646,
+   "vco_peak_dB": -38.5799,
+   "vco_peak_f_kHz": 55.5646,
+   "vco_1MHz_dB": -119.282,
+   "spur_typ_dBc": -163.25039456088388,
+   "spur_worst_dBc": -153.7079694664906
+  }
+ },
+ "corners": [
+  {
+   "L_uH": 0.8722,
+   "C_RFI1_eff_uF": 4.8,
+   "C_DAMP1_eff_uF": 27.4,
+   "corner": "bead 0A / C nom",
+   "f_LC_undamped_kHz": 77.78421475377246,
+   "R_opt_analytic_ohm": 0.21625659551890122,
+   "best_ES_R_ohm": 0.47,
+   "results": {
+    "no_damping": {
+     "vin_peak_dB": 8.72266,
+     "vin_peak_f_kHz": 78.5085,
+     "vco_peak_dB": -35.3737,
+     "vco_peak_f_kHz": 78.5085,
+     "vco_1MHz_dB": -110.496,
+     "spur_typ_dBc": -154.46439456088385,
+     "spur_worst_dBc": -144.9219694664906
+    },
+    "R0.10": {
+     "vin_peak_dB": 0.0922586,
+     "vin_peak_f_kHz": 12.5686,
+     "vco_peak_dB": -44.9305,
+     "vco_peak_f_kHz": 21.108900000000002,
+     "vco_1MHz_dB": -111.746,
+     "spur_typ_dBc": -155.71439456088385,
+     "spur_worst_dBc": -146.1719694664906
+    },
+    "R0.15": {
+     "vin_peak_dB": -0.0174159,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.4136,
+     "vco_peak_f_kHz": 20.3917,
+     "vco_1MHz_dB": -111.262,
+     "spur_typ_dBc": -155.23039456088387,
+     "spur_worst_dBc": -145.6879694664906
+    },
+    "R0.22": {
+     "vin_peak_dB": -0.0768225,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.7805,
+     "vco_peak_f_kHz": 20.867099999999997,
+     "vco_1MHz_dB": -110.981,
+     "spur_typ_dBc": -154.94939456088383,
+     "spur_worst_dBc": -145.40696946649058
+    },
+    "R0.30": {
+     "vin_peak_dB": -0.139753,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.8916,
+     "vco_peak_f_kHz": 24.5198,
+     "vco_1MHz_dB": -110.834,
+     "spur_typ_dBc": -154.80239456088387,
+     "spur_worst_dBc": -145.25996946649062
+    },
+    "R0.47": {
+     "vin_peak_dB": -0.251991,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.2392,
+     "vco_peak_f_kHz": 48.3894,
+     "vco_1MHz_dB": -110.7,
+     "spur_typ_dBc": -154.66839456088385,
+     "spur_worst_dBc": -145.1259694664906
+    }
+   },
+   "pass_vin_peak_le_6dB": true,
+   "pass_within_1dB_of_best": true,
+   "f_bead_CRFI1_kHz": 77.78421475377246,
+   "f_bead_Ctotal_kHz": 30.031993039790283,
+   "vco_improvement_dB": 10.039900000000003,
+   "pass_vco_not_worse_than_undamped": true,
+   "pass_spur_budget": true,
+   "pass": true
+  },
+  {
+   "L_uH": 0.8722,
+   "C_RFI1_eff_uF": 3.7,
+   "C_DAMP1_eff_uF": 18.6,
+   "corner": "bead 0A / C lo",
+   "f_LC_undamped_kHz": 88.59541125224717,
+   "R_opt_analytic_ohm": 0.2632060636751644,
+   "best_ES_R_ohm": 0.47,
+   "results": {
+    "no_damping": {
+     "vin_peak_dB": 9.78832,
+     "vin_peak_f_kHz": 89.117,
+     "vco_peak_dB": -34.3383,
+     "vco_peak_f_kHz": 89.117,
+     "vco_1MHz_dB": -108.422,
+     "spur_typ_dBc": -152.39039456088386,
+     "spur_worst_dBc": -142.8479694664906
+    },
+    "R0.10": {
+     "vin_peak_dB": 0.80581,
+     "vin_peak_f_kHz": 25.3822,
+     "vco_peak_dB": -43.644,
+     "vco_peak_f_kHz": 28.1556,
+     "vco_1MHz_dB": -109.974,
+     "spur_typ_dBc": -153.94239456088386,
+     "spur_worst_dBc": -144.3999694664906
+    },
+    "R0.15": {
+     "vin_peak_dB": 0.334339,
+     "vin_peak_f_kHz": 21.108900000000002,
+     "vco_peak_dB": -44.2286,
+     "vco_peak_f_kHz": 26.5794,
+     "vco_1MHz_dB": -109.344,
+     "spur_typ_dBc": -153.31239456088386,
+     "spur_worst_dBc": -143.7699694664906
+    },
+    "R0.22": {
+     "vin_peak_dB": 0.0243354,
+     "vin_peak_f_kHz": 11.594700000000001,
+     "vco_peak_dB": -44.7296,
+     "vco_peak_f_kHz": 25.3822,
+     "vco_1MHz_dB": -108.986,
+     "spur_typ_dBc": -152.95439456088386,
+     "spur_worst_dBc": -143.4119694664906
+    },
+    "R0.30": {
+     "vin_peak_dB": -0.0236916,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.0317,
+     "vco_peak_f_kHz": 26.274900000000002,
+     "vco_1MHz_dB": -108.804,
+     "spur_typ_dBc": -152.77239456088384,
+     "spur_worst_dBc": -143.2299694664906
+    },
+    "R0.47": {
+     "vin_peak_dB": -0.086702,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.023,
+     "vco_peak_f_kHz": 41.658,
+     "vco_1MHz_dB": -108.644,
+     "spur_typ_dBc": -152.61239456088384,
+     "spur_worst_dBc": -143.0699694664906
+    }
+   },
+   "pass_vin_peak_le_6dB": true,
+   "pass_within_1dB_of_best": true,
+   "f_bead_CRFI1_kHz": 88.59541125224717,
+   "f_bead_Ctotal_kHz": 36.0877378223684,
+   "vco_improvement_dB": 9.890300000000003,
+   "pass_vco_not_worse_than_undamped": true,
+   "pass_spur_budget": true,
+   "pass": true
+  },
+  {
+   "L_uH": 0.8722,
+   "C_RFI1_eff_uF": 5.5,
+   "C_DAMP1_eff_uF": 34.5,
+   "corner": "bead 0A / C hi",
+   "f_LC_undamped_kHz": 72.66591486989404,
+   "R_opt_analytic_ohm": 0.19243199643962855,
+   "best_ES_R_ohm": 0.47,
+   "results": {
+    "no_damping": {
+     "vin_peak_dB": 8.1607,
+     "vin_peak_f_kHz": 73.2644,
+     "vco_peak_dB": -35.9252,
+     "vco_peak_f_kHz": 73.2644,
+     "vco_1MHz_dB": -111.55,
+     "spur_typ_dBc": -155.51839456088385,
+     "spur_worst_dBc": -145.9759694664906
+    },
+    "R0.10": {
+     "vin_peak_dB": -0.0237573,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.7237,
+     "vco_peak_f_kHz": 18.1725,
+     "vco_1MHz_dB": -112.689,
+     "spur_typ_dBc": -156.65739456088383,
+     "spur_worst_dBc": -147.11496946649058
+    },
+    "R0.15": {
+     "vin_peak_dB": -0.0916198,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.1518,
+     "vco_peak_f_kHz": 17.964299999999998,
+     "vco_1MHz_dB": -112.261,
+     "spur_typ_dBc": -156.22939456088383,
+     "spur_worst_dBc": -146.68696946649058
+    },
+    "R0.22": {
+     "vin_peak_dB": -0.179781,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.4137,
+     "vco_peak_f_kHz": 19.473200000000002,
+     "vco_1MHz_dB": -112.008,
+     "spur_typ_dBc": -155.97639456088385,
+     "spur_worst_dBc": -146.4339694664906
+    },
+    "R0.30": {
+     "vin_peak_dB": -0.26877,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.3342,
+     "vco_peak_f_kHz": 25.9739,
+     "vco_1MHz_dB": -111.873,
+     "spur_typ_dBc": -155.84139456088386,
+     "spur_worst_dBc": -146.2989694664906
+    },
+    "R0.47": {
+     "vin_peak_dB": -0.411871,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.2719,
+     "vco_peak_f_kHz": 49.5175,
+     "vco_1MHz_dB": -111.748,
+     "spur_typ_dBc": -155.71639456088386,
+     "spur_worst_dBc": -146.1739694664906
+    }
+   },
+   "pass_vin_peak_le_6dB": true,
+   "pass_within_1dB_of_best": true,
+   "f_bead_CRFI1_kHz": 72.66591486989404,
+   "f_bead_Ctotal_kHz": 26.94524239607652,
+   "vco_improvement_dB": 10.226600000000005,
+   "pass_vco_not_worse_than_undamped": true,
+   "pass_spur_budget": true,
+   "pass": true
+  },
+  {
+   "L_uH": 0.61054,
+   "C_RFI1_eff_uF": 4.8,
+   "C_DAMP1_eff_uF": 27.4,
+   "corner": "bead k0.7 / C nom",
+   "f_LC_undamped_kHz": 92.96991882831931,
+   "R_opt_analytic_ohm": 0.18093324894501275,
+   "best_ES_R_ohm": 0.47,
+   "results": {
+    "no_damping": {
+     "vin_peak_dB": 7.16774,
+     "vin_peak_f_kHz": 94.40180000000001,
+     "vco_peak_dB": -36.9777,
+     "vco_peak_f_kHz": 94.40180000000001,
+     "vco_1MHz_dB": -107.39,
+     "spur_typ_dBc": -151.35839456088385,
+     "spur_worst_dBc": -141.8159694664906
+    },
+    "R0.10": {
+     "vin_peak_dB": -0.0434901,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.5933,
+     "vco_peak_f_kHz": 20.3917,
+     "vco_1MHz_dB": -108.645,
+     "spur_typ_dBc": -152.61339456088385,
+     "spur_worst_dBc": -143.0709694664906
+    },
+    "R0.15": {
+     "vin_peak_dB": -0.0866015,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.9517,
+     "vco_peak_f_kHz": 19.698900000000002,
+     "vco_1MHz_dB": -108.159,
+     "spur_typ_dBc": -152.12739456088386,
+     "spur_worst_dBc": -142.5849694664906
+    },
+    "R0.22": {
+     "vin_peak_dB": -0.143999,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.2106,
+     "vco_peak_f_kHz": 20.628,
+     "vco_1MHz_dB": -107.877,
+     "spur_typ_dBc": -151.84539456088385,
+     "spur_worst_dBc": -142.3029694664906
+    },
+    "R0.30": {
+     "vin_peak_dB": -0.204355,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.236,
+     "vco_peak_f_kHz": 25.9739,
+     "vco_1MHz_dB": -107.73,
+     "spur_typ_dBc": -151.69839456088386,
+     "spur_worst_dBc": -142.1559694664906
+    },
+    "R0.47": {
+     "vin_peak_dB": -0.310565,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.3205,
+     "vco_peak_f_kHz": 65.291,
+     "vco_1MHz_dB": -107.595,
+     "spur_typ_dBc": -151.56339456088384,
+     "spur_worst_dBc": -142.02096946649058
+    }
+   },
+   "pass_vin_peak_le_6dB": true,
+   "pass_within_1dB_of_best": true,
+   "f_bead_CRFI1_kHz": 92.96991882831931,
+   "f_bead_Ctotal_kHz": 35.89509727648873,
+   "vco_improvement_dB": 8.974000000000004,
+   "pass_vco_not_worse_than_undamped": true,
+   "pass_spur_budget": true,
+   "pass": true
+  },
+  {
+   "L_uH": 0.61054,
+   "C_RFI1_eff_uF": 3.7,
+   "C_DAMP1_eff_uF": 18.6,
+   "corner": "bead k0.7 / C lo",
+   "f_LC_undamped_kHz": 105.89177018443205,
+   "R_opt_analytic_ohm": 0.22021399221839266,
+   "best_ES_R_ohm": 0.47,
+   "results": {
+    "no_damping": {
+     "vin_peak_dB": 8.24259,
+     "vin_peak_f_kHz": 107.158,
+     "vco_peak_dB": -35.9569,
+     "vco_peak_f_kHz": 107.158,
+     "vco_1MHz_dB": -105.31,
+     "spur_typ_dBc": -149.27839456088384,
+     "spur_worst_dBc": -139.7359694664906
+    },
+    "R0.10": {
+     "vin_peak_dB": 0.0467648,
+     "vin_peak_f_kHz": 16.1947,
+     "vco_peak_dB": -44.5313,
+     "vco_peak_f_kHz": 27.833,
+     "vco_1MHz_dB": -106.87,
+     "spur_typ_dBc": -150.83839456088387,
+     "spur_worst_dBc": -141.29596946649062
+    },
+    "R0.15": {
+     "vin_peak_dB": -0.0121818,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -44.9497,
+     "vco_peak_f_kHz": 25.3822,
+     "vco_1MHz_dB": -106.237,
+     "spur_typ_dBc": -150.20539456088383,
+     "spur_worst_dBc": -140.66296946649058
+    },
+    "R0.22": {
+     "vin_peak_dB": -0.0404019,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.3006,
+     "vco_peak_f_kHz": 24.5198,
+     "vco_1MHz_dB": -105.877,
+     "spur_typ_dBc": -149.84539456088385,
+     "spur_worst_dBc": -140.3029694664906
+    },
+    "R0.30": {
+     "vin_peak_dB": -0.071508,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.5005,
+     "vco_peak_f_kHz": 25.9739,
+     "vco_1MHz_dB": -105.694,
+     "spur_typ_dBc": -149.66239456088385,
+     "spur_worst_dBc": -140.1199694664906
+    },
+    "R0.47": {
+     "vin_peak_dB": -0.132215,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.2921,
+     "vco_peak_f_kHz": 59.5418,
+     "vco_1MHz_dB": -105.533,
+     "spur_typ_dBc": -149.50139456088385,
+     "spur_worst_dBc": -139.9589694664906
+    }
+   },
+   "pass_vin_peak_le_6dB": true,
+   "pass_within_1dB_of_best": true,
+   "f_bead_CRFI1_kHz": 105.89177018443205,
+   "f_bead_Ctotal_kHz": 43.13309669145358,
+   "vco_improvement_dB": 8.992800000000003,
+   "pass_vco_not_worse_than_undamped": true,
+   "pass_spur_budget": true,
+   "pass": true
+  },
+  {
+   "L_uH": 0.61054,
+   "C_RFI1_eff_uF": 5.5,
+   "C_DAMP1_eff_uF": 34.5,
+   "corner": "bead k0.7 / C hi",
+   "f_LC_undamped_kHz": 86.85238037595488,
+   "R_opt_analytic_ohm": 0.16100015924718475,
+   "best_ES_R_ohm": 0.47,
+   "results": {
+    "no_damping": {
+     "vin_peak_dB": 6.60108,
+     "vin_peak_f_kHz": 88.096,
+     "vco_peak_dB": -37.5209,
+     "vco_peak_f_kHz": 87.0868,
+     "vco_1MHz_dB": -108.447,
+     "spur_typ_dBc": -152.41539456088384,
+     "spur_worst_dBc": -142.8729694664906
+    },
+    "R0.10": {
+     "vin_peak_dB": -0.109258,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.282,
+     "vco_peak_f_kHz": 17.555,
+     "vco_1MHz_dB": -109.59,
+     "spur_typ_dBc": -153.55839456088384,
+     "spur_worst_dBc": -144.0159694664906
+    },
+    "R0.15": {
+     "vin_peak_dB": -0.174761,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.6064,
+     "vco_peak_f_kHz": 17.555,
+     "vco_1MHz_dB": -109.16,
+     "spur_typ_dBc": -153.12839456088386,
+     "spur_worst_dBc": -143.5859694664906
+    },
+    "R0.22": {
+     "vin_peak_dB": -0.25925,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.7729,
+     "vco_peak_f_kHz": 19.698900000000002,
+     "vco_1MHz_dB": -108.907,
+     "spur_typ_dBc": -152.87539456088385,
+     "spur_worst_dBc": -143.3329694664906
+    },
+    "R0.30": {
+     "vin_peak_dB": -0.34371,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.5833,
+     "vco_peak_f_kHz": 31.5939,
+     "vco_1MHz_dB": -108.772,
+     "spur_typ_dBc": -152.74039456088386,
+     "spur_worst_dBc": -143.1979694664906
+    },
+    "R0.47": {
+     "vin_peak_dB": -0.476938,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.2999,
+     "vco_peak_f_kHz": 64.543,
+     "vco_1MHz_dB": -108.645,
+     "spur_typ_dBc": -152.61339456088385,
+     "spur_worst_dBc": -143.0709694664906
+    }
+   },
+   "pass_vin_peak_le_6dB": true,
+   "pass_within_1dB_of_best": true,
+   "f_bead_CRFI1_kHz": 86.85238037595488,
+   "f_bead_Ctotal_kHz": 32.205724597240675,
+   "vco_improvement_dB": 9.085500000000003,
+   "pass_vco_not_worse_than_undamped": true,
+   "pass_spur_budget": true,
+   "pass": true
+  },
+  {
+   "L_uH": 0.30527,
+   "C_RFI1_eff_uF": 4.8,
+   "C_DAMP1_eff_uF": 27.4,
+   "corner": "bead k0.35 / C nom",
+   "f_LC_undamped_kHz": 131.4793200997349,
+   "R_opt_analytic_ohm": 0.12793912727113224,
+   "best_ES_R_ohm": 0.47,
+   "results": {
+    "no_damping": {
+     "vin_peak_dB": 4.014,
+     "vin_peak_f_kHz": 134.928,
+     "vco_peak_dB": -40.3326,
+     "vco_peak_f_kHz": 133.383,
+     "vco_1MHz_dB": -101.284,
+     "spur_typ_dBc": -145.25239456088386,
+     "spur_worst_dBc": -135.7099694664906
+    },
+    "R0.10": {
+     "vin_peak_dB": -0.124996,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.3406,
+     "vco_peak_f_kHz": 17.964299999999998,
+     "vco_1MHz_dB": -102.557,
+     "spur_typ_dBc": -146.52539456088385,
+     "spur_worst_dBc": -136.9829694664906
+    },
+    "R0.15": {
+     "vin_peak_dB": -0.166679,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.574,
+     "vco_peak_f_kHz": 17.555,
+     "vco_1MHz_dB": -102.065,
+     "spur_typ_dBc": -146.03339456088383,
+     "spur_worst_dBc": -136.49096946649058
+    },
+    "R0.22": {
+     "vin_peak_dB": -0.221789,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.7367,
+     "vco_peak_f_kHz": 18.5961,
+     "vco_1MHz_dB": -101.779,
+     "spur_typ_dBc": -145.74739456088383,
+     "spur_worst_dBc": -136.20496946649058
+    },
+    "R0.30": {
+     "vin_peak_dB": -0.27921,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.7178,
+     "vco_peak_f_kHz": 22.619799999999998,
+     "vco_1MHz_dB": -101.629,
+     "spur_typ_dBc": -145.59739456088386,
+     "spur_worst_dBc": -136.0549694664906
+    },
+    "R0.47": {
+     "vin_peak_dB": -0.378529,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.9408,
+     "vco_peak_f_kHz": 98.8544,
+     "vco_1MHz_dB": -101.492,
+     "spur_typ_dBc": -145.46039456088386,
+     "spur_worst_dBc": -135.9179694664906
+    }
+   },
+   "pass_vin_peak_le_6dB": true,
+   "pass_within_1dB_of_best": true,
+   "f_bead_CRFI1_kHz": 131.4793200997349,
+   "f_bead_Ctotal_kHz": 50.76333339111191,
+   "vco_improvement_dB": 6.241399999999999,
+   "pass_vco_not_worse_than_undamped": true,
+   "pass_spur_budget": true,
+   "pass": true
+  },
+  {
+   "L_uH": 0.30527,
+   "C_RFI1_eff_uF": 3.7,
+   "C_DAMP1_eff_uF": 18.6,
+   "corner": "bead k0.35 / C lo",
+   "f_LC_undamped_kHz": 149.75357753851875,
+   "R_opt_analytic_ohm": 0.15571480720978703,
+   "best_ES_R_ohm": 0.47,
+   "results": {
+    "no_damping": {
+     "vin_peak_dB": 5.06502,
+     "vin_peak_f_kHz": 153.16,
+     "vco_peak_dB": -39.4035,
+     "vco_peak_f_kHz": 153.16,
+     "vco_1MHz_dB": -99.1811,
+     "spur_typ_dBc": -143.14949456088385,
+     "spur_worst_dBc": -133.6070694664906
+    },
+    "R0.10": {
+     "vin_peak_dB": -0.0493782,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.5186,
+     "vco_peak_f_kHz": 22.1045,
+     "vco_1MHz_dB": -100.769,
+     "spur_typ_dBc": -144.73739456088384,
+     "spur_worst_dBc": -135.1949694664906
+    },
+    "R0.15": {
+     "vin_peak_dB": -0.0694879,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.7428,
+     "vco_peak_f_kHz": 21.108900000000002,
+     "vco_1MHz_dB": -100.127,
+     "spur_typ_dBc": -144.09539456088385,
+     "spur_worst_dBc": -134.5529694664906
+    },
+    "R0.22": {
+     "vin_peak_dB": -0.0969247,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.9465,
+     "vco_peak_f_kHz": 20.867099999999997,
+     "vco_1MHz_dB": -99.7605,
+     "spur_typ_dBc": -143.72889456088384,
+     "spur_worst_dBc": -134.1864694664906
+    },
+    "R0.30": {
+     "vin_peak_dB": -0.126987,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.061,
+     "vco_peak_f_kHz": 21.8513,
+     "vco_1MHz_dB": -99.5741,
+     "spur_typ_dBc": -143.54249456088385,
+     "spur_worst_dBc": -134.0000694664906
+    },
+    "R0.47": {
+     "vin_peak_dB": -0.185051,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.9579,
+     "vco_peak_f_kHz": 34.247699999999995,
+     "vco_1MHz_dB": -99.4096,
+     "spur_typ_dBc": -143.37799456088385,
+     "spur_worst_dBc": -133.8355694664906
+    }
+   },
+   "pass_vin_peak_le_6dB": true,
+   "pass_within_1dB_of_best": true,
+   "f_bead_CRFI1_kHz": 149.75357753851875,
+   "f_bead_Ctotal_kHz": 60.99941032820373,
+   "vco_improvement_dB": 6.3393000000000015,
+   "pass_vco_not_worse_than_undamped": true,
+   "pass_spur_budget": true,
+   "pass": true
+  },
+  {
+   "L_uH": 0.30527,
+   "C_RFI1_eff_uF": 5.5,
+   "C_DAMP1_eff_uF": 34.5,
+   "corner": "bead k0.35 / C hi",
+   "f_LC_undamped_kHz": 122.82781425206225,
+   "R_opt_analytic_ohm": 0.11384430437579837,
+   "best_ES_R_ohm": 0.47,
+   "results": {
+    "no_damping": {
+     "vin_peak_dB": 3.45711,
+     "vin_peak_f_kHz": 124.473,
+     "vco_peak_dB": -40.8316,
+     "vco_peak_f_kHz": 124.473,
+     "vco_1MHz_dB": -102.35,
+     "spur_typ_dBc": -146.31839456088383,
+     "spur_worst_dBc": -136.77596946649058
+    },
+    "R0.10": {
+     "vin_peak_dB": -0.208044,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -46.9289,
+     "vco_peak_f_kHz": 16.0092,
+     "vco_1MHz_dB": -103.509,
+     "spur_typ_dBc": -147.47739456088385,
+     "spur_worst_dBc": -137.9349694664906
+    },
+    "R0.15": {
+     "vin_peak_dB": -0.270876,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -47.1519,
+     "vco_peak_f_kHz": 16.1947,
+     "vco_1MHz_dB": -103.073,
+     "spur_typ_dBc": -147.04139456088384,
+     "spur_worst_dBc": -137.4989694664906
+    },
+    "R0.22": {
+     "vin_peak_dB": -0.3512,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -47.2415,
+     "vco_peak_f_kHz": 18.3831,
+     "vco_1MHz_dB": -102.817,
+     "spur_typ_dBc": -146.78539456088384,
+     "spur_worst_dBc": -137.2429694664906
+    },
+    "R0.30": {
+     "vin_peak_dB": -0.430512,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -47.0278,
+     "vco_peak_f_kHz": 29.145799999999998,
+     "vco_1MHz_dB": -102.68,
+     "spur_typ_dBc": -146.64839456088384,
+     "spur_worst_dBc": -137.1059694664906
+    },
+    "R0.47": {
+     "vin_peak_dB": -0.552477,
+     "vin_peak_f_kHz": 5.0,
+     "vco_peak_dB": -45.9155,
+     "vco_peak_f_kHz": 95.4958,
+     "vco_1MHz_dB": -102.552,
+     "spur_typ_dBc": -146.52039456088386,
+     "spur_worst_dBc": -136.9779694664906
+    }
+   },
+   "pass_vin_peak_le_6dB": true,
+   "pass_within_1dB_of_best": true,
+   "f_bead_CRFI1_kHz": 122.82781425206225,
+   "f_bead_Ctotal_kHz": 45.54577251147055,
+   "vco_improvement_dB": 6.320299999999996,
+   "pass_vco_not_worse_than_undamped": true,
+   "pass_spur_budget": true,
+   "pass": true
+  }
+ ],
+ "R_opt_range_ohm": [
+  0.11384430437579837,
+  0.2632060636751644
+ ],
+ "worst_vin_peak_dB_with_chosen_R": 0.334339,
+ "PASS": true
+}

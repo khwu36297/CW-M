@@ -30,6 +30,7 @@ PINOUT = "pinout not confirmed from exact MPN/package document"
 PENDING = "self-checked, pending owner visual confirmation"  # owner Message 8: stays BLOCKED until the owner confirms
 INSPECT = "owner-confirmed; incoming inspection (TP-IN)"     # owner Message 11 item 2 + Message 12
 RK34 = "owner-confirmed; MCU board not decided (RK-34)"      # owner Message 8 item 3 + Message 12
+DS16 = "owner-accepted DS-16 (DR-010); TP-IN IN-3 continuity test"  # owner Message 17 Q-B2
 
 # part evidence: ref -> (MPN, package, doc, {pin: (ds_name, required, page, tabfig, status, category, note)})
 P = OrderedDict()
@@ -162,8 +163,8 @@ add(["Y_REF1"], "X1G005421030514 (TG2520SMN)", "2.5 x 2.0 mm SMD", "DS-06 ver.2.
 })
 s1 = ("1", "drawing: CIRCUIT view (2 x 4 contacts, no numbers); side views pitch 6.5 / rows 8.2 mm")
 add(["S1"], "SS-23-832C", "2P3T vertical slide, THT", "DS-16 (ES-hosted drawing)",
-    {str(i): (f"contact {i} (project numbering)", "bridging slider, adjacent contacts", *s1, BLOCKED, PINOUT,
-              "contact order read from drawing; pin NUMBERS project-defined; break-before-make not stated; S1-F1 FIXED: project footprint cw_tx:SS-23-832C + test_s1_footprint_switch_positions; contact sequence still needs a continuity test of a sample (review/pin_evidence/SS-23-832C_chain.png)")
+    {str(i): (f"contact {i} (project numbering)", "bridging slider, adjacent contacts", *s1, COND, DS16,
+              "contact order read from drawing; pin NUMBERS project-defined; break-before-make not stated; S1-F1 FIXED: project footprint cw_tx:SS-23-832C + test_s1_footprint_switch_positions; owner accepted DS-16 for G6 (DR-010, Message 17 Q-B2); condition: TP-IN IN-3 continuity test (bridging sequence) on the received parts before soldering (review/pin_evidence/SS-23-832C_chain.png)")
      for i in range(1, 9)})
 add(["J_ANT1"], "7087-SJ7501", "SMA end-launch PCB", "DS-17 rev D", {
     "1": ("centre contact", "50 Ohm signal", "1", "drawing views", COND, LAYOUT,

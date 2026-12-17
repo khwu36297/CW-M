@@ -68,6 +68,7 @@ def main() -> int:
                          ("sim_rf_switch", "simulation/rf_switch/run_rf_switch.py"),
                          ("sim_pa", "simulation/amplifier/run_pa.py"),
                          ("sim_power", "simulation/power/run_power_sim.py"),
+                         ("sim_rk30_damping", "simulation/power/run_rk30_damping.py"),   # RK-30, WO-C1 first item
                          ("sim_rf_chain", "simulation/rf_chain/run_rf_chain.py"),   # RK-31 WO-C6+C7 (~15 min)
                          ("sim_lpf_c7e_notch_mc", "simulation/rf_chain/lpf_c7e_notch_mc.py")):   # after sim_rf_chain
         r = subprocess.run([sys.executable, script], cwd=ROOT, capture_output=True, text=True)

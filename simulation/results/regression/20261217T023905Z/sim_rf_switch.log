@@ -1,0 +1,69 @@
+(a) qucsator done 0.7 s
+(b) ngspice large-signal done 75.3 s
+(c) envelope driver done 81.9 s
+{
+  "IL_on_dB_qucsator_nominal": 0.6848235622145832,
+  "IL_on_dB_qucsator_worst": 0.9795457161225274,
+  "isolation_dB_qucsator_nominal": 82.49914224028112,
+  "isolation_dB_qucsator_worst": 61.04971694394571,
+  "IL_on_dB_ngspice_TI": 0.37206973407740895,
+  "IL_on_dB_ngspice_TT4n": 0.3645396117179316,
+  "isolation_dB_ngspice_TI": 125.11567093756149,
+  "isolation_dB_ngspice_TT4n": 114.95103745708556,
+  "H2_on_dBc_TI": -47.99476824973608,
+  "H3_on_dBc_TI": -76.74064067364752,
+  "rise_10_90_ms_sim": 3.4616825931349586,
+  "targets": {
+    "IL_on_max_dB": 1.1,
+    "isolation_min_dB": 50.0,
+    "isolation_design_dB": 56.0,
+    "key_off_max_dBc": -50.0,
+    "H2_after_LPF_max_dBc": -46.0,
+    "Vce_Q1_on_min_V": 1.5,
+    "rise_10_90_ms_python_ideal_rc": 2.95
+  },
+  "H2_on_dBc_TI_P01_shunts_0V": -35.35716237691527,
+  "H2_on_dBc_TI_P02_reverse_biased": -47.99476824973608,
+  "H2_improvement_dB": {
+    "TI_1N4148_TLC555LIB @ -1.5 dBm": 12.637605872820814,
+    "TI_1N4148_TLC555LIB @ +2.5 dBm": 17.133803626371495,
+    "TT4n_ASSUMED @ -1.5 dBm": 12.526470168452967,
+    "TT4n_ASSUMED @ +2.5 dBm": 15.972333806106967
+  },
+  "H2_worst_on_P02_dBc": -43.944500509207394,
+  "H2_worst_on_after_LPF_P02_dBc": -81.0445005092074,
+  "H2_worst_ramp_rel_on_P02_dBc": -12.371903076633853,
+  "H2_worst_ramp_rel_on_P01_same_points_dBc": -12.217355211866552,
+  "H2_worst_ramp_after_LPF_P02_dBc": -49.47190307663385,
+  "shunt_reverse_bias_on_V_sim": 1.2518639210000007,
+  "Vce_Q1_on_min_V_tran": 1.8119270050000003,
+  "Vce_Q1_on_V_all_cards": {
+    "MMBT2222A_DiodesInc_QucsLib code255": 1.8119270050000003,
+    "MMBT3904_DiodesInc_QucsLib code255": 1.8353194130000001,
+    "PN2222_Fairchild code255": 1.8262941369999999
+  },
+  "I_series_on_mA_all_cards": {
+    "MMBT2222A_DiodesInc_QucsLib code255": 24.38768908,
+    "MMBT3904_DiodesInc_QucsLib code255": 24.01524918,
+    "PN2222_Fairchild code255": 24.1830955
+  },
+  "supply_step_5V_mA": 7.10138221391652,
+  "supply_step_incl_pwm_pin_mA": 6.818160481849914,
+  "key_off_dBc_envelope_python_attenuator": -81.3359075215292,
+  "key_off_dBc_ngspice_TI_with_60dB_floor": -59.99999854311887,
+  "pwm_sideband_dBc": -70.22624865558217,
+  "pass": {
+    "IL_le_1p1dB_qucsator_worst": true,
+    "IL_le_1p1dB_ngspice_TI": true,
+    "isolation_ge_50dB_qucsator_worst": true,
+    "isolation_ge_50dB_ngspice_TI": true,
+    "isolation_ge_50dB_ngspice_TT4n": true,
+    "key_off_le_-50dBc": true,
+    "H2_after_LPF_le_-46dBc_on_and_ramp": true,
+    "H2_on_improved_by_reverse_bias": true,
+    "Vce_Q1_ge_1p5V_all_cards": true,
+    "pwm_sideband_le_-46dBc": true,
+    "rise_within_0p3ms_of_python": false
+  }
+}
+total 84.1 s

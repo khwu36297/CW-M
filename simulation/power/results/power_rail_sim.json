@@ -22,8 +22,8 @@
       "basis": "ASSUMED closed-loop output resistance"
     },
     "boost_cout_F": {
-      "value": 2e-05,
-      "basis": "MCP1642B datasheet: 2 x 10 uF suggested (10-100 uF X5R/X7R)"
+      "value": 9.6e-06,
+      "basis": "2 x GRM21BR61C106KE15L (C_BOUT1/3) at 5 V DC bias: 2 x 10 uF x 0.48 (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md SS-2; RK-30 2026-12-17; was 20 uF)"
     },
     "keying_load_A": {
       "value": 0.06,
@@ -33,21 +33,21 @@
       "value": 1e-05,
       "basis": "ASSUMED worst-case fast PA-bias edge (switch current itself ramps over ~5 ms)"
     },
-    "fb_L_H": {
-      "value": 1e-06,
-      "basis": "ASSUMED low-frequency inductance of BLM18PG121SN1D ferrite bead"
-    },
-    "fb_R_ohm": {
-      "value": 120.0,
-      "basis": "ASSUMED loss resistance (bead rated 120 ohm at 100 MHz)"
-    },
-    "fb_dcr_ohm": {
-      "value": 0.05,
-      "basis": "ASSUMED DCR"
+    "fb_model": {
+      "value": "research/models/murata/BLM18PG121SN1.cir",
+      "basis": "Murata SPICE netlist (0 A, L0 = 0.87 uH, DCR 0.04 ohm); replaces the behavioural 1 uH || 120 ohm bead (RK-30 2026-12-17)"
     },
     "ldo_cin_F": {
-      "value": 1e-05,
-      "basis": "PROPOSED LDO input capacitor"
+      "value": 4.8e-06,
+      "basis": "C_RFI1 GRM21BR61C106KE15L 10 uF at 5 V DC bias (-52 %, SimSurfing SS-2; was 10 uF)"
+    },
+    "damp_C_F": {
+      "value": 2.74e-05,
+      "basis": "C_DAMP1 GRM32ER61C476ME15L 47 uF at 5 V DC bias (-41.8 %, SimSurfing SS-1)"
+    },
+    "damp_R_ohm": {
+      "value": 0.15,
+      "basis": "R_DAMP1 0.15 ohm (RK-30 damping branch; corners in run_rk30_damping.py)"
     },
     "ldo_dropout_V": {
       "value": 0.35,
@@ -98,54 +98,54 @@
     }
   },
   "ac_transfer_boost_to_vco_dB": {
-    "100kHz": -57.6385,
-    "1MHz": -120.504,
-    "2MHz": -134.298,
-    "3MHz": -140.218
+    "100kHz": -57.0557,
+    "1MHz": -111.261,
+    "2MHz": -128.434,
+    "3MHz": -136.157
   },
   "bead_cin_resonance": {
-    "f_Hz": 50165.7,
-    "peak_transfer_dB": -38.6127,
-    "note": "Ferrite-bead L with LDO Cin resonates near 50 kHz; 5V noise there is attenuated only by the LDO PSRR (FINDING - add damping)"
+    "f_Hz": 19966.9,
+    "peak_transfer_dB": -45.415,
+    "note": "RK-30: bead + derated C_RFI1 resonance (75-150 kHz) is damped by C_DAMP1 + 0.15 ohm; corners in rk30_damping.json"
   },
   "ripple_transient": {
     "typical_50mVpp": {
-      "vco_pp": 3.78773e-05,
-      "vin_pp": 0.0141849,
-      "v5_pp": 4.77827
+      "vco_pp": 0.000110188,
+      "vin_pp": 0.0404599,
+      "v5_pp": 6.81121
     },
     "worst_150mVpp": {
-      "vco_pp": 0.000113632,
-      "vin_pp": 0.0425546,
-      "v5_pp": 14.3348
+      "vco_pp": 0.000330565,
+      "vin_pp": 0.12138,
+      "v5_pp": 20.4336
     },
     "unit": "mV"
   },
   "supply_pushing_spurs": {
     "typical": {
-      "vco_ripple_pp_uV": 0.037877299999999996,
-      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -186.3802143734468,
-      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -166.38021437344685
+      "vco_ripple_pp_uV": 0.110188,
+      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -177.10510864069235,
+      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -157.10510864069235
     },
     "worst_ripple": {
-      "vco_ripple_pp_uV": 0.113632,
-      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -176.83778163517383,
-      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -156.8377816351738
+      "vco_ripple_pp_uV": 0.330565,
+      "spur_dBc_at_pm1MHz_Kpush_1MHzV": -167.5626572703692,
+      "spur_dBc_at_pm1MHz_Kpush_10MHzV": -147.56265727036916
     }
   },
   "keying_step": {
-    "v5_dip_mV": 6.240000000000023,
-    "v33_vco_dip_mV": 0.03999999999981796,
+    "v5_dip_mV": 6.009999999999849,
+    "v33_vco_dip_mV": 0.030000000000196536,
     "freq_transient_output": {
-      "Kpush_1MHzV_Hz": 2.4999999999886224,
-      "Kpush_10MHzV_Hz": 24.999999999886224,
+      "Kpush_1MHzV_Hz": 1.8750000000122835,
+      "Kpush_10MHzV_Hz": 18.750000000122835,
       "loop_time_constant_us": 8.50641064093508
     }
   },
   "startup": {
-    "v33_max_V": 3.29524,
+    "v33_max_V": 3.29523,
     "v33_final_V": 3.29433,
-    "samples": 4022,
+    "samples": 4023,
     "largest_drop_during_rise_V": 0.0,
     "monotonic_within_1mV": true
   },

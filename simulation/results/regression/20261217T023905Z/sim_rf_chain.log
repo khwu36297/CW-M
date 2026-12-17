@@ -1,0 +1,48 @@
+{
+ "final_worst_H2_at_J_ANT_dBc": -75.32503686981936,
+ "limit_dBc": -46.0,
+ "margin_dB": 29.325036869819357,
+ "composition": {
+  "worst_nonlinear_dBc (max of coherent stage1, corners, in-phase bound)": -87.73418514069975,
+  "LPF fit vs S2P penalty dB": 0.12942719816405202,
+  "LPF Monte Carlo P1 rejection loss dB": 12.27972107271634
+ },
+ "worst_card": "TI_1N4148_TLC555LIB",
+ "worst_point_I_D1_mA": 21.768445884107045,
+ "ramp_points": 33,
+ "ON_carrier_J_ANT_dBm_worst_level": 8.142012233471222,
+ "PASS": true,
+ "failed_points": [],
+ "LPF_variant": "C7E",
+ "LPF_IL_f0_dB_S2P_nominal": 0.8863141070651431,
+ "LPF_RL_f0_dB_S2P_nominal": 22.487595843835237,
+ "LPF_IL_f0_MC_max_dB": 1.2830202810566214,
+ "LPF_group_delay_f0_ns": 6.815842697910017,
+ "harmonics_J_ANT": {
+  "H2": {
+   "worst_dBc": -73.82646605607583,
+   "vs_-40_dBc_spec": "PASS",
+   "vs_-46_dBc_target": "PASS",
+   "LPF_fit_error_dB": 0.10415290019877027
+  },
+  "H3": {
+   "worst_dBc": -85.66931330106264,
+   "vs_-40_dBc_spec": "PASS",
+   "vs_-46_dBc_target": "PASS",
+   "LPF_fit_error_dB": -0.0347393512402361
+  },
+  "H4": {
+   "worst_dBc": -96.03020356797953,
+   "vs_-40_dBc_spec": "PASS",
+   "vs_-46_dBc_target": "PASS",
+   "LPF_fit_error_dB": -0.016760653707118434
+  },
+  "H5": {
+   "worst_dBc": -96.15737932527175,
+   "vs_-40_dBc_spec": "PASS",
+   "vs_-46_dBc_target": "PASS",
+   "LPF_fit_error_dB": 0.0276693046335617
+  }
+ },
+ "LPF_fit_valid (|error| <= 1 dB at 2f0..5f0)": true
+}

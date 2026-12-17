@@ -1,0 +1,534 @@
+{
+  "parameter_revision": "P0.10 (2026-12-17) - ECR-013 LPF IL allowance 1.0 -> 1.5 dB (LPF-C7E, ECR-012); nothing approved for fabrication",
+  "registers": {
+    "R0": "0x00490088",
+    "R1": "0x000080A1",
+    "R2": "0x19004E42",
+    "R3": "0x000004B3",
+    "R4": "0x00C8243C",
+    "R5": "0x00580005"
+  },
+  "safe_R4": "0x00C8241C",
+  "fields": [
+    {
+      "reg": "R0",
+      "field": "INT",
+      "bits": "DB30:DB15",
+      "value": 146,
+      "meaning": "INT = 146",
+      "datasheet": "DS-01 p.19 '16-Bit Integer Value'; map Fig. 24 p.16",
+      "rule": "INT \u2265 23 for 4/5 prescaler (Table 1, p.4)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R0",
+      "field": "FRAC",
+      "bits": "DB14:DB3",
+      "value": 17,
+      "meaning": "FRAC = 17",
+      "datasheet": "DS-01 p.19 '12-Bit Fractional Value'; map Fig. 24 p.16",
+      "rule": "0 \u2264 FRAC < MOD",
+      "status": "PASS"
+    },
+    {
+      "reg": "R1",
+      "field": "Phase adjust",
+      "bits": "DB28",
+      "value": 0,
+      "meaning": "off",
+      "datasheet": "DS-01 p.19 'Phase Adjust'; map Fig. 25 p.16",
+      "rule": "off",
+      "status": "PASS"
+    },
+    {
+      "reg": "R1",
+      "field": "Prescaler",
+      "bits": "DB27",
+      "value": 0,
+      "meaning": "4/5",
+      "datasheet": "DS-01 p.19 'Prescaler Value'; map Fig. 25 p.16",
+      "rule": "4/5 allowed \u2264 3.6 GHz, INT \u2265 23 (Table 1 p.4)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R1",
+      "field": "Phase",
+      "bits": "DB26:DB15",
+      "value": 1,
+      "meaning": "1",
+      "datasheet": "DS-01 p.19 '12-Bit Phase Value'; map Fig. 25 p.16",
+      "rule": "1 recommended",
+      "status": "PASS"
+    },
+    {
+      "reg": "R1",
+      "field": "MOD",
+      "bits": "DB14:DB3",
+      "value": 20,
+      "meaning": "MOD = 20",
+      "datasheet": "DS-01 p.19 '12-Bit Modulus Value'; map Fig. 25 p.16",
+      "rule": "2 \u2264 MOD \u2264 4095",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "Noise mode",
+      "bits": "DB30:DB29",
+      "value": 0,
+      "meaning": "low noise",
+      "datasheet": "DS-01 p.19 'Low Noise and Low Spur Modes'; map Fig. 26 p.17",
+      "rule": "00 = low noise",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "MUXOUT",
+      "bits": "DB28:DB26",
+      "value": 6,
+      "meaning": "digital LD",
+      "datasheet": "DS-01 p.20 'MUXOUT'; map Fig. 26 p.17",
+      "rule": "110 = digital lock detect",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "Ref doubler",
+      "bits": "DB25",
+      "value": 0,
+      "meaning": "off",
+      "datasheet": "DS-01 p.20 'Reference Doubler'; map Fig. 26 p.17",
+      "rule": "off",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "RDIV2",
+      "bits": "DB24",
+      "value": 1,
+      "meaning": "on",
+      "datasheet": "DS-01 p.20 'RDIV2'; map Fig. 26 p.17",
+      "rule": "on (ECR-005)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "R counter",
+      "bits": "DB23:DB14",
+      "value": 1,
+      "meaning": "R = 1",
+      "datasheet": "DS-01 p.20 '10-Bit R Counter'; map Fig. 26 p.17",
+      "rule": "1..1023",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "Double buffer",
+      "bits": "DB13",
+      "value": 0,
+      "meaning": "off",
+      "datasheet": "DS-01 p.20 'Double Buffer'; map Fig. 26 p.17",
+      "rule": "off (no RF divider change)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "CP current",
+      "bits": "DB12:DB9",
+      "value": 7,
+      "meaning": "code 0111 = 2.5 mA (RSET 5.1 k\u03a9)",
+      "datasheet": "DS-01 p.20 'Charge Pump Current Setting', Fig.26; map Fig. 26 p.17",
+      "rule": "0111 = 2.50 mA",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "LDF",
+      "bits": "DB8",
+      "value": 0,
+      "meaning": "FRAC-N (40 cycles)",
+      "datasheet": "DS-01 p.20 'Lock Detect Function'; map Fig. 26 p.17",
+      "rule": "0 recommended for fractional-N",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "LDP",
+      "bits": "DB7",
+      "value": 0,
+      "meaning": "10 ns",
+      "datasheet": "DS-01 p.20 'Lock Detect Precision'; map Fig. 26 p.17",
+      "rule": "10 ns with LDF=0",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "PD polarity",
+      "bits": "DB6",
+      "value": 1,
+      "meaning": "positive",
+      "datasheet": "DS-01 p.20 'Phase Detector Polarity'; map Fig. 26 p.17",
+      "rule": "1 for passive loop filter",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "Power-down",
+      "bits": "DB5",
+      "value": 0,
+      "meaning": "normal",
+      "datasheet": "DS-01 p.20 'Power-Down (PD)'; map Fig. 26 p.17",
+      "rule": "0",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "CP three-state",
+      "bits": "DB4",
+      "value": 0,
+      "meaning": "normal",
+      "datasheet": "DS-01 p.20; map Fig. 26 p.17",
+      "rule": "0",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "Counter reset",
+      "bits": "DB3",
+      "value": 0,
+      "meaning": "normal",
+      "datasheet": "DS-01 p.20; map Fig. 26 p.17",
+      "rule": "0",
+      "status": "PASS"
+    },
+    {
+      "reg": "R3",
+      "field": "Band select clock mode",
+      "bits": "DB23",
+      "value": 0,
+      "meaning": "normal (\u2264125 kHz)",
+      "datasheet": "DS-01 p.21 'Band Select Clock Mode', p.13; map Fig. 27 p.17",
+      "rule": "0 with divider 130 (DR-003)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R3",
+      "field": "ABP",
+      "bits": "DB22",
+      "value": 0,
+      "meaning": "6 ns (FRAC-N)",
+      "datasheet": "DS-01 p.21 'Antibacklash Pulse Width'; map Fig. 27 p.17",
+      "rule": "6 ns for fractional-N",
+      "status": "PASS"
+    },
+    {
+      "reg": "R3",
+      "field": "Charge cancel",
+      "bits": "DB21",
+      "value": 0,
+      "meaning": "off",
+      "datasheet": "DS-01 p.21 'Charge Cancelation'; map Fig. 27 p.17",
+      "rule": "0 in fractional-N",
+      "status": "PASS"
+    },
+    {
+      "reg": "R3",
+      "field": "CSR",
+      "bits": "DB18",
+      "value": 0,
+      "meaning": "off",
+      "datasheet": "DS-01 p.21 'CSR Enable'; map Fig. 27 p.17",
+      "rule": "off (not required; possible with RDIV2 50 % duty)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R3",
+      "field": "Clock div mode",
+      "bits": "DB16:DB15",
+      "value": 0,
+      "meaning": "off",
+      "datasheet": "DS-01 p.21 'Clock Divider Mode'; map Fig. 27 p.17",
+      "rule": "off",
+      "status": "PASS"
+    },
+    {
+      "reg": "R3",
+      "field": "Clock divider",
+      "bits": "DB14:DB3",
+      "value": 150,
+      "meaning": "150",
+      "datasheet": "DS-01 p.21 '12-Bit Clock Divider Value'; map Fig. 27 p.17",
+      "rule": "unused while mode off",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "Feedback select",
+      "bits": "DB23",
+      "value": 1,
+      "meaning": "fundamental (VCO)",
+      "datasheet": "DS-01 p.21 'Feedback Select'; map Fig. 28 p.18",
+      "rule": "1: N counts the VCO (N = 2349.6 MHz / 16 MHz)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "RF divider",
+      "bits": "DB22:DB20",
+      "value": 4,
+      "meaning": "\u00f716",
+      "datasheet": "DS-01 p.21 'RF Divider Select', Fig.28; map Fig. 28 p.18",
+      "rule": "100 = \u00f716",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "Band select divider",
+      "bits": "DB19:DB12",
+      "value": 130,
+      "meaning": "130 \u2192 123.08 kHz",
+      "datasheet": "DS-01 p.21 'Band Select Clock Divider Value', p.13; map Fig. 28 p.18",
+      "rule": "\u2264125 kHz in normal mode",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "VCO power-down",
+      "bits": "DB11",
+      "value": 0,
+      "meaning": "up",
+      "datasheet": "DS-01 p.21 'VCO Power-Down'; map Fig. 28 p.18",
+      "rule": "0",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "MTLD",
+      "bits": "DB10",
+      "value": 1,
+      "meaning": "on",
+      "datasheet": "DS-01 p.21 'Mute Till Lock Detect'; map Fig. 28 p.18",
+      "rule": "on",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "AUX select",
+      "bits": "DB9",
+      "value": 0,
+      "meaning": "divided",
+      "datasheet": "DS-01 p.21 'AUX Output Select'; map Fig. 28 p.18",
+      "rule": "don't care (AUX off)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "AUX enable",
+      "bits": "DB8",
+      "value": 0,
+      "meaning": "off",
+      "datasheet": "DS-01 p.21 'AUX Output Enable'; map Fig. 28 p.18",
+      "rule": "off (WO-B6)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "AUX power",
+      "bits": "DB7:DB6",
+      "value": 0,
+      "meaning": "-4 dBm",
+      "datasheet": "DS-01 p.21 'AUX Output Power'; map Fig. 28 p.18",
+      "rule": "don't care (AUX off)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "RF output enable",
+      "bits": "DB5",
+      "value": 1,
+      "meaning": "on",
+      "datasheet": "DS-01 p.21 'RF Output Enable'; map Fig. 28 p.18",
+      "rule": "on in the RF-on word; off in the safe word",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "Output power",
+      "bits": "DB4:DB3",
+      "value": 3,
+      "meaning": "+5 dBm",
+      "datasheet": "DS-01 p.21 'Output Power'; map Fig. 28 p.18",
+      "rule": "+5 dBm (ECR-004)",
+      "status": "PASS"
+    },
+    {
+      "reg": "R5",
+      "field": "LD pin mode",
+      "bits": "DB23:DB22",
+      "value": 1,
+      "meaning": "digital LD",
+      "datasheet": "DS-01 p.22 'Lock Detect Pin Operation', Fig.29; map Fig. 29 p.18",
+      "rule": "01 = digital lock detect",
+      "status": "PASS"
+    },
+    {
+      "reg": "R5",
+      "field": "Reserved DB20:19",
+      "bits": "DB20:DB19",
+      "value": 3,
+      "meaning": "11",
+      "datasheet": "DS-01 Fig.29 p.18; map Fig. 29 p.18",
+      "rule": "must be 11",
+      "status": "PASS"
+    },
+    {
+      "reg": "R0",
+      "field": "Control bits",
+      "bits": "DB2:DB0",
+      "value": 0,
+      "meaning": "selects R0",
+      "datasheet": "DS-01 map Fig. 24 p.16",
+      "rule": "= 0",
+      "status": "PASS"
+    },
+    {
+      "reg": "R1",
+      "field": "Control bits",
+      "bits": "DB2:DB0",
+      "value": 1,
+      "meaning": "selects R1",
+      "datasheet": "DS-01 map Fig. 25 p.16",
+      "rule": "= 1",
+      "status": "PASS"
+    },
+    {
+      "reg": "R2",
+      "field": "Control bits",
+      "bits": "DB2:DB0",
+      "value": 2,
+      "meaning": "selects R2",
+      "datasheet": "DS-01 map Fig. 26 p.17",
+      "rule": "= 2",
+      "status": "PASS"
+    },
+    {
+      "reg": "R3",
+      "field": "Control bits",
+      "bits": "DB2:DB0",
+      "value": 3,
+      "meaning": "selects R3",
+      "datasheet": "DS-01 map Fig. 27 p.17",
+      "rule": "= 3",
+      "status": "PASS"
+    },
+    {
+      "reg": "R4",
+      "field": "Control bits",
+      "bits": "DB2:DB0",
+      "value": 4,
+      "meaning": "selects R4",
+      "datasheet": "DS-01 map Fig. 28 p.18",
+      "rule": "= 4",
+      "status": "PASS"
+    },
+    {
+      "reg": "R5",
+      "field": "Control bits",
+      "bits": "DB2:DB0",
+      "value": 5,
+      "meaning": "selects R5",
+      "datasheet": "DS-01 map Fig. 29 p.18",
+      "rule": "= 5",
+      "status": "PASS"
+    }
+  ],
+  "precheck": [
+    {
+      "claim": "R=1",
+      "decoded": "R = 1",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "RDIV2=1",
+      "decoded": "on",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "doubler off",
+      "decoded": "off",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "CP=0111 (2.5 mA)",
+      "decoded": "code 0111 = 2.5 mA (RSET 5.1 k\u03a9)",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "LDF=FRAC-N",
+      "decoded": "FRAC-N (40 cycles)",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "LDP=10 ns",
+      "decoded": "10 ns",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "PD polarity positive",
+      "decoded": "positive",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "MUXOUT=digital LD",
+      "decoded": "digital LD",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "low-noise mode",
+      "decoded": "low noise",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "feedback fundamental",
+      "decoded": "fundamental (VCO)",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "divider 16",
+      "decoded": "\u00f716",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "band-select 128 (now 130 per DR-003)",
+      "decoded": "130 \u2192 123.08 kHz",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "RFout on",
+      "decoded": "on",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "+5 dBm",
+      "decoded": "+5 dBm",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "AUX off",
+      "decoded": "off",
+      "result": "CONFIRMED"
+    },
+    {
+      "claim": "MTLD on",
+      "decoded": "on",
+      "result": "CONFIRMED"
+    }
+  ],
+  "derived": {
+    "f_PFD_Hz": 16000000.0,
+    "f_VCO_Hz": 2349600000.0,
+    "f_RF_Hz": 146850000.0,
+    "band_select_time_us": 81.25,
+    "safe_word_differs_only_in_DB5": true
+  },
+  "all_pass": true
+}

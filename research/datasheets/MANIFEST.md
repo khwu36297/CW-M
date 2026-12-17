@@ -36,10 +36,17 @@ URL status:
 | DS-24 | bourns_mf-fsmf_revK.pdf | Bourns | MF-FSMF050X (Arduino Nano F1, DS-20 label "MFFSMF050") | **REV. K, 09/26**, 7 pp | https://www.bourns.com/docs/Product-Datasheets/mf-fsmf.pdf (recorded 2026-12-16) | 1eea8b7793e05ea6b02c2df7b58120bf5823d74c01671ddc08259389fc006603 |
 | DS-25 | murata_LQH44PN_PR_JELF243A_0190B.pdf | Murata | LQH44PN4R7MPRL (boost inductor L_BOOST1) | **Reference specification JELF243A_0190B-01**, 10 pp | https://pim.murata.com/asset/pim4/inductor/JELF243A-0190_PDF_INDUCTOR (recorded 2026-12-16) | cc5e224c7d12cc31c7be510bb9cf2751ec282b9a196dd8f952f2ba9dc2d114b5 |
 | DS-26 | dinkle_ED350V.pdf | DINKLE | ED350V-02P (bench input J_BENCH1) | ED series ED350V, page 1-1, **9/16/2009** | https://www.es.co.th/Schemetic/PDF/ED350V.PDF (ES-hosted, recorded 2026-12-16) | d28f2700cfc1f1fc22c06d308ee9d521a49836a3850be92e57c97cf40f4a2aa2 |
+| DS-27 | murata_LQW18AN_10_JELF243A_0026.pdf | Murata | LQW18AN33NJ10D (L_LPF4 notch inductor, BPF) | **Reference specification JELF243A_0026U-01** (2025-09-19), 12 pp — p.2 §3 "Part Number and Rating": LQW18AN33NJ10D 33 nH **J: ±5%**, Q min 42, DCR 0.132 Ω max, SRF 2500 MHz min, 550 mA | https://pim.murata.com/asset/pim4/inductor/JELF243A-0026_PDF_INDUCTOR?lastModifiedDatetime=20251223164305 (recorded; re-fetched 2026-12-17, hash identical to `research/murata_lqw18an_q_notes.md` S3) | d55e431bffc965654324c849457ad3ac8398ba130bd706b3af5de2cf5a181884 |
+| DS-28 | murata_LQW18AN_00_JELF243A_0024.pdf | Murata | LQW18AN56NG00D (LPF series arms) | **Reference specification JELF243A_0024AC-01** (2025-09-19), 14 pp — p.3: LQW18AN56NG00D 56 nH **G: ±2%** | https://pim.murata.com/asset/pim4/inductor/JELF243A-0024_PDF_INDUCTOR?lastModifiedDatetime=20251223164305 (recorded 2026-12-17) | be795e7f314706838324684ee7d5f5694f8c68ee5a3351556dae6190fded697a |
+| DS-29 | murata_partnumbering_LQ3E.pdf | Murata | RF inductor part numbering (LQW18A tolerance codes: G ±2 %, J ±5 %) | Part numbering sheet (2025-03-13), 1 p | https://pim.murata.com/asset/pim4/inductor/PARTNUMBERING_LQ3E_PDF_INDUCTOR?lastModifiedDatetime=20250708075915 (recorded 2026-12-17) | cf4d0bda760a15510259017f0ee28ecf6fa81fb79d6283a42d9dc26c1f0bbea6 |
+| DS-30 | yageo_CC0603CRNPO9BN9R0_specsheet.pdf | YAGEO | CC0603CRNPO9BN9R0 (C_LPF4 notch capacitor) | Part spec sheet "Generated 12/17/2026", 3 pp — p.1: 9 pF, **Tolerance +/-0.25 pF**, 50 VDC, C0G, 0603/1608, DF 0.17 % | https://yageogroup.com/download/specsheet/CC0603CRNPO9BN9R0 (recorded 2026-12-17; generated on request, so the hash changes with the generation date) | 2c94086536860ec641b1c2d1dac0dd154a3d6314bddf3ab2f841862d2e83a017 |
+| DS-31 | murata_BLM18_JENF243A_0003.pdf | Murata | BLM18PG121SN1D (FB1) | **Reference specification JENF243A_0003AN-01**, 14 pp — p.1: 120 Ω ±25 % at 100 MHz, rated 2000 mA (85 °C) / 1000 mA (125 °C), DCR 0.05 Ω max; no DC-current impedance data | https://pim.murata.com/asset/pim4/ferriteBeadInductortypefilter/ENFA0003_PDF_FERRITEBEADINDUCTORTYPEFILTER?lastModifiedDatetime=20260603144239 (recorded 2026-12-17) | 82694c0ea97fe0d08407dbb680c179e1354f7103a48d03c11ee97ea0a4593876 |
+| DS-32 | onsemi_1n5333b-d_rev19.pdf | onsemi | 1N5339B (bench OVP evaluation, ES 0353-0103-7) | **1N5333B/D Rev. 19** (July 2024), 8 pp | https://www.onsemi.com/pdf/datasheet/1n5333b-d.pdf (recorded 2026-12-17) | 20d52fb3871e01e8714c4b50b410ac804027a5cf91398352f68732ef3a2f1235 |
+| DS-33 | bourns_mf-msmf.pdf | Bourns | MF-MSMF050-2 PTC (bench OVP evaluation, ES 0141-0346-8) | MF-MSMF series datasheet | https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf (recorded 2026-12-17) | 50d80228581842471d563e28ba0f1b67ab095ee95dfac4079f4a49f7f7bbf3c8 |
 
 Vendor models (`research/models/murata/`, committed):
 - `LQW18AN33NJ10.s2p`, `LQW18AN56NG00.s2p` and `LQW18AN33NJ00.s2p` — Murata PIM API (recorded in `research/murata_lqw18an_q_notes.md`, with SHA-256 there).
-- **The Murata LQW18AN datasheet PDFs (JELF243A-0026 and JELF243A-0024) were read online but are not stored locally**; see the coverage gaps below.
+- The Murata LQW18AN reference specifications are now stored (DS-27, DS-28, 2026-12-17; hashes equal to the ones recorded on 2026-12-16).
 
 Not obtained: FTDI DS_FT232R (FT232RL on the genuine Nano): ftdichip.com returns HTTP 403 to automated downloads; download manually if needed.
 
@@ -53,7 +60,7 @@ Not obtained: FTDI DS_FT232R (FT232RL on the genuine Nano): ftdichip.com returns
 | 2SC3355 | DS-04 | No vendor SPICE/S2P exists at UTC. Rule-6 gap: decide on a model strategy |
 | 1N4148W | DS-05 (p.2 has the SOD-123F outline "Dimensions [mm]") | No Diotec SPICE model in DS-05; check diotec.com for a SPICE file; no recommended land pattern |
 | Epson TCXO | DS-06 | — |
-| Murata LQW18AN 33N/56N | S2P only | **Datasheet PDFs JELF243A-0026 / -0024** (pim.murata.com URLs recorded in the Murata notes) |
+| Murata LQW18AN 33N/56N | S2P + DS-27/DS-28 (closed 2026-12-17) | — |
 | LP3470 | DS-07 | — |
 | MCP1702 | DS-08 | — |
 | SN74LVC245A | DS-09 | — |
@@ -64,13 +71,13 @@ Not obtained: FTDI DS_FT232R (FT232RL on the genuine Nano): ftdichip.com returns
 | ATmega328PB (RK-34) | — | **ATmega328PB datasheet** (Microchip DS40001906, microchip.com); MiniCore documentation (github.com/MCUdude/MiniCore) |
 | Power-source switch | DS-16 | — |
 | SMA connector | DS-17 | — |
-| Damping 47 µF GRM32ER61C476ME15L | — | **Murata datasheet + DC-bias/S-parameter data** (murata.com product page / SimSurfing) |
+| Damping 47 µF GRM32ER61C476ME15L | SimSurfing DC-bias/temperature curves (`research/murata_dc_bias_simsurfing_notes.md`, 2026-12-17) | Murata datasheet PDF not stored |
 | Damping 0.15 Ω KRL2012E-C-R150-F-T5 | — | **Susumu KRL series datasheet** (susumu.co.jp) |
 | 560 nH choke LQW2BASR56J00L (RK-32) | S2P obtained 2026-12-16 (murata notes S12) | **Murata datasheet** still not read (S2P done) |
 | 1 nF C0G 0805N102J500CT (DC blocks) | — | **Walsin MLCC NP0 datasheet + S-parameters/ESL** (passivecomponent.com) |
 | BPF/LPF capacitors: KEMET C0603C180J5GACTU, Samsung CL10C220JB8NNNC, Yageo CC0603CRNPO0BN6R8, Walsin 0603N330J500CT | — | **Vendor S2P/ESR models:** KEMET K-SIM (kemet.com), Samsung (samsungsem.com), Yageo (yageo.com), Walsin (passivecomponent.com) — needed for rule 6 (real models in C6/C10) |
 | Loop filter C/R (Walsin 0805N222J500CT, KEMET LDEDB3100JA0N00 PEN, Murata GRM31M5C1H473JA01L, GRM31B5C2J681JW01L, ROHM MCR03) | — | Datasheets (KEMET LDE series; Murata; ROHM; Walsin). Not RF-critical, but needed for tolerance and voltage coefficient |
-| Ferrite bead BLM18PG121SN1D | — | **Murata datasheet + impedance curve** (murata.com), to replace the behavioral bead model in C1 |
+| Ferrite bead BLM18PG121SN1D | DS-31 + Murata SPICE/S2P (`research/models/murata/BLM18PG121SN1.*`, 2026-12-17) | Impedance vs DC current not published (bead DC bias ASSUMED in RK-30) |
 | Boost inductor (4.7 µH, TBD) | — | Part not selected yet (G6 B3) |
 | Protected 18650 / protection IC (RK-20) | — | Not sourced (BLOCKED; procurement conflict) |
 | PA/switch 330 nF, 470 nF X7R (Walsin), CL21B105, CL10B103 | — | Datasheets (DC-bias); low priority |

@@ -34,7 +34,7 @@ After an upload the firmware starts at once. In state B with the RF_ARM jumper f
 | Switch reference divider 1.2 kΩ + 680 Ω | 2.7 | CALCULATED; may already be inside the switch row (kept: conservative) |
 | **Board subtotal (state B only)** | **237.2** | |
 | ATmega328P, 16 MHz, 5 V | 18.0 | ESTIMATED: DS-21 DS40002061B p.312 gives 9 mA max at 8 MHz, 5 V; scaled × 2 |
-| FT232RL | 30.0 | **ASSUMED.** The FTDI datasheet DS_FT232R was not obtained: ftdichip.com refuses automated downloads (HTTP 403). Owner can download it manually |
+| FT232RL | 30.0 | **ASSUMED** (kept by owner decision DR-012, Q-B5 SKIPPED: the margin is insensitive to this value). The FTDI datasheet DS_FT232R was not obtained (ftdichip.com refuses automated downloads, HTTP 403) |
 | Nano LEDs (PWR, L on D13, RX, TX), 1 kΩ each | 12.0 | CALCULATED from DS-20 resistor values, LED VF 2 V ASSUMED |
 | **Nano subtotal (states A and B)** | **60.0** | |
 | **State A total** | **60** | |

@@ -361,7 +361,7 @@ def level_inputs() -> dict:
             "J_ANT_worst_max_level_scheme_dBm": sc["worst_case_max_dBm_arithmetic"],
             "lpf_IL_level_scheme_dB": pa.LEVEL_ASSUMED["lpf_il_dB"],
             "pa_gain_nominal_dB": G_NOM_dB, "switch_IL_dB": SW_IL_dB,
-            "note": "PA input = setpoint + LPF IL (1.0 dB ASSUMED in level scheme) - nominal gain; worst = + ADF 3 + passive 1 + pad 0.3 dB"}
+            "note": "PA input = setpoint + LPF IL allowance (design_parameters lpf_il_dB; 1.5 dB since ECR-013) - nominal gain; worst = + ADF 3 + passive 1 + pad 0.3 dB"}
 
 
 # =========================================================================== output
@@ -457,7 +457,7 @@ def main() -> int:
         "H3_after_LPF_dBc_worst": max(after(r, "H3_dBc", LPF["rej_3f0_dB"]) for r in h_wc),
         "PA_out_at_worst_drive_dBm": worst_pa_out,
         "J_ANT_at_worst_drive_dBm (LPF 0.759 dB)": worst_pa_out - LPF["IL_dB"],
-        "J_ANT_at_worst_drive_dBm (LPF 1.0 dB level scheme)": worst_pa_out - 1.0,
+        "J_ANT_at_worst_drive_dBm (LPF IL allowance)": worst_pa_out - pa.LEVEL_ASSUMED["lpf_il_dB"],
         "Psat_PA_out_dBm (+12 dBm in)": psat, "J_ANT_absolute_cap_dBm": psat - LPF["IL_dB"],
         # stricter: add the excess gain of the highest-gain hybrid-pi corner over nominal (small-signal, conservative)
         "J_ANT_worst_incl_max_corner_gain_dBm": worst_pa_out - LPF["IL_dB"]

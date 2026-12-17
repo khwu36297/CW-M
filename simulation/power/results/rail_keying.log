@@ -16,9 +16,13 @@ Node                                   Voltage
 bsrc                                         5
 v5                                           5
 cb_esr                                       0
-fb1                                          5
+xfb.1                                        5
+xfb.2                                        5
+xfb.3                                        5
 vin                                          5
 cin_esr                                      0
+dmid                                         0
+dmid2                                        0
 core                                       3.3
 hp                                           0
 ft1                                     3.3005
@@ -28,7 +32,9 @@ v33                                    3.29659
 cout_esr                                     0
 vco                                    3.29432
 bcore#branch                           -0.1135
-lfb#branch                                   0
+l.xfb.l3#branch                    -5.4724e-15
+l.xfb.l2#branch                   -5.48186e-15
+l.xfb.l1#branch                              0
 eft2#branch                            -0.1135
 eft1#branch                            -0.1135
 vofs#branch                            -0.1135
@@ -37,7 +43,7 @@ vb#branch                                    0
 
 No. of Data Rows : 6018
 v5_pre              =  5.00000e+00 from=  8.00000e-04 to=  9.90140e-04
-v5_min              =  4.99376e+00 at=  1.02375e-03
+v5_min              =  4.99399e+00 at=  1.04175e-03
 vco_pre             =  3.29433e+00 from=  8.00000e-04 to=  9.90140e-04
-vco_min             =  3.29429e+00 at=  1.01575e-03
+vco_min             =  3.29430e+00 at=  1.01675e-03
 ngspice-47 done

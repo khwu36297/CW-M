@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\CW\\hardware\\cw_tx\\cw_tx.kicad_sch")
-		(date "2026-12-16T23:08:33")
+		(date "2026-12-17T10:22:25")
 		(tool "Eeschema 10.0.9")
 		(sheet
 			(number "1")
@@ -753,7 +753,7 @@
 			(ref "C_DAMP1")
 			(value "47u")
 			(footprint "Capacitor_SMD:C_1210_3225Metric")
-			(description "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC-bias derating at 5 V not checked; damping branch 47 uF + 0.15 Ohm (part TBD)")
+			(description "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC bias at 5 V -41.8 % -> 27.4 uF (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md; RK-30); damping branch 47 uF + 0.15 Ohm (RK-30 PASS)")
 			(fields
 				(field
 					(name "MPN") "GRM32ER61C476ME15L")
@@ -764,14 +764,14 @@
 				(field
 					(name "Status") "PROPOSED")
 				(field
-					(name "Note") "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC-bias derating at 5 V not checked; damping branch 47 uF + 0.15 Ohm (part TBD)")
+					(name "Note") "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC bias at 5 V -41.8 % -> 27.4 uF (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md; RK-30); damping branch 47 uF + 0.15 Ohm (RK-30 PASS)")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_1210_3225Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC-bias derating at 5 V not checked; damping branch 47 uF + 0.15 Ohm (part TBD)")
+					(name "Description") "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC bias at 5 V -41.8 % -> 27.4 uF (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md; RK-30); damping branch 47 uF + 0.15 Ohm (RK-30 PASS)")
 			)
 			(libsource
 				(lib "Device")
@@ -796,7 +796,7 @@
 			)
 			(property
 				(name "Note")
-				(value "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC-bias derating at 5 V not checked; damping branch 47 uF + 0.15 Ohm (part TBD)")
+				(value "damping-branch capacitor 47 uF 16 V X5R 1210 (datasheet_notes_batch2.md 6a); DC bias at 5 V -41.8 % -> 27.4 uF (Murata SimSurfing, research/murata_dc_bias_simsurfing_notes.md; RK-30); damping branch 47 uF + 0.15 Ohm (RK-30 PASS)")
 			)
 			(property
 				(name "Sheetname")
@@ -2280,7 +2280,7 @@
 			(ref "R_DAMP1")
 			(value "0.15")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
-			(description "damping resistor of the 47 uF branch (power_rail_simulation.md); ES stock only 40 pcs (research/datasheet_notes_batch2.md 6b); damping branch")
+			(description "damping resistor of the 47 uF branch; RK-30 corners PASS with 0.15 ohm (R_opt 0.114-0.263 ohm, simulation/power/run_rk30_damping.py); ES stock only 40 pcs (2026-12-16) -> ES ALTERNATE: 2 x ROHM LTR18EZPFLR300 (0.30 ohm 1 % 1 W 1206, ES 0176-0655-2, 5,502 pcs 2026-12-17) in parallel = 0.15 ohm 2 W (layout LR-03); damping branch")
 			(fields
 				(field
 					(name "MPN") "KRL2012E-C-R150-F-T5")
@@ -2291,14 +2291,14 @@
 				(field
 					(name "Status") "PROPOSED")
 				(field
-					(name "Note") "damping resistor of the 47 uF branch (power_rail_simulation.md); ES stock only 40 pcs (research/datasheet_notes_batch2.md 6b); damping branch")
+					(name "Note") "damping resistor of the 47 uF branch; RK-30 corners PASS with 0.15 ohm (R_opt 0.114-0.263 ohm, simulation/power/run_rk30_damping.py); ES stock only 40 pcs (2026-12-16) -> ES ALTERNATE: 2 x ROHM LTR18EZPFLR300 (0.30 ohm 1 % 1 W 1206, ES 0176-0655-2, 5,502 pcs 2026-12-17) in parallel = 0.15 ohm 2 W (layout LR-03); damping branch")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "damping resistor of the 47 uF branch (power_rail_simulation.md); ES stock only 40 pcs (research/datasheet_notes_batch2.md 6b); damping branch")
+					(name "Description") "damping resistor of the 47 uF branch; RK-30 corners PASS with 0.15 ohm (R_opt 0.114-0.263 ohm, simulation/power/run_rk30_damping.py); ES stock only 40 pcs (2026-12-16) -> ES ALTERNATE: 2 x ROHM LTR18EZPFLR300 (0.30 ohm 1 % 1 W 1206, ES 0176-0655-2, 5,502 pcs 2026-12-17) in parallel = 0.15 ohm 2 W (layout LR-03); damping branch")
 			)
 			(libsource
 				(lib "Device")
@@ -2323,7 +2323,7 @@
 			)
 			(property
 				(name "Note")
-				(value "damping resistor of the 47 uF branch (power_rail_simulation.md); ES stock only 40 pcs (research/datasheet_notes_batch2.md 6b); damping branch")
+				(value "damping resistor of the 47 uF branch; RK-30 corners PASS with 0.15 ohm (R_opt 0.114-0.263 ohm, simulation/power/run_rk30_damping.py); ES stock only 40 pcs (2026-12-16) -> ES ALTERNATE: 2 x ROHM LTR18EZPFLR300 (0.30 ohm 1 % 1 W 1206, ES 0176-0655-2, 5,502 pcs 2026-12-17) in parallel = 0.15 ohm 2 W (layout LR-03); damping branch")
 			)
 			(property
 				(name "Sheetname")

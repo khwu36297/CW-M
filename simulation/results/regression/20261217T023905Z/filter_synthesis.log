@@ -1,0 +1,15 @@
+Proposed: BPF-ES + LPF-C7  (CALCULATED)
+IL @ f0: BPF 1.99 dB, LPF 0.76 dB, cascade 2.75 dB
+H 2    293.7 MHz need  26.0 dB  calc   66.7 credited  60.0 (margin  34.0)  MC worst   63.4 (margin  34.0)
+H 3   440.55 MHz need 36.46 dB  calc  107.7 credited  60.0 (margin  23.5)  MC worst  104.7 (margin  23.5)
+H 4    587.4 MHz need  26.0 dB  calc  139.9 credited  60.0 (margin  34.0)  MC worst  136.5 (margin  34.0)
+H 5   734.25 MHz need 32.02 dB  calc  177.7 credited  60.0 (margin  28.0)  MC worst  172.3 (margin  28.0)
+H 6    881.1 MHz need  26.0 dB  calc  217.4 credited  60.0 (margin  34.0)  MC worst  208.6 (margin  34.0)
+H 7  1027.95 MHz need  29.1 dB  calc  244.0 credited  60.0 (margin  30.9)  MC worst  231.2 (margin  30.9)
+H 8   1174.8 MHz need  26.0 dB  calc  234.9 credited  60.0 (margin  34.0)  MC worst  214.8 (margin  34.0)
+H 9  1321.65 MHz need 26.92 dB  calc  179.1 credited  60.0 (margin  33.1)  MC worst  173.2 (margin  33.1)
+H10   1468.5 MHz need  26.0 dB  calc  169.3 credited  60.0 (margin  34.0)  MC worst  163.8 (margin  34.0)
+Crediting policy (no BPF credit above H5): nominal True, MC worst True
+MC (seed 20261215, 1000 runs): yield 100.0 %, IL max 3.70 dB
+skrf cross-check max deviation 1.14e-13 dB
+Wrote C:\CW\calculations\output\filter_synthesis.json
