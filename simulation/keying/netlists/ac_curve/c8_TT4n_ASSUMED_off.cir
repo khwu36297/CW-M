@@ -1,5 +1,5 @@
 * double-pi 1N4148W switch, large signal: c8_TT4n_ASSUMED_off
-* Pavail -1.5 dBm at switch input, series sink 5.022e-13 mA, shunt sinks 5.382 mA each
+* Pavail -1.5 dBm at switch input, series sink 0 mA, shunt sinks 5.382 mA each
 * bias network P02
 VA va 0 DC 5
 DV1 va vs1 DMOD
@@ -43,7 +43,7 @@ XD4 mpp1 bp DIO
 RpuB va bp 4.7k
 XCb bp b CBLK
 XRFQ bp q1 RFC
-Iser q1 0 DC 5.02216446e-16
+Iser q1 0 DC 0
 Rrefq q1 0 10Meg
 XRFB vsh b RFC
 XCout b p2 CBLK

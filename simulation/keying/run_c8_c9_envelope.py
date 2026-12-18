@@ -319,6 +319,7 @@ def key_off_static(dr) -> dict:
     off = (t > T2 + 0.022) & (t < T_STOP - 0.001)
     on = (t > T1 + 0.020) & (t < T2 - 0.020)
     i_ser_off = float(np.mean(0.5 * (dr["i_d1"] + dr["i_d4"])[off]))
+    i_ser_off = i_ser_off if abs(i_ser_off) > 1e-6 else 0.0    # < 1 nA is solver noise (~5e-13 mA): write exact 0 (ECR-024 determinism)
     i_sh_off = float(np.mean(dr["i_sh"][off]))
     i_ser_on = float(np.mean(0.5 * (dr["i_d1"] + dr["i_d4"])[on]))
     i_sh_on = float(np.mean(dr["i_sh"][on]))

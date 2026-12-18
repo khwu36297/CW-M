@@ -331,7 +331,8 @@ def test_bom_single_source_cannot_diverge():
     spec_ = importlib.util.spec_from_file_location("gen_bom", root / "tools" / "gen_bom.py")
     gb = importlib.util.module_from_spec(spec_)
     spec_.loader.exec_module(gb)
-    assert (root / "bom/bom.csv").read_bytes() == (root / "bom/bom_from_schematic.csv").read_bytes()
+    norm = lambda p: (root / p).read_bytes().replace(b"\r\n", b"\n")      # git autocrlf may differ per file
+    assert norm("bom/bom.csv") == norm("bom/bom_from_schematic.csv")
     assert gb.legacy_check(gb.lines()) == []
     assert (root / "bom/legacy/bom_manual_M2_DEPRECATED.csv").read_text(encoding="utf-8").startswith("# DEPRECATED")
     assert "OPEN:" in (root / "bom/bom_open_items.md").read_text(encoding="utf-8")

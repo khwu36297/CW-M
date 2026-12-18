@@ -85,18 +85,18 @@
  "c8_key_off": {
   "TT4n_ASSUMED": {
    "S21_on_dB": -0.36454466790093126,
-   "S21_off_dB": -113.15174993478993,
-   "key_off_dBc": -112.787205266889
+   "S21_off_dB": -113.15174993479849,
+   "key_off_dBc": -112.78720526689756
   },
   "TI_1N4148_TLC555LIB": {
    "S21_on_dB": -0.37013541603690125,
-   "S21_off_dB": -125.1218193825187,
-   "key_off_dBc": -124.75168396648179
+   "S21_off_dB": -125.1218193825281,
+   "key_off_dBc": -124.7516839664912
   },
   "PY_nominal": {
    "S21_on_dB": -0.6957017484401782,
-   "S21_off_dB": -82.03164324842041,
-   "key_off_dBc": -81.33594149998024
+   "S21_off_dB": -82.03164324841333,
+   "key_off_dBc": -81.33594149997316
   },
   "qucsator_worst_corner": {
    "isolation_dB": 61.04971694394571,
@@ -106,7 +106,7 @@
   },
   "layout_bypass_C_max_pF_for_-56dBc": 0.017204221968537676,
   "bias": {
-   "I_series_off_mA": 5.022164455350532e-13,
+   "I_series_off_mA": 0.0,
    "I_shunt_total_off_mA": 16.146177711000007,
    "I_series_on_mA": 24.47479283,
    "I_shunt_total_on_mA": -3.0035808489953373e-06,
@@ -316,13 +316,13 @@
    "netlist": "simulation\\keying\\netlists\\driver_firmware_tmax.cir",
    "tmax_s": 2.5e-07,
    "points": 511429,
-   "run_s": 16.124875783920288
+   "run_s": 24.311188459396362
   },
   "tmax_half": {
    "netlist": "simulation\\keying\\netlists\\driver_firmware_tmax_half.cir",
    "tmax_s": 1.25e-07,
    "points": 987980,
-   "run_s": 31.842416286468506
+   "run_s": 47.906543016433716
   }
  },
  "notes": [

@@ -49,7 +49,8 @@ def sha256(p: Path) -> str:
 def git_rev() -> str:
     try:
         r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
-        dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True)
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True,
+                               text=True)
         rev = r.stdout.strip() if r.returncode == 0 else "no-commit"
         return rev + ("+dirty" if dirty.stdout.strip() else "")
     except OSError:

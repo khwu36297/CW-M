@@ -24,7 +24,7 @@ REL, ABS = 1e-6, 1e-12
 # Per-file numeric tolerance overrides (path glob -> (rel, abs)). Monte Carlo / ngspice transients are deterministic
 # (fixed seeds, fixed steps), so none is needed so far; add a row WITH A REASON if a solver proves otherwise.
 TOL: dict[str, tuple[float, float]] = {}
-VOLATILE_KEYS = re.compile(r"(^|_)(run_s|elapsed\w*|wall\w*|runtime\w*|timestamp\w*|seconds_taken|duration_s)$")
+VOLATILE_KEYS = re.compile(r"(^|_)(run_s|run_time_s|run_utc|elapsed\w*|wall\w*|runtime\w*|timestamp\w*|seconds_taken|duration_s)$")
 VOLATILE_LINES = re.compile(r"(elapsed|cpu time|total .*time|time used|date|doAnalyses|pid|"
                             r"Note: .*timestep|Load time|Reference value|Total DRAM|memory|Circuit:|"
                             r"Simulation executed|Using SPARSE|Warning: .*SPICE_ASCIIRAWFILE)", re.I)
