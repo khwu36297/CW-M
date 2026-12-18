@@ -1,0 +1,164 @@
+{
+ "wo": "C10",
+ "seed": 20261217,
+ "yield_target": 0.95,
+ "pa_bias": {
+  "status": "CALCULATED (pa_study.bias_point / class_a_limits); hFE from datasheet min/max, rest ASSUMED",
+  "criteria": {
+   "Vce_min_V": 1.0,
+   "clip_onset_min_dBm": 7.5,
+   "Ic_max_A": 0.05,
+   "Tj_max_C (Ta 50 C, 833 C/W)": 125.0,
+   "Pd_max_W": 0.2
+  },
+  "stats": {
+   "Ic_mA": [
+    26.849021448196556,
+    36.87249474341072
+   ],
+   "Vce_V_min": 1.6331601302545433,
+   "clip_onset_dBm_min": 9.297948473606585,
+   "Pd_mW_max": 61.93107173742547,
+   "Tj_C_max": 101.58858275727542
+  },
+  "yield_by_criterion": {
+   "Vce": 1.0,
+   "clip": 1.0,
+   "Ic": 1.0,
+   "Tj": 1.0,
+   "Pd": 1.0
+  },
+  "yield": {
+   "runs": 20000,
+   "pass": 20000,
+   "yield": 1.0,
+   "yield_first_half": 1.0,
+   "wilson95_lower": 0.9998079568876411,
+   "meets_95pct": true
+  }
+ },
+ "loop_filter": {
+  "status": "CALCULATED (linear loop model, snapped ES values nominal); Icp/Kvco spreads ASSUMED",
+  "nominal": {
+   "crossover_Hz": 18710.675531705438,
+   "phase_margin_deg": 61.053282485698176,
+   "closed_loop_3dB_Hz": 29843.43040725246,
+   "peaking_dB": 1.5960786598243646
+  },
+  "criteria": {
+   "PM_min_deg": 45,
+   "fc_Hz": [
+    10000.0,
+    40000.0
+   ],
+   "settle_1Hz_corrected_max_s": 0.0011666666666666668
+  },
+  "stats": {
+   "PM_deg": [
+    58.78150056251026,
+    62.094167426334465
+   ],
+   "fc_kHz": [
+    13.143253261261506,
+    24.83692463250452
+   ],
+   "settle_corrected_us_max": 887.6031128404668
+  },
+  "yield_by_criterion": {
+   "PM": 1.0,
+   "fc": 1.0,
+   "settle": 1.0
+  },
+  "yield": {
+   "runs": 5000,
+   "pass": 5000,
+   "yield": 1.0,
+   "yield_first_half": 1.0,
+   "wilson95_lower": 0.9992322698624194,
+   "meets_95pct": true
+  }
+ },
+ "filters_bpf_lpf_c7e": {
+  "status": "SIMULATED (qucsator_rf, ASSUMED component models, ES part-code tolerances)",
+  "tolerances": {
+   "L56 (LQW18AN56NG00D)": "G +-2 %",
+   "L33 (LQW18AN33NJ10D, BPF + tank)": "J +-5 %",
+   "C > 10 pF": "J +-5 %",
+   "9.0 / 6.8 pF": "+-0.25 pF",
+   "Q0": "+-20 % ASSUMED"
+  },
+  "criteria": {
+   "cascade_IL_dB_max": 4.5,
+   "lpf_IL_dB_max": 1.5,
+   "R_n_target_dB": {
+    "2": 26.0,
+    "3": 36.45757490560675,
+    "4": 26.0,
+    "5": 32.020599913279625,
+    "6": 26.0,
+    "7": 29.098039199714865,
+    "8": 26.0,
+    "9": 26.915149811213503,
+    "10": 26.0
+   },
+   "lpf_rej_2f0_dB_min (RK-31, H2 <= -46 dBc at J_ANT)": 32.17353394392417
+  },
+  "nominal": {
+   "cascade_IL_dB": 2.9635695232876307,
+   "lpf_IL_dB": 0.9724890385797866,
+   "lpf_rej_2f0_dB": 68.48304856004135,
+   "cascade_rej_dB": {
+    "2": 60.0,
+    "3": 60.0,
+    "4": 60.0,
+    "5": 60.0,
+    "6": 60.0,
+    "7": 60.0,
+    "8": 60.0,
+    "9": 60.0,
+    "10": 60.0
+   }
+  },
+  "stats": {
+   "cascade_IL_dB": {
+    "max": 3.8389973795021377,
+    "p99": 3.6280127824609147
+   },
+   "lpf_IL_dB_max": 1.184501144018957,
+   "lpf_rej_2f0_dB_min": 60.49122096147811,
+   "min_margin_R_n_dB": {
+    "2": 34.0,
+    "3": 23.542425094393252,
+    "4": 34.0,
+    "5": 27.979400086720375,
+    "6": 34.0,
+    "7": 30.901960800285135,
+    "8": 34.0,
+    "9": 33.0848501887865,
+    "10": 34.0
+   },
+   "worst_H2_J_ANT_dBc": -73.82646605607583
+  },
+  "yield_by_criterion": {
+   "IL": 1.0,
+   "R_n": 1.0,
+   "lpf_2f0": 1.0,
+   "lpf_IL": 1.0
+  },
+  "yield": {
+   "runs": 1000,
+   "pass": 1000,
+   "yield": 1.0,
+   "yield_first_half": 1.0,
+   "wilson95_lower": 0.9961731014136096,
+   "meets_95pct": true
+  },
+  "layout_stray_reference": {
+   "source": "simulation/rf_chain/results/lpf_c7e_notch_mc.json (Murata S2P, stray 0-0.5 pF across the tank)",
+   "summary": {
+    "PASS": true
+   }
+  }
+ },
+ "all_meet_95pct": true
+}

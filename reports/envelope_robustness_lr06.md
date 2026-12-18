@@ -95,8 +95,10 @@ Budget: 5.0 (fall tail) + 1.25 (mute delay) + 0.09 (2 SPI words) + 1.75 (settle)
 Settle (`run_mute_settle.py`, CALCULATED, linear PLL with the snapped loop filter — itself a cross-check pending
 ADIsimPLL): the output-stage turn-on is bounded by the datasheet open-loop pulling, ADF4351 Rev. B Table 1 p. 3
 "Frequency Pulling (Open-Loop) 90 kHz into 2.00 VSWR load", plus pushing 1 MHz/V × 10 mV ASSUMED: 6.25 kHz initial
-error at f0, < 10 Hz after 116 µs, < 1 Hz after 151 µs; 1.75 ms available (11×). Lock detect: peak PFD time error
-0.29 ns against the 10 ns window (Rev. B p. 20, R2 DB8:DB7 = 00) → LD not affected; MTLD stays set in both words
+error at f0, < 10 Hz after 144 µs, < 1 Hz after 195 µs (corrected 2026-12-18: the first version used the E12 values
+of `pll_loop_filter.py` instead of the ES loop filter and gave 151 µs); with the ×4.06 ADIsimPLL/linear lock-time
+correction (`reports/c10_monte_carlo.md` §2) 791 µs; 1.75 ms available (2.2×). Lock detect: peak PFD time error
+0.30 ns against the 10 ns window (Rev. B p. 20, R2 DB8:DB7 = 00) → LD not affected; MTLD stays set in both words
 (fail-safe). Mute depth: Rev. B Table 1 p. 4 "Level of Signal with RF Mute Enabled −40 dBm" typ vs +5 dBm → 45 dB,
 ASSUMED (typ only). OBW99 with the mute in the message model: 533 Hz (unchanged). Hardware checks: TP-1A step 7.10
 (close-in spectrum at element start, key-off with/without `-DCW_KEYOFF_RF_MUTE=0`, 10 min without FAULT_LOCK_LOST).

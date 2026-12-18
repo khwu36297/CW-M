@@ -1,0 +1,102 @@
+{
+ "status": "CALCULATED independent cross-check (ADIsimPLL is GUI-only; owner manual run requested)",
+ "inputs": {
+  "Icp_A": 0.0025,
+  "Kvco_Hz_per_V": 30460000.0,
+  "N": 146.85,
+  "es_components": {
+   "C1": 4.4e-09,
+   "C2": 1.47e-07,
+   "C3": 6.8e-10,
+   "R2": 232.0,
+   "R3": 1620.0
+  },
+  "adisimpll_run2": {
+   "C1": 4.78207e-09,
+   "C2": 1.46332e-07,
+   "C3": 7.358050000000001e-10,
+   "R2": 252.705,
+   "R3": 1590.38
+  }
+ },
+ "design_record": {
+  "bw_Hz_expected": 18710,
+  "pm_deg_expected": 61.1
+ },
+ "es": {
+  "crossover_Hz": 18710.675531705438,
+  "phase_margin_deg": 61.053282485698176,
+  "closed_loop_3dB_Hz": 29843.43040725246,
+  "peaking_dB": 1.5960786598243646,
+  "lock": {
+   "dt": {
+    "to_1kHz_us": 66.5,
+    "to_10Hz_us": 169.0
+   },
+   "dt_half": {
+    "to_1kHz_us": 66.5,
+    "to_10Hz_us": 169.25
+   },
+   "convergence_us": 0.25
+  }
+ },
+ "adisimpll_design_recomputed": {
+  "crossover_Hz": 19998.49376151247,
+  "phase_margin_deg": 60.00043035564602,
+  "closed_loop_3dB_Hz": 33088.41650083607,
+  "peaking_dB": 1.462748214922585,
+  "lock": {
+   "dt": {
+    "to_1kHz_us": 64.0,
+    "to_10Hz_us": 189.5
+   },
+   "dt_half": {
+    "to_1kHz_us": 64.25,
+    "to_10Hz_us": 189.5
+   },
+   "convergence_us": 0.25
+  }
+ },
+ "adisimpll_reported": {
+  "bw_kHz": 20.0,
+  "pm_deg": 60.0,
+  "lock_to_1kHz_us": 261,
+  "lock_to_10Hz_us": 392
+ },
+ "method_check": {
+  "lock_1kHz_linear_vs_adisimpll_us": -196.75,
+  "note": "The linear model does NOT reproduce ADIsimPLL's absolute lock time on the same design (64 vs 261 us to 1 kHz): ADIsimPLL's transient includes effects this model lacks (and its time origin is not stated in the report). Lock times here are RELATIVE (ES vs ADIsimPLL design, same model) only; the absolute figure needs the owner's ADIsimPLL run with the ES values. Bandwidth and phase margin reproduce ADIsimPLL exactly (20.00 kHz / 60.0 deg)."
+ },
+ "phase_noise_dBcHz": {
+  "100": {
+   "adisimpll_total": -103.1,
+   "adisimpll_terms_sum": -103.12192586579789,
+   "es_total": -103.12149448464254,
+   "delta_dB": -0.02149448464254533
+  },
+  "1000": {
+   "adisimpll_total": -112.2,
+   "adisimpll_terms_sum": -112.20190056182282,
+   "es_total": -112.1633008544655,
+   "delta_dB": 0.03669914553449871
+  },
+  "10000": {
+   "adisimpll_total": -113.9,
+   "adisimpll_terms_sum": -113.92834085890422,
+   "es_total": -113.3127193735689,
+   "delta_dB": 0.5872806264311095
+  },
+  "100000": {
+   "adisimpll_total": -135.1,
+   "adisimpll_terms_sum": -135.06655495290173,
+   "es_total": -135.10366387563028,
+   "delta_dB": -0.0036638756302806996
+  },
+  "1e+06": {
+   "adisimpll_total": -156.1,
+   "adisimpll_terms_sum": -156.12575390627478,
+   "es_total": -156.1079429967442,
+   "delta_dB": -0.0079429967442195
+  }
+ }
+}

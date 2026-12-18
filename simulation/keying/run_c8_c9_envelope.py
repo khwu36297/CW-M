@@ -67,6 +67,7 @@ _CFG = sm.parse_defines(sm.SKETCH / "config.h")
 MUTE_ON = sm.c_int(_CFG["CW_KEYOFF_RF_MUTE"]) == 1
 MUTE_DELAY, UNMUTE_LEAD = sm.c_int(_CFG["CW_MUTE_DELAY_TICKS"]), sm.c_int(_CFG["CW_UNMUTE_LEAD_TICKS"])
 ADF_MUTE_dB = 45.0     # ADF4351 Rev. B Table 1 p. 4: "Level of Signal with RF Mute Enabled" -40 dBm typ vs +5 dBm
+SIDEBAND_OFFSETS_HZ = (2500.0, 5000.0, 10000.0)
 CRIT = {"rise_fall_10_90_ms": [4.5, 5.5], "obw99_Hz_max": 5000.0, "timing_rel_max": 0.01,
         "key_off_dBc_max": -50.0, "conv_dvctl_mV_max": 5.0, "conv_damp_max": 0.005}
 
@@ -290,6 +291,20 @@ def spectra(x) -> dict:
     o = np.argsort(fm)
     out["obw99_maxhold_span20k_Hz"] = obw_from_psd(fm[o], mh[o], 20_000.0)
     out["maxhold_rbw_Hz"] = 1.5 * FS / nwin
+    # C9 addendum (Message 29 item 3): keying sidebands in the max-hold, dBc relative to the max-hold carrier peak
+    # (same RBW, so the ratio is a PSD ratio): level at +/-offset (nearest bin) and the worst level at |f| >= offset.
+    fo, mo = fm[o], mh[o]
+    pk = float(mo.max())
+    sb = {}
+    for off in SIDEBAND_OFFSETS_HZ:
+        lv = {}
+        for sgn in (+1, -1):
+            i = int(np.argmin(np.abs(fo - sgn * off)))
+            lv["plus" if sgn > 0 else "minus"] = float(10 * np.log10(mo[i] / pk + 1e-300))
+        lv["worst_beyond"] = float(10 * np.log10(mo[np.abs(fo) >= off].max() / pk + 1e-300))
+        lv["pass_-40dBc"] = bool(max(lv["plus"], lv["minus"], lv["worst_beyond"]) <= -40.0)
+        sb[f"{off / 1e3:g}kHz"] = lv
+    out["keying_sidebands_dBc"] = sb
     out["obw99_worst_Hz"] = max(out["obw99_periodic_full_band_Hz"], out["obw99_periodic_span20k_Hz"],
                                 out["obw99_maxhold_span20k_Hz"])
     out["_mh"] = (fm[o], mh[o])

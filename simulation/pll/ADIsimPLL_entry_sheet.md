@@ -82,3 +82,22 @@ Expected effect (CALCULATED: reference noise scaled to the 146.85 MHz output is 
 - Above the loop bandwidth nothing changes.
 
 The loop-filter component values must not change. Paste the new report so it can be saved as `adisimpll_report_run3_refnoise.txt`.
+
+## Run 4 (requested, owner manual run; Message 29 item 2): snapped ES loop-filter values
+
+ADIsimPLL V5.90 is GUI-only (cannot be scripted). Open `adf4351_146p85_32MHz.pll` (run 3 setup, TCXO noise kept),
+switch the loop filter to "fixed components" (do not re-synthesise) and enter the ES values that are on the
+schematic (design_parameters.json loop_filter, ECR-007):
+
+| ADIsimPLL name | Project name | Value |
+|---|---|---|
+| C1 | C1 (C_LF11 ‖ C_LF12) | 4.4 nF |
+| C2 | C2 (C_LF21 ‖ C_LF22) | 147 nF |
+| R1 | R2 (R_LF2) | 232 Ω |
+| R2 | R3 (R_LF3) | 1.62 kΩ |
+| C3 | C3 (C_LF3) | 680 pF |
+
+Record: loop bandwidth, phase margin, phase-noise table (100 Hz … 1 MHz), lock time to 1 kHz / 10 Hz (same
+146.84 → 146.86 MHz transient). Save as `adisimpll_report_run4_es.txt` + the .pll. Independent prediction to compare
+(`es_loop_check.json`): 18.71 kHz / 61.1°; phase noise within +0.6 dB of run 3; lock time about the same as run 3
+(the linear model gives 66 vs 64 µs to 1 kHz for ES vs run-2 values; its absolute value does not match ADIsimPLL).

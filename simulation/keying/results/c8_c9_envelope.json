@@ -156,6 +156,26 @@
     "power_outside_5k_dB": -58.013988740778345,
     "obw99_maxhold_span20k_Hz": 533.3333333333334,
     "maxhold_rbw_Hz": 100.0,
+    "keying_sidebands_dBc": {
+     "2.5kHz": {
+      "plus": -60.99732293750094,
+      "minus": -61.84088359581701,
+      "worst_beyond": -57.450863697966085,
+      "pass_-40dBc": true
+     },
+     "5kHz": {
+      "plus": -64.624661075353,
+      "minus": -66.4546232985215,
+      "worst_beyond": -64.624661075353,
+      "pass_-40dBc": true
+     },
+     "10kHz": {
+      "plus": -71.62373664152287,
+      "minus": -73.40021206213868,
+      "worst_beyond": -71.62373664152287,
+      "pass_-40dBc": true
+     }
+    },
     "obw99_worst_Hz": 533.3333333333334
    },
    "settle": {
@@ -193,6 +213,26 @@
     "power_outside_5k_dB": -63.83225671268852,
     "obw99_maxhold_span20k_Hz": 533.3333333333334,
     "maxhold_rbw_Hz": 100.0,
+    "keying_sidebands_dBc": {
+     "2.5kHz": {
+      "plus": -63.408812651970806,
+      "minus": -63.40881265197083,
+      "worst_beyond": -61.10686083913549,
+      "pass_-40dBc": true
+     },
+     "5kHz": {
+      "plus": -65.84070743682324,
+      "minus": -65.84070743682322,
+      "worst_beyond": -65.4753456368059,
+      "pass_-40dBc": true
+     },
+     "10kHz": {
+      "plus": -83.54905706866018,
+      "minus": -83.54905706866032,
+      "worst_beyond": -79.03485703105625,
+      "pass_-40dBc": true
+     }
+    },
     "obw99_worst_Hz": 533.3333333333334
    },
    "settle": {
@@ -230,6 +270,26 @@
     "power_outside_5k_dB": -63.590790019546375,
     "obw99_maxhold_span20k_Hz": 533.3333333333334,
     "maxhold_rbw_Hz": 100.0,
+    "keying_sidebands_dBc": {
+     "2.5kHz": {
+      "plus": -62.496280783629246,
+      "minus": -62.49628078362924,
+      "worst_beyond": -60.085902254600896,
+      "pass_-40dBc": true
+     },
+     "5kHz": {
+      "plus": -70.73356590652926,
+      "minus": -70.73356590652926,
+      "worst_beyond": -69.66220856004574,
+      "pass_-40dBc": true
+     },
+     "10kHz": {
+      "plus": -86.29009132477906,
+      "minus": -86.29009132477916,
+      "worst_beyond": -70.88551614685699,
+      "pass_-40dBc": true
+     }
+    },
     "obw99_worst_Hz": 533.3333333333334
    },
    "settle": {
@@ -256,13 +316,13 @@
    "netlist": "simulation\\keying\\netlists\\driver_firmware_tmax.cir",
    "tmax_s": 2.5e-07,
    "points": 511429,
-   "run_s": 12.557988405227661
+   "run_s": 16.124875783920288
   },
   "tmax_half": {
    "netlist": "simulation\\keying\\netlists\\driver_firmware_tmax_half.cir",
    "tmax_s": 1.25e-07,
    "points": 987980,
-   "run_s": 19.607175588607788
+   "run_s": 31.842416286468506
   }
  },
  "notes": [

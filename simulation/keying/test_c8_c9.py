@@ -115,6 +115,7 @@ def test_mute_sequence_never_toggles_while_conducting():
 def test_unmute_settle_and_lock_detect():
     assert MUTE["converged"] and MUTE["lock_detect_unaffected"]
     assert MUTE["settle_to_1Hz_us"] * 5 < MUTE["settle_available_us"]        # >= 5x margin to < 1 Hz at f0
+    assert MUTE["settle_to_1Hz_corrected_us"] * 1.5 < MUTE["settle_available_us"]   # ADIsimPLL-ratio corrected
     assert MUTE["peak_pfd_time_error_ns"] < 0.5 * MUTE["ld_window_ns"]
     b = MUTE["budget_20wpm"]
     assert b["fits"] and b["muted_ms"] > 30
@@ -136,3 +137,13 @@ def test_minimax_design_file_and_surrogate_fidelity():
         for d in cal.values():
             assert abs(d["d_rise_ms"]) < 0.05 and abs(d["d_timing_pct"]) < 0.1
     assert abs(RES["minimax_J_ngspice"] - MINIMAX["J_surrogate"]) < 0.15     # ngspice confirms the surrogate
+
+
+def test_keying_sidebands_below_minus40dBc_all_models():
+    # Message 29 item 3: max-hold RBW 100 Hz, +/-2.5, 5, 10 kHz, every switch model
+    for m, d in RES["models"].items():
+        sp = d["spectrum"]
+        assert abs(sp["maxhold_rbw_Hz"] - 100.0) < 1.0
+        for off in ("2.5kHz", "5kHz", "10kHz"):
+            s = sp["keying_sidebands_dBc"][off]
+            assert s["pass_-40dBc"] and max(s["plus"], s["minus"], s["worst_beyond"]) <= -40.0, (m, off)

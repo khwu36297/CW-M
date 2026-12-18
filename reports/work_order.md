@@ -666,3 +666,14 @@ DR-013 says run precommit_check before every commit. Either run it for documenta
    - Measure/simulate or bound the VCO frequency transient (load pulling) when the output stage turns on. Choose a settle time so the carrier is within tolerance before ramp-up. Cite datasheet data if available; otherwise mark it ASSUMED and add a hardware check (TP: close-in spectrum at element start).
    - Timing budget at 20 WPM: shortest key-off gap (60 ms) ≥ SPI write time + settle + ramp-down/up. Report the budget.
    - Confirm MTLD/lock-detect is not affected, and re-run C8/C9 (key-off and OBW) with this sequence, showing time-step convergence.
+
+## Message 29 (2026-12-17) — Before/with C10 (after compaction)
+
+Read reports/progress.md, reports/work_order.md and git log -5, state the resume point in Thai, then continue without waiting. Before/with C10:
+
+1. Regression hygiene: the regression run marks the tree "+dirty" because simulators rewrite committed result files. Change this so the regression writes only to its archive (git-ignored) and COMPARES regenerated results against the committed ones (byte-identical, or within a stated numeric tolerance per file). Updating committed results must be a separate explicit command (e.g. tools/update_results.py), never a side effect. A clean-worktree regression must end with an unchanged tree. Record as ECR.
+2. Loop filter: re-run ADIsimPLL (or the independent cross-check if ADIsimPLL cannot be scripted, with the owner doing a manual run if needed) with the snapped ES loop-filter values. Report phase margin, bandwidth, lock time and phase noise vs the original 61.1° / 18.7 kHz design. Use the snapped values as nominal in the C10 loop-filter Monte Carlo.
+3. Keying sidebands (C9 addendum): with the minimax LUT, report the keying-sideband level (max-hold, RBW 100 Hz) at ±2.5, ±5 and ±10 kHz offsets relative to the carrier, for all three switch models, vs −40 dBc.
+4. Run the full regression on f83506c (or the next checkpoint) before closing C10.
+
+Then C10: Monte Carlo for LPF-C7E (qucsator), BPF, PA bias and loop filter, ≥ 95 % yield, actual ES tolerances.

@@ -84,6 +84,7 @@ def main() -> int:
         no_tree_writes("tests wrote nothing to the tree", lambda: run("pytest (unit tests)", [py, "-m", "pytest", "-q", "-p", "no:anyio", "calculations/tests", "firmware/tests",
                                     "simulation/filters", "simulation/rf_switch", "simulation/amplifier",
                                     "simulation/pll", "simulation/power", "simulation/rf_chain", "simulation/keying",
+                                    "simulation/c10",
                                     "hardware/cw_tx"])),
     ]
     ok = all(results)

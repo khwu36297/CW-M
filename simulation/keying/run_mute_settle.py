@@ -6,8 +6,8 @@ datasheet load-pulling figure, ADF4351 Data Sheet Rev. B, Table 1 p. 3: "Frequen
 2.00 VSWR load" (at the VCO; no figure exists for output-stage enable, so this bound is ASSUMED to cover it), plus the
 supply step: "Frequency Pushing (Open-Loop) 1 MHz/V" x an ASSUMED 10 mV dip on 3V3_RF (output-stage current step at
 +5 dBm; LDO + decoupling, simulation/power keeps the key-down dip far smaller). The closed loop removes the step
-with the error transfer E(s) = 1 / (1 + G(s)), G = Icp Kvco Z(s) / (s N) with the snapped loop filter of
-calculations/pll_loop_filter.py. Outputs:
+with the error transfer E(s) = 1 / (1 + G(s)), G = Icp Kvco Z(s) / (s N) with the SNAPPED ES loop filter
+(design_parameters.json loop_filter: 4.4 nF / 232 ohm + 147 nF / 1.62 kohm / 680 pF, ECR-007). Outputs:
   * output frequency error vs time (VCO error / 16), the time to fall below 10 Hz and 1 Hz;
   * peak PFD phase / time error vs the digital lock-detect window (ADF4351 Rev. B p. 20 "Lock Detect Precision": 10 ns
     window when DB7 = 0, 6 ns when 1; R2 = 0x19004E42 has DB8:DB7 = 00, the frac-N recommendation);
@@ -42,10 +42,14 @@ SPI_WRITE_S = 45e-6           # adf_write: 32 bits at 1 MHz + 3 x 2 us + overhea
 
 
 def loop():
-    d = json.loads((ROOT / "calculations" / "output" / "pll_loop_filter.json").read_text(encoding="utf-8"))
-    unit = {"pF": 1e-12, "nF": 1e-9, "uF": 1e-6, "ohm": 1.0, "kohm": 1e3}
-    comp = {k: float(v.split()[0]) * unit[v.split()[1]] for k, v in d["snapped_E12_E24_values"].items()}
-    inp = d["inputs"]
+    """SNAPPED ES loop filter (design_parameters.json loop_filter, ECR-007) - the values that are on the schematic."""
+    from params import P
+    import frequency_plan as fp
+    comp = {"C1": P("loop_filter", "C1_F"), "C2": P("loop_filter", "C2_F"), "C3": P("loop_filter", "C3_F"),
+            "R2": P("loop_filter", "R2_ohm"), "R3": P("loop_filter", "R3_ohm")}
+    plan = fp.plan_from_parameters()
+    inp = {"Icp_A": P("synthesizer", "charge_pump_current_mA") * 1e-3,
+           "Kvco_Hz_per_V": P("synthesizer", "kvco_MHz_per_V") * 1e6, "N": plan.N, "f_pfd_Hz": plan.f_pfd_Hz}
     return comp, inp
 
 
@@ -87,6 +91,8 @@ def main() -> int:
         idx = np.where(np.abs(x) > lim)[0]
         return float(t[idx[-1]]) if len(idx) else 0.0
 
+    chk = json.loads((ROOT / "simulation" / "pll" / "es_loop_check.json").read_text(encoding="utf-8"))
+    ratio = chk["adisimpll_reported"]["lock_to_1kHz_us"] / chk["adisimpll_design_recomputed"]["lock"]["dt_half"]["to_1kHz_us"]
     r = b
     t10, t1 = below(r["f_out"], r["t"], 10.0), below(r["f_out"], r["t"], 1.0)
     peak_t_err = float(np.max(np.abs(r["t_err_pfd"])))
@@ -113,6 +119,10 @@ def main() -> int:
            "loop": {"Icp_A": icp, "Kvco_Hz_per_V": kvco, "N": n, "f_pfd_Hz": fpfd},
            "settle_to_10Hz_us": t10 * 1e6, "settle_to_1Hz_us": t1 * 1e6,
            "settle_available_us": settle_avail * 1e6, "settle_margin_x": settle_avail / max(t1, 1e-9),
+           # The same linear model gives 64 us where ADIsimPLL gives 261 us (lock to 1 kHz, run-2 design;
+           # simulation/pll/es_loop_check.json): scale by that ratio as a pessimistic correction.
+           "model_vs_adisimpll_ratio": ratio, "settle_to_1Hz_corrected_us": t1 * ratio * 1e6,
+           "settle_margin_corrected_x": settle_avail / max(t1 * ratio, 1e-9),
            "peak_pfd_time_error_ns": peak_t_err * 1e9, "ld_window_ns": LD_WINDOW_S * 1e9,
            "lock_detect_unaffected": bool(peak_t_err < 0.5 * LD_WINDOW_S),
            "mtld_note": "MTLD (R4 DB10) stays 1 in both R4 words (static_assert in adf4351.cpp): if LD ever drops, the "
@@ -120,7 +130,7 @@ def main() -> int:
            "convergence_rel": conv, "converged": bool(conv < 0.01), "budget_20wpm": budget}
     OUT.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"initial {df_vco / OUT_DIV:.0f} Hz at f0; <10 Hz after {t10 * 1e6:.0f} us, <1 Hz after {t1 * 1e6:.0f} us; "
-          f"available {settle_avail * 1e6:.0f} us; peak PFD time error {peak_t_err * 1e9:.3f} ns (LD window 10 ns); "
+          f"(x{ratio:.2f} ADIsimPLL correction: {t1 * ratio * 1e6:.0f} us); available {settle_avail * 1e6:.0f} us; peak PFD time error {peak_t_err * 1e9:.3f} ns (LD window 10 ns); "
           f"conv {conv:.2e}; budget muted {budget['muted_ms']:.2f} ms of {budget['gap_ms']:.0f} ms")
     return 0
 
