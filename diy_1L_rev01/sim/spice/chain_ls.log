@@ -1,0 +1,191 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * chain_ls
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+v12                                         12
+rzm                                     3.8882
+vmid                                    3.8882
+cmid1m                             7.26619e-05
+cmid2m                            -7.67865e-05
+swin                                  0.013383
+cblk1m                                 3.05199
+swa                                    3.05199
+f204m                                  3.05198
+abias                                  2.91463
+r201m                                       12
+c208m                              -2.6888e-08
+swb                                    3.74499
+f205m                                  3.74506
+swc                                    7.57144
+c211m                             -1.32869e-07
+r204bm                                      12
+ctl1                                       3.1
+ctl2                                         0
+b3                                     2.97486
+e3                                     2.24528
+b4                                  0.00153216
+e4                                -1.75246e-07
+cblk2m                                 2.43225
+swout                                  2.43225
+v15                                         15
+r210m                                  14.5564
+v15f                                   14.5564
+c213m                              2.44857e-06
+c214m                             -2.68194e-06
+c212m                                   1.1195
+q1b                                     1.1195
+r207m                                   1.1195
+r208m                              1.58245e-07
+q1bi                                    1.1195
+q1c                                    13.9172
+q1ci                                   13.9172
+q1e                                   0.366771
+q1ei                                  0.366772
+r209m                              8.03771e-07
+f206m                                  13.9172
+c215m                               0.00238319
+padi                                0.00238431
+r211m                             -5.22651e-07
+r212m                               0.00291345
+pado                                0.00291472
+r213m                             -1.93702e-07
+q2p                                 0.00291476
+q2in                                0.00291479
+c216m                             -1.30529e-07
+l207m                               0.00291818
+q2bb                                 0.0029212
+c217m                                 0.562005
+q2bs                                  0.562006
+rsbm                                  0.562334
+q2b                                   0.562335
+rshm                                  0.560783
+shm                                   0.560783
+cshm                              -2.89327e-07
+q2c                                    11.9951
+rfbm                                   12.0077
+fbm                                    12.0077
+cfbm                                  0.562335
+r214m                                 0.563931
+q2bias                                0.563931
+rrvm                               6.88952e-07
+c218m                             -5.18394e-07
+f208m                                 0.562326
+q2bi                                  0.562335
+q2ci                                   11.9951
+q2e                                 0.00144951
+q2ei                                0.00145035
+r215m                              3.50977e-07
+c219m                             -4.91083e-07
+c220m                             -4.91083e-07
+c221m                             -2.53556e-08
+cebm                               1.11024e-06
+r216m                                  11.9992
+v12f                                   11.9992
+c222m                             -5.83513e-07
+c223m                              2.02294e-07
+f209m                                  11.9953
+rcsm                                   11.9951
+q2cs                                   11.9951
+c225m                              3.22913e-08
+l210m                                  11.9951
+q2m                                    11.9951
+c226m                              -0.00032026
+p2                                -0.000320297
+s1                                           0
+lc226#branch                      -6.40595e-06
+l210#branch                       -6.40592e-06
+lc225#branch                      -5.18114e-08
+lrcs#branch                       -6.45772e-06
+lf209#branch                      -0.000275629
+lc223#branch                      -1.20468e-06
+lc222#branch                      -0.000114103
+lr216#branch                       0.000160322
+lceb#branch                        0.000178844
+lc221#branch                       1.73603e-07
+lc220#branch                       1.68806e-06
+lc219#branch                       1.68806e-06
+lr215#branch                       0.000144916
+le2#branch                        -0.000327309
+lc2#branch                         0.000320397
+lb2#branch                         6.91235e-06
+lf208#branch                      -0.000111036
+lc218#branch                        0.00327428
+lrrv#branch                         0.00296806
+lr214#branch                        0.00635337
+lcfb#branch                       -3.83094e-05
+lrfb#branch                       -3.83094e-05
+lcsh#branch                        3.30152e-05
+lrsh#branch                        3.30152e-05
+lrsb#branch                       -3.27998e-05
+lc217#branch                      -3.27998e-05
+l207#branch                       -3.27998e-05
+lc216#branch                      -2.00726e-07
+lr213#branch                       1.94328e-05
+lr212#branch                      -1.35677e-05
+lr211#branch                       1.58989e-05
+lc215#branch                       2.33121e-06
+lf206#branch                        -0.0442245
+lr209#branch                         0.0447281
+le1#branch                          -0.0447281
+lc1#branch                           0.0442222
+lb1#branch                         0.000505933
+lr208#branch                          0.011195
+lr207#branch                         0.0115671
+lc212#branch                        0.00013386
+lc214#branch                       1.17937e-06
+lc213#branch                       0.000129729
+lr210#branch                         0.0443554
+lcblk2#branch                       0.00013386
+lr204b#branch                     -0.000442856
+lc211#branch                       0.000441758
+lf205#branch                       -0.00990265
+lc208#branch                       0.000266757
+lr201#branch                      -0.000908537
+lf204#branch                        0.00950146
+lcblk1#branch                      -0.00026766
+lcmid2#branch                      0.000270979
+lcmid1#branch                        0.0266982
+lrz#branch                           0.0368718
+vs#branch                           0.00026766
+v15#branch                          -0.0559225
+vc2#branch                         7.66081e-07
+vc1#branch                        -6.25719e-05
+v12#branch                          -0.0447369
+
+ Reference value :  2.31944e-07
+ Reference value :  2.99466e-07
+
+No. of Data Rows : 1293
+Note: Simulation executed from .control section 
+
+Warning: singular matrix:  check node swout
+
+Note: Starting dynamic gmin stepping
+Warning: singular matrix:  check node swout
+
+Warning: Dynamic gmin stepping failed
+Note: Starting true gmin stepping
+Warning: singular matrix:  check node swout
+
+Warning: singular matrix:  check node swout
+
+Warning: singular matrix:  check node swout
+
+Warning: singular matrix:  check node swout
+
+Warning: True gmin stepping failed
+Note: Starting source stepping
+Warning: source stepping failed
+Note: Transient op started
+Note: Transient op finished successfully

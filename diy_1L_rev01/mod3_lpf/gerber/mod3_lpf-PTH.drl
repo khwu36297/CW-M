@@ -1,0 +1,43 @@
+M48
+; DRILL file KiCad 10.0.9 date 2026-12-22T00:07:44
+; FORMAT={-:-/ absolute / metric / decimal}
+; #@! TF.CreationDate,2026-12-22T00:07:44+07:00
+; #@! TF.GenerationSoftware,Kicad,Pcbnew,10.0.9
+; #@! TF.FileFunction,Plated,1,2,PTH
+FMAT,2
+METRIC
+; #@! TA.AperFunction,Plated,PTH,ComponentDrill
+T1C0.850
+; #@! TA.AperFunction,Plated,PTH,ComponentDrill
+T2C1.100
+; #@! TA.AperFunction,Plated,PTH,ComponentDrill
+T3C3.200
+%
+G90
+G05
+T1
+X119.5Y-112.25
+X119.5Y-114.75
+X131.5Y-124.87
+X131.5Y-127.37
+X151.0Y-124.87
+X151.0Y-127.37
+X163.0Y-112.25
+X163.0Y-114.75
+T2
+X109.0Y-116.0
+X114.08Y-116.0
+X125.5Y-116.0
+X125.5Y-123.62
+X137.5Y-123.62
+X145.12Y-123.62
+X157.0Y-116.0
+X157.0Y-123.62
+X169.0Y-116.0
+X174.08Y-116.0
+T3
+X104.0Y-104.0
+X104.0Y-136.0
+X179.0Y-104.0
+X179.0Y-136.0
+M30

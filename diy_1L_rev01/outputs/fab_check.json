@@ -1,0 +1,50 @@
+{
+ "mod1_power_mcu_clock": {
+  "F.Cu_flashes": 0,
+  "F.Cu_draws": 0,
+  "zip": "mod1_power_mcu_clock_gerbers_1L.zip",
+  "files": [
+   "mod1_power_mcu_clock-B_Cu.gbl",
+   "mod1_power_mcu_clock-B_Mask.gbs",
+   "mod1_power_mcu_clock-Edge_Cuts.gm1",
+   "mod1_power_mcu_clock-F_Silkscreen.gto",
+   "mod1_power_mcu_clock-NPTH-drl_map.pdf",
+   "mod1_power_mcu_clock-NPTH.drl",
+   "mod1_power_mcu_clock-PTH-drl_map.pdf",
+   "mod1_power_mcu_clock-PTH.drl",
+   "mod1_power_mcu_clock-job.gbrjob"
+  ]
+ },
+ "mod2_rf_chain": {
+  "F.Cu_flashes": 0,
+  "F.Cu_draws": 0,
+  "zip": "mod2_rf_chain_gerbers_1L.zip",
+  "files": [
+   "mod2_rf_chain-B_Cu.gbl",
+   "mod2_rf_chain-B_Mask.gbs",
+   "mod2_rf_chain-Edge_Cuts.gm1",
+   "mod2_rf_chain-F_Silkscreen.gto",
+   "mod2_rf_chain-NPTH-drl_map.pdf",
+   "mod2_rf_chain-NPTH.drl",
+   "mod2_rf_chain-PTH-drl_map.pdf",
+   "mod2_rf_chain-PTH.drl",
+   "mod2_rf_chain-job.gbrjob"
+  ]
+ },
+ "mod3_lpf": {
+  "F.Cu_flashes": 0,
+  "F.Cu_draws": 0,
+  "zip": "mod3_lpf_gerbers_1L.zip",
+  "files": [
+   "mod3_lpf-B_Cu.gbl",
+   "mod3_lpf-B_Mask.gbs",
+   "mod3_lpf-Edge_Cuts.gm1",
+   "mod3_lpf-F_Silkscreen.gto",
+   "mod3_lpf-NPTH-drl_map.pdf",
+   "mod3_lpf-NPTH.drl",
+   "mod3_lpf-PTH-drl_map.pdf",
+   "mod3_lpf-PTH.drl",
+   "mod3_lpf-job.gbrjob"
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "netlist_refs": 142,
+ "bom_refs": 128,
+ "excluded_non_purchased": [
+  "H101",
+  "H102",
+  "H103",
+  "H104",
+  "H201",
+  "H202",
+  "H203",
+  "H204",
+  "H301",
+  "H302",
+  "H303",
+  "H304",
+  "TP201",
+  "TP202"
+ ],
+ "missing_in_bom": [],
+ "extra_in_bom": []
+}

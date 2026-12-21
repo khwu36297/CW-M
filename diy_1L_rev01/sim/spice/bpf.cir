@@ -1,0 +1,45 @@
+* bpf
+V1 src 0 dc 0 ac 2
+RS src in 50
+RL out 0 50
+C1 in x1a 8.2000e-12
+RE1 x1a x1b 0.15
+LE1 x1b n1 2.5000e-09
+C2 n1 x2a 3.3000e-11
+RE2 x2a x2b 0.15
+LE2 x2b 0 3.0000e-09
+L3 n1 y3 2.5749e-08
+RL3 y3 0 0.1584
+CP3 n1 0 3.000e-13
+C4 n1 x4a 2.2000e-12
+RE4 x4a x4b 0.15
+LE4 x4b n2 2.5000e-09
+C5 n2 x5a 3.3000e-11
+RE5 x5a x5b 0.15
+LE5 x5b 0 3.0000e-09
+L6 n2 y6 2.9048e-08
+RL6 y6 0 0.1787
+CP6 n2 0 3.000e-13
+C7 n2 x7a 2.2000e-12
+RE7 x7a x7b 0.15
+LE7 x7b n3 2.5000e-09
+C8 n3 x8a 3.3000e-11
+RE8 x8a x8b 0.15
+LE8 x8b 0 3.0000e-09
+L9 n3 y9 2.5749e-08
+RL9 y9 0 0.1584
+CP9 n3 0 3.000e-13
+C10 n3 x10a 8.2000e-12
+RE10 x10a x10b 0.15
+LE10 x10b out 2.5000e-09
+Rin_probe in inp 1e-6
+.ac lin 2001 50meg 600meg
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=10
+run
+wrdata bpf.dat real(v(out)) imag(v(out)) real(v(in)) imag(v(in))
+.endc
+.end

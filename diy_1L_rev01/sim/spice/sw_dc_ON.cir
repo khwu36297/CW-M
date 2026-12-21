@@ -1,0 +1,61 @@
+* sw_dc_ON
+V12 v12 0 12
+RZ v12 rZm 220.0
+LRZ rZm vmid 4e-09
+DZ 0 vmid DZ62
+CMID1 vmid cMID1m 1e-07
+LCMID1 cMID1m 0 3e-09
+CMID2 vmid cMID2m 1e-09
+LCMID2 cMID2m 0 3e-09
+CBLK1 swin cBLK1m 1e-09
+LCBLK1 cBLK1m swa 2.5e-09
+LF204 swa f204m 4.7e-07
+RF204 f204m abias 14.455
+CF204 swa abias 2.661e-13
+R201 abias r201m 10000.0
+LR201 r201m v12 4e-09
+C208 abias c208m 1e-09
+LC208 c208m 0 3e-09
+LF205 swb f205m 4.7e-07
+RF205 f205m vmid 14.455
+CF205 swb vmid 2.661e-13
+D201 swb swa DPIN
+D202 swb swc DPIN
+C211 swc c211m 1e-09
+LC211 c211m 0 3e-09
+R204b swc r204bm 10000.0
+LR204b r204bm v12 4e-09
+VC1 ctl1 0 3.1
+VC2 ctl2 0 0.0
+R217 ctl1 b3 2k
+Q203 abias b3 e3 Q2N3904
+R202 e3 0 220.0
+R219 ctl2 b4 2k
+Q204 swc b4 e4 Q2N3904
+R206 e4 0 220.0
+CBLK2 swb cBLK2m 1e-09
+LCBLK2 cBLK2m swout 2.5e-09
+VS swin 0 0
+RL swout 0 50
+
+.model Q2N5109 NPN(IS=2e-14 BF=80 VAF=60 IKF=0.35 ISE=5e-14 NE=1.6 BR=4 RB=8 RBM=3 RE=0.35 RC=1.2
++ CJE=9p VJE=0.75 MJE=0.35 CJC=3.2p VJC=0.6 MJC=0.4 TF=0.115n XTF=2 ITF=0.4 VTF=10 TR=5n)
+.model QMRF4427 NPN(IS=1e-13 BF=50 VAF=50 IKF=0.8 ISE=2e-13 NE=1.6 BR=4 RB=3 RBM=1 RE=0.15 RC=0.6
++ CJE=35p VJE=0.75 MJE=0.35 CJC=9p VJC=0.6 MJC=0.4 TF=0.18n XTF=2 ITF=1 VTF=10 TR=8n)
+* QMRF4427 name kept; parameters = 2SC1970 surrogate (fT ~ 700 MHz, Cob ~ 9 pF, 1 W at 175 MHz class)
+.model Q2N3904 NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m
++ XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085 VJC=.75 FC=.5 CJE=4.493p MJE=.2593
++ VJE=.75 TR=239.5n TF=301.2p ITF=.4 VTF=4 XTF=2 RB=10)
+.model DPIN D(IS=2.52n N=1.752 RS=0.568 CJO=4p M=0.4 VJ=0.75 TT=20n BV=100 IBV=100u)  ; 1N4148 (onsemi-like)
+.model DZ62 D(IS=1e-12 N=1.5 RS=1 BV=6.2 IBV=5m)
+
+.op
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=10
+run
+wrdata sw_dc_ON.dat i(VS) v(swa) v(swb) v(swc) v(vmid) v(e3) v(e4)
+.endc
+.end

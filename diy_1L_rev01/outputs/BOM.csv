@@ -1,0 +1,66 @@
+﻿Item,Qty,RefDes,Description,Group,Est_unit_THB,Search_keyword
+1,2,C101 C235,C อิเล็กโทรไลต์ 100uF ≥25 V 105°C,A อะไหล่ทั่วไป,8.0,electrolytic capacitor 100uF 35V
+2,5,C103 C105 C107 C109 C231,C อิเล็กโทรไลต์ 10uF ≥25 V 105°C,A อะไหล่ทั่วไป,4.0,electrolytic capacitor 10uF 35V
+3,1,C234,C อิเล็กโทรไลต์ 47uF ≥25 V 105°C,A อะไหล่ทั่วไป,4.0,electrolytic capacitor 47uF 35V
+4,14,C114 C208 C210 C211 C212 C218 C219 C221 C222 C223 C225 C226 C230 C233,C เซรามิก 1 nF C0G/NP0 50 V ขาห่าง 2.5 mm,A อะไหล่ทั่วไป,3.0,ceramic capacitor NP0 1nF 102
+5,1,C227,C เซรามิก 100pF C0G/NP0 50 V ขาห่าง 2.5 mm,A อะไหล่ทั่วไป,3.0,ceramic capacitor NP0 100pF
+6,1,C232,C เซรามิก 12pF C0G/NP0 50 V ขาห่าง 2.5 mm,A อะไหล่ทั่วไป,3.0,ceramic capacitor NP0 12pF
+7,2,C301 C304,C เซรามิก 18pF C0G/NP0 50 V ขาห่าง 2.5 mm,A อะไหล่ทั่วไป,3.0,ceramic capacitor NP0 18pF
+8,2,C203 C205,C เซรามิก 2.2pF C0G/NP0 50 V ขาห่าง 2.5 mm,A อะไหล่ทั่วไป,3.0,ceramic capacitor NP0 2.2pF
+9,1,C220,C เซรามิก 27pF C0G/NP0 50 V ขาห่าง 2.5 mm,A อะไหล่ทั่วไป,3.0,ceramic capacitor NP0 27pF
+10,5,C202 C204 C206 C302 C303,C เซรามิก 33pF C0G/NP0 50 V ขาห่าง 2.5 mm,A อะไหล่ทั่วไป,3.0,ceramic capacitor NP0 33pF
+11,2,C201 C207,C เซรามิก 8.2pF C0G/NP0 50 V ขาห่าง 2.5 mm,A อะไหล่ทั่วไป,3.0,ceramic capacitor NP0 8.2pF
+12,16,C102 C104 C106 C108 C110 C111 C113 C209 C213 C214 C215 C216 C217 C224 C228 C229,C เซรามิก/MLCC 100nF 50 V ขาห่าง 5 mm,A อะไหล่ทั่วไป,2.0,MLCC capacitor 100nF 50V
+13,1,C112,C เซรามิก/MLCC 1uF 50 V ขาห่าง 5 mm,A อะไหล่ทั่วไป,2.0,MLCC capacitor 1uF 50V
+14,1,D104,LED green 3mm,A อะไหล่ทั่วไป,2.0,LED 3mm green
+15,1,D103,LED red 3mm,A อะไหล่ทั่วไป,2.0,LED 3mm red
+16,1,F101,PPTC resettable fuse 0.5 A hold (MF-R050 / RXEF050),A อะไหล่ทั่วไป,5.0,PPTC 0.5A radial
+17,1,JP101,Pin header 1×2 + jumper cap,A อะไหล่ทั่วไป,2.0,jumper cap 2.54mm
+18,2,J104 J203,Pin header 1×3 2.54 mm + สายแพ 3 เส้น,A อะไหล่ทั่วไป,3.0,pin header 2.54mm
+19,5,L204 L205 L206 L208 L209,RFC 0.47 uH axial (molded/colour-code),A อะไหล่ทั่วไป,5.0,inductor axial 0.47uH
+20,1,J101,Terminal block 2 ขา ระยะ 5.0 mm (KF301/MKDS),A อะไหล่ทั่วไป,6.0,terminal block 2P 5.0mm
+21,2,J103 J204,Terminal block 3 ขา ระยะ 5.0 mm (KF301/MKDS),A อะไหล่ทั่วไป,9.0,terminal block 3P 5.0mm
+22,1,D203,ซีเนอร์ 1N4735A 6.2 V 1 W,A อะไหล่ทั่วไป,2.0,1N4735A zener 6.2V
+23,1,U103,ตัวคุมแรงดัน L7805CV TO-220 + ฮีทซิงก์,A อะไหล่ทั่วไป,12.0,L7805CV
+24,1,U102,ตัวคุมแรงดัน L7812CV TO-220 + ฮีทซิงก์,A อะไหล่ทั่วไป,12.0,L7812CV
+25,1,U101,ตัวคุมแรงดัน L7815CV TO-220 + ฮีทซิงก์,A อะไหล่ทั่วไป,12.0,L7815CV
+26,1,U104,ตัวคุมแรงดัน L78L33ACZ TO-92,A อะไหล่ทั่วไป,6.0,L78L33 TO-92
+27,1,R222,ตัวต้านทาน 10 Ω 0.5W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,2.0,resistor 10 ohm 0.5W
+28,3,R213 R217 R224,ตัวต้านทาน 10 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 10 ohm 1/4W
+29,1,R211,ตัวต้านทาน 100 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 100 ohm 1/4W
+30,2,R201 R204,ตัวต้านทาน 10k Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 10k ohm 1/4W
+31,1,R221,ตัวต้านทาน 120 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 120 ohm 1/4W
+32,2,R214 R216,ตัวต้านทาน 150 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 150 ohm 1/4W
+33,5,R105 R206 R207 R208 R209,ตัวต้านทาน 1k Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 1k ohm 1/4W
+34,1,R210,ตัวต้านทาน 1k2 Ω 0.5W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,2.0,resistor 1k2 ohm 0.5W
+35,1,R220,ตัวต้านทาน 1k8 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 1k8 ohm 1/4W
+36,3,R202 R203 R205,ตัวต้านทาน 220 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 220 ohm 1/4W
+37,1,R219,ตัวต้านทาน 330 Ω 0.5W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,2.0,resistor 330 ohm 0.5W
+38,1,R104,ตัวต้านทาน 330 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 330 ohm 1/4W
+39,1,R215,ตัวต้านทาน 39 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 39 ohm 1/4W
+40,1,R223,ตัวต้านทาน 4.7 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 4.7 ohm 1/4W
+41,1,R218,ตัวต้านทาน 47 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 47 ohm 1/4W
+42,2,R101 R102,ตัวต้านทาน 4k7 Ω 1/4W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,1.0,resistor 4k7 ohm 1/4W
+43,1,R212,ตัวต้านทาน 8.2 Ω 0.5W 5% (คาร์บอน/เมทัลฟิล์ม),A อะไหล่ทั่วไป,2.0,resistor 8.2 ohm 0.5W
+44,2,Q203 Q204,ทรานซิสเตอร์ 2N3904 TO-92,A อะไหล่ทั่วไป,2.0,2N3904
+45,1,RV201,ทริมพอต 3386P 100 Ω,A อะไหล่ทั่วไป,15.0,3386P 100 ohm trimpot
+46,1,SW101,สวิตช์กด 6×6 mm 4 ขา,A อะไหล่ทั่วไป,2.0,tactile switch 6x6
+47,2,D201 D202,ไดโอด 1N4148 (DO-35) ใช้เป็นสวิตช์ RF,A อะไหล่ทั่วไป,1.0,1N4148 DO-35
+48,2,D101 D102,ไดโอด 1N5819 Schottky 1 A 40 V,A อะไหล่ทั่วไป,3.0,1N5819 schottky
+49,5,J102 J201 J202 J301 J302,SMA female edge-launch สำหรับ PCB 1.6 mm,B RF/SMA,35.0,SMA edge mount pcb 1.6mm
+50,1,A101,Raspberry Pi Pico (RP2040) + ขา header,C MCU/IC,148.0,raspberry pi pico rp2040
+51,1,U105,Si5351A-B-GT MSOP-10 (IC เปล่า),C MCU/IC,108.0,Si5351A-B-GT
+52,1,Y101,คริสตัล 25.000 MHz HC-49 CL 10 pF (±10 ppm),C MCU/IC,10.0,crystal 25MHz HC49
+53,1,Q201,ทรานซิสเตอร์ RF 2N5109 TO-39 (ทางเลือก 2N3866 ขาเหมือนกัน),D ทรานซิสเตอร์ RF,136.0,2N5109 TO-39
+54,1,Q202,ทรานซิสเตอร์ RF 2SC1970 TO-220 (Mitsubishi),D ทรานซิสเตอร์ RF,120.0,2SC1970
+55,10,L201 L202 L203 L207 L210 L301 L302 L303 L304 L305,ขดลวดอากาศพันเอง (ใช้ลวดทองแดงอาบน้ำยา 0.5 mm),E วัสดุ/เครื่องมือ,0.0,
+56,1,ATT1,Attenuator 30 dB 2 W SMA M-F DC-6 GHz,B RF/SMA,324.0,SMA attenuator 30dB 2W
+57,1,DL1,Dummy load 50 Ω 2 W SMA,B RF/SMA,125.0,SMA dummy load 50 ohm 2W
+58,3,W1-W3,สาย RG316 SMA male–male 30 cm,B RF/SMA,60.0,RG316 SMA male to male cable
+59,1,PS1,Adapter 19 V 2 A (หัวตามมี) หรือ bench supply,E วัสดุ/เครื่องมือ,250.0,adapter 19V 2A
+60,4,HS1-4,ฮีทซิงก์ TO-220 + ชุดฉนวน/น็อต M3,A อะไหล่ทั่วไป,8.0,heatsink TO-220
+61,1,PCB1,แผ่น PCB FR-4 ทองแดงหน้าเดียว 15×20 cm 1.6 mm,E วัสดุ/เครื่องมือ,90.0,pcb single side 15x20
+62,1,WIRE1,ลวดทองแดงอาบน้ำยา 0.5 mm (~5 m),E วัสดุ/เครื่องมือ,60.0,enameled copper wire 0.5mm
+63,1,CHEM1,เฟอร์ริกคลอไรด์/โซเดียมเปอร์ซัลเฟต + น้ำยาลอกลาย,E วัสดุ/เครื่องมือ,80.0,ferric chloride pcb etching
+64,12,M3,เสารองบอร์ด M3 10 mm + น็อต,A อะไหล่ทั่วไป,2.5,M3 standoff 10mm
+65,1,ANT1,ลวด/ท่อทองแดง Ø2 mm สำหรับ dipole 2×49 cm + ขั้วต่อ,E วัสดุ/เครื่องมือ,80.0,copper wire 2mm
