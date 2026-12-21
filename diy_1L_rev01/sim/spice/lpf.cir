@@ -1,0 +1,41 @@
+* lpf
+V1 src 0 dc 0 ac 2
+RS src in 50
+RL out 0 50
+L1 in y1 1.6257e-08
+RL1 y1 m1 0.1000
+CP1 in m1 3.000e-13
+C2 m1 x2a 1.8000e-11
+RE2 x2a x2b 0.15
+LE2 x2b 0 3.0000e-09
+L3 m1 y3 7.1718e-08
+RL3 y3 m3 0.4412
+CP3 m1 m3 3.000e-13
+C4 m3 x4a 3.3000e-11
+RE4 x4a x4b 0.15
+LE4 x4b 0 3.0000e-09
+L5 m3 y5 9.3621e-08
+RL5 y5 m5 0.5759
+CP5 m3 m5 3.000e-13
+C6 m5 x6a 3.3000e-11
+RE6 x6a x6b 0.15
+LE6 x6b 0 3.0000e-09
+L7 m5 y7 7.1718e-08
+RL7 y7 m7 0.4412
+CP7 m5 m7 3.000e-13
+C8 m7 x8a 1.8000e-11
+RE8 x8a x8b 0.15
+LE8 x8b 0 3.0000e-09
+L9 m7 y9 1.6257e-08
+RL9 y9 out 0.1000
+CP9 m7 out 3.000e-13
+.ac lin 3001 10meg 1600meg
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=10
+run
+wrdata lpf.dat real(v(out)) imag(v(out)) real(v(in)) imag(v(in))
+.endc
+.end

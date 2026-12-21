@@ -1,0 +1,9 @@
+{
+ "erc_errors": 0,
+ "erc_warnings": 0,
+ "erc_list": [],
+ "netlist_missing": [],
+ "netlist_extra": [],
+ "components": 145,
+ "nets": 61
+}

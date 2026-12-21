@@ -1,0 +1,150 @@
+* chain_ls
+V12 v12 0 12
+RZ v12 rZm 220.0
+LRZ rZm vmid 4e-09
+DZ 0 vmid DZ62
+CMID1 vmid cMID1m 1e-07
+LCMID1 cMID1m 0 3e-09
+CMID2 vmid cMID2m 1e-09
+LCMID2 cMID2m 0 3e-09
+CBLK1 swin cBLK1m 1e-09
+LCBLK1 cBLK1m swa 2.5e-09
+LF204 swa f204m 4.7e-07
+RF204 f204m abias 14.455
+CF204 swa abias 2.661e-13
+R201 abias r201m 10000.0
+LR201 r201m v12 4e-09
+C208 abias c208m 1e-09
+LC208 c208m 0 3e-09
+LF205 swb f205m 4.7e-07
+RF205 f205m vmid 14.455
+CF205 swb vmid 2.661e-13
+D201 swb swa DPIN
+D202 swb swc DPIN
+C211 swc c211m 1e-09
+LC211 c211m 0 3e-09
+R204b swc r204bm 10000.0
+LR204b r204bm v12 4e-09
+VC1 ctl1 0 3.1
+VC2 ctl2 0 0.0
+R217 ctl1 b3 2k
+Q203 abias b3 e3 Q2N3904
+R202 e3 0 220.0
+R219 ctl2 b4 2k
+Q204 swc b4 e4 Q2N3904
+R206 e4 0 220.0
+CBLK2 swb cBLK2m 1e-09
+LCBLK2 cBLK2m swout 2.5e-09
+V15 v15 0 15
+R210 v15 r210m 10.0
+LR210 r210m v15f 4e-09
+C213 v15f c213m 1e-07
+LC213 c213m 0 3e-09
+C214 v15f c214m 1e-09
+LC214 c214m 0 3e-09
+C212 swout c212m 1e-09
+LC212 c212m q1b 2.5e-09
+R207 v15 r207m 1200.0
+LR207 r207m q1b 4e-09
+R208 q1b r208m 100.0
+LR208 r208m 0 4e-09
+LB1 q1b q1bi 3e-09
+LC1 q1c q1ci 3e-09
+LE1 q1e q1ei 3e-09
+Q201 q1ci q1bi q1ei Q2N5109
+R209 q1e r209m 8.2
+LR209 r209m 0 2e-09
+LF206 q1c f206m 4.7e-07
+RF206 f206m v15f 14.455
+CF206 q1c v15f 2.661e-13
+C215 q1c c215m 1e-09
+LC215 c215m padi 2.5e-09
+R211 padi r211m 150.0
+LR211 r211m 0 4e-09
+R212 padi r212m 39.0
+LR212 r212m pado 4e-09
+R213 pado r213m 150.0
+LR213 r213m 0 4e-09
+Rpo pado q2p 1e-3
+Rpi q2p q2in 1e-3
+C216 q2in c216m 2.7e-11
+LC216 c216m 0 3e-09
+L207 q2in l207m 1.5000000000000002e-08
+R207q l207m q2bb 0.0923
+C217 q2bb c217m 1e-09
+LC217 c217m q2bs 2.5e-09
+RSB q2bs rSBm 10.0
+LRSB rSBm q2b 4e-09
+RSH q2b rSHm 47.0
+LRSH rSHm shm 4e-09
+CSH shm cSHm 1e-09
+LCSH cSHm 0 3e-09
+RFB q2c rFBm 330.0
+LRFB rFBm fbm 4e-09
+CFB fbm cFBm 1e-09
+LCFB cFBm q2b 2.5e-09
+R214 v12 r214m 1800.0
+LR214 r214m q2bias 4e-09
+RRV q2bias rRVm 190.0
+LRRV rRVm 0 4e-09
+C218 q2bias c218m 1e-07
+LC218 c218m 0 3e-09
+LF208 q2b f208m 4.7e-07
+RF208 f208m q2bias 14.455
+CF208 q2b q2bias 2.661e-13
+LB2 q2b q2bi 5n
+LC2 q2c q2ci 5n
+LE2 q2e q2ei 4n
+Q202 q2ci q2bi q2ei QMRF4427
+R215 q2e r215m 10.0
+LR215 r215m 0 2e-09
+C219 q2e c219m 1e-09
+LC219 c219m 0 3e-09
+C220 q2e c220m 1e-09
+LC220 c220m 0 3e-09
+C221 q2e c221m 1e-10
+LC221 c221m 0 3e-09
+CEB q2e cEBm 1e-07
+LCEB cEBm 0 3e-09
+R216 v12 r216m 4.7
+LR216 r216m v12f 4e-09
+C222 v12f c222m 1e-07
+LC222 c222m 0 3e-09
+C223 v12f c223m 1e-09
+LC223 c223m 0 3e-09
+LF209 q2c f209m 4.7e-07
+RF209 f209m v12f 14.455
+CF209 q2c v12f 2.661e-13
+RCS q2c rCSm 10.0
+LRCS rCSm q2cs 4e-09
+C225 q2cs c225m 1.2e-11
+LC225 c225m 0 3e-09
+L210 q2cs l210m 6e-08
+R210q l210m q2m 0.3691
+C226 q2m c226m 1e-09
+LC226 c226m p2 2.5e-09
+VS s1 0 dc 0 sin(0 1.1711 146850000.0)
+RS s1 swin 50
+RL p2 0 50
+
+.model Q2N5109 NPN(IS=2e-14 BF=80 VAF=60 IKF=0.35 ISE=5e-14 NE=1.6 BR=4 RB=8 RBM=3 RE=0.35 RC=1.2
++ CJE=9p VJE=0.75 MJE=0.35 CJC=3.2p VJC=0.6 MJC=0.4 TF=0.115n XTF=2 ITF=0.4 VTF=10 TR=5n)
+.model QMRF4427 NPN(IS=1e-13 BF=50 VAF=50 IKF=0.8 ISE=2e-13 NE=1.6 BR=4 RB=3 RBM=1 RE=0.15 RC=0.6
++ CJE=35p VJE=0.75 MJE=0.35 CJC=9p VJC=0.6 MJC=0.4 TF=0.18n XTF=2 ITF=1 VTF=10 TR=8n)
+* QMRF4427 name kept; parameters = 2SC1970 surrogate (fT ~ 700 MHz, Cob ~ 9 pF, 1 W at 175 MHz class)
+.model Q2N3904 NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m
++ XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085 VJC=.75 FC=.5 CJE=4.493p MJE=.2593
++ VJE=.75 TR=239.5n TF=301.2p ITF=.4 VTF=4 XTF=2 RB=10)
+.model DPIN D(IS=2.52n N=1.752 RS=0.568 CJO=4p M=0.4 VJ=0.75 TT=20n BV=100 IBV=100u)  ; 1N4148 (onsemi-like)
+.model DZ62 D(IS=1e-12 N=1.5 RS=1 BV=6.2 IBV=5m)
+
+.tran 5.3201e-11 3.0000e-07 2.3190e-07 5.3201e-11
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=10
+run
+wrdata chain_ls.dat v(p2) v(q1c) i(V12) i(V15)
+.endc
+.end

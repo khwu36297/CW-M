@@ -1,0 +1,405 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * q1_op
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 1
+	Node                                  Voltage
+	----                                  -------
+	----	-------
+	p2                            0.0000000000e+00
+	r213m                         0.0000000000e+00
+	pado                          0.0000000000e+00
+	r212m                         0.0000000000e+00
+	r211m                         0.0000000000e+00
+	padi                          0.0000000000e+00
+	c215m                         0.0000000000e+00
+	f206m                         1.3947038848e+01
+	r209m                         0.0000000000e+00
+	q1ei                          3.5709456472e-01
+	q1e                           3.5709456472e-01
+	q1ci                          1.3947038848e+01
+	q1c                           1.3947038848e+01
+	q1bi                          1.1085205830e+00
+	r208m                         0.0000000000e+00
+	r207m                         1.1085205830e+00
+	q1b                           1.1085205830e+00
+	c212m                         1.1085205830e+00
+	p1                            0.0000000000e+00
+	c214m                         0.0000000000e+00
+	c213m                         0.0000000000e+00
+	v15f                          1.4569429094e+01
+	r210m                         1.4569429094e+01
+	v15                           1.5000000000e+01
+
+	Source	Current
+	------	-------
+
+	v15#branch                    -5.463332349e-02
+	lr210#branch                  4.3057090645e-02
+	lc213#branch                  0.0000000000e+00
+	lc214#branch                  0.0000000000e+00
+	lc212#branch                  3.4694469520e-18
+	lr207#branch                  1.1576232847e-02
+	lr208#branch                  1.1085205830e-02
+	lb1#branch                    4.9102701728e-04
+	lc1#branch                    4.3057090645e-02
+	le1#branch                    -4.354811765e-02
+	lr209#branch                  4.3548117648e-02
+	lf206#branch                  -4.305709064e-02
+	lc215#branch                  0.0000000000e+00
+	lr211#branch                  0.0000000000e+00
+	lr212#branch                  0.0000000000e+00
+	lr213#branch                  0.0000000000e+00
+
+ BJT models (Bipolar Junction Transistor)
+      model               q2n5109
+
+       type                   npn
+       tnom                    27
+         is                 2e-14
+        ibe                     0
+        ibc                     0
+         bf                    80
+         nf                     1
+        vaf                    60
+        ikf                  0.35
+        ise                 5e-14
+         ne                   1.6
+         br                     4
+         nr                     1
+        var                     0
+        ikr                     0
+        isc                     0
+         nc                     2
+         rb                     8
+        irb                     0
+        rbm                     3
+         re                  0.35
+         rc                   1.2
+        cje                 9e-12
+        vje                  0.75
+        mje                  0.35
+         tf              1.15e-10
+        xtf                     2
+        vtf                    10
+        itf                   0.4
+        ptf                     0
+        cjc               3.2e-12
+        vjc                   0.6
+        mjc                   0.4
+       xcjc                     1
+         tr                 5e-09
+        cjs                     0
+        vjs                  0.75
+        mjs                     0
+        xtb                     0
+         eg                  1.11
+        xti                     3
+         fc                   0.5
+         kf                     0
+         af                     0
+        iss                     0
+         ns                     1
+        rco                  0.01
+         vo                    10
+      gamma                 1e-11
+        qco                     0
+       tlev                     0
+      tlevc                     0
+       tbf1                     0
+       tbf2                     0
+       tbr1                     0
+       tbr2                     0
+      tikf1                     0
+      tikf2                     0
+      tikr1                     0
+      tikr2                     0
+      tirb1                     0
+      tirb2                     0
+       tnc1                     0
+       tnc2                     0
+       tne1                     0
+       tne2                     0
+       tnf1                     0
+       tnf2                     0
+       tnr1                     0
+       tnr2                     0
+       trb1                     0
+       trb2                     0
+       trc1                     0
+       trc2                     0
+       tre1                     0
+       tre2                     0
+       trm1                     0
+       trm2                     0
+      tvaf1                     0
+      tvaf2                     0
+      tvar1                     0
+      tvar2                     0
+        ctc                     0
+        cte                     0
+        cts                     0
+       tvjc                     0
+       tvje                     0
+       tvjs                     0
+      titf1                     0
+      titf2                     0
+       ttf1                     0
+       ttf2                     0
+       ttr1                     0
+       ttr2                     0
+      tmje1                     0
+      tmje2                     0
+      tmjc1                     0
+      tmjc2                     0
+      tmjs1                     0
+      tmjs2                     0
+       tns1                     0
+       tns2                     0
+        nkf                   0.5
+       tis1                     0
+       tis2                     0
+      tise1                     0
+      tise2                     0
+      tisc1                     0
+      tisc2                     0
+      tiss1                     0
+      tiss2                     0
+   quasimod                     0
+         vg                 1.206
+         cn                  2.42
+          d                  0.87
+    vbe_max                 1e+99
+    vbc_max                 1e+99
+    vce_max                 1e+99
+     pd_max                 1e+99
+     ic_max                 1e+99
+     ib_max                 1e+99
+     te_max                 1e+99
+       rth0                     0
+
+ Capacitor models (Fixed capacitor)
+      model                     C
+
+        cap                     0
+         cj                     0
+       cjsw                     0
+       defw                 1e-05
+       defl                     0
+     narrow                     0
+      short                     0
+        del                     0
+        tc1                     0
+        tc2                     0
+         di                     0
+      thick                     0
+     bv_max                 1e+99
+
+ Inductor models (Fixed inductor)
+      model                     L
+
+        ind                     0
+        tc1                     0
+        tc2                     0
+      csect                     0
+        dia                     0
+     length                     0
+         nt                     0
+         mu                     1
+
+ Resistor models (Simple linear resistor)
+      model                     R
+
+        rsh                     0
+     narrow                     0
+      short                     0
+        tc1                     0
+        tc2                     0
+        tce                     0
+       defw                 1e-05
+          l                 1e-05
+         kf                     0
+         af                     0
+          r                     0
+     bv_max                 1e+99
+         lf                     1
+         wf                     1
+         ef                     1
+
+ BJT: Bipolar Junction Transistor
+     device                  q201
+      model               q2n5109
+         ic             0.0430571
+         ib           0.000491027
+         ie            -0.0435481
+        vbe              0.732007
+        vbc               -12.791
+         gm               1.52376
+        gpi             0.0189494
+        gmu                 1e-12
+         gx              0.117544
+         go           0.000591517
+        cpi           1.94011e-10
+        cmu           9.24028e-13
+        cbx                     0
+       csub                     0
+
+ Capacitor: Fixed capacitor
+     device                  c215                 cf206                  c212
+      model                     C                     C                     C
+capacitance                 1e-09             2.661e-13                 1e-09
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+          i                     0                     0                     0
+          p                     0                    -0                    -0
+
+ Capacitor: Fixed capacitor
+     device                  c214                  c213
+      model                     C                     C
+capacitance                 1e-09                 1e-07
+      dtemp                     0                     0
+     bv_max                 1e+99                 1e+99
+          i                     0                     0
+          p                     0                     0
+
+ Inductor: Fixed inductor
+     device                 lr213                 lr212                 lr211
+      model                     L                     L                     L
+ inductance                 4e-09                 4e-09                 4e-09
+      dtemp                     0                     0                     0
+         nt                     0                     0                     0
+       flux                     0                     0                     0
+          v                     0                     0                     0
+          i                     0                     0                     0
+          p                     0                     0                     0
+
+ Inductor: Fixed inductor
+     device                 lc215                 lf206                 lr209
+      model                     L                     L                     L
+ inductance               2.5e-09               4.7e-07                 2e-09
+      dtemp                     0                     0                     0
+         nt                     0                     0                     0
+       flux                     0                     0                     0
+          v                     0                     0                     0
+          i                     0            -0.0430571             0.0435481
+          p                     0                    -0                     0
+
+ Inductor: Fixed inductor
+     device                   le1                   lc1                   lb1
+      model                     L                     L                     L
+ inductance                 3e-09                 3e-09                 3e-09
+      dtemp                     0                     0                     0
+         nt                     0                     0                     0
+       flux                     0                     0                     0
+          v                     0                     0                     0
+          i            -0.0435481             0.0430571           0.000491027
+          p                    -0                     0                     0
+
+ Inductor: Fixed inductor
+     device                 lr208                 lr207                 lc212
+      model                     L                     L                     L
+ inductance                 4e-09                 4e-09               2.5e-09
+      dtemp                     0                     0                     0
+         nt                     0                     0                     0
+       flux                     0                     0                     0
+          v                     0                     0                     0
+          i             0.0110852             0.0115762           3.46945e-18
+          p                     0                     0                     0
+
+ Inductor: Fixed inductor
+     device                 lc214                 lc213                 lr210
+      model                     L                     L                     L
+ inductance                 3e-09                 3e-09                 4e-09
+      dtemp                     0                     0                     0
+         nt                     0                     0                     0
+       flux                     0                     0                     0
+          v                     0                     0                     0
+          i                     0                     0             0.0430571
+          p                     0                     0                     0
+
+ Resistor: Simple linear resistor
+     device                   rl0                   rs0                   rpo
+      model                     R                     R                     R
+ resistance                    50                    50                 0.001
+         ac                    50                    50                 0.001
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+      noisy                     1                     1                     1
+          i                     0                     0                     0
+          p                     0                     0                     0
+
+ Resistor: Simple linear resistor
+     device                  r213                  r212                  r211
+      model                     R                     R                     R
+ resistance                   150                    39                   150
+         ac                   150                    39                   150
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+      noisy                     1                     1                     1
+          i                     0                     0                     0
+          p                     0                     0                     0
+
+ Resistor: Simple linear resistor
+     device                 rf206                  r209                  r208
+      model                     R                     R                     R
+ resistance                14.455                   8.2                   100
+         ac                14.455                   8.2                   100
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+      noisy                     1                     1                     1
+          i            -0.0430571             0.0435481             0.0110852
+          p             0.0267983             0.0155508             0.0122882
+
+ Resistor: Simple linear resistor
+     device                  r207                  r210
+      model                     R                     R
+ resistance                  1200                    10
+         ac                  1200                    10
+      dtemp                     0                     0
+     bv_max                 1e+99                 1e+99
+      noisy                     1                     1
+          i             0.0115762             0.0430571
+          p              0.160811             0.0185391
+
+ Vsource: Independent voltage source
+     device                   v15
+         dc                    15
+      acmag                     0
+      pulse                     -
+        sin                     -
+        exp                     -
+        pwl                     -
+       sffm                     -
+         am                     -
+    trnoise                     -
+   trrandom                     -
+    portnum                     0
+         z0                     0
+        pwr                     0
+       freq                     0
+      phase                     0
+          i            -0.0546333
+          p               -0.8195
+
+
+Total analysis time (seconds) = 0.0048767
+
+Total elapsed time (seconds) = 0.029 
+
+Total DRAM available = 16087.867 MB.
+DRAM currently available = 1288.023 MB.
+Maximum ngspice program size =   11.348 MB.
+Current ngspice program size =   11.348 MB.
+
+

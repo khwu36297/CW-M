@@ -1,0 +1,11 @@
+(version 1)
+(rule "edge-launch SMA may touch the board edge"
+  (constraint edge_clearance (min 0mm))
+  (condition "A.Library_Link == 'cwdiy:SMA_EdgeLaunch_1.6mm_BCu' || A.memberOfFootprint('J102') || A.memberOfFootprint('J201') || A.memberOfFootprint('J202') || A.memberOfFootprint('J301') || A.memberOfFootprint('J302')"))
+(rule "MSOP-10 fan-out (Si5351A)"
+  (constraint clearance (min 0.15mm))
+  (constraint track_width (min 0.25mm))
+  (condition "A.intersectsArea('MSOP_FAN') || B.intersectsArea('MSOP_FAN')"))
+(rule "no F.Cu copper"
+  (layer F.Cu)
+  (constraint disallow track via zone text graphic))

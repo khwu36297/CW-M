@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "filename": "system_full.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "26941748-be6d-5d04-a1bf-0fdc50eb5e97",
+      "Root"
+    ]
+  ],
+  "text_variables": {},
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  }
+}

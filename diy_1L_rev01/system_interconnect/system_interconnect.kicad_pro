@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "filename": "system_interconnect.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "c75e3a6c-deb0-53b3-84eb-4254e5029439",
+      "Root"
+    ]
+  ],
+  "text_variables": {},
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  }
+}

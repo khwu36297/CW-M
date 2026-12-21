@@ -1,0 +1,14 @@
+* t
+V1 1 0 dc 0 ac 1
+R1 1 2 50
+C1 2 0 10p
+.ac dec 2 1meg 1g
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+option numdgt=10
+run
+wrdata t.dat real(v(2)) imag(v(2))
+.endc
+.end

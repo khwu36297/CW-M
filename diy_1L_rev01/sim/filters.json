@@ -1,0 +1,164 @@
+{
+  "bpf": {
+    "status": "SIMULATED (ngspice-47, lead L 3.0 nH, coil Q 150, ESR 0.15 ohm)",
+    "Ca_Cb_pF": 8.2,
+    "C1_C3_pF": 33.0,
+    "C2_pF": 33.0,
+    "Ck_pF": 2.2,
+    "L1_L3_nH": 25.74911149255038,
+    "L2_nH": 29.047556527580543,
+    "turns_L1": 1.8,
+    "turns_L2": 2.0,
+    "IL_f0_dB": 2.648717900981492,
+    "RL_f0_dB": 28.427519995182465,
+    "BW3_MHz": 9.625,
+    "f_lo3_MHz": 141.85,
+    "f_hi3_MHz": 151.475,
+    "rej_2f0_dB": 66.87518150498823,
+    "rej_25MHz_mult": {
+      "73.4MHz": 104.18946104509983,
+      "110.1MHz": 65.95111052639409
+    },
+    "ideal_RevA_note": "RevA 12 pF/97.88 nH needs Ck=0.55 pF; changed to Cnode 47 pF (Ck 2.2 pF)"
+  },
+  "lpf": {
+    "status": "SIMULATED (ngspice-47, lead L 3.0 nH, coil Q 150)",
+    "elements": [
+      {
+        "kind": "L",
+        "ideal": 16.26,
+        "chosen": 16.26,
+        "effective_at_f0": 16.26,
+        "unit": "nH",
+        "turns": 1.4
+      },
+      {
+        "kind": "C",
+        "ideal": 18.72,
+        "chosen": 18.0,
+        "effective_at_f0": 18.87,
+        "unit": "pF",
+        "turns": null
+      },
+      {
+        "kind": "L",
+        "ideal": 71.72,
+        "chosen": 71.72,
+        "effective_at_f0": 71.72,
+        "unit": "nH",
+        "turns": 3.6
+      },
+      {
+        "kind": "C",
+        "ideal": 35.19,
+        "chosen": 33.0,
+        "effective_at_f0": 36.04,
+        "unit": "pF",
+        "turns": null
+      },
+      {
+        "kind": "L",
+        "ideal": 93.62,
+        "chosen": 93.62,
+        "effective_at_f0": 93.62,
+        "unit": "nH",
+        "turns": 4.3
+      },
+      {
+        "kind": "C",
+        "ideal": 35.19,
+        "chosen": 33.0,
+        "effective_at_f0": 36.04,
+        "unit": "pF",
+        "turns": null
+      },
+      {
+        "kind": "L",
+        "ideal": 71.72,
+        "chosen": 71.72,
+        "effective_at_f0": 71.72,
+        "unit": "nH",
+        "turns": 3.6
+      },
+      {
+        "kind": "C",
+        "ideal": 18.72,
+        "chosen": 18.0,
+        "effective_at_f0": 18.87,
+        "unit": "pF",
+        "turns": null
+      },
+      {
+        "kind": "L",
+        "ideal": 16.26,
+        "chosen": 16.26,
+        "effective_at_f0": 16.26,
+        "unit": "nH",
+        "turns": 1.4
+      }
+    ],
+    "RL_f0_dB": 10.305023190642515,
+    "harmonics": [
+      {
+        "n": 1,
+        "f_MHz": 146.85,
+        "real_dB": 0.89,
+        "ideal_dB": 0.3
+      },
+      {
+        "n": 2,
+        "f_MHz": 293.7,
+        "real_dB": 56.63,
+        "ideal_dB": 42.7
+      },
+      {
+        "n": 3,
+        "f_MHz": 440.55,
+        "real_dB": 115.74,
+        "ideal_dB": 74.4
+      },
+      {
+        "n": 4,
+        "f_MHz": 587.4,
+        "real_dB": 151.39,
+        "ideal_dB": 96.9
+      },
+      {
+        "n": 5,
+        "f_MHz": 734.25,
+        "real_dB": 167.48,
+        "ideal_dB": 114.4
+      },
+      {
+        "n": 6,
+        "f_MHz": 881.1,
+        "real_dB": 163.45,
+        "ideal_dB": 128.64
+      },
+      {
+        "n": 7,
+        "f_MHz": 1027.95,
+        "real_dB": 176.41,
+        "ideal_dB": 140.69
+      },
+      {
+        "n": 8,
+        "f_MHz": 1174.8,
+        "real_dB": 155.18,
+        "ideal_dB": 151.12
+      },
+      {
+        "n": 9,
+        "f_MHz": 1321.65,
+        "real_dB": 131.71,
+        "ideal_dB": 160.33
+      },
+      {
+        "n": 10,
+        "f_MHz": 1468.5,
+        "real_dB": 119.29,
+        "ideal_dB": 168.56
+      }
+    ]
+  }
+}
