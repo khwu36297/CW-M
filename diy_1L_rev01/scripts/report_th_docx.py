@@ -9,6 +9,7 @@ import csv
 import json
 import os
 import re
+import subprocess
 import tempfile
 
 import fitz  # pymupdf
@@ -20,6 +21,10 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 from pythainlp.tokenize import word_tokenize
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.opc.packuri import PackURI
+from docx.opc.part import Part
+from lxml import etree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "outputs", "CW_TX_DIY_Report_TH.docx")
@@ -35,6 +40,9 @@ bom_rows = list(csv.DictReader(open(os.path.join(ROOT, "outputs", "BOM.csv"), en
 
 
 # ---------------------------------------------------------------- images
+_SVG = {}  # png path -> svg path
+
+
 def render(src, name, page=0, width=2200, clip_frac=None):
     d = fitz.open(os.path.join(ROOT, src))
     p = d[page]
@@ -45,10 +53,35 @@ def render(src, name, page=0, width=2200, clip_frac=None):
         r = p.rect
         clip = fitz.Rect(r.x0, r.y0 + r.height * clip_frac[0], r.x1, r.y0 + r.height * clip_frac[1])
     p.get_pixmap(matrix=fitz.Matrix(z, z), alpha=False, clip=clip).save(path)
+    # vector twin for Word (keeps figures sharp in the PDF; the PNG is only the fallback)
+    if src.startswith("sim/plots/"):  # matplotlib SVG: text already outlines, keeps its clip paths
+        _SVG[path] = os.path.join(ROOT, src)
+    else:  # text drawn as outlines so Word cannot swap fonts
+        svg = p.get_svg_image(text_as_path=True)
+        if clip_frac:
+            h = p.rect.height * (clip_frac[1] - clip_frac[0])
+            y = p.rect.height * clip_frac[0]
+            svg = re.sub(r'viewBox="[^"]*"', f'viewBox="0 {y:.2f} {p.rect.width:.2f} {h:.2f}"', svg, count=1)
+            svg = re.sub(r'height="[^"]*"', f'height="{h:.2f}"', svg, count=1)
+        spath = path[:-4] + ".svg"
+        open(spath, "w", encoding="utf-8").write(svg)
+        _SVG[path] = spath
     return path
 
 
 def proj(path):
+    """sharp copy of a project figure: SVG plots re-rendered at high resolution, PCB previews re-drawn"""
+    if path.startswith("sim/plots/") and path.endswith(".png"):
+        return render(path[:-4] + ".svg", os.path.basename(path), width=3000)
+    if path.endswith("_preview.png"):
+        project = path.split("/")[0]
+        dst = os.path.join(IMG, os.path.basename(path))
+        sdst = dst[:-4] + ".svg"
+        subprocess.run(["py", "-c", f"import render; render.preview({project!r}, 26, out=r'{dst}'); "
+                                    f"render.preview({project!r}, 26, out=r'{sdst}')"],
+                       cwd=os.path.dirname(os.path.abspath(__file__)), check=True)
+        _SVG[dst] = sdst
+        return dst
     return os.path.join(ROOT, path)
 
 
@@ -298,11 +331,34 @@ def fig(path, width_cm, caption, new_page=False):
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.keep_with_next = True
     p.paragraph_format.space_after = Pt(0)
-    p.add_run().add_picture(path, width=Cm(width_cm))
+    run = p.add_run()
+    run.add_picture(path, width=Cm(width_cm))
+    if path in _SVG:
+        attach_svg(run, _SVG[path])
     c = doc.add_paragraph(style="Caption")
     c.alignment = WD_ALIGN_PARAGRAPH.CENTER
     add_inline(c, f"**รูปที่ {_fig[0]}** {caption}", size=14)
     return _fig[0]
+
+
+def attach_svg(run, svg_path):
+    """Add an SVG (Office 2016+ svgBlip) to the picture just inserted; the PNG stays as fallback."""
+    _SVG_N[0] += 1
+    part = Part(PackURI(f"/word/media/vector{_SVG_N[0]}.svg"), "image/svg+xml",
+                open(svg_path, "rb").read(), doc.part.package)
+    rid = doc.part.relate_to(part, RT.IMAGE)
+    blip = run._r.findall(".//" + qn("a:blip"))[-1]
+    ext_lst = OxmlElement("a:extLst")
+    ext = OxmlElement("a:ext")
+    ext.set("uri", "{96DAC541-7B7A-43D3-8B79-37D633B846F1}")
+    svg_blip = etree.SubElement(ext, "{http://schemas.microsoft.com/office/drawing/2016/SVG/main}svgBlip",
+                                nsmap={"asvg": "http://schemas.microsoft.com/office/drawing/2016/SVG/main"})
+    svg_blip.set(qn("r:embed"), rid)
+    ext_lst.append(ext)
+    blip.append(ext_lst)
+
+
+_SVG_N = [0]
 
 
 def page_break():
@@ -525,7 +581,7 @@ H1("3. ภาพรวมของระบบ: เครื่องนี้�
 P("ลองนึกภาพ **การส่งสัญญาณไฟฉายในตอนกลางคืน** — เราต้องมี (1) แหล่งแสงที่มีสีเดียวชัดเจน "
   "(2) มือที่กดเปิด–ปิดเป็นจังหวะ (3) เลนส์ทำให้แสงแรงขึ้น และ (4) แผ่นกรองไม่ให้แสงสีอื่นเล็ดลอดออกไป "
   "เครื่องส่งของเราทำแบบเดียวกันทุกอย่าง เพียงแต่ใช้ **คลื่นวิทยุ** แทนแสง", indent=True)
-fig(render("outputs/system_block_diagram.svg", "block.png", width=2400), 16.0,
+fig(render("outputs/system_block_diagram.svg", "block.png", width=3600), 16.0,
     "แผนภาพบล็อกของทั้งระบบ แบ่งเป็น 3 บอร์ด (MOD1, MOD2, MOD3) + ตัวลดทอนสัญญาณภายนอก + สายอากาศ")
 H2("3.1 เส้นทางของสัญญาณ ทีละขั้น")
 table([
@@ -733,7 +789,7 @@ table([
     ["outputs/schematics_all.pdf", "วงจรทุกแผ่นสำหรับพิมพ์ดู"],
     ["outputs/report.pdf / report.html", "รายงานวิศวกรรมฉบับเทคนิค (ภาษาอังกฤษ/ไทยปน) 18 หน้า"],
 ], [5.4, 10.6], size=13)
-fig(render("outputs/DIY_Etch_1to1_A4.pdf", "etch1.png", page=0, width=1500, clip_frac=(0.0, 0.62)), 11.0,
+fig(render("outputs/DIY_Etch_1to1_A4.pdf", "etch1.png", page=0, width=2600, clip_frac=(0.0, 0.62)), 11.0,
     "หน้า 1 ของไฟล์กัดแผ่น: ลายทองแดงทั้ง 3 บอร์ดบนแผ่นเดียว (ส่วนสีดำคือทองแดงที่จะเหลือ)")
 
 H2("4.9 ขั้นที่ 9: โปรแกรมควบคุม (Firmware)")
@@ -1006,7 +1062,7 @@ for i, (src, cap) in enumerate((
         ("mod3_lpf/mod3_lpf_schematic.svg", "วงจร MOD3 — ตัวกรองโลว์พาส 9 ขั้น"),
 )):
     name = os.path.basename(src).replace(".svg", ".png")
-    fig(render(src, name, width=3000), 18.5 if i == 0 else 21.5, cap, new_page=i > 0)
+    fig(render(src, name, width=5000), 18.5 if i == 0 else 21.5, cap, new_page=i > 0)
 
 end_sec = doc.add_section()
 setup_section(end_sec)
@@ -1034,6 +1090,16 @@ numbered([
     "ฟอนต์ TH Sarabun PSK © SIPA (สัญญาอนุญาต SIL Open Font License 1.1)",
 ])
 
+st_el = doc.settings.element
+if st_el.find(qn("w:doNotAutoCompressPictures")) is None:
+    _nc = OxmlElement("w:doNotAutoCompressPictures")
+    _after = ("forceUpgrade", "captions", "readModeInkLockDown", "smartTagType", "schemaLibrary",
+              "shapeDefaults", "doNotEmbedSmartTags", "decimalSymbol", "listSeparator")
+    _nxt = next((c for c in st_el if c.tag.split("}")[1] in _after), None)
+    if _nxt is not None:
+        _nxt.addprevious(_nc)
+    else:
+        st_el.append(_nc)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 doc.save(OUT)
 print("saved", OUT, "figures:", _fig[0])

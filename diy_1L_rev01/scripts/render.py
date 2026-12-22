@@ -46,7 +46,7 @@ def draw(ax, polys, color, alpha=1.0, z=1, **kw):
         ax.add_patch(PathPatch(pp, facecolor=color, edgecolor="none", alpha=alpha, zorder=z))
 
 
-def preview(project, scale_px_per_mm=12):
+def preview(project, scale_px_per_mm=12, out=None):
     g = json.loads((ROOT / project / "geom.json").read_text())
     x0, y0, x1, y1 = g["edge"]
     w, h = x1 - x0, y1 - y0
@@ -61,7 +61,7 @@ def preview(project, scale_px_per_mm=12):
     ax.set_ylim(y1, y0)
     ax.set_aspect("equal")
     ax.axis("off")
-    out = ROOT / project / f"{project}_preview.png"
+    out = out or ROOT / project / f"{project}_preview.png"
     fig.savefig(out, dpi=100)
     plt.close(fig)
     return out
