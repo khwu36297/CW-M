@@ -29,6 +29,7 @@ from lxml import etree
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "outputs", "CW_TX_DIY_Report_TH.docx")
 FONT = "TH Sarabun PSK"
+AUTHOR = "นายสรศักดิ์ เหล่าประไพพรรณ"  # printed in the header of every page
 BODY_PT = 16
 TABLE_PT = 14
 ACCENT = RGBColor(0x1F, 0x3A, 0x5F)
@@ -400,8 +401,14 @@ def setup_section(sec, landscape=False):
 
 def header_footer(sec):
     sec.different_first_page_header_footer = True
+    grey = RGBColor(0x60, 0x60, 0x60)
+    cover = sec.first_page_header.paragraphs[0]
+    cover.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    set_run_font(cover.add_run(AUTHOR), size=14, bold=True, color=grey)
     hp = sec.header.paragraphs[0]
     hp.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    set_run_font(hp.add_run(AUTHOR), size=14, bold=True, color=grey)
+    set_run_font(hp.add_run("  |  "), size=13, color=grey)
     add_inline(hp, "รายงานเครื่องส่ง CW 146.850 MHz แบบทำเอง (DIY 1-Layer rev 0.1)", size=13,
                color=RGBColor(0x60, 0x60, 0x60))
     fp = sec.footer.paragraphs[0]
@@ -1053,6 +1060,7 @@ table([
 # ================================================================ Appendix C (landscape schematics)
 sch_sec = doc.add_section()
 setup_section(sch_sec, landscape=True)
+sch_sec.different_first_page_header_footer = False
 H1("ภาคผนวก ค: วงจร (Schematic) ทุกแผ่น", new_page=False)
 P("ภาพวงจรจาก KiCad 10 (ไฟล์ต้นฉบับแบบเวกเตอร์ซูมได้ไม่แตกอยู่ใน outputs/schematics_all.pdf)", after=2)
 for i, (src, cap) in enumerate((
@@ -1066,6 +1074,7 @@ for i, (src, cap) in enumerate((
 
 end_sec = doc.add_section()
 setup_section(end_sec)
+end_sec.different_first_page_header_footer = False
 H1("ภาคผนวก ง: ไฟล์ทั้งหมดในโปรเจกต์", new_page=False)
 table([
     ["ตำแหน่ง", "เนื้อหา"],
@@ -1090,6 +1099,8 @@ numbered([
     "ฟอนต์ TH Sarabun PSK © SIPA (สัญญาอนุญาต SIL Open Font License 1.1)",
 ])
 
+doc.core_properties.author = AUTHOR
+doc.core_properties.title = "รายงานการออกแบบเครื่องส่งวิทยุ CW 146.850 MHz"
 st_el = doc.settings.element
 if st_el.find(qn("w:doNotAutoCompressPictures")) is None:
     _nc = OxmlElement("w:doNotAutoCompressPictures")
